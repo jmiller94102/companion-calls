@@ -1,0 +1,9 @@
+docs/progress/*.json
+logs/
+.env
+__pycache__/
+.pytest_cache/
+.env.*
+.venv/
+node_modules/
+.DS_Store

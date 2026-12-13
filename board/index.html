@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Companion calls: build board</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
+  header { padding: 10px 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  #mode { padding: 6px 12px; border-radius: 6px; font-weight: 700; color: #fff; }
+  .fake { background: #c62828; } .sim { background: #b26a00; } .live { background: #2e7d32; }
+  .mixed, .unset { background: #555; }
+  #sessions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sess { padding: 4px 8px; border-radius: 6px; background: #fff; border-left: 6px solid; }
+  .sess.stuck { outline: 2px solid #c62828; }
+  main { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 16px; }
+  .col { background: #ebebe8; border-radius: 8px; padding: 8px; min-height: 120px; }
+  .col h2 { font-size: 13px; text-transform: uppercase; margin: 0 0 8px; }
+  .card { background: #fff; border-radius: 6px; padding: 8px; margin-bottom: 8px; border-left: 6px solid; }
+  .card.stuck { background: #fdecea; }
+  .card small { color: #666; display: block; }
+  .flag { color: #c62828; font-weight: 700; }
+  section { padding: 12px 16px; }
+  pre { white-space: pre-wrap; background: #fff; padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div id="mode" class="unset" data-testid="mode-banner">DATA MODE: loading</div>
+  <div id="sessions"></div>
+  <small id="updated"></small>
+</header>
+<main id="board"></main>
+<section><h2>Decisions</h2><div id="pending"></div><pre id="decisions">loading</pre></section>
+<script>
+// Serve the folder that holds all four worktrees:
+//   python3 -m http.server 8765 --bind 127.0.0.1 -d ~/python-projects/voice-companion
+// then open http://127.0.0.1:8765/companion/board/
+const SESSIONS = [
+  { name: "0-integrator", folder: "companion",       color: "#455a64" },
+  { name: "A-voice",      folder: "companion-voice", color: "#1565c0" },
+  { name: "B-sim",        folder: "companion-sim",   color: "#6a1b9a" },
+  { name: "C-dash",       folder: "companion-dash",  color: "#00838f" },
+];
+const COLUMNS = ["backlog", "in_progress", "verifying", "reviewing", "done", "blocked"];
+const TITLES = { backlog: "Backlog", in_progress: "In progress", verifying: "Verifying", reviewing: "Reviewing", done: "Done", blocked: "Blocked" };
+const STALE_MIN = 15, MAX_ATTEMPTS = 3, REFRESH_MS = 10000;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const minsAgo = t => t ? Math.round((Date.now() - Date.parse(t)) / 60000) : Infinity;
+
+async function getJSON(url) {
+  try { const r = await fetch(url, { cache: "no-store" }); return r.ok ? await r.json() : null; }
+  catch { return null; }
+}
+
+function stuckReason(state, m) {
+  if (m.column === "blocked") return "blocked";
+  if ((m.attempts || 0) >= MAX_ATTEMPTS && m.column !== "done") return `${m.attempts} attempts`;
+  if ((m.column === "in_progress" || m.column === "verifying") && minsAgo(state.heartbeat_at) > STALE_MIN)
+    return `no heartbeat for ${minsAgo(state.heartbeat_at)} min`;
+  return "";
+}
+
+async function render() {
+  const states = await Promise.all(SESSIONS.map(s =>
+    getJSON(`/${s.folder}/docs/progress/${s.name}.json`).then(st => ({ s, st }))));
+  const cols = Object.fromEntries(COLUMNS.map(c => [c, []]));
+  const chips = [], modes = new Set(), pending = [];
+
+  for (const { s, st } of states) {
+    if (!st) { chips.push(`<span class="sess" style="border-color:${s.color}">${s.name}: no status yet</span>`); continue; }
+    modes.add(st.data_mode || "unset");
+    let stuck = false;
+    for (const m of st.milestones || []) {
+      const why = stuckReason(st, m);
+      if (why && m.id === st.current) stuck = true;
+      const col = COLUMNS.includes(m.column) ? m.column : "backlog";
+      const lc = m.last_check;
+      cols[col].push(`<div class="card ${why ? "stuck" : ""}" data-testid="card-${esc(m.id)}" style="border-color:${s.color}">
+        <b>${esc(m.id)}</b> ${esc(m.title)}<small>${s.name}</small>
+        ${m.id === st.current && col !== "done" ? `<small>${esc(st.activity)}</small>` : ""}
+        ${lc ? `<small>check ${esc(lc.result)} (attempt ${m.attempts}), ${minsAgo(lc.at)} min ago</small>` : ""}
+        ${m.mutant ? `<small>mutant ${esc(m.mutant.result)}</small>` : ""}
+        ${m.review ? `<small class="${m.review.result === "pass" ? "" : "flag"}">review ${esc(m.review.result)}</small>` : ""}
+        ${m.blocker ? `<small class="flag">${esc(m.blocker)}</small>` : ""}
+        ${why ? `<small class="flag" data-testid="stuck">STUCK: ${esc(why)}</small>` : ""}</div>`);
+    }
+    chips.push(`<span class="sess ${stuck ? "stuck" : ""}" style="border-color:${s.color}">
+      <b>${s.name}</b> ${esc(st.current || "idle")}: ${esc(st.activity || "")}
+      <small>heartbeat ${minsAgo(st.heartbeat_at)} min ago, mode ${esc(st.data_mode)}</small></span>`);
+    for (const d of st.pending_decisions || []) pending.push(`<li><b>${s.name}</b> (waiting for 0-integrator): ${esc(d.text)}</li>`);
+  }
+
+  const mode = modes.size === 1 ? [...modes][0] : (modes.size ? "mixed" : "unset");
+  const label = { fake: "FAKE DATA", sim: "SIMULATED", live: "LIVE", mixed: "MIXED: " + [...modes].join(", "), unset: "DATA MODE NOT SET" }[mode] || mode;
+  const banner = document.getElementById("mode");
+  banner.className = ["fake", "sim", "live"].includes(mode) ? mode : "mixed";
+  banner.textContent = label;
+
+  document.getElementById("sessions").innerHTML = chips.join("");
+  document.getElementById("board").innerHTML = COLUMNS.map(c =>
+    `<div class="col" data-testid="col-${c}"><h2>${TITLES[c]} (${cols[c].length})</h2>${cols[c].join("")}</div>`).join("");
+  document.getElementById("pending").innerHTML = pending.length ? `<ul>${pending.join("")}</ul>` : "";
+
+  try {
+    const r = await fetch("/companion/docs/DECISIONS.md", { cache: "no-store" });
+    const text = r.ok ? await r.text() : "";
+    const entries = text.split(/\n(?=## )/).filter(e => e.startsWith("## ")).slice(-5).reverse();
+    document.getElementById("decisions").textContent = entries.join("\n\n") || "No decisions logged on main yet.";
+  } catch { document.getElementById("decisions").textContent = "Could not read docs/DECISIONS.md"; }
+  document.getElementById("updated").textContent = "Refreshed " + new Date().toLocaleTimeString();
+}
+render();
+setInterval(render, REFRESH_MS);
+</script>
+</body>
+</html>
