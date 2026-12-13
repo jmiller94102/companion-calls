@@ -74,3 +74,11 @@ A decision that touches the contract or another session's area is logged and mer
 ## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_02_strict.py · folded into the locked 02 tests, then deleted
 
 ## 2026-12-13 · 0-integrator · TEST-CHANGE tests/dash/test_12_shell.py · 12 review: opacity, colour, every mode, stale sha, restart, no constant assert
+
+<!-- JM approved a second round on 2026-12-13 ("Yes, fix them"), after the reviews of 02, 03 and 12. -->
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_family_mode.py · 02: two earlier notes, so the newest one must decide
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/dash/test_12_shell.py · 12: no .env copy, banner checked from pixels, start-up guard refuses
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_03_harness.py · 03: no .env copy; reviewer tools, lessons template and feature lint checked
