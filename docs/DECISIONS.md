@@ -10,3 +10,67 @@ A decision that touches the contract or another session's area is logged and mer
 - Why:
 - What it affects (tables, functions, files, other sessions):
 - Contract change: yes / no
+
+## 2026-12-13 · 0-integrator · Postgres 17 instead of 16
+- Date: 2026-12-13
+- Session: 0-integrator
+- Decision: the project runs on Postgres 17 (Postgres.app 17.7, pgvector 0.8.1, already on JM's Mac). Milestone 00 checks major version 17.
+- Why: JM agreed. Nothing in the schema needs 16, and it avoids a second server.
+- What it affects (tables, functions, files, other sessions): tests/infra/test_00_deps.py, CLAUDE.md stack line, plan 11.0.1 and 13. All sessions use the same server.
+- Contract change: no
+
+## 2026-12-13 · 0-integrator · harness fixes made before the first lock
+- Date: 2026-12-13
+- Session: 0-integrator
+- Decision: integrity.py makes each mutant's temp copy a git repo; `make audit` runs the feature-map lint from HARNESS.md; the Makefile puts .venv/bin first on PATH.
+- Why: without git in the copy, a check that reads the git sha (milestone 12) went red whatever the mutant did. The other two were missing from the committed kit.
+- What it affects (tables, functions, files, other sessions): scripts/integrity.py, Makefile. All sessions.
+- Contract change: no
+
+## 2026-12-13 · 0-integrator · Phase 0 work continues while 00 and 01 are open
+- Date: 2026-12-13
+- Session: 0-integrator
+- Decision: 02, 03 and 12 are built while 00 waits for the TEST keys and 01 waits on a test change. 02 is built by 0-integrator on main, not by a parallel worktree session.
+- Why: neither needs a key. A worktree starts from the last commit, which has none of this work until Phase 0 passes.
+- What it affects (tables, functions, files, other sessions): order of Phase 0 only; every gate still has to pass before the commit.
+- Contract change: no
+
+## 2026-12-13 · 0-integrator · isolation of fake databases is proved on throwaway databases
+- Date: 2026-12-13
+- Session: 0-integrator
+- Decision: tests/contract/test_fake_dbs.py resets two throwaway companion_fake_scratch_* databases instead of companion_fake_a and _b.
+- Why: CONTRACT.md names a and b, but in a track worktree that would drop another session's database during make verify.
+- What it affects (tables, functions, files, other sessions): tests/contract/test_fake_dbs.py, CONTRACT.md "Contract tests".
+- Contract change: yes, v1.2 (text only, no schema change)
+
+## 2026-12-13 · 0-integrator · the edit guard refuses with a deny decision, not exit 2
+- Date: 2026-12-13
+- Session: 0-integrator
+- Decision: milestone 03 checks that integrity.py's hook answers permissionDecision "deny" (exit 0), as HARNESS.md describes, not exit code 2 as plan 11.0.1 says.
+- Why: the committed hook and HARNESS.md agree; the plan's line is older.
+- What it affects (tables, functions, files, other sessions): tests/infra/test_03_harness.py.
+- Contract change: no
+
+<!-- JM approved these test changes on 2026-12-13. All add checks or fix portability; none loosens one. -->
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/board/test_progress.py · mutant uses GNU sed -i, which macOS rejects; use perl -pi (same edit)
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/docspec.py · 01 review: compare type sizes and view bodies, not only names
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_schema.py · 01 review: assert the embedding size the comparison now covers
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_events.py · 01 review: nested fields kept, every payload and envelope field required
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_01_strict.py · folded into the locked 01 tests, then deleted
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_family_mode.py · 02 review: each database input alone, staff normal, all 128 cases
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_fake_dbs.py · 02 review: reset refused outside fake mode, seed counts in another database
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_seed.py · 02: a follow-up for every suggested event, as CONTRACT.md says
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/test_data_mode.py · 02 review: guard counts Test Resident names and fa4e ids
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_02_strict.py · folded into the locked 02 tests, then deleted
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/dash/test_12_shell.py · 12 review: opacity, colour, every mode, stale sha, restart, no constant assert
