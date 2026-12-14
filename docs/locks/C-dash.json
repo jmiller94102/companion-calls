@@ -8,6 +8,22 @@
       "milestone": "C2",
       "sha256": "a430f1ff43aa977fcaca509dd0ba7453270d6a22afc89615fd1d2ec4df31d79b"
     },
+    "tests/dash/mutants/C3.sh": {
+      "milestone": "C3",
+      "sha256": "37f4803216dd8f7205d5691ac265c8a7dc96e84bee5da98bf432d148f0384838"
+    },
+    "tests/dash/mutants/C3_review_sweep.py": {
+      "milestone": "C3",
+      "sha256": "df3ee37c5fa7a9243a5d100f31f8812d35d027e5fad6638b59dac6e41e1ff3d0"
+    },
+    "tests/dash/mutants/C3_sweep.py": {
+      "milestone": "C3",
+      "sha256": "275ee5209de6621558ea3f91a6ec6c54359c3f7c879e98c2855ffd919654d2c0"
+    },
+    "tests/dash/test_c2_banner.py": {
+      "milestone": "C3",
+      "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
+    },
     "tests/dash/test_c2_pages.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c2_pages.py \u00b7 add the three cases C2's review found",
       "milestone": "C2",
@@ -16,6 +32,11 @@
     "tests/dash/test_c2_review.py": {
       "milestone": "C2",
       "sha256": "b735f7d0ee5641f6550bdd9e0c58ba7e130cf865f5e85fd7beebe1d309d72bf6"
+    },
+    "tests/dash/test_c3_trends.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c3_trends.py \u00b7 assertions for C3's review findings",
+      "milestone": "C3",
+      "sha256": "931b3b4526add100a90b69afad60a3e7859f60e7b0c3cbc40269696b07d032ee"
     }
   },
   "milestones": {
@@ -25,6 +46,13 @@
       "min_passed": 62,
       "mutant": "tests/dash/mutants/C2.sh",
       "red_first": "skipped: review assertions added"
+    },
+    "C3": {
+      "check": "pytest tests/dash/test_c3_trends.py",
+      "head": "39ac2e9a7178fc7b4d02318880fa1dd1103e0c71",
+      "min_passed": 44,
+      "mutant": "tests/dash/mutants/C3.sh",
+      "red_first": "skipped: review cases added"
     }
   },
   "session": "C-dash"

@@ -1,17 +1,25 @@
 # C-dash progress
 
-Current milestone: C2 done, accepted by JM, not reviewed (2026-12-14). Uncommitted: the orchestrator commits.
-Status: check passed (62 passed, mutant red); `make verify` passed (409 passed); verify skill done.
-Three word assertions added (sensitive fact, wrong memory, retold story), each red with its call.html value blanked in a throwaway copy.
-Evidence (fresh app, port 8767, stopped afterwards; all checks ok): logs/evidence/C2/20261214T090832-success,
-20261214T090834-acknowledge-reload, 20261214T090835-empty, 20261214T090836-error-refused, 20261214T090836-error-database-down
-(the 2026-12-14 0908 folders are a first run cut short by a bug in the temporary walk script). C2 has no cancel action.
-Next step: commit, then C3.
+Current milestone: C3, TEST-CHANGE applied, waiting for the second review (1 of 2 failed). C2 committed (d808e34). Uncommitted: the orchestrator commits.
+Status (2026-12-14): locked check 44 passed, mutant red; `make verify` 460 passed, 30 deselected.
+The review cases are now inside tests/dash/test_c3_trends.py (test_c3_review.py deleted); whole-page and painted-chart
+assertions run at the end of every check_trends and check_alerts; "from 1 call" is fixed in trends.html. A full run takes about 3 minutes.
+Banner fix (separate commit): refused and failed requests are now pages with the mode banner; test tests/dash/test_c2_banner.py (7 passed, was 7 failed).
+Verify skill redone (fresh app on 8768, doctor exit 0, stopped afterwards; 73 checks, 0 failed), all under logs/evidence/C3/20261214T225743-*:
+success, one-call-wording, reload, empty, error-not-found, error-not-allowed, error-crash, error-database-down-trends,
+error-database-down-alerts. C3 has no cancel action. C3_review_sweep.py now runs against the merged file (not rerun).
+How C3 was locked: check written first and seen red; code written in dashboard/panels.py, not loaded by the app; swept in temporary
+copies (120 of 120 breaks red); locked while still unloaded (red); then wired in app.py and the nav.
+Next step: milestone review, then commit, then C4.
 Open questions:
-- An unknown call (404) answers with bare JSON and no mode banner (CLAUDE.md: always shown). Not fixed, code unchanged since acceptance; fix in C3 unless told otherwise. 403 and 404 on acknowledge are bare too.
+- Each chart scales to its own values and baseline, so ordinary variation looks large. Scale to baseline plus or minus spread?
+- Weekly trend and system alerts cannot be acknowledged anywhere (acknowledge is only on needs-a-person).
 - For 0-integrator: no docs/features/J*.md or journey covers these pages, so a journey path is missing.
 - test_c2_review.py and mutants/C2_sweep.py were locked by the earlier relock; does 0-integrator want that?
 Decisions to log:
+- C3: speech trend lines and baselines need her own speech_analysis consent shared with a clinician.
+- C3: trends draws words_per_minute, long_pause_count, fillers_per_100w, reply_delay_ms_median, repeats_across_days; B-sim writes their speech_baselines rows; quality_ok=false calls are left out.
+- C3: /alerts lists every alert not closed, all four levels, read-only.
 - Dashboard page test ids and the acknowledge route are what journeys J1, J2 and J5 will drive.
 - Clinician flags show only with speech_analysis consent shared with the clinician.
 - Needs-a-person lists urgent and same_day alerts not closed; weekly_trend and system are left for the C3 alerts panel.
@@ -23,6 +31,34 @@ Notes for the next context:
 - Run tests and progress.py with `.venv/bin` first on PATH, or lock says "collects 0 tests" and doctor.py finds no psycopg. Keep /usr/sbin on PATH too (tests use lsof).
 - Every public function in queries.py must take (conn, sources[, call_id]) and return rows for c304 (locked tests/test_data_mode.py).
 - Not built: closing an alert, audio player, trend arrow and sort on residents.
+
+## C3 promises
+Locked check: test_c3_trends.py. Each was broken on purpose by mutants/C3_sweep.py (run by hand, breaks temporary copies only).
+- Every resident has five trend lines; every value equals its own row, rounded as SQL rounds; oldest first; her local time; call link.
+- Baseline median, spread, call count and window are her own; a missing or partial baseline is said, never invented.
+- Drawn lines: time left to right, higher number higher, baseline on the same scale.
+- A missing value is never zero; poor-quality calls are left out and counted.
+- Speech measures only with her own speech_analysis consent, on the page and in each query.
+- Alerts panel: every alert not closed, all levels, urgent first then oldest; each card equals its row; no button.
+- Only this mode's sources, on pages and queries; sim rows tagged SIM; opening a page writes nothing.
+- Empty messages; database down gives the banner and no stack trace; names and her words never run as HTML.
+- Banner on both pages; both linked from every page; no illness or decline words; "not a diagnosis".
+- Standing: enum strings from db/contract.py (test_c2_review.py scan); no key printed (tests/infra/test_secrets_sentinel.py).
+- Banner fix (test_c2_banner.py): 403, 404, 405, 422, 500 are pages with the banner and no detail.
+
+## C3 after the first failed review (2026-12-14)
+Product fix: dashboard/queries.py reads words_per_minute, fillers_per_100w, median and spread as `::numeric`, so the page
+rounds the number SQL rounds. Added cases: tests/dash/test_c3_review.py (14). Sweep: tests/dash/mutants/C3_review_sweep.py.
+The wider pass found no further product bug.
+After the fix: locked check 29 passed, C3.sh red (run in a temporary copy), `make verify` 459 passed, 30 slow/live deselected.
+Sweep: 47 breaks, 46 red on the first run; the spread one survived a weak planted value, which was strengthened, and the
+four rounding breaks then went red. The verify skill was not rerun after the rounding fix.
+
+TEST-CHANGE (JM approved, docs/DECISIONS.md) applied 2026-12-14: unlocked, review cases moved in, "1 call" wording and its
+case added (seen red before the template fix), relocked at 44 with --allow-green, gate PASS. The old four-table
+writes check is kept; the all-table one (test_no_page_writes_to_any_table) is added beside it.
+Open, seen during verify: a 500 (not a database error) writes the full traceback, exception message included, to the
+server log. Database errors do not. The page itself shows no detail.
 
 ## C2 promises (kept here: docs/promises/ is outside this session's folders)
 Locked check: test_c2_pages.py (includes the scope sweep). Added cases: test_c2_review.py. Each was broken on purpose by mutants/C2_sweep.py.
@@ -70,3 +106,9 @@ Gaps, by the case that catches them (test names shortened):
 - acknowledging_one_alert: the update acknowledges every open alert.
 - lookalike_address: origin matched by host prefix only (another port or a longer host passed).
 - only_a_sim_row_is_tagged_sim: live rows tagged SIM.
+
+## C3 accepted by JM as is (2026-12-14), for 0-integrator to log
+No product defect found. Known test gaps, to fix after the demo:
+- Chart lines drawn flipped or shifted still pass (painting is checked by column count only).
+- No baseline has spread 0, so a "(spread 0.0)" could be dropped unnoticed.
+- The assert that the resident list has 4 entries cannot fail.

@@ -65,6 +65,38 @@ def checkins(conn, sources):
         [sources, RatingSource.CHECKIN]).fetchall()
 
 
+# Trend lines are speech analysis too, so the same consent row decides.
+CONSENTED_RESIDENT = CONSENTED.replace("f.resident_id", "r.id")
+
+
+def speech_consents(conn, sources):
+    """The residents whose speech measures may be shown."""
+    return conn.execute(
+        "select r.id from residents r where r.data_source = any(%s) and " + CONSENTED_RESIDENT,
+        [sources]).fetchall()
+
+
+# A real column is read as SQL's numeric (6 significant digits), so the page rounds the same
+# number round() does in SQL. Listed after *, each replaces the stored column of its name.
+def speech_calls(conn, sources):
+    """Every call's speech measures, oldest call first; `called` is whose call it was."""
+    return conn.execute(
+        "select m.*, m.words_per_minute::numeric as words_per_minute, "
+        "m.fillers_per_100w::numeric as fillers_per_100w, "
+        "c.resident_id as called, c.scheduled_at, c.data_source "
+        "from call_speech_metrics m join calls c on c.id = m.call_id "
+        "join residents r on r.id = c.resident_id "
+        "where c.data_source = any(%s) and " + CONSENTED_RESIDENT +
+        " order by c.scheduled_at, c.id", [sources]).fetchall()
+
+
+def speech_baselines(conn, sources):
+    return conn.execute(
+        "select b.*, b.median::numeric as median, b.spread::numeric as spread "
+        "from speech_baselines b join residents r on r.id = b.resident_id "
+        "where r.data_source = any(%s) and " + CONSENTED_RESIDENT, [sources]).fetchall()
+
+
 def call(conn, sources, call_id):
     return conn.execute(
         "select c.*, r.first_name, r.timezone from calls c join residents r "

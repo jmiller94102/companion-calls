@@ -1,0 +1,19 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+<p data-testid="alerts-notice">Every alert that no person has closed, most urgent first.</p>
+{% if not alerts %}<p data-testid="empty">No alerts are waiting.</p>{% endif %}
+
+{% for a in alerts %}
+<section data-testid="alert" data-id="{{ a.id }}" data-level="{{ a.level }}" data-status="{{ a.status }}">
+  <h2>{{ a.first_name or 'System' }}: {{ a.kind | replace('_', ' ') }} {{ sim(a) }}</h2>
+  <p><span class="tag{% if a.level == AlertLevel.URGENT %} warn{% endif %}">{{ a.level | replace('_', ' ') }}</span>
+     {{ a.status }} · {{ a.created_at | local(a.timezone) }}
+     {% if a.call_id %}· <a href="/calls/{{ a.call_id }}">open the call</a>{% endif %}</p>
+  {% for q in a.excerpt or [] %}
+  <blockquote>Turn {{ q.turn_no }}, {{ q.speaker }}: <span class="said">{{ q.text }}</span></blockquote>
+  {% endfor %}
+  {% if a.companion_said %}<p>The companion said: {{ a.companion_said }}</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}
