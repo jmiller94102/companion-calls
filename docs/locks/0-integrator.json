@@ -280,7 +280,8 @@
     "tests/infra/test_secrets_sentinel.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py",
       "milestone": "13",
-      "sha256": "7c4e33bbae3b94c2f318598fbfdee719e5e2b40b89f3d3efd4f35b9ce03e42e0"
+      "sha256": "7c4e33bbae3b94c2f318598fbfdee719e5e2b40b89f3d3efd4f35b9ce03e42e0",
+      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py"
     },
     "tests/journeys/conftest.py": {
       "milestone": "00",
