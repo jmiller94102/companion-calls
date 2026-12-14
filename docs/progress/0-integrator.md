@@ -24,6 +24,5 @@ Notes for the next context:
 13. Groq free plan for gpt-oss-20b showed limits of 8000 tokens a minute and 1000 requests: check this fits a live call (A-voice).
 14. gpt-oss-20b is a reasoning model: A-voice should measure reply latency and set reasoning effort low.
 15. test_seed.py's judge-family check still excludes only Llama; it should exclude gpt-oss too (needs JM's OK).
-17. A board server started before the fix may still run on port 8765 and serve .env: stop it and restart scripts/board.sh.
 18. integrity.py copy_repo copies .env into a temp folder for mutants (item 9): the one place keys are still copied.
 19. The key guards were not reviewed by a subagent reviewer; only broken on purpose.
