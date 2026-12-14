@@ -337,3 +337,8 @@ JM approved on 2026-12-14 ("Replay, after B2").
 Why: B1 and B2's tests call the real local model in make verify (about 7 minutes a run), which breaks plan.md's offline, replayed tier.
 Decision: after B2 is accepted, B-sim records the model's replies under tests/<area>/recorded/ and make verify replays them; the real-model run moves to make verify-live. Every assertion and threshold stays. A missing or stale recording must fail, never pass or skip.
 Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · test within Groq's free daily limit for the whole hackathon
+Decision: no paid Groq tier. Every check, mutant and rehearsal is planned to fit the free daily limit; all tracks share the test key, so at most one Groq-heavy check a day. A check that cannot fit in a day is raised with JM before it is locked.
+Why: JM said on 2026-12-14 "we won't raise it during the hackathon".
+Affects: all sessions. Contract change: no.
