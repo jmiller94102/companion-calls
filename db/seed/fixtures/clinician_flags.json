@@ -1,0 +1,28 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000f001",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "created_at": "2026-12-06T20:00:00+00:00",
+  "weeks_sustained": 2,
+  "metrics": {
+   "long_pause_count": {
+    "baseline": 3,
+    "now": 7
+   },
+   "repeats_across_days": {
+    "baseline": 0,
+    "now": 2
+   }
+  },
+  "excerpts": [
+   {
+    "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+    "turn_no": 7,
+    "quote": "the thing, where you get the stamps"
+   }
+  ],
+  "summary": "Longer pauses and a repeated story over two weeks. Research prototype, not a diagnosis.",
+  "status": "new",
+  "data_source": "fake"
+ }
+]

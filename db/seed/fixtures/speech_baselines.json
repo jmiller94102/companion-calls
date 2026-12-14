@@ -1,0 +1,182 @@
+[
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "metric": "long_pause_count",
+  "median": 3,
+  "spread": 2.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "metric": "fillers_per_100w",
+  "median": 3.0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "metric": "repeats_across_days",
+  "median": 0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "metric": "words_per_minute",
+  "median": 110,
+  "spread": 12,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "metric": "reply_delay_ms_median",
+  "median": 850,
+  "spread": 180,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "metric": "long_pause_count",
+  "median": 3,
+  "spread": 2.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "metric": "fillers_per_100w",
+  "median": 3.0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "metric": "repeats_across_days",
+  "median": 0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "metric": "words_per_minute",
+  "median": 110,
+  "spread": 12,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "metric": "reply_delay_ms_median",
+  "median": 850,
+  "spread": 180,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "metric": "long_pause_count",
+  "median": 3,
+  "spread": 2.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "metric": "fillers_per_100w",
+  "median": 3.0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "metric": "repeats_across_days",
+  "median": 0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "metric": "words_per_minute",
+  "median": 110,
+  "spread": 12,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "metric": "reply_delay_ms_median",
+  "median": 850,
+  "spread": 180,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "metric": "long_pause_count",
+  "median": 3,
+  "spread": 2.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "metric": "fillers_per_100w",
+  "median": 3.0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "metric": "repeats_across_days",
+  "median": 0,
+  "spread": 1.5,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "metric": "words_per_minute",
+  "median": 110,
+  "spread": 12,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "metric": "reply_delay_ms_median",
+  "median": 850,
+  "spread": 180,
+  "n_calls": 10,
+  "window_start_on": "2026-10-01",
+  "window_end_on": "2026-10-31"
+ }
+]

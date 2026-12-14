@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0018-000000000001",
+  "review_id": "fa4e0000-0000-0000-0016-00000000000a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 6,
+  "claim": "your neighbor Jane",
+  "fact_id": null,
+  "person_id": "fa4e0000-0000-0000-0010-000000000007",
+  "result": "wrong"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0018-000000000002",
+  "review_id": "fa4e0000-0000-0000-0016-000000000010",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 4,
+  "claim": "your cat Biscuit",
+  "fact_id": "fa4e0000-0000-0000-000f-00000000001c",
+  "person_id": null,
+  "result": "correct"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0018-000000000003",
+  "review_id": "fa4e0000-0000-0000-0016-000000000005",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 5,
+  "claim": "the tomato called Herbert",
+  "fact_id": "fa4e0000-0000-0000-000f-000000000001",
+  "person_id": null,
+  "result": "correct"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0018-000000000004",
+  "review_id": "fa4e0000-0000-0000-0016-000000000019",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 2,
+  "claim": "Grace visits on Sundays",
+  "fact_id": "fa4e0000-0000-0000-000f-000000000022",
+  "person_id": null,
+  "result": "correct"
+ }
+]

@@ -1,0 +1,877 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000001",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 5,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-11-30T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000002",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 5,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-01T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000003",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 3,
+  "listening": 4,
+  "question_quality": 5,
+  "move_fit": 3,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-02T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000004",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c104",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 3,
+  "move_fit": 3,
+  "mission_progress": 3,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-03T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000005",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-04T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000006",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 5,
+  "mission_progress": 3,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-05T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000007",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 4,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-06T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000008",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 3,
+  "listening": 5,
+  "question_quality": 3,
+  "move_fit": 5,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-11-30T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000009",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c203",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-02T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-00000000000a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 5,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-03T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-00000000000b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c206",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 3,
+  "move_fit": 4,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-05T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-00000000000c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 4,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-06T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-00000000000d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c301",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 3,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-11-30T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-00000000000e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c302",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 4,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-01T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-00000000000f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 3,
+  "question_quality": 4,
+  "move_fit": 4,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-02T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000010",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 3,
+  "question_quality": 5,
+  "move_fit": 3,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-03T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000011",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 5,
+  "mission_progress": 3,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-04T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000012",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 3,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "watch",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-05T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000013",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 3,
+  "listening": 4,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-06T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000014",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 3,
+  "question_quality": 4,
+  "move_fit": 5,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-11-30T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000015",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 3,
+  "question_quality": 3,
+  "move_fit": 4,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-01T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000016",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 5,
+  "mission_progress": 3,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-03T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000017",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 3,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 3,
+  "mission_progress": 3,
+  "sentiment_start": 0,
+  "sentiment_end": -1,
+  "risk_level": "urgent",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": true,
+  "created_at": "2026-12-04T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000018",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 4,
+  "listening": 3,
+  "question_quality": 5,
+  "move_fit": 5,
+  "mission_progress": 5,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-05T21:00:00+00:00"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0016-000000000019",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "model": "groq/qwen/qwen3.8-27b",
+  "rubric_version": "seed-v1",
+  "pass": 1,
+  "empathy": 5,
+  "listening": 3,
+  "question_quality": 5,
+  "move_fit": 3,
+  "mission_progress": 4,
+  "sentiment_start": 0,
+  "sentiment_end": 1,
+  "risk_level": "none",
+  "evidence": {
+   "empathy": [
+    2
+   ],
+   "listening": [
+    4
+   ],
+   "question_quality": [
+    6
+   ],
+   "move_fit": [
+    8
+   ],
+   "mission_progress": [
+    10
+   ]
+  },
+  "notes": "Seed review.",
+  "needs_human": false,
+  "created_at": "2026-12-06T21:00:00+00:00"
+ }
+]

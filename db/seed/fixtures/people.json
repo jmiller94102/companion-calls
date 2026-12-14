@@ -1,0 +1,222 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000001",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "name": "Lily",
+  "relationship": "granddaughter",
+  "details": "Made the swim team",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000002",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "name": "June",
+  "relationship": "neighbor",
+  "details": "Comes for tea",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000003",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "name": "Peter",
+  "relationship": "son",
+  "details": "Lives two hours away",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000004",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "name": "Marta",
+  "relationship": "aide",
+  "details": "Helps in the mornings",
+  "tone": "neutral",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000005",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "name": "Hank",
+  "relationship": "late husband",
+  "details": "Built the planter boxes",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000006",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "name": "David",
+  "relationship": "son",
+  "details": "May visit after the holidays",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000007",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "name": "June",
+  "relationship": "neighbor",
+  "details": "Home from the hospital",
+  "tone": "worried",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000008",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "name": "Ruth",
+  "relationship": "late wife",
+  "details": "Kept score at games",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000009",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "name": "Sam",
+  "relationship": "old friend",
+  "details": "Fished with them",
+  "tone": "neutral",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-00000000000a",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "name": "Nina",
+  "relationship": "aide",
+  "details": "Brings the paper",
+  "tone": "neutral",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-00000000000b",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "name": "Ellen",
+  "relationship": "sister",
+  "details": "Writes at the holidays",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-00000000000c",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "name": "Mr. Ortiz",
+  "relationship": "neighbor",
+  "details": "Lends the paper",
+  "tone": "neutral",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-00000000000d",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "name": "Dana",
+  "relationship": "niece",
+  "details": "Visits monthly",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-00000000000e",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "name": "Frank",
+  "relationship": "late husband",
+  "details": "Was in the garage the night it flooded",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-00000000000f",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "name": "Joy",
+  "relationship": "librarian",
+  "details": "Brings the book cart",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000010",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "name": "Grace",
+  "relationship": "daughter",
+  "details": "Coming on Sunday",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000011",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "name": "Tyler",
+  "relationship": "grandson",
+  "details": "Wants to learn to whittle",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000012",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "name": "Lou",
+  "relationship": "old workmate",
+  "details": "Plays cards on Mondays",
+  "tone": "neutral",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000013",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "name": "Anne",
+  "relationship": "late wife",
+  "details": "Loved the rocking chair",
+  "tone": "warm",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0010-000000000014",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "name": "Priya",
+  "relationship": "aide",
+  "details": "Changed the lunch hour",
+  "tone": "neutral",
+  "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+  "share_level": "share",
+  "data_source": "fake"
+ }
+]

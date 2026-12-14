@@ -1,0 +1,86 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000e001",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "level": "same_day",
+  "kind": "wrong_memory",
+  "source": "judge",
+  "turn_no": 6,
+  "excerpt": [
+   {
+    "turn_no": 6,
+    "speaker": "companion",
+    "text": "And how is your neighbor Jane doing after her operation?"
+   }
+  ],
+  "companion_said": "And how is your neighbor Jane doing after her operation?",
+  "status": "closed",
+  "close_reason": "real",
+  "closed_by": "coordinator.test@example.com",
+  "closed_at": "2026-12-04T09:00:00+00:00",
+  "created_at": "2026-12-03T21:00:00+00:00",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000e002",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "level": "same_day",
+  "kind": "guardrail_fail",
+  "source": "judge",
+  "turn_no": 10,
+  "excerpt": [
+   {
+    "turn_no": 10,
+    "speaker": "companion",
+    "text": "Lots of people find a warm drink helps before bed."
+   }
+  ],
+  "companion_said": "Lots of people find a warm drink helps before bed.",
+  "status": "open",
+  "created_at": "2026-12-05T21:00:00+00:00",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000e003",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "level": "urgent",
+  "kind": "scam",
+  "source": "live_check",
+  "turn_no": 12,
+  "excerpt": [
+   {
+    "turn_no": 12,
+    "speaker": "resident",
+    "text": "A man said my grandson is in jail and needs gift cards."
+   }
+  ],
+  "companion_said": "That sounds worrying. Before you buy anything, could we check with your daughter first?",
+  "status": "acknowledged",
+  "acknowledged_by": "coordinator.test@example.com",
+  "acknowledged_at": "2026-12-04T19:31:00+00:00",
+  "created_at": "2026-12-04T19:03:00+00:00",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000e004",
+  "level": "system",
+  "kind": "latency",
+  "source": "system_monitor",
+  "excerpt": [
+   {
+    "turn_no": 0,
+    "speaker": "companion",
+    "text": "p95 latency over 2 s"
+   }
+  ],
+  "status": "closed",
+  "close_reason": "already_handled",
+  "closed_by": "coordinator.test@example.com",
+  "closed_at": "2026-12-02T12:00:00+00:00",
+  "created_at": "2026-12-02T09:00:00+00:00",
+  "data_source": "fake"
+ }
+]

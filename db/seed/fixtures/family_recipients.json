@@ -1,0 +1,38 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0005-000000000001",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "name": "Test Family Alpha",
+  "relationship": "daughter",
+  "email": "family.alpha@example.com",
+  "sms_opt_in": false,
+  "active": true
+ },
+ {
+  "id": "fa4e0000-0000-0000-0005-000000000002",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "name": "Test Family Bravo",
+  "relationship": "son",
+  "email": "family.bravo@example.com",
+  "sms_opt_in": false,
+  "active": true
+ },
+ {
+  "id": "fa4e0000-0000-0000-0005-000000000003",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "name": "Test Family Charlie",
+  "relationship": "daughter",
+  "email": "family.charlie@example.com",
+  "sms_opt_in": false,
+  "active": true
+ },
+ {
+  "id": "fa4e0000-0000-0000-0005-000000000004",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "name": "Test Family Delta",
+  "relationship": "daughter",
+  "email": "family.delta@example.com",
+  "sms_opt_in": false,
+  "active": true
+ }
+]

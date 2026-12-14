@@ -1,0 +1,130 @@
+[
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "kind": "calls",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "kind": "speech_analysis",
+  "consented": true,
+  "share_with": "clinician",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "kind": "family_update",
+  "consented": true,
+  "share_with": "family",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "kind": "recording",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "kind": "calls",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "kind": "speech_analysis",
+  "consented": true,
+  "share_with": "clinician",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "kind": "family_update",
+  "consented": true,
+  "share_with": "family",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "kind": "recording",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "kind": "calls",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "kind": "speech_analysis",
+  "consented": true,
+  "share_with": "clinician",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "kind": "family_update",
+  "consented": true,
+  "share_with": "family",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "kind": "recording",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "kind": "calls",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "kind": "speech_analysis",
+  "consented": true,
+  "share_with": "clinician",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "kind": "family_update",
+  "consented": true,
+  "share_with": "family",
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "kind": "recording",
+  "consented": true,
+  "share_with": null,
+  "consent_text_version": "test-v1",
+  "consented_at": "2026-11-23T12:00:00+00:00"
+ }
+]

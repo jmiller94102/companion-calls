@@ -1,0 +1,92 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000001",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Holiday crafts",
+  "starts_at": "2026-12-01T22:00:00+00:00",
+  "location": "Art room",
+  "tags": [
+   "crafts"
+  ],
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000002",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Afternoon piano",
+  "starts_at": "2026-12-02T23:00:00+00:00",
+  "location": "Lounge",
+  "tags": [
+   "music"
+  ],
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000003",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Garden club",
+  "starts_at": "2026-12-03T18:00:00+00:00",
+  "location": "Greenhouse",
+  "tags": [
+   "garden"
+  ],
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000004",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Movie night",
+  "starts_at": "2026-12-05T03:00:00+00:00",
+  "location": "Hall",
+  "tags": [
+   "movie"
+  ],
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000005",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Wreath making",
+  "starts_at": "2026-12-07T22:00:00+00:00",
+  "location": "Art room",
+  "tags": [
+   "crafts",
+   "garden"
+  ],
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000006",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Choir visit",
+  "starts_at": "2026-12-09T00:00:00+00:00",
+  "location": "Lounge",
+  "tags": [
+   "music"
+  ],
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000007",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Seed swap",
+  "starts_at": "2026-12-10T18:00:00+00:00",
+  "location": "Greenhouse",
+  "tags": [
+   "garden"
+  ],
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0006-000000000008",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "title": "Ball game on the big screen",
+  "starts_at": "2026-12-11T21:00:00+00:00",
+  "location": "Hall",
+  "tags": [
+   "sport",
+   "movie"
+  ],
+  "data_source": "fake"
+ }
+]

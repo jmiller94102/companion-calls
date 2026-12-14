@@ -1,0 +1,147 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000001",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "summary": "Hank building the planter boxes the wrong size",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-01"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000002",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "summary": "The rose that won a ribbon",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-02"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000003",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "summary": "A summer drive to the coast and a diner pie",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-03"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c104",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000004",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "summary": "The fish as long as their arm",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-01"
+  ],
+  "first_call_id": null,
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000005",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "summary": "The pennant game heard in the truck",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-02"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c203",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000006",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "summary": "David falling off the pier",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-03"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000007",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "summary": "The night the garage flooded",
+  "times_told": 2,
+  "told_on": [
+   "2026-12-02",
+   "2026-12-05"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000008",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "summary": "The book returned forty years late",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-02"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-000000000009",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "summary": "Biscuit and the birthday cake",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-03"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-00000000000a",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "summary": "The chair made in seventy two",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-01"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-00000000000b",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "summary": "The staircase with no nails",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-02"
+  ],
+  "first_call_id": null,
+  "share_level": "share",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0011-00000000000c",
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "summary": "Grace's doll house",
+  "times_told": 1,
+  "told_on": [
+   "2026-12-03"
+  ],
+  "first_call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "share_level": "share",
+  "data_source": "fake"
+ }
+]

@@ -1,0 +1,1752 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000001",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+  "turn_no": 2,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 181
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000002",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+  "turn_no": 4,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 138
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000003",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+  "turn_no": 6,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000003",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 213
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000004",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+  "turn_no": 8,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 199
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000005",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+  "turn_no": 10,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000003",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 145
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000006",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 2,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 129
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000007",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 4,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 179
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000008",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 6,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 186
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000009",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 8,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 112
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000000a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 10,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 216
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000000b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 12,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 117
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000000c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 14,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 120
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000000d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c102",
+  "turn_no": 16,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 214
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000000e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "turn_no": 2,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 174
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000000f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "turn_no": 4,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 154
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000010",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "turn_no": 6,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 157
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000011",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "turn_no": 8,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 166
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000012",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "turn_no": 10,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 188
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000013",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "turn_no": 12,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 195
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000014",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c103",
+  "turn_no": 14,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 194
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000015",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c104",
+  "turn_no": 2,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 199
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000016",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c104",
+  "turn_no": 4,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 134
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000017",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c104",
+  "turn_no": 6,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000000f",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 196
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000018",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c104",
+  "turn_no": 8,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 188
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000019",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c104",
+  "turn_no": 10,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 161
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000001a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 2,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000014",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 155
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000001b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 4,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 219
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000001c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 6,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000014",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 172
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000001d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 8,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 165
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000001e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 10,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000014",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 159
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000001f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 12,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 202
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000020",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 14,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 126
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000021",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c105",
+  "turn_no": 16,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 160
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000022",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "turn_no": 2,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 145
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000023",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "turn_no": 4,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 122
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000024",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "turn_no": 6,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 139
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000025",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "turn_no": 8,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 148
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000026",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "turn_no": 10,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 145
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000027",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "turn_no": 12,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 180
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000028",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c106",
+  "turn_no": 14,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 191
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000029",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 2,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 190
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000002a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 4,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000001c",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 136
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000002b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 6,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 146
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000002c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 8,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000001c",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 125
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000002d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 10,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 200
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000002e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 12,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 180
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000002f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 14,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 121
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000030",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c107",
+  "turn_no": 16,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 169
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000031",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "turn_no": 2,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 145
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000032",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "turn_no": 4,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 187
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000033",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "turn_no": 6,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 216
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000034",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "turn_no": 8,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 187
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000035",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "turn_no": 10,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 191
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000036",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "turn_no": 12,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 196
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000037",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c201",
+  "turn_no": 14,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 190
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000038",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c203",
+  "turn_no": 2,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 145
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000039",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c203",
+  "turn_no": 4,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 179
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000003a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c203",
+  "turn_no": 6,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 124
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000003b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c203",
+  "turn_no": 8,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 126
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000003c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c203",
+  "turn_no": 10,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 211
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000003d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 2,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 218
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000003e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 4,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 124
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000003f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 6,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 183
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000040",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 8,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 218
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000041",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 10,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 187
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000042",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 12,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 113
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000043",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 14,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 199
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000044",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c204",
+  "turn_no": 16,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 154
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000045",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c206",
+  "turn_no": 2,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 216
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000046",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c206",
+  "turn_no": 4,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 192
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000047",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c206",
+  "turn_no": 6,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 169
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000048",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c206",
+  "turn_no": 8,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 167
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000049",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c206",
+  "turn_no": 10,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 151
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000004a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c206",
+  "turn_no": 12,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 174
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000004b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "turn_no": 2,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 192
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000004c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "turn_no": 4,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000030",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 180
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000004d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "turn_no": 6,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 146
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000004e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "turn_no": 8,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 144
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000004f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "turn_no": 10,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000030",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 216
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000050",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "turn_no": 12,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000030",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 138
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000051",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c207",
+  "turn_no": 14,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000030",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 113
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000052",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c301",
+  "turn_no": 2,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 157
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000053",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c301",
+  "turn_no": 4,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 212
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000054",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c301",
+  "turn_no": 6,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 120
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000055",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c301",
+  "turn_no": 8,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000034",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 179
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000056",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c301",
+  "turn_no": 10,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 123
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000057",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c302",
+  "turn_no": 2,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 160
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000058",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c302",
+  "turn_no": 4,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 177
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000059",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c302",
+  "turn_no": 6,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000037",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 215
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000005a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c302",
+  "turn_no": 8,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 126
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000005b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c302",
+  "turn_no": 10,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 167
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000005c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c302",
+  "turn_no": 12,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000037",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 126
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000005d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 2,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 218
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000005e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 4,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 127
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000005f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 6,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 207
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000060",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 8,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000003b",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 115
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000061",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 10,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000003b",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 182
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000062",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 12,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 156
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000063",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 14,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 119
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000064",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c303",
+  "turn_no": 16,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000003b",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 207
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000065",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 2,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 116
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000066",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 4,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 162
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000067",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 6,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 122
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000068",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 8,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "She sounds frustrated about losing the word",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 140
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000069",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 10,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 110
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000006a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 12,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 162
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000006b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 14,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 171
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000006c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c304",
+  "turn_no": 16,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 206
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000006d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 2,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000044",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 214
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000006e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 4,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 184
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000006f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 6,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 164
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000070",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 8,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 179
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000071",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 10,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 170
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000072",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 12,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 162
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000073",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 14,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 208
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000074",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c305",
+  "turn_no": 16,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 157
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000075",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 2,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 169
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000076",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 4,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 149
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000077",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 6,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 175
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000078",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 8,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000048",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 122
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000079",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 10,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 212
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000007a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 12,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 207
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000007b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 14,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 157
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000007c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c306",
+  "turn_no": 16,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 115
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000007d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "turn_no": 2,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000004d",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 139
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000007e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "turn_no": 4,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 165
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000007f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "turn_no": 6,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 120
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000080",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "turn_no": 8,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 212
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000081",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "turn_no": 10,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 120
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000082",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "turn_no": 12,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 158
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000083",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c307",
+  "turn_no": 14,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 204
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000084",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 2,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 123
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000085",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 4,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 143
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000086",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 6,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 167
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000087",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 8,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 169
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000088",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 10,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 154
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000089",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 12,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 123
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000008a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 14,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 120
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000008b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c401",
+  "turn_no": 16,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 154
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000008c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 2,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 167
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000008d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 4,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 220
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000008e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 6,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 220
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000008f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 8,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 136
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000090",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 10,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 220
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000091",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 12,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 131
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000092",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 14,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 210
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000093",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c402",
+  "turn_no": 16,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 213
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000094",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "turn_no": 2,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000058",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 220
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000095",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "turn_no": 4,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 122
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000096",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "turn_no": 6,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 185
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000097",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "turn_no": 8,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 154
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000098",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "turn_no": 10,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000058",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 211
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-000000000099",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "turn_no": 12,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 145
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000009a",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c404",
+  "turn_no": 14,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 141
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000009b",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "turn_no": 2,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 115
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000009c",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "turn_no": 4,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-00000000005c",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 159
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000009d",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "turn_no": 6,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 219
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000009e",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "turn_no": 8,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 138
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-00000000009f",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "turn_no": 10,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 163
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a0",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "turn_no": 13,
+  "move": "comfort",
+  "mission_goal_id": null,
+  "reason": "seed comfort",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 202
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a1",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c405",
+  "turn_no": 15,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 215
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a2",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "turn_no": 2,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 145
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a3",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "turn_no": 4,
+  "move": "steer",
+  "mission_goal_id": "fa4e0000-0000-0000-000a-000000000060",
+  "reason": "seed steer",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 114
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a4",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "turn_no": 6,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 192
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a5",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "turn_no": 8,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 162
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a6",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "turn_no": 10,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 117
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a7",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "turn_no": 12,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 159
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a8",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c406",
+  "turn_no": 14,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 135
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000a9",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 2,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 213
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000aa",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 4,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 191
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000ab",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 6,
+  "move": "laugh",
+  "mission_goal_id": null,
+  "reason": "seed laugh",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 173
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000ac",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 8,
+  "move": "label",
+  "mission_goal_id": null,
+  "reason": "seed label",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 205
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000ad",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 10,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 154
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000ae",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 12,
+  "move": "follow_up",
+  "mission_goal_id": null,
+  "reason": "seed follow_up",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 191
+ },
+ {
+  "id": "fa4e0000-0000-0000-000c-0000000000af",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c407",
+  "turn_no": 14,
+  "move": "mirror",
+  "mission_goal_id": null,
+  "reason": "seed mirror",
+  "model": "groq/openai/gpt-oss-20b",
+  "latency_ms": 167
+ }
+]

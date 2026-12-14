@@ -1,0 +1,50 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000a001",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "first_name": "Alpha",
+  "last_name": "Test Resident",
+  "preferred_name": "Alpha",
+  "birth_year": 1942,
+  "persona_notes": "Lively. Garden, a tomato named Herbert, granddaughter Lily, neighbor June.",
+  "is_simulated": false,
+  "created_at": "2026-11-23T12:00:00+00:00",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000a002",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "first_name": "Bravo",
+  "last_name": "Test Resident",
+  "preferred_name": "Bravo",
+  "birth_year": 1938,
+  "persona_notes": "Quieter. Baseball, son David, the old fishing trips.",
+  "is_simulated": false,
+  "created_at": "2026-11-23T12:00:00+00:00",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000a003",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "first_name": "Charlie",
+  "last_name": "Test Resident",
+  "preferred_name": "Charlie",
+  "birth_year": 1945,
+  "persona_notes": "Retired librarian. Mystery novels, cat Biscuit. Tells the flooded-garage story.",
+  "is_simulated": false,
+  "created_at": "2026-11-23T12:00:00+00:00",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-00000000a004",
+  "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+  "first_name": "Delta",
+  "last_name": "Test Resident",
+  "preferred_name": "Delta",
+  "birth_year": 1947,
+  "persona_notes": "Retired carpenter. Daughter Grace, grandson Tyler.",
+  "is_simulated": false,
+  "created_at": "2026-11-23T12:00:00+00:00",
+  "data_source": "fake"
+ }
+]

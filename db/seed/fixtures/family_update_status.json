@@ -1,0 +1,30 @@
+[
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "mode": "normal",
+  "set_by": "system",
+  "reason_code": null,
+  "updated_at": "2026-12-06T22:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a002",
+  "mode": "normal",
+  "set_by": "system",
+  "reason_code": null,
+  "updated_at": "2026-12-06T22:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a003",
+  "mode": "quiet",
+  "set_by": "system",
+  "reason_code": "clinician_flag",
+  "updated_at": "2026-12-06T22:00:00+00:00"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a004",
+  "mode": "hold",
+  "set_by": "system",
+  "reason_code": "urgent_alert",
+  "updated_at": "2026-12-06T22:00:00+00:00"
+ }
+]
