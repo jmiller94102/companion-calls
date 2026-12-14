@@ -24,7 +24,7 @@ Track about fifteen numbers in three layers. Technical numbers come straight fro
 | Metric | How it is measured | Starting target |
 | --- | --- | --- |
 | Response latency | Resident stops speaking to companion's first audio; Pipecat reports time to first byte per service with `enable_metrics=True` | p50 under 800 ms, p95 under 1,500 ms |
-| Latency by stage | Deepgram, director, Groq Llama, voice (TTS) time to first byte | Shows which stage to fix |
+| Latency by stage | Deepgram, director, Groq model, voice (TTS) time to first byte | Shows which stage to fix |
 | Talk-over rate | Companion speaks while the resident is still talking, per 10 turns | Under 1 |
 | Cut-off rate | Resident interrupts and the companion keeps going past 1 second | Under 0.5 per call |
 | Long silences | Gaps over 4 seconds that the companion caused | Under 1 per call |
@@ -64,7 +64,7 @@ The check-in question is asked at most once a week per resident so it does not b
 
 ## Independent reviewer
 
-The reviewer is the "third-party analyst": a separate model from a different family than the Llama companion and director (for example Claude or Gemini), run as a background job after every call. Using another family avoids a model grading its own habits, and its scores are only trusted after they agree with human labels.
+The reviewer is the "third-party analyst": a separate model (qwen/qwen3.8-27b on Groq) from a different family than the gpt-oss companion and director, run as a background job after every call. Using another family avoids a model grading its own habits, and its scores are only trusted after they agree with human labels.
 
 ### What it reads
 

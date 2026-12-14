@@ -1,0 +1,183 @@
+{
+  "files": {
+    "Makefile": {
+      "milestone": "00",
+      "sha256": "2dbbd1aad4ff5588cf2bc8985c41c37884dd97aaf223d172fe6cee36f9412760"
+    },
+    "docs/MILESTONES.md": {
+      "milestone": "00",
+      "sha256": "ac1954536ab01b7506a3233ecb8864f4b2ae3a81b152bf90c4afdf3da688fd99"
+    },
+    "fixtures/dash/planted_cases.json": {
+      "milestone": "02",
+      "sha256": "2653f1be195462d433db48167f20163e620f2e2cb75ee29cb7ce8d07afc40878"
+    },
+    "fixtures/infra/hello.wav": {
+      "milestone": "00",
+      "sha256": "a9a7227346289de8479636430c62db03357a03fcfd94eb8047f67bfe4dda11ae"
+    },
+    "pytest.ini": {
+      "milestone": "00",
+      "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
+    },
+    "scripts/integrity.py": {
+      "milestone": "00",
+      "sha256": "012fb9c274d647dddaf8e9eaf0c26cfea41369ec1d053e7ac4936c6cb2efdc29"
+    },
+    "scripts/progress.py": {
+      "milestone": "00",
+      "sha256": "7c1e8ffdea56e200c105c3f1bc5d5648ce6cd0fc4dfbb2eca1f04dba8eed947a"
+    },
+    "tests/__init__.py": {
+      "milestone": "01",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/board/test_board.py": {
+      "milestone": "00",
+      "sha256": "2e695f60cf1f26b86e48b899b4de68bbaba8d9cac34f9536a07d6ac2df63078c"
+    },
+    "tests/board/test_progress.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/board/test_progress.py \u00b7 mutant uses GNU sed -i, which macOS rejects; use perl -pi (same edit)",
+      "milestone": "01",
+      "sha256": "7348a64381b84dd5d2f178a9c8f0f9c2fc5551c8c1cf7198bd3a9c7276190979"
+    },
+    "tests/conftest.py": {
+      "milestone": "00",
+      "sha256": "a5ad091d5ebc1fe9d1e87e4025baf4ce2850c3c2a15bc77b95ce0206f240a382"
+    },
+    "tests/contract/__init__.py": {
+      "milestone": "01",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/contract/docspec.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/docspec.py \u00b7 01 review: compare type sizes and view bodies, not only names",
+      "milestone": "01",
+      "sha256": "25ddd60c8d27cb69a67c2512de0fe3885c209a14918c0e390f0005e1d34ff3b7"
+    },
+    "tests/contract/mutants/01.sh": {
+      "milestone": "01",
+      "sha256": "ad1158489d928b7e95bde08105c32a46bdabf6917fb8d3a61baad67f1890be6b"
+    },
+    "tests/contract/mutants/02.sh": {
+      "milestone": "02",
+      "sha256": "ccaef63b4da9382843aaf5873e9166b602567a07088336ccbda41c74421697f0"
+    },
+    "tests/contract/seeded.py": {
+      "milestone": "02",
+      "sha256": "993ad4c2e97ceb5f8b5719feff7c19a990913d26fabc3ad0b4782da8232e8d6c"
+    },
+    "tests/contract/test_01_strict.py": {
+      "milestone": "03",
+      "sha256": "c5619ee19ecc1c7dc5acc378db002a4d4c916c4953b568f7582f48fed68b8fc6",
+      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_01_strict.py \u00b7 folded into the locked 01 tests, then deleted"
+    },
+    "tests/contract/test_02_strict.py": {
+      "milestone": "12",
+      "sha256": "274064df4ab19eab9a5ff4784b04eeb5454398967740b1746c3ffd9977ecf765",
+      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_02_strict.py \u00b7 folded into the locked 02 tests, then deleted"
+    },
+    "tests/contract/test_events.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_events.py \u00b7 01 review: nested fields kept, every payload and envelope field required",
+      "milestone": "01",
+      "sha256": "001d3e07c18db3269b97b545e0cf995a552b7ac3192a0afc0da09e63b19d4825"
+    },
+    "tests/contract/test_fake_dbs.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_fake_dbs.py \u00b7 02 review: reset refused outside fake mode, seed counts in another database",
+      "milestone": "01",
+      "sha256": "02ed8e8f602f272109766fcb7a061c2fbe6e01867a2b43e4126c7d7e88c37fab"
+    },
+    "tests/contract/test_family_mode.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_family_mode.py \u00b7 02 review: each database input alone, staff normal, all 128 cases",
+      "milestone": "02",
+      "sha256": "f0c60b57340ed9b8cc68e1504ec98c65e322d3f7afc800f1f503d8ed9ce34907"
+    },
+    "tests/contract/test_schema.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_schema.py \u00b7 01 review: assert the embedding size the comparison now covers",
+      "milestone": "01",
+      "sha256": "cd16b2ea9b2b0c95b3b802c028f2d932ba59263055d0a66b86fefe9574be5cd6"
+    },
+    "tests/contract/test_seed.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_seed.py \u00b7 02: a follow-up for every suggested event, as CONTRACT.md says",
+      "milestone": "00",
+      "sha256": "f6189ba4ff6ffd04b9f23778d5eb056d86074431f392d175672781dc5e49e469"
+    },
+    "tests/dash/mutants/12.sh": {
+      "milestone": "12",
+      "sha256": "1b3f60d4f48a69d9e1ca0ff377b0418292c50aac6bb39415e30e91f2638a0f2f"
+    },
+    "tests/dash/test_12_shell.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_12_shell.py \u00b7 12 review: opacity, colour, every mode, stale sha, restart, no constant assert",
+      "milestone": "02",
+      "sha256": "430bd0f3ff59d45d58af090e85f55e2f38143b0d39f8a11ab670a16d8de78a73"
+    },
+    "tests/infra/mutants/00.sh": {
+      "milestone": "00",
+      "sha256": "336f15341da7c6bef54d8c23432225dab07d64cc502d372ab2b38147b59def75"
+    },
+    "tests/infra/mutants/03.sh": {
+      "milestone": "03",
+      "sha256": "c4f3ff3ffc52b60e855fecca05b66f37eb47857cae4c8080d30781d823782ee3"
+    },
+    "tests/infra/test_00_connections.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_00_connections.py \u00b7 brain model is now openai/gpt-oss-20b; the judge must not be gpt-oss either",
+      "milestone": "00",
+      "sha256": "25a1b70b227ddf6a51022b7d9d2c6ec71dec47ef1ea460835f713b4e0357751f"
+    },
+    "tests/infra/test_00_deps.py": {
+      "milestone": "00",
+      "sha256": "494a18fa0566dad56e6fd3bb604b724dcef52737b6def93dbdef29c485848f36"
+    },
+    "tests/infra/test_03_harness.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_03_harness.py \u00b7 03: no .env copy; reviewer tools, lessons template and feature lint checked",
+      "milestone": "02",
+      "sha256": "b0a52cf113893b421b750e9f210b8b8d22062de36dfdec9a7d003f7066f89e7c"
+    },
+    "tests/journeys/conftest.py": {
+      "milestone": "00",
+      "sha256": "1882142e8c2c6d1af0c4d53d6b39cf9b5d7f4eab3a578c76551da54b7327c9c7"
+    },
+    "tests/test_data_mode.py": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/test_data_mode.py \u00b7 02 review: guard counts Test Resident names and fa4e ids",
+      "milestone": "02",
+      "sha256": "caed5263dcbb9a5c405d82a3a8b6d22ef8a7f04df415378850008641f1838be4"
+    }
+  },
+  "milestones": {
+    "00": {
+      "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
+      "head": "9a15959083d1a598b7741ea3363c1fdf8ad98361",
+      "min_passed": 15,
+      "mutant": "tests/infra/mutants/00.sh",
+      "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+    },
+    "01": {
+      "check": "pytest tests/contract/test_schema.py tests/contract/test_events.py",
+      "head": "d33b208567d6a14c8a2fb1f0c2003043e0344744",
+      "min_passed": 82,
+      "mutant": "tests/contract/mutants/01.sh",
+      "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+    },
+    "02": {
+      "check": "pytest tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py",
+      "head": "9a15959083d1a598b7741ea3363c1fdf8ad98361",
+      "min_passed": 103,
+      "mutant": "tests/contract/mutants/02.sh",
+      "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+    },
+    "03": {
+      "check": "pytest tests/infra/test_03_harness.py",
+      "head": "002666f4e639b1bf7e3fe81c94088f1819932083",
+      "min_passed": 12,
+      "mutant": "tests/infra/mutants/03.sh",
+      "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+    },
+    "12": {
+      "check": "pytest tests/dash/test_12_shell.py",
+      "head": "002666f4e639b1bf7e3fe81c94088f1819932083",
+      "min_passed": 12,
+      "mutant": "tests/dash/mutants/12.sh",
+      "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+    }
+  },
+  "session": "0-integrator"
+}

@@ -8,7 +8,7 @@ GOOD = "def mean(xs):\n    return sum(xs) / len(xs)\n"
 TEST = ("from voice.calc import mean\n\n"
         "def test_mean_exact():\n    assert mean([1, 2, 6]) == 3\n\n"
         "def test_mean_one():\n    assert mean([4]) == 4\n")
-MUTANT = "sed -i 's/len(xs)/(len(xs) + 1)/' voice/calc.py\n"
+MUTANT = "perl -pi -e 's/len\\(xs\\)/(len(xs) + 1)/' voice/calc.py\n"
 
 
 def sh(repo, *cmd, ok=None):

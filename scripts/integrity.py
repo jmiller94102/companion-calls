@@ -313,6 +313,8 @@ def cmd_mutate(args, quiet=False):
     tmp = tempfile.mkdtemp(prefix=f"mutant-{mid}-")
     try:
         before = {p: sha(os.path.join(tmp, p)) for p in copy_repo(tmp)}
+        sh("git init -q -b main && git add -A && "
+           "git -c user.email=mutant@example.com -c user.name=mutant commit -qm copy", cwd=tmp)
         m = sh(["bash", rec["mutant"]], cwd=tmp)
         after = {p: sha(os.path.join(tmp, p)) for p in before if os.path.isfile(os.path.join(tmp, p))}
         touched = [p for p in before if before[p] != after.get(p) and not p.startswith("tests/")]
@@ -374,8 +376,29 @@ def against(ref="main"):
     return errs
 
 
+FEATURE_HEADINGS = ["## What exists", "## How a person reaches it",
+                    "## How to drive it", "## What usually breaks", "## Paths"]
+
+
+def lint_features(root="."):
+    """Every docs/features/J*.md has its sections, its journey test and a test per path."""
+    problems = []
+    for f in sorted(glob.glob(os.path.join(root, "docs", "features", "J*.md"))):
+        text = open(f).read()
+        problems += [f"{f}: missing '{h}'" for h in FEATURE_HEADINGS if h not in text]
+        m = re.search(r"^Journey: `?(tests/journeys/\S+?\.py)`?$", text, re.M)
+        if not m or not os.path.exists(os.path.join(root, m.group(1))):
+            problems.append(f"{f}: Journey line missing or its test file doesn't exist")
+            continue
+        test = open(os.path.join(root, m.group(1))).read()
+        for p in re.findall(r"^- path: (\w+)", text, re.M):
+            if not re.search(rf"^def test_{p}\(", test, re.M):
+                problems.append(f"{f}: path '{p}' has no test_{p} in {m.group(1)}")
+    return problems
+
+
 def cmd_audit(args):
-    errs = verify(quiet=True)
+    errs = verify(quiet=True) + lint_features()
     ms = milestones()
     for mid, m in ms.items():
         errs += [f"{mid}: {e}" for e in lint_check_cmd(m["check"])]

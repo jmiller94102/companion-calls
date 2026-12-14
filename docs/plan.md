@@ -52,13 +52,13 @@ Target: under one second from the end of her turn to the first spoken word.
 **Hosted (two accounts to start)**
 
 - **Deepgram:** speech-to-text with filler words kept and per-word timestamps. Optionally its voice too. $200 of free credit once, no card, no expiry.
-- **Groq:** fast open models for the brain and the director (for example a Llama 8B for the director). Free plan with daily limits. Use a different model family for the judge, such as Qwen, so it stays independent.
-- **Optional third:** Gemini as a backup brain or for the judge and mission updater.
+- **Groq:** fast open models for the brain and the director (openai/gpt-oss-20b for both). Free plan with daily limits. The judge is qwen/qwen3.8-27b on Groq: always a different model family from the companion's, so it stays independent.
+- **Services:** only Deepgram and Groq, both on the free plan, plus local Ollama. No Gemini (JM, 2026-12-13).
 
 **Local and free**
 
 - **Pipecat:** the conductor. Streams audio between ear, brain and mouth and handles interruptions.
-- **LiteLLM:** a free library, no account. One interface to Groq, Gemini or Ollama, switched by config.
+- **LiteLLM:** a free library, no account. One interface to Groq or Ollama, switched by config.
 - **Ollama:** runs models on the Mac. Used for all simulation runs and most testing, so we don't burn hosted limits.
 - **Kokoro:** local voice, the reliable fallback. Orpheus or Sesame CSM to try for more warmth, breaths and laughs.
 - **Postgres with pgvector:** all memory, missions and scores in one database.
@@ -218,7 +218,7 @@ Phase 0 is everything a feature needs that isn't a feature. It runs on `main` be
 
 | ID | Sets up | Check and exact pass rule | Proof it can fail (mutant) |
 | --- | --- | --- | --- |
-| 00 | Dependencies pinned, connections tested | `pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py`. Dependencies: Python is 3.11; every package in `requirements.lock` is pinned with `==` and a sha256 hash (made by `uv pip compile --generate-hashes requirements.in`); `pip check` exits 0; every installed version equals the lock; the Postgres server's major version is 16 and the `vector` extension is available; `ollama list` shows llama3.1:8b and nomic-embed-text; Playwright's Chromium opens a page; Kokoro turns "hello there" into at least 0.3 s of audio. Connections, marked `live` so `make verify` leaves them out and `make verify-live` reruns them nightly: Postgres opens `companion` and `companion_fake_0`; Deepgram with the TEST key finds "hello" in `fixtures/infra/hello.wav`; Groq and the judge model each return a non-empty reply through LiteLLM at temperature 0; Ollama returns a 768-number embedding and a non-empty reply. Every call has a 30 s timeout, a timeout fails, and no key is ever printed | Change one `==` in requirements.lock to `>=` |
+| 00 | Dependencies pinned, connections tested | `pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py`. Dependencies: Python is 3.11; every package in `requirements.lock` is pinned with `==` and a sha256 hash (made by `uv pip compile --generate-hashes requirements.in`); `pip check` exits 0; every installed version equals the lock; the Postgres server's major version is 17 and the `vector` extension is available; `ollama list` shows llama3.1:8b and nomic-embed-text; Playwright's Chromium opens a page; Kokoro turns "hello there" into at least 0.3 s of audio. Connections, marked `live` so `make verify` leaves them out and `make verify-live` reruns them nightly: Postgres opens `companion` and `companion_fake_0`; Deepgram with the TEST key finds "hello" in `fixtures/infra/hello.wav`; Groq and the judge model each return a non-empty reply through LiteLLM at temperature 0; Ollama returns a 768-number embedding and a non-empty reply. Every call has a 30 s timeout, a timeout fails, and no key is ever printed | Change one `==` in requirements.lock to `>=` |
 | 01 | Schema and contract in every database | As in 11.2 | As in 11.2 |
 | 02 | One fake test database per session, the seed week and the guard, built by the parallel session | As in 11.2, including `tests/contract/test_fake_dbs.py` | As in 11.2 |
 | 03 | Harness, make verify and the build board | `pytest tests/infra/test_03_harness.py`, which also runs `make verify` and `make verify-board`: the pre-merge-commit hook is installed and refuses a merge in a scratch clone where one test fails; the edit guard hook exits 2 on a sample write to a locked file; the verify and milestone-review skills and the milestone-runner and milestone-reviewer agents exist with their required headers; `docs/LESSONS.md` has its template headings and `progress.py` adds an entry after a failed check; `integrity.py audit` exits 0; `make verify` exits 0 in under 180 s; the board shows every column, Reviewing included | As in 11.2: remove the Reviewing column from the board |
@@ -632,7 +632,7 @@ The full code and setup are in the [orchestrator, progress files and build board
 - Create Deepgram and Groq accounts and keys.
 - Check your real Groq limits on your account's limits page before relying on them.
 - Separate configs (and keys if possible) for live, testing and simulation.
-- Install Postgres 16 with pgvector, Ollama with llama3.1:8b and nomic-embed-text, `uv`, Pipecat, LiteLLM and Kokoro, then create `companion` and `companion_fake_0`. Milestone 00 checks every one of these, and milestone 02 makes the other three fake databases.
+- Install Postgres 17 with pgvector, Ollama with llama3.1:8b and nomic-embed-text, `uv`, Pipecat, LiteLLM and Kokoro, then create `companion` and `companion_fake_0`. Milestone 00 checks every one of these, and milestone 02 makes the other three fake databases.
 - Have the two-voice sample recording ready for milestone 13 (both voices acted, never a real resident), and keep about 30 minutes free on Day 1 morning to label it.
 - Install Playwright for the dashboard and board checks: `pip install pytest-playwright && playwright install chromium`.
 - Update Claude Code and check `claude --version`; some flags in the kit need a recent version.

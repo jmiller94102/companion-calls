@@ -13,11 +13,11 @@ remembers them over weeks, and notices gentle changes for a clinician to review.
 Read the reference docs at the bottom only when your task needs them.
 
 ## Stack
-- Python 3.11; Pipecat for the live voice loop; LiteLLM as one interface to Groq, Gemini, Ollama
+- Python 3.11; Pipecat for the live voice loop; LiteLLM as one interface to Groq and Ollama
 - Deepgram speech-to-text with filler_words=true and word timestamps
-- Groq Llama for the brain and director; the judge uses another model family (Qwen or Gemini)
+- Groq openai/gpt-oss-20b (free plan) for the brain and director; the judge is Groq qwen/qwen3.8-27b (free plan), always a different family from the companion's
 - Ollama on this Mac for simulation and bulk tests (llama3.1:8b, nomic-embed-text)
-- Kokoro local voice; Postgres 16 with pgvector
+- Kokoro local voice; Postgres 17 with pgvector
 - Every dependency pinned with a hash in requirements.lock (uv pip compile); install only from it
 - Dashboard: a simple web page reading Postgres; Playwright smoke tests
 
