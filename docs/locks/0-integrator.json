@@ -84,6 +84,10 @@
       "sha256": "c5619ee19ecc1c7dc5acc378db002a4d4c916c4953b568f7582f48fed68b8fc6",
       "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_01_strict.py \u00b7 folded into the locked 01 tests, then deleted"
     },
+    "tests/contract/test_02_promises.py": {
+      "milestone": "00",
+      "sha256": "76fa05ae5366c7d45b3c6ba8d48ed5827bb8dac88cb889929b64d005d3ef828e"
+    },
     "tests/contract/test_02_strict.py": {
       "milestone": "12",
       "sha256": "274064df4ab19eab9a5ff4784b04eeb5454398967740b1746c3ffd9977ecf765",
@@ -174,10 +178,10 @@
   "milestones": {
     "00": {
       "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
-      "head": "e7a444f31410cb12fbf572f778c80c8733d31a68",
+      "head": "b0b273c87465b599c79e9e540c322e977376fc49",
       "min_passed": 15,
       "mutant": "tests/infra/mutants/00.sh",
-      "red_first": "skipped: re-lock: progress.py changed under its TEST-CHANGE; new board test added"
+      "red_first": "skipped: new 02 promise checks added; no change to the 00 check"
     },
     "01": {
       "check": "pytest tests/contract/test_schema.py tests/contract/test_events.py",
