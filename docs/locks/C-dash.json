@@ -1,0 +1,31 @@
+{
+  "files": {
+    "tests/dash/mutants/C2.sh": {
+      "milestone": "C2",
+      "sha256": "5a3590552c83de251539e19b8fd63caa313a0391a55041ddf710f42322f8437b"
+    },
+    "tests/dash/mutants/C2_sweep.py": {
+      "milestone": "C2",
+      "sha256": "a430f1ff43aa977fcaca509dd0ba7453270d6a22afc89615fd1d2ec4df31d79b"
+    },
+    "tests/dash/test_c2_pages.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c2_pages.py \u00b7 add the three cases C2's review found",
+      "milestone": "C2",
+      "sha256": "b51908c1462fcae4a1037523d47faa67cd459215d8b5e1d1910dbf5fe252bf74"
+    },
+    "tests/dash/test_c2_review.py": {
+      "milestone": "C2",
+      "sha256": "b735f7d0ee5641f6550bdd9e0c58ba7e130cf865f5e85fd7beebe1d309d72bf6"
+    }
+  },
+  "milestones": {
+    "C2": {
+      "check": "pytest tests/dash/test_c2_pages.py",
+      "head": "db5405119ba6adaca1031a15d70374fa2a45dbe9",
+      "min_passed": 62,
+      "mutant": "tests/dash/mutants/C2.sh",
+      "red_first": "skipped: review assertions added"
+    }
+  },
+  "session": "C-dash"
+}

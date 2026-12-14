@@ -1,0 +1,32 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+{% if not rows %}<p data-testid="empty">No residents yet.</p>{% endif %}
+
+{% for row in rows %}
+{% set r = row.resident %}
+<section data-testid="resident" data-id="{{ r.id }}">
+  <h2>{{ r.first_name }} {{ r.last_name or '' }} {{ sim(r) }}</h2>
+  <p><span data-testid="answered">{{ row.answered }} of {{ row.due }} calls answered</span></p>
+  <dl>
+    <dt>Last mood (-2 to +2)</dt><dd data-testid="last-mood">{{ '%+d' % row.mood if row.mood is not none else 'none' }}</dd>
+    <dt>Last check-in answer</dt><dd data-testid="last-checkin">{{ row.checkin or 'none' }}</dd>
+    <dt>New clinician flags</dt><dd data-testid="new-flags">{{ row.new_flags }}</dd>
+    <dt>Alerts not closed</dt><dd data-testid="open-alerts">{{ row.open_alerts }}</dd>
+    <dt>Family update mode</dt><dd data-testid="family-mode">{{ r.family_mode or 'not set' }}</dd>
+  </dl>
+  {% if row.note %}
+  <p data-testid="family-update" data-mode="{{ row.note.mode }}" data-status="{{ row.note.status }}">
+    Family note for the week of {{ row.note.week_of }}: {{ row.note.mode }}, {{ row.note.status }}</p>
+  {% endif %}
+  {% if not row.calls %}<p data-testid="empty">No calls yet.</p>{% endif %}
+  <ul>
+  {% for c in row.calls %}
+    <li data-testid="call" data-id="{{ c.id }}" data-status="{{ c.status }}">
+      <a href="/calls/{{ c.id }}">{{ c.scheduled_at | local(r.timezone) }}</a>
+      <span class="tag{% if c.status == CallStatus.MISSED %} warn{% endif %}">{{ c.status }}</span> {{ sim(c) }}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

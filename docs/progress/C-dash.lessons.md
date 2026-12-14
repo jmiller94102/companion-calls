@@ -1,0 +1,30 @@
+
+## 2026-12-14T06:15:16Z · C-dash · C2 · locked test changed
+Symptom: fixtures/golden/resident/fallback_01.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_02.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_03.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_04.wav: locked on main but the lock is gone here; fixtures/golden/scripts/fallback.json: locked on main but the lock is gone here
+Root cause: not a changed test. main gained commit 6d17150 (five locked golden fixtures) after this branch's last merge, and `audit --against main` reads every lock main has that the branch lacks as "lock is gone".
+Rule: before `progress.py check`, run `git log --oneline HEAD..main`; if it lists anything, ask for main to be merged into the track first.
+Enforced by: the gate already refuses (integrity.py against). Proposed to 0-integrator: report "branch is behind main, merge first" without blocking or calling it a changed locked test.
+
+## 2026-12-14T07:07:51Z · C-dash · C2 · review failed
+Symptom: dashboard/queries.py:10 consent kind and share_with strings retyped; import ConsentKind and ShareWith from db/contract.py. templates needs.html:9,16, call.html:40, residents.html:27, macros.html:1 retype enum strings; pass the db/contract.py enums in. tests/dash/test_c2_pages.py:139 'not a diagnosis' assert cannot fail, seeded flag summary already contains it (needs TEST-CHANGE, as do the next two
+Root cause: enum values were typed by hand in SQL and templates, and the locked check was written without breaking each promise, so several asserts could not fail (seed data already satisfied them, or no row exercised the filter).
+Rule: enum values come from db/contract.py everywhere, SQL and templates included; before lock, break each promise on purpose and seed the row that makes the break visible.
+Enforced by: tests/dash/test_c2_review.py (enum scan and the missing cases) and tests/dash/mutants/C2_sweep.py.
+
+## 2026-12-14T07:24:42Z · C-dash · C2 · review failed
+Symptom: test_c2_pages.py line 139 'not a diagnosis' assert cannot fail, seeded summary already says it; first review raised this, no TEST-CHANGE. test_c2_pages.py lines 145-160 consent changes hit every resident, so dropping the resident filter in queries.py line 10 passes; only unlocked test_c2_review.py line 92 catches it. actions.py line 10 removing the source filter passes the locked check; only unloc
+Root cause: the fixes went into an unlocked side file, so the gate's own check still could not fail on three promises.
+Rule: a finding about a locked test needs a TEST-CHANGE before the next review; an added file does not fix the gate.
+Enforced by: the three cases are now in the locked tests/dash/test_c2_pages.py (TEST-CHANGE 2026-12-14).
+
+## 2026-12-14T08:34:03Z · C-dash · C2 · review failed
+Symptom: test_c2_pages.py lines 307-346: the all-calls loop never checks flag-quote (only c304 and consent-off cases do, here and in test_c2_review.py), so dropping the call_id filter at dashboard/queries.py line 112 passes every C2 test while Charlie's flag quote shows on other calls with a turn 7, including other residents'. Assert across all 28 calls that only c304 turn 7 has it (locked file, needs a TE
+Root cause: each check asserted a mark on its one planted example, never its absence everywhere else, and the earlier sweeps broke only the promises already listed, not each filter and join.
+Rule: for anything scoped to a call or resident, compare every page whole (every test id, every line) on all calls and residents, and break each filter, join and template condition one at a time before lock.
+Enforced by: the scope sweep cases in the locked tests/dash/test_c2_pages.py (TEST-CHANGE 2026-12-14).
+
+## 2026-12-14T16:52:11Z · C-dash · C2 · review failed
+Symptom: test_c2_pages.py line 338: sensitive fact checked by id only, so dropping its text from call.html line 19 passes. Line 331: wrong memory checked by marker and turn only, so dropping the claim at call.html line 46 passes. Line 339: retold story only counted, so dropping its summary at call.html line 22 passes. Product renders all three correctly. Fix needs a TEST-CHANGE, assertions only.
+Root cause: the sweep broke filters, joins and conditions but never the displayed values, so a mark could be found by id, marker or count while its words were blank.
+Rule: compare every value a page shows with the words of its own database row, and before lock blank each template expression one at a time.
+Enforced by: three word assertions in the locked tests/dash/test_c2_pages.py (accept decision, DECISIONS.md), each shown red with its call.html expression blanked in a throwaway copy. Only these three values are covered by this entry.
