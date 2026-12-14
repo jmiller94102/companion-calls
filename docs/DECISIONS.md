@@ -353,3 +353,10 @@ Facts: Groq reports 100 requests a day and 10 a minute on that model for the TES
 Not covered: A5's safety check on replies needs its own design before it is locked.
 No locked test changes beyond A3's early stop, approved earlier.
 Affects: A-voice, 0-integrator. Contract change: no.
+
+## 2026-12-14 · 0-integrator · model fallback for development when gpt-oss-20b's daily limit runs out
+Decision (JM, 2026-12-14): on the daily-limit error from openai/gpt-oss-20b, development work falls back to openai/gpt-oss-120b, then qwen/qwen3.8-27b. gpt-oss-20b stays the main model and alone answers the planned voice proof runs (2026-12-15 and 16). Every request logs which model answered.
+How: off unless a development run switches it on, so checks, mutants, live calls and the demo never fall back and no locked test changes. A per-minute limit waits; it does not fall back.
+Facts (JM, from Groq's rate-limits page): each of the three models has its own 10 requests a minute and 100 a day.
+Note: qwen/qwen3.8-27b is also the judge (B5). Fallback use spends the judge's limit, and replies qwen wrote are never judged by it.
+Affects: A-voice now; any later Groq caller uses the same switch. Contract change: no.
