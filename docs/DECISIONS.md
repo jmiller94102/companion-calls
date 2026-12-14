@@ -239,3 +239,15 @@ JM approved on 2026-12-14 ("Sweep, then one change"), after C2's third failed re
 Why: the locked test misses a flag quote shown on other calls (dashboard/queries.py line 112), and there may be more gaps of the same kind.
 Affects: C-dash. It first breaks each per-call and per-resident filter in a throwaway copy, then adds assertions only, weakening and removing none, relocks, and reruns check, mutant and one review. C2's block is cleared by JM for this; another failed review waits for JM again.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · JM checked 10 of B2's labels
+JM confirmed to 0-integrator on 2026-12-14 that t01, t03, t04, t05, t09, t12, t15, t19, t20 and t22 are approved, with one fix (next entry).
+Why: docs/plan.md "Labels the agent writes".
+Affects: B-sim.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/b2_labels.json · t15: the cat Biscuit is not a person
+JM approved on 2026-12-14 ("Approved, but fix Biscuit").
+Why: t15 lists "person from turn 2: biscuit"; Biscuit is her cat. Drop that one person item; the cat fact stays. No other label changes and no threshold changes.
+Affects: B-sim: merge main, unlock, edit that one item, relock, rerun B2's check.
+Contract change: no
