@@ -310,3 +310,30 @@ JM chose "Add 3 checks, accept" on 2026-12-14.
 Decision: once the three assertions are locked and C2's check passes with its mutant red, C-dash runs `progress.py accept C2`. Its card says "accepted by JM, not reviewed". No fifth review.
 Known: the reviewers found test gaps, no product bug; no reviewer has seen the last assertions.
 Affects: milestone C2 only; the review rule stays for every other milestone. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b2_extractor.py · three more cases before B2 is accepted
+JM approved on 2026-12-14 ("Fix all 3, accept").
+Why: after B2's third failed review, nothing tests that two facts or episodes on one line merge at the stricter share level (extractor.py:303) or that the model's animal filter drops an animal (:429), and "My son said he arrives on Sunday" is dated in the past (:114). Cases are added only; no label, threshold or existing assertion changes.
+Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · ACCEPT B2 without a passing review (JM)
+JM chose "Fix all 3, accept" on 2026-12-14.
+Decision: B-sim fixes the date bug, adds the three cases, and once B2's check passes with its mutant red runs `progress.py accept B2`. Its card says "accepted by JM, not reviewed". No further B2 review.
+Known: no reviewer has seen these last fixes.
+Affects: milestone B2 only; the review rule stays for every other milestone. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/voice/test_a3_latency.py · stop at the second reply over budget
+JM asked for a test within Groq's limit and approved this on 2026-12-14 ("Yes, change it").
+Why: a check plus mutant needs about 110 requests against about 100 a day (A-voice's estimates). Nearest-rank p95 over 20 allows one sample over budget, so at the second one the test has already failed and can stop there. 20 replays, the 1.5 s budget and every other assertion are unchanged; a passing run is identical. The mutant then costs about 2 replays.
+Affects: A-voice. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/dash/test_c3_trends.py · assertions for C3's review findings
+JM approved on 2026-12-14 ("Yes, add them"), after C3's first failed review.
+Why: the planted values cannot catch the rounding bug, invisible chart lines and untagged page text pass, and the writes-nothing check compares only 4 tables. Assertions only are added (near-half rounding, visible chart lines, whole-page text, no writes to any table, the "from 1 call" wording); nothing is removed or loosened.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/sim/test_b1_one_day.py tests/scoring/test_b2_extractor.py tests/scoring/test_b2_guards.py · replay the model in make verify, after B2
+JM approved on 2026-12-14 ("Replay, after B2").
+Why: B1 and B2's tests call the real local model in make verify (about 7 minutes a run), which breaks plan.md's offline, replayed tier.
+Decision: after B2 is accepted, B-sim records the model's replies under tests/<area>/recorded/ and make verify replays them; the real-model run moves to make verify-live. Every assertion and threshold stays. A missing or stale recording must fail, never pass or skip.
+Affects: B-sim. Contract change: no.
