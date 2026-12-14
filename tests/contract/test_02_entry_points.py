@@ -52,6 +52,7 @@ def test_validation_refuses_fake_names_in_feature_code(tmp_path):
     for folder in ["scripts", "db", "dashboard"]:
         shutil.copytree(ROOT / folder, tmp_path / folder,
                         ignore=shutil.ignore_patterns("__pycache__", "fixtures"))
+    shutil.copy(ROOT / "Makefile", tmp_path / "Makefile")
     for folder in ["voice", "sim", "scoring"]:
         (tmp_path / folder).mkdir()
     env = {"DATA_MODE": "live", "DATABASE_URL": contract.db_url("companion")}
