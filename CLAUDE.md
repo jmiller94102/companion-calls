@@ -52,8 +52,12 @@ Every session also writes its own docs/progress/<session>.md, and its .json via 
   verdict it gave: progress.py review <ID> pass|fail "notes".
 - Never mark a milestone done, and never start the next, until check, mutant and review pass.
   A person looking at it is not a check.
-- Commit when the review passes, e.g. "A: A2 transcript saved, check, mutant and review pass".
-- Run make verify before every commit.
+- Commit small and often, never once per phase. Each finished milestone gets its own commit
+  ("A: A2 transcript saved, check, mutant and review pass"), and so does each finished piece of
+  work inside one, such as a fix or a new guard.
+- Commit only when make verify passes and the key-leak check (scripts/secrets_scan.py) finds
+  nothing. The pre-commit hook runs it (scripts/install-hooks.sh); never skip it.
+- Never push.
 - Log any decision with a ripple effect (see Decisions log).
 
 ## Orchestrator, progress and the build board
@@ -69,6 +73,11 @@ Every session also writes its own docs/progress/<session>.md, and its .json via 
   command that exits 0 only when the run's work is done, such as the last milestone's check.
 - A reviewer problem you think is wrong is never dropped quietly: ask 0-integrator, who logs
   it in docs/DECISIONS.md as DISMISSED <ID> <problem> and why, after JM agrees.
+
+## Skills (.claude/skills/)
+write-check, fix-failing-check, capture-lesson, milestone-review, verify, and promise-audit:
+use it before write-check at the start of each milestone, before any bug fix or refactor, and at
+the end of each phase.
 
 ## Checks are locked (docs/HARNESS.md)
 - Never edit, skip, delete or weaken a locked test, fixture, threshold or check command.
@@ -139,6 +148,10 @@ evidence folders are named in the result. A green build alone is not verified.
 
 ## Keys and quotas
 - Keys live in .env, never committed. Separate configs for LIVE, TEST and SIM.
+- Pass a key's name, never its value, into any function, log, error message, URL or subagent
+  prompt. The function reads the value from the environment where it uses it.
+- No key is ever printed, logged, committed or served. A new file that uses a key needs a check
+  that tests/infra/test_secrets_sentinel.py runs.
 - Track folders get TEST and SIM keys only (from .env.tracks). LIVE keys stay in main's .env.
 - Simulation and bulk tests run on local Ollama. Never point them at the Groq live key.
 - Spend Deepgram credit only on golden audio tests and live calls.

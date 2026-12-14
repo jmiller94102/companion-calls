@@ -140,6 +140,10 @@
       "milestone": "02",
       "sha256": "b0a52cf113893b421b750e9f210b8b8d22062de36dfdec9a7d003f7066f89e7c"
     },
+    "tests/infra/test_secrets_rules.py": {
+      "milestone": "00",
+      "sha256": "bbef84604dc20e8e4219921023b0aa53e0b3cd7cb315a6bae3d3dacffa0995fb"
+    },
     "tests/infra/test_secrets_scan.py": {
       "milestone": "00",
       "sha256": "0fa1de0a7eb4740866d341835f77e0d8b88bc069352b4216217d43e286ae77b5"
@@ -161,10 +165,10 @@
   "milestones": {
     "00": {
       "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
-      "head": "41a91dc2678d8a52784b7d26d5cc8e92bbc521a6",
+      "head": "75bae5d903b9ac9c2f618646eaf97cfb6d1702d4",
       "min_passed": 15,
       "mutant": "tests/infra/mutants/00.sh",
-      "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+      "red_first": "skipped: new guard test added; no change to the 00 check"
     },
     "01": {
       "check": "pytest tests/contract/test_schema.py tests/contract/test_events.py",

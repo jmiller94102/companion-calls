@@ -121,6 +121,25 @@ Every Check: command calls pytest or prints `CHECK-RESULT: assertions=N failed=0
 
 Add `logs/` to `.gitignore` if it isn't there already; the plan's Day 1 step already does.
 
+## Committing (track sessions and the orchestrator)
+
+- Commit small and often, never once per phase: each finished milestone, and each finished piece
+  of work inside one (a fix, a new guard), gets its own commit.
+- Commit only when `make verify` passes and `scripts/secrets_scan.py` finds nothing. The
+  pre-commit and commit-msg hooks from `scripts/install-hooks.sh` run the scan; never skip them.
+- Never push.
+
+## Keys
+
+Pass a key's name, never its value. `tests/infra/test_secrets_sentinel.py` runs each check that
+uses a key with fake keys and no network, and fails if one shows in the output.
+
+## The promise-audit skill
+
+`.claude/skills/promise-audit/SKILL.md`: list every promise a milestone makes, break each on
+purpose, and add the missing checks. Before write-check, before a bug fix or refactor, and at the
+end of each phase.
+
 ## scripts/integrity.py
 
 This one file does the locking, the tamper checks, the mutant runs, the review pack and the hook. It needs Python 3 and git, and nothing else. Every command exits non-zero when something is wrong, so it can sit inside `make`.
