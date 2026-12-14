@@ -269,3 +269,9 @@ Decision: every orchestrator, feature session and sub-session ends its final mes
 Why: JM asked on 2026-12-14.
 Affects: all sessions, from their next message.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/golden/test_13_speaker_split.py · frames count only where someone speaks
+JM approved on 2026-12-14 ("Yes, match the plan").
+Why: plan 11.0.1 asks for 95% agreement over the 10 ms frames "where someone speaks"; the test also counted silence inside JM's marks. A frame now counts when its 10 ms of sample_call.wav has an RMS above 146 (16-bit). The 95% threshold, the 3000-frame minimum and the 0.5 s change rule are unchanged. Found only after JM's second labels scored 92.6%; with sound frames only they score 97.6 to 97.8% for thresholds 50, 146 and 400.
+Affects: milestone 13.
+Contract change: no
