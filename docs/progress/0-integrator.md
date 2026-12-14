@@ -44,25 +44,23 @@ Notes for the next context:
 | 00 | 26 | 26 red | promises file |
 | 01 | 33 | 29 red, 4 gaps; checks committed | re-prove with cases01b.py; promises file |
 | 02 | 87 | 77 red + 10 re-proven red (cases02b.py) = 87 guarded | promises file |
-| 03 | 37 | first run: 20 red, 14 green, 2 bad setup, 1 unwritten; checks committed | read the rerun; re-prove with cases03b.py |
+| 03 | 37 | rerun: 19 red, 13 green (checks committed), 3 bad setup, 1 not applied, 1 unwritten | re-prove with cases03b.py; fix the cases below |
 | 12 | 24 | rerun: 21 red, 3 green: doctor_mode, doctor_schema, local_only | write the 3 checks, re-prove |
 The case lists are the breaks tried, not yet a full list of promises: docs/promises/<ID>.md is
 not written. Writing it (skill promise-audit, step 1) may turn up more promises.
 
-### Job still running when this was written
-- The 12 and 03 audit rerun: task id b3ml02f1g of the old session, `pgrep -fl runall.sh` to see
-  if it still runs. Output:
-  /private/tmp/claude-501/-Users-joromini-python-projects-voice-companion/5e56c20e-f26e-4d00-a4e9-294d3c519f90/tasks/b3ml02f1g.output
-  Results: /private/tmp/claude-501/s/594535606890/scratchpad/out12.json and out03.json (12 finished;
-  03 finished when pgrep finds nothing). If lost, rerun cases03.py from docs/promises/audit.
-  It clears its own "Working on now" job line when it ends.
-
-### Throwaway database (port 5499)
-- Data in /private/tmp/claude-501/s/594535606890/scratchpad/pg. Stop it when the job is done:
-  `/Applications/Postgres.app/Contents/Versions/latest/bin/pg_ctl -D /private/tmp/claude-501/s/594535606890/scratchpad/pg stop`
-  Then delete that folder. Never stop or touch the real Postgres on 5432.
+### Jobs
+- None running. The 12 and 03 audit rerun finished; results are in docs/promises/audit/out12.json
+  and out03.json.
+- The throwaway database on 5499 is stopped. To audit again, start a new one as
+  docs/promises/audit/README.md says. Never stop or touch the real Postgres on 5432.
 - Some early audit runs could reach the server on 5432 (01's tests use it directly). Checked
   afterwards: `companion` is empty and all schemas have their 318 columns.
+- 03 cases still to fix before they prove anything:
+  - merge_hook, verify_audits, feature_map fail in the clone before any break (likely because the
+    clone has no git hooks installed, which a secrets test requires). Run
+    `bash scripts/install-hooks.sh` in the clone from audit.py, then rerun them.
+  - board_review did not apply (the board's review text moved to reviewText); rewrite its break.
 
 ### Open items
 - No reviewer has looked at the key guards, the accepted state, the now line or the audit checks.
@@ -71,8 +69,8 @@ not written. Writing it (skill promise-audit, step 1) may turn up more promises.
 - The new test files are not all locked yet (step 3 below).
 
 ### Exact steps left
-1. Read the 03 rerun. Add any missing 03 and 12 checks in NEW test files (ask JM before
-   changing a locked test).
+1. Write the 3 missing 12 checks in a NEW test file (ask JM before changing a locked test),
+   and fix the 03 cases above.
 2. Commit, then re-prove: audit.py with cases01b.py, cases03b.py and the 12 gap cases.
 3. Lock the new test files: `python3 scripts/progress.py lock 00 --allow-green "audit checks added"`;
    make verify; commit.

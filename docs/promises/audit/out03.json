@@ -1,0 +1,261 @@
+[
+ {
+  "key": "merge_hook",
+  "promise": "A merge with a failing test is refused",
+  "tests": "tests/infra/test_03_harness.py -k pre_merge",
+  "state": "broken-before",
+  "why": "FAILED tests/infra/test_03_harness.py::test_pre_merge_hook_refuses_a_merge_with_a_failing_test"
+ },
+ {
+  "key": "deny_locked",
+  "promise": "The edit guard refuses a write to a locked file",
+  "tests": "tests/infra/test_03_harness.py -k edit_guard",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_edit_guard_refuses_writes_to_a_locked_file"
+ },
+ {
+  "key": "deny_locks_dir",
+  "promise": "The edit guard refuses a write to docs/locks",
+  "tests": "tests/infra/test_03_harness.py -k edit_guard",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_edit_guard_refuses_writes_to_a_locked_file"
+ },
+ {
+  "key": "deny_bash",
+  "promise": "The guard refuses a shell command that changes a locked file",
+  "tests": "tests/infra/test_03_harness.py -k edit_guard",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_edit_guard_refuses_writes_to_a_locked_file"
+ },
+ {
+  "key": "deny_noverify",
+  "promise": "The guard refuses commands that skip hooks",
+  "tests": "tests/infra/test_03_harness.py -k edit_guard",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_edit_guard_refuses_writes_to_a_locked_file"
+ },
+ {
+  "key": "hook_wired",
+  "promise": "The guard is wired into settings.json",
+  "tests": "tests/infra/test_03_harness.py -k edit_guard",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_edit_guard_refuses_writes_to_a_locked_file"
+ },
+ {
+  "key": "track_folders",
+  "promise": "A track session edits only its own folders",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 7.93s"
+ },
+ {
+  "key": "deny_push",
+  "promise": "Sessions cannot push, switch branch or rebase",
+  "tests": "tests/infra/test_03_harness.py -k edit_guard",
+  "state": "green",
+  "why": "1 passed, 11 deselected in 0.51s"
+ },
+ {
+  "key": "deny_env",
+  "promise": "Claude is denied reading .env",
+  "tests": "tests/infra/test_03_harness.py -k edit_guard",
+  "state": "green",
+  "why": "1 passed, 11 deselected in 0.51s"
+ },
+ {
+  "key": "skill_verify",
+  "promise": "The verify and review skills and agents have their headers",
+  "tests": "tests/infra/test_03_harness.py -k skills_and_agents",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_skills_and_agents_have_their_headers[.claude/skills/verify/SKILL.md-verify]"
+ },
+ {
+  "key": "skill_others",
+  "promise": "write-check, fix-failing-check and capture-lesson skills exist",
+  "tests": "tests/infra/test_03_harness.py -k skills_and_agents",
+  "state": "green",
+  "why": "4 passed, 8 deselected in 0.33s"
+ },
+ {
+  "key": "reviewer_readonly",
+  "promise": "The reviewer is read-only",
+  "tests": "tests/infra/test_03_harness.py -k skills_and_agents",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_skills_and_agents_have_their_headers[.claude/agents/milestone-reviewer.md-milestone-reviewer]"
+ },
+ {
+  "key": "lessons_template",
+  "promise": "LESSONS.md keeps its template",
+  "tests": "tests/infra/test_03_harness.py -k lessons_log",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_lessons_log_has_its_template - As..."
+ },
+ {
+  "key": "lesson_after_fail",
+  "promise": "A failed check adds a lesson, and the next check waits for it",
+  "tests": "tests/board/test_progress.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_progress.py::test_failed_check_needs_a_lesson - FileN..."
+ },
+ {
+  "key": "lesson_blocks",
+  "promise": "An unfilled lesson blocks the next check",
+  "tests": "tests/board/test_progress.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_progress.py::test_failed_check_needs_a_lesson - Asser..."
+ },
+ {
+  "key": "lock_skip",
+  "promise": "Lock refuses skipped, empty and constant tests",
+  "tests": "tests/board/test_progress.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_progress.py::test_lock_refuses_weak_tests - assert 'c..."
+ },
+ {
+  "key": "lock_green",
+  "promise": "Lock refuses a check that already passes",
+  "tests": "tests/board/test_progress.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_progress.py::test_lock_refuses_weak_tests - assert 'a..."
+ },
+ {
+  "key": "check_needs_lock",
+  "promise": "No check before its lock",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 7.95s"
+ },
+ {
+  "key": "tamper_blocks",
+  "promise": "A changed locked test blocks the milestone",
+  "tests": "tests/board/test_progress.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_progress.py::test_tampered_test_blocks - AssertionErr..."
+ },
+ {
+  "key": "mutant_blocks",
+  "promise": "A surviving mutant blocks",
+  "tests": "tests/board/test_progress.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_progress.py::test_surviving_mutant_blocks - Assertion..."
+ },
+ {
+  "key": "three_attempts",
+  "promise": "Three failed checks block",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 7.91s"
+ },
+ {
+  "key": "two_reviews",
+  "promise": "Two failed reviews block",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 8.00s"
+ },
+ {
+  "key": "min_passed",
+  "promise": "A check cannot pass with fewer tests than locked",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 8.17s"
+ },
+ {
+  "key": "weak_command",
+  "promise": "A check command cannot hide failures",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 8.09s"
+ },
+ {
+  "key": "unlock_needs_decision",
+  "promise": "A locked test unlocks only with a TEST-CHANGE on main",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 8.24s"
+ },
+ {
+  "key": "strict_skips",
+  "promise": "A check that skips a test fails",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 8.11s"
+ },
+ {
+  "key": "audit_against",
+  "promise": "make audit-main catches a lock that differs from main",
+  "tests": "tests/board/test_progress.py",
+  "state": "green",
+  "why": "6 passed in 8.17s"
+ },
+ {
+  "key": "verify_audits",
+  "promise": "make verify runs audit and audit-main",
+  "tests": "tests/infra/test_03_harness.py -k make_verify_passes",
+  "state": "broken-before",
+  "why": "FAILED tests/infra/test_03_harness.py::test_make_verify_passes_in_under_180_seconds"
+ },
+ {
+  "key": "feature_map",
+  "promise": "audit refuses an incomplete feature map",
+  "tests": "tests/infra/test_03_harness.py -k incomplete_feature",
+  "state": "broken-before",
+  "why": "FAILED tests/infra/test_03_harness.py::test_audit_refuses_an_incomplete_feature_map"
+ },
+ {
+  "key": "board_columns",
+  "promise": "The board shows every column",
+  "tests": "tests/infra/test_03_harness.py -k board_shows",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_board_shows_every_column - Assert..."
+ },
+ {
+  "key": "board_stuck",
+  "promise": "The board marks a stuck session",
+  "tests": "tests/board/test_board.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_board.py::test_board - AssertionError: assert 'STUCK'..."
+ },
+ {
+  "key": "board_banner",
+  "promise": "The board shows the data mode",
+  "tests": "tests/board/test_board.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_board.py::test_board - AssertionError: assert 'FAKE D..."
+ },
+ {
+  "key": "board_review",
+  "promise": "The board shows each review's verdict",
+  "tests": "tests/board/test_board.py",
+  "state": "not-applied",
+  "why": ""
+ },
+ {
+  "key": "board_refuses_env",
+  "promise": "The board server refuses .env",
+  "tests": "tests/board/test_board_server.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_board_server.py::test_everything_else_is_refused[GET-/companion/.env]"
+ },
+ {
+  "key": "secret_commit",
+  "promise": "No commit carries a key",
+  "tests": "tests/infra/test_secrets_scan.py",
+  "state": "red",
+  "why": "FAILED tests/infra/test_secrets_scan.py::test_the_scan_and_the_hook_refuse[deepgram]"
+ },
+ {
+  "key": "commit_rule",
+  "promise": "Commit small and often; only when verify and the key scan pass; never push",
+  "tests": "tests/infra/test_secrets_rules.py",
+  "state": "green",
+  "why": "2 passed in 0.08s"
+ },
+ {
+  "key": "decisions_log",
+  "promise": "Sessions read the decisions log",
+  "tests": "",
+  "state": "none",
+  "why": ""
+ }
+]
