@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ heading }} · Companion calls</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 0; color: #222; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 12px; align-items: center;
+         padding: 8px 16px; background: #fff; border-bottom: 1px solid #ddd; }
+  .banner { padding: 6px 12px; border-radius: 6px; font-weight: 700; color: #fff; }
+  .fake { background: #c62828; } .sim { background: #b26a00; } .live { background: #2e7d32; }
+  nav a { margin-right: 12px; }
+  main { padding: 0 16px; }
+</style>
+</head>
+<body>
+<div class="bar" data-testid="mode-bar">
+  <div class="banner {{ mode }}" data-testid="mode-banner">{{ banner }}</div>
+  <small data-testid="db-name">{{ db }}</small>
+  <nav><a href="/">Home</a><a href="/needs-a-person">Needs a person</a><a href="/residents">Residents</a></nav>
+</div>
+<main>
+  <h1>{{ heading }}</h1>
+  <p>Not built yet.</p>
+</main>
+</body>
+</html>

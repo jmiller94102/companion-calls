@@ -1,6 +1,8 @@
 export SEED ?= 1234
 export PYTHONHASHSEED = 0
 export STRICT_CHECKS = 1
+# Every target runs from the locked venv (uv pip sync --require-hashes requirements.lock).
+export PATH := $(CURDIR)/.venv/bin:$(PATH)
 
 .PHONY: verify audit audit-main prove-red verify-contract verify-voice verify-sim verify-dash verify-board verify-slow verify-live verify-phase0
 verify: audit audit-main
