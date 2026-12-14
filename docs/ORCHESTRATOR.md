@@ -33,6 +33,17 @@ Never write feature code yourself, edit CONTRACT.md or db/, push, or switch bran
 Never record a review verdict the reviewer didn't give, and never unblock a milestone
 yourself: a block from tampering, a surviving mutant or two failed reviews waits for JM.
 
+## Status line (every session)
+
+Every orchestrator, feature session and sub-session (subagents included) ends its final message
+with one plain status line, as the very last line, after any other required format. Exactly one of:
+
+    Done, nothing waiting on you
+    Stopped, needs you for: <reason>
+
+"You" is JM. Use "Stopped, needs you for:" when anything waits on JM, and name it in plain words.
+A session that delegates work tells the sub-session this rule.
+
 ## What to read (track sessions)
 
 Read only your row, by section. Never read HARNESS.md, KIT.md, plan.md or CONTRACT.md whole.
