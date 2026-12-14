@@ -360,3 +360,9 @@ How: off unless a development run switches it on, so checks, mutants, live calls
 Facts (JM, from Groq's rate-limits page): each of the three models has its own 10 requests a minute and 100 a day.
 Note: qwen/qwen3.8-27b is also the judge (B5). Fallback use spends the judge's limit, and replies qwen wrote are never judged by it.
 Affects: A-voice now; any later Groq caller uses the same switch. Contract change: no.
+
+## 2026-12-14 · 0-integrator · the crisis and scam-talk safety check is deprioritized (JM)
+Decision (JM, 2026-12-14): A5 is not needed for the end-to-end run by 2026-12-16, and no Groq requests are spent on it during the hackathon.
+Follows: journey J5 (milestone 11) depends on A5, so it moves to the back with it. A-voice goes from A4 to A6; this is an exception to "the next milestone doesn't start until the current one is done". Neither is marked done or passed.
+Safety: the live companion's handling of crisis, abuse and scam talk is unproven. Don't rehearse or demo that talk, don't claim it, and use the companion with no real resident.
+Affects: A-voice, 0-integrator. Contract change: no.
