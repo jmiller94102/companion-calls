@@ -1,0 +1,373 @@
+{
+ "clip": "resident/fallback_03.wav",
+ "params": {
+  "model": "nova-3",
+  "language": "en",
+  "filler_words": "true",
+  "punctuate": "true"
+ },
+ "audio_sha256": "9961fb89efd395a1a415dd79c6217b0b716aaadb3622f40ef13dc145abc0506f",
+ "response": {
+  "metadata": {
+   "transaction_key": "deprecated",
+   "request_id": "01a27334-a5bc-71c6-a581-4cc7fbb074b6",
+   "sha256": "9961fb89efd395a1a415dd79c6217b0b716aaadb3622f40ef13dc145abc0506f",
+   "created": "2026-12-14T06:19:20.393Z",
+   "duration": 15.381312,
+   "channels": 1,
+   "models": [
+    "058450e4-8111-486c-9a37-2fa6fd7b145a"
+   ],
+   "model_info": {
+    "058450e4-8111-486c-9a37-2fa6fd7b145a": {
+     "name": "general-nova-3",
+     "version": "2026-12-10.24791",
+     "arch": "nova-3"
+    }
+   }
+  },
+  "results": {
+   "channels": [
+    {
+     "alternatives": [
+      {
+       "transcript": "My granddaughter Lily called on Sunday. She is, um, starting a new class this fall, and she wanted to tell me all about it. We talked for, uh, almost an hour. She says she will visit next month, and I am, um, really looking forward to that.",
+       "confidence": 1.0,
+       "words": [
+        {
+         "word": "my",
+         "start": 0.0,
+         "end": 0.32,
+         "confidence": 0.83935547,
+         "punctuated_word": "My"
+        },
+        {
+         "word": "granddaughter",
+         "start": 0.32,
+         "end": 0.71999997,
+         "confidence": 1.0,
+         "punctuated_word": "granddaughter"
+        },
+        {
+         "word": "lily",
+         "start": 0.71999997,
+         "end": 1.04,
+         "confidence": 0.8364258,
+         "punctuated_word": "Lily"
+        },
+        {
+         "word": "called",
+         "start": 1.04,
+         "end": 1.36,
+         "confidence": 1.0,
+         "punctuated_word": "called"
+        },
+        {
+         "word": "on",
+         "start": 1.36,
+         "end": 1.5999999,
+         "confidence": 1.0,
+         "punctuated_word": "on"
+        },
+        {
+         "word": "sunday",
+         "start": 1.5999999,
+         "end": 2.32,
+         "confidence": 1.0,
+         "punctuated_word": "Sunday."
+        },
+        {
+         "word": "she",
+         "start": 2.6399999,
+         "end": 2.8799999,
+         "confidence": 1.0,
+         "punctuated_word": "She"
+        },
+        {
+         "word": "is",
+         "start": 2.8799999,
+         "end": 3.4399998,
+         "confidence": 1.0,
+         "punctuated_word": "is,"
+        },
+        {
+         "word": "um",
+         "start": 3.4399998,
+         "end": 3.9199998,
+         "confidence": 1.0,
+         "punctuated_word": "um,"
+        },
+        {
+         "word": "starting",
+         "start": 3.9199998,
+         "end": 4.24,
+         "confidence": 1.0,
+         "punctuated_word": "starting"
+        },
+        {
+         "word": "a",
+         "start": 4.24,
+         "end": 4.48,
+         "confidence": 1.0,
+         "punctuated_word": "a"
+        },
+        {
+         "word": "new",
+         "start": 4.48,
+         "end": 4.56,
+         "confidence": 1.0,
+         "punctuated_word": "new"
+        },
+        {
+         "word": "class",
+         "start": 4.56,
+         "end": 4.88,
+         "confidence": 1.0,
+         "punctuated_word": "class"
+        },
+        {
+         "word": "this",
+         "start": 4.88,
+         "end": 5.12,
+         "confidence": 1.0,
+         "punctuated_word": "this"
+        },
+        {
+         "word": "fall",
+         "start": 5.12,
+         "end": 5.52,
+         "confidence": 0.9951172,
+         "punctuated_word": "fall,"
+        },
+        {
+         "word": "and",
+         "start": 5.52,
+         "end": 5.68,
+         "confidence": 1.0,
+         "punctuated_word": "and"
+        },
+        {
+         "word": "she",
+         "start": 5.68,
+         "end": 5.8399997,
+         "confidence": 1.0,
+         "punctuated_word": "she"
+        },
+        {
+         "word": "wanted",
+         "start": 5.8399997,
+         "end": 6.08,
+         "confidence": 1.0,
+         "punctuated_word": "wanted"
+        },
+        {
+         "word": "to",
+         "start": 6.08,
+         "end": 6.24,
+         "confidence": 1.0,
+         "punctuated_word": "to"
+        },
+        {
+         "word": "tell",
+         "start": 6.24,
+         "end": 6.3999996,
+         "confidence": 1.0,
+         "punctuated_word": "tell"
+        },
+        {
+         "word": "me",
+         "start": 6.3999996,
+         "end": 6.56,
+         "confidence": 1.0,
+         "punctuated_word": "me"
+        },
+        {
+         "word": "all",
+         "start": 6.56,
+         "end": 6.72,
+         "confidence": 1.0,
+         "punctuated_word": "all"
+        },
+        {
+         "word": "about",
+         "start": 6.72,
+         "end": 6.96,
+         "confidence": 1.0,
+         "punctuated_word": "about"
+        },
+        {
+         "word": "it",
+         "start": 6.96,
+         "end": 7.52,
+         "confidence": 1.0,
+         "punctuated_word": "it."
+        },
+        {
+         "word": "we",
+         "start": 7.6,
+         "end": 7.8399997,
+         "confidence": 1.0,
+         "punctuated_word": "We"
+        },
+        {
+         "word": "talked",
+         "start": 7.8399997,
+         "end": 8.16,
+         "confidence": 1.0,
+         "punctuated_word": "talked"
+        },
+        {
+         "word": "for",
+         "start": 8.16,
+         "end": 8.72,
+         "confidence": 1.0,
+         "punctuated_word": "for,"
+        },
+        {
+         "word": "uh",
+         "start": 8.72,
+         "end": 9.12,
+         "confidence": 1.0,
+         "punctuated_word": "uh,"
+        },
+        {
+         "word": "almost",
+         "start": 9.12,
+         "end": 9.5199995,
+         "confidence": 1.0,
+         "punctuated_word": "almost"
+        },
+        {
+         "word": "an",
+         "start": 9.5199995,
+         "end": 9.76,
+         "confidence": 1.0,
+         "punctuated_word": "an"
+        },
+        {
+         "word": "hour",
+         "start": 9.76,
+         "end": 10.32,
+         "confidence": 1.0,
+         "punctuated_word": "hour."
+        },
+        {
+         "word": "she",
+         "start": 10.48,
+         "end": 10.719999,
+         "confidence": 1.0,
+         "punctuated_word": "She"
+        },
+        {
+         "word": "says",
+         "start": 10.719999,
+         "end": 10.96,
+         "confidence": 0.99902344,
+         "punctuated_word": "says"
+        },
+        {
+         "word": "she",
+         "start": 10.96,
+         "end": 11.12,
+         "confidence": 1.0,
+         "punctuated_word": "she"
+        },
+        {
+         "word": "will",
+         "start": 11.12,
+         "end": 11.28,
+         "confidence": 1.0,
+         "punctuated_word": "will"
+        },
+        {
+         "word": "visit",
+         "start": 11.28,
+         "end": 11.5199995,
+         "confidence": 1.0,
+         "punctuated_word": "visit"
+        },
+        {
+         "word": "next",
+         "start": 11.5199995,
+         "end": 11.84,
+         "confidence": 1.0,
+         "punctuated_word": "next"
+        },
+        {
+         "word": "month",
+         "start": 11.84,
+         "end": 12.32,
+         "confidence": 0.99316406,
+         "punctuated_word": "month,"
+        },
+        {
+         "word": "and",
+         "start": 12.32,
+         "end": 12.4,
+         "confidence": 1.0,
+         "punctuated_word": "and"
+        },
+        {
+         "word": "i",
+         "start": 12.4,
+         "end": 12.639999,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "am",
+         "start": 12.639999,
+         "end": 13.2,
+         "confidence": 0.9995117,
+         "punctuated_word": "am,"
+        },
+        {
+         "word": "um",
+         "start": 13.2,
+         "end": 13.759999,
+         "confidence": 0.99853516,
+         "punctuated_word": "um,"
+        },
+        {
+         "word": "really",
+         "start": 13.84,
+         "end": 14.16,
+         "confidence": 1.0,
+         "punctuated_word": "really"
+        },
+        {
+         "word": "looking",
+         "start": 14.16,
+         "end": 14.48,
+         "confidence": 1.0,
+         "punctuated_word": "looking"
+        },
+        {
+         "word": "forward",
+         "start": 14.48,
+         "end": 14.799999,
+         "confidence": 1.0,
+         "punctuated_word": "forward"
+        },
+        {
+         "word": "to",
+         "start": 14.799999,
+         "end": 15.04,
+         "confidence": 1.0,
+         "punctuated_word": "to"
+        },
+        {
+         "word": "that",
+         "start": 15.04,
+         "end": 15.2,
+         "confidence": 1.0,
+         "punctuated_word": "that."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

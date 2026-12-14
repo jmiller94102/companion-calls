@@ -1,0 +1,394 @@
+{
+ "clip": "resident/fallback_01.wav",
+ "params": {
+  "model": "nova-3",
+  "language": "en",
+  "filler_words": "true",
+  "punctuate": "true"
+ },
+ "audio_sha256": "64f9f516f0be9e59a1f91cf42e77f6c1dec3a187701b5e1a6f7c2da4584684be",
+ "response": {
+  "metadata": {
+   "transaction_key": "deprecated",
+   "request_id": "01a27334-a14a-712a-b20e-27753e1a6bd4",
+   "sha256": "64f9f516f0be9e59a1f91cf42e77f6c1dec3a187701b5e1a6f7c2da4584684be",
+   "created": "2026-12-14T06:19:18.827Z",
+   "duration": 16.170626,
+   "channels": 1,
+   "models": [
+    "058450e4-8111-486c-9a37-2fa6fd7b145a"
+   ],
+   "model_info": {
+    "058450e4-8111-486c-9a37-2fa6fd7b145a": {
+     "name": "general-nova-3",
+     "version": "2026-12-10.24791",
+     "arch": "nova-3"
+    }
+   }
+  },
+  "results": {
+   "channels": [
+    {
+     "alternatives": [
+      {
+       "transcript": "Good morning. I slept, um, pretty well last night. I got up early and, uh, made myself a cup of tea. Then I sat by the window for a while and watched the birds at the feeder. There were, um, two cardinals this morning, and that always cheers me up.",
+       "confidence": 1.0,
+       "words": [
+        {
+         "word": "good",
+         "start": 0.0,
+         "end": 0.32,
+         "confidence": 0.7758789,
+         "punctuated_word": "Good"
+        },
+        {
+         "word": "morning",
+         "start": 0.32,
+         "end": 0.96,
+         "confidence": 1.0,
+         "punctuated_word": "morning."
+        },
+        {
+         "word": "i",
+         "start": 1.04,
+         "end": 1.36,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "slept",
+         "start": 1.36,
+         "end": 2.0,
+         "confidence": 0.99853516,
+         "punctuated_word": "slept,"
+        },
+        {
+         "word": "um",
+         "start": 2.0,
+         "end": 2.3999999,
+         "confidence": 1.0,
+         "punctuated_word": "um,"
+        },
+        {
+         "word": "pretty",
+         "start": 2.3999999,
+         "end": 2.72,
+         "confidence": 1.0,
+         "punctuated_word": "pretty"
+        },
+        {
+         "word": "well",
+         "start": 2.72,
+         "end": 2.96,
+         "confidence": 1.0,
+         "punctuated_word": "well"
+        },
+        {
+         "word": "last",
+         "start": 2.96,
+         "end": 3.1999998,
+         "confidence": 1.0,
+         "punctuated_word": "last"
+        },
+        {
+         "word": "night",
+         "start": 3.1999998,
+         "end": 3.7599998,
+         "confidence": 1.0,
+         "punctuated_word": "night."
+        },
+        {
+         "word": "i",
+         "start": 3.9199998,
+         "end": 4.16,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "got",
+         "start": 4.16,
+         "end": 4.3199997,
+         "confidence": 1.0,
+         "punctuated_word": "got"
+        },
+        {
+         "word": "up",
+         "start": 4.3199997,
+         "end": 4.56,
+         "confidence": 1.0,
+         "punctuated_word": "up"
+        },
+        {
+         "word": "early",
+         "start": 4.56,
+         "end": 4.7999997,
+         "confidence": 1.0,
+         "punctuated_word": "early"
+        },
+        {
+         "word": "and",
+         "start": 4.7999997,
+         "end": 5.2,
+         "confidence": 0.9770508,
+         "punctuated_word": "and,"
+        },
+        {
+         "word": "uh",
+         "start": 5.2,
+         "end": 5.52,
+         "confidence": 1.0,
+         "punctuated_word": "uh,"
+        },
+        {
+         "word": "made",
+         "start": 5.52,
+         "end": 5.7599998,
+         "confidence": 1.0,
+         "punctuated_word": "made"
+        },
+        {
+         "word": "myself",
+         "start": 5.7599998,
+         "end": 6.08,
+         "confidence": 1.0,
+         "punctuated_word": "myself"
+        },
+        {
+         "word": "a",
+         "start": 6.08,
+         "end": 6.3199997,
+         "confidence": 1.0,
+         "punctuated_word": "a"
+        },
+        {
+         "word": "cup",
+         "start": 6.3199997,
+         "end": 6.48,
+         "confidence": 1.0,
+         "punctuated_word": "cup"
+        },
+        {
+         "word": "of",
+         "start": 6.48,
+         "end": 6.56,
+         "confidence": 1.0,
+         "punctuated_word": "of"
+        },
+        {
+         "word": "tea",
+         "start": 6.56,
+         "end": 7.2,
+         "confidence": 0.99560547,
+         "punctuated_word": "tea."
+        },
+        {
+         "word": "then",
+         "start": 7.52,
+         "end": 7.7599998,
+         "confidence": 1.0,
+         "punctuated_word": "Then"
+        },
+        {
+         "word": "i",
+         "start": 7.7599998,
+         "end": 7.9199996,
+         "confidence": 0.99902344,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "sat",
+         "start": 7.9199996,
+         "end": 8.16,
+         "confidence": 1.0,
+         "punctuated_word": "sat"
+        },
+        {
+         "word": "by",
+         "start": 8.16,
+         "end": 8.4,
+         "confidence": 1.0,
+         "punctuated_word": "by"
+        },
+        {
+         "word": "the",
+         "start": 8.4,
+         "end": 8.48,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "window",
+         "start": 8.48,
+         "end": 8.8,
+         "confidence": 1.0,
+         "punctuated_word": "window"
+        },
+        {
+         "word": "for",
+         "start": 8.8,
+         "end": 9.04,
+         "confidence": 1.0,
+         "punctuated_word": "for"
+        },
+        {
+         "word": "a",
+         "start": 9.04,
+         "end": 9.2,
+         "confidence": 0.9980469,
+         "punctuated_word": "a"
+        },
+        {
+         "word": "while",
+         "start": 9.2,
+         "end": 9.36,
+         "confidence": 1.0,
+         "punctuated_word": "while"
+        },
+        {
+         "word": "and",
+         "start": 9.36,
+         "end": 9.599999,
+         "confidence": 1.0,
+         "punctuated_word": "and"
+        },
+        {
+         "word": "watched",
+         "start": 9.599999,
+         "end": 9.92,
+         "confidence": 0.99609375,
+         "punctuated_word": "watched"
+        },
+        {
+         "word": "the",
+         "start": 9.92,
+         "end": 10.08,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "birds",
+         "start": 10.08,
+         "end": 10.32,
+         "confidence": 1.0,
+         "punctuated_word": "birds"
+        },
+        {
+         "word": "at",
+         "start": 10.32,
+         "end": 10.559999,
+         "confidence": 1.0,
+         "punctuated_word": "at"
+        },
+        {
+         "word": "the",
+         "start": 10.559999,
+         "end": 10.639999,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "feeder",
+         "start": 10.639999,
+         "end": 10.96,
+         "confidence": 0.99934894,
+         "punctuated_word": "feeder."
+        },
+        {
+         "word": "there",
+         "start": 11.575624,
+         "end": 11.895624,
+         "confidence": 1.0,
+         "punctuated_word": "There"
+        },
+        {
+         "word": "were",
+         "start": 11.895624,
+         "end": 12.455625,
+         "confidence": 1.0,
+         "punctuated_word": "were,"
+        },
+        {
+         "word": "um",
+         "start": 12.455625,
+         "end": 12.855624,
+         "confidence": 1.0,
+         "punctuated_word": "um,"
+        },
+        {
+         "word": "two",
+         "start": 12.855624,
+         "end": 13.175625,
+         "confidence": 1.0,
+         "punctuated_word": "two"
+        },
+        {
+         "word": "cardinals",
+         "start": 13.175625,
+         "end": 13.735624,
+         "confidence": 0.86295575,
+         "punctuated_word": "cardinals"
+        },
+        {
+         "word": "this",
+         "start": 13.735624,
+         "end": 14.055624,
+         "confidence": 1.0,
+         "punctuated_word": "this"
+        },
+        {
+         "word": "morning",
+         "start": 14.055624,
+         "end": 14.615624,
+         "confidence": 0.9719238,
+         "punctuated_word": "morning,"
+        },
+        {
+         "word": "and",
+         "start": 14.615624,
+         "end": 14.695624,
+         "confidence": 1.0,
+         "punctuated_word": "and"
+        },
+        {
+         "word": "that",
+         "start": 14.695624,
+         "end": 14.935625,
+         "confidence": 1.0,
+         "punctuated_word": "that"
+        },
+        {
+         "word": "always",
+         "start": 14.935625,
+         "end": 15.335625,
+         "confidence": 1.0,
+         "punctuated_word": "always"
+        },
+        {
+         "word": "cheers",
+         "start": 15.335625,
+         "end": 15.735624,
+         "confidence": 0.99902344,
+         "punctuated_word": "cheers"
+        },
+        {
+         "word": "me",
+         "start": 15.735624,
+         "end": 15.895624,
+         "confidence": 1.0,
+         "punctuated_word": "me"
+        },
+        {
+         "word": "up",
+         "start": 15.895624,
+         "end": 16.055624,
+         "confidence": 1.0,
+         "punctuated_word": "up."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

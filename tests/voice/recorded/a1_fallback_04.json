@@ -1,0 +1,380 @@
+{
+ "clip": "resident/fallback_04.wav",
+ "params": {
+  "model": "nova-3",
+  "language": "en",
+  "filler_words": "true",
+  "punctuate": "true"
+ },
+ "audio_sha256": "c3e79d0dd33a71b5643888f74a072eecd6d93c426c28a8ffef020d8144e076d0",
+ "response": {
+  "metadata": {
+   "transaction_key": "deprecated",
+   "request_id": "01a27334-a8d6-7272-a11a-9419e8658621",
+   "sha256": "c3e79d0dd33a71b5643888f74a072eecd6d93c426c28a8ffef020d8144e076d0",
+   "created": "2026-12-14T06:19:21.140Z",
+   "duration": 15.018625,
+   "channels": 1,
+   "models": [
+    "058450e4-8111-486c-9a37-2fa6fd7b145a"
+   ],
+   "model_info": {
+    "058450e4-8111-486c-9a37-2fa6fd7b145a": {
+     "name": "general-nova-3",
+     "version": "2026-12-10.24791",
+     "arch": "nova-3"
+    }
+   }
+  },
+  "results": {
+   "channels": [
+    {
+     "alternatives": [
+      {
+       "transcript": "Lunch was alright today. They served soup and, uh, a little salad. I sat with some people from down the hall, and we, um, talked about the book we are reading. It's a mystery, and I think I know who did it, but, uh, I'm not telling yet.",
+       "confidence": 1.0,
+       "words": [
+        {
+         "word": "lunch",
+         "start": 0.08,
+         "end": 0.48,
+         "confidence": 0.8342285,
+         "punctuated_word": "Lunch"
+        },
+        {
+         "word": "was",
+         "start": 0.48,
+         "end": 0.71999997,
+         "confidence": 1.0,
+         "punctuated_word": "was"
+        },
+        {
+         "word": "alright",
+         "start": 0.71999997,
+         "end": 1.12,
+         "confidence": 0.99902344,
+         "punctuated_word": "alright"
+        },
+        {
+         "word": "today",
+         "start": 1.12,
+         "end": 1.76,
+         "confidence": 1.0,
+         "punctuated_word": "today."
+        },
+        {
+         "word": "they",
+         "start": 1.92,
+         "end": 2.1599998,
+         "confidence": 1.0,
+         "punctuated_word": "They"
+        },
+        {
+         "word": "served",
+         "start": 2.1599998,
+         "end": 2.48,
+         "confidence": 1.0,
+         "punctuated_word": "served"
+        },
+        {
+         "word": "soup",
+         "start": 2.48,
+         "end": 2.8799999,
+         "confidence": 1.0,
+         "punctuated_word": "soup"
+        },
+        {
+         "word": "and",
+         "start": 2.8799999,
+         "end": 3.28,
+         "confidence": 0.9621582,
+         "punctuated_word": "and,"
+        },
+        {
+         "word": "uh",
+         "start": 3.28,
+         "end": 3.6799998,
+         "confidence": 0.99658203,
+         "punctuated_word": "uh,"
+        },
+        {
+         "word": "a",
+         "start": 3.6799998,
+         "end": 3.84,
+         "confidence": 1.0,
+         "punctuated_word": "a"
+        },
+        {
+         "word": "little",
+         "start": 3.84,
+         "end": 4.08,
+         "confidence": 1.0,
+         "punctuated_word": "little"
+        },
+        {
+         "word": "salad",
+         "start": 4.08,
+         "end": 4.8,
+         "confidence": 1.0,
+         "punctuated_word": "salad."
+        },
+        {
+         "word": "i",
+         "start": 5.04,
+         "end": 5.2799997,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "sat",
+         "start": 5.2799997,
+         "end": 5.52,
+         "confidence": 1.0,
+         "punctuated_word": "sat"
+        },
+        {
+         "word": "with",
+         "start": 5.52,
+         "end": 5.7599998,
+         "confidence": 1.0,
+         "punctuated_word": "with"
+        },
+        {
+         "word": "some",
+         "start": 5.7599998,
+         "end": 6.0,
+         "confidence": 1.0,
+         "punctuated_word": "some"
+        },
+        {
+         "word": "people",
+         "start": 6.0,
+         "end": 6.24,
+         "confidence": 1.0,
+         "punctuated_word": "people"
+        },
+        {
+         "word": "from",
+         "start": 6.24,
+         "end": 6.48,
+         "confidence": 1.0,
+         "punctuated_word": "from"
+        },
+        {
+         "word": "down",
+         "start": 6.48,
+         "end": 6.72,
+         "confidence": 1.0,
+         "punctuated_word": "down"
+        },
+        {
+         "word": "the",
+         "start": 6.72,
+         "end": 6.7999997,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "hall",
+         "start": 6.7999997,
+         "end": 7.2799997,
+         "confidence": 0.951416,
+         "punctuated_word": "hall,"
+        },
+        {
+         "word": "and",
+         "start": 7.2799997,
+         "end": 7.3599997,
+         "confidence": 1.0,
+         "punctuated_word": "and"
+        },
+        {
+         "word": "we",
+         "start": 7.3599997,
+         "end": 8.0,
+         "confidence": 0.9995117,
+         "punctuated_word": "we,"
+        },
+        {
+         "word": "um",
+         "start": 8.0,
+         "end": 8.4,
+         "confidence": 1.0,
+         "punctuated_word": "um,"
+        },
+        {
+         "word": "talked",
+         "start": 8.4,
+         "end": 8.72,
+         "confidence": 1.0,
+         "punctuated_word": "talked"
+        },
+        {
+         "word": "about",
+         "start": 8.72,
+         "end": 8.88,
+         "confidence": 1.0,
+         "punctuated_word": "about"
+        },
+        {
+         "word": "the",
+         "start": 8.88,
+         "end": 9.04,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "book",
+         "start": 9.04,
+         "end": 9.2,
+         "confidence": 1.0,
+         "punctuated_word": "book"
+        },
+        {
+         "word": "we",
+         "start": 9.2,
+         "end": 9.44,
+         "confidence": 1.0,
+         "punctuated_word": "we"
+        },
+        {
+         "word": "are",
+         "start": 9.44,
+         "end": 9.599999,
+         "confidence": 1.0,
+         "punctuated_word": "are"
+        },
+        {
+         "word": "reading",
+         "start": 9.599999,
+         "end": 10.24,
+         "confidence": 1.0,
+         "punctuated_word": "reading."
+        },
+        {
+         "word": "it's",
+         "start": 10.4,
+         "end": 10.719999,
+         "confidence": 1.0,
+         "punctuated_word": "It's"
+        },
+        {
+         "word": "a",
+         "start": 10.719999,
+         "end": 10.88,
+         "confidence": 1.0,
+         "punctuated_word": "a"
+        },
+        {
+         "word": "mystery",
+         "start": 10.88,
+         "end": 11.5199995,
+         "confidence": 0.9980469,
+         "punctuated_word": "mystery,"
+        },
+        {
+         "word": "and",
+         "start": 11.5199995,
+         "end": 11.679999,
+         "confidence": 1.0,
+         "punctuated_word": "and"
+        },
+        {
+         "word": "i",
+         "start": 11.679999,
+         "end": 11.84,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "think",
+         "start": 11.84,
+         "end": 12.0,
+         "confidence": 1.0,
+         "punctuated_word": "think"
+        },
+        {
+         "word": "i",
+         "start": 12.0,
+         "end": 12.16,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "know",
+         "start": 12.16,
+         "end": 12.4,
+         "confidence": 1.0,
+         "punctuated_word": "know"
+        },
+        {
+         "word": "who",
+         "start": 12.4,
+         "end": 12.559999,
+         "confidence": 1.0,
+         "punctuated_word": "who"
+        },
+        {
+         "word": "did",
+         "start": 12.559999,
+         "end": 12.719999,
+         "confidence": 1.0,
+         "punctuated_word": "did"
+        },
+        {
+         "word": "it",
+         "start": 12.719999,
+         "end": 12.96,
+         "confidence": 0.9890137,
+         "punctuated_word": "it,"
+        },
+        {
+         "word": "but",
+         "start": 12.96,
+         "end": 13.44,
+         "confidence": 1.0,
+         "punctuated_word": "but,"
+        },
+        {
+         "word": "uh",
+         "start": 13.44,
+         "end": 13.759999,
+         "confidence": 0.9995117,
+         "punctuated_word": "uh,"
+        },
+        {
+         "word": "i'm",
+         "start": 13.759999,
+         "end": 14.08,
+         "confidence": 1.0,
+         "punctuated_word": "I'm"
+        },
+        {
+         "word": "not",
+         "start": 14.08,
+         "end": 14.24,
+         "confidence": 1.0,
+         "punctuated_word": "not"
+        },
+        {
+         "word": "telling",
+         "start": 14.24,
+         "end": 14.559999,
+         "confidence": 1.0,
+         "punctuated_word": "telling"
+        },
+        {
+         "word": "yet",
+         "start": 14.559999,
+         "end": 14.88,
+         "confidence": 1.0,
+         "punctuated_word": "yet."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
