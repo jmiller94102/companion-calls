@@ -100,3 +100,18 @@ A decision that touches the contract or another session's area is logged and mer
 ## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_family_mode.py · 02: a mid-week date must not count this week's own note as the previous one
 
 ## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_seed.py · 02: planted alert level and kind, Bravo's gentle note, no private or sensitive text in family updates
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/contract/test_seed.py · add the seed sweep: ages, profiles, call dates, planted words and links, every retold story, clinician flag, alerts, seeded events, family note quotes and finding words, shift-to-today
+
+JM approved on 2026-12-14 ("Yes, sweep 02"). Breaking seeded facts one at a time left 32 of 33 breaks undetected. Adds checks only; no existing assertion is changed or removed.
+Affects: milestone 02. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/contract/test_family_mode.py · add an urgent alert dated after the note does not hold it
+
+JM approved on 2026-12-14 ("Yes, sweep 02"). Breaking seeded facts one at a time left 32 of 33 breaks undetected. Adds checks only; no existing assertion is changed or removed.
+Affects: milestone 02. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/test_data_mode.py · add check.sh --validate refuses outside live mode
+
+JM approved on 2026-12-14 ("Yes, sweep 02"). Breaking seeded facts one at a time left 32 of 33 breaks undetected. Adds checks only; no existing assertion is changed or removed.
+Affects: milestone 02. Contract change: no.
