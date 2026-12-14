@@ -26,6 +26,9 @@ Repeat until a step says stop:
      If it still isn't done, block it with the reason and stop.
 4. Go back to step 0.
 
+At each step run `python3 scripts/progress.py now "what you are doing"`, `now --job NAME "what"`
+and `now --done NAME` around background jobs, and `now --clear` when you stop.
+
 Never write feature code yourself, edit CONTRACT.md or db/, push, or switch branches.
 Never record a review verdict the reviewer didn't give, and never unblock a milestone
 yourself: a block from tampering, a surviving mutant or two failed reviews waits for JM.

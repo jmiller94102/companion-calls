@@ -63,6 +63,9 @@ Every session also writes its own docs/progress/<session>.md, and its .json via 
 ## Orchestrator, progress and the build board
 - Track sessions follow docs/ORCHESTRATOR.md: hand each milestone to the milestone-runner
   subagent (fresh context), then trust only what scripts/progress.py recorded.
+- Keep the board's "Working on now" line true: progress.py now "plain words" at each step,
+  now --job NAME "what" when a background job starts, now --done NAME when it ends, and
+  now --clear when nothing is running.
 - progress.py runs the check itself: start <ID> at the start, check <ID> as the formal gate,
   beat "<step>" when you change step. Three failed checks block the milestone: stop and say why.
 - Update docs/progress/<session>.md at the end of every milestone (template in docs/progress/).

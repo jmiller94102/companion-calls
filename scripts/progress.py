@@ -14,6 +14,9 @@ The session comes from the git branch, so every worktree finds its own file.
   progress.py review A2 pass|fail "notes"   # reviewer's verdict; pass -> done
   progress.py accept A2 "why"       # JM only: done without a reviewer's pass, and shown so
   progress.py block A2 "reason"     # column -> blocked
+  progress.py now "doing what"      # the board's "Working on now" line; --clear when done
+  progress.py now --job NAME "what" [--since 2026-01-01T10:00:00Z]   # a background job starts
+  progress.py now --done NAME       # it ended
   progress.py decision "text"       # queue a decision for 0-integrator to log
   progress.py show                  # print the state
   progress.py brief                 # short summary for hooks (compaction)
@@ -288,6 +291,25 @@ def cmd_block(state, args):
     m = find(state, args[0])
     m["column"], m["blocker"] = "blocked", " ".join(args[1:]) or "blocked"
     state["activity"] = f"Stopped: {m['id']} is blocked"
+    state["heartbeat_at"] = now()
+    save(state)
+
+
+def cmd_now(state, args):
+    """What this session is doing, and its background jobs, each with its start time."""
+    jobs = state.setdefault("jobs", {})
+    if args[:1] == ["--clear"]:
+        state["now"] = None
+    elif args[:1] == ["--done"] and len(args) == 2:
+        if jobs.pop(args[1], None) is None:
+            sys.exit(f"no background job called {args[1]!r}")
+    elif args[:1] == ["--job"] and len(args) in (3, 5):
+        since = args[4] if args[3:4] == ["--since"] else now()
+        jobs[args[1]] = {"text": args[2], "since": since}
+    elif len(args) == 1 and not args[0].startswith("--") and args[0].strip():
+        state["now"] = {"text": args[0].strip(), "since": now()}
+    else:
+        sys.exit('usage: progress.py now "doing what" | --clear | --job NAME "what" | --done NAME')
     state["heartbeat_at"] = now()
     save(state)
 

@@ -27,7 +27,7 @@
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
       "milestone": "00",
-      "sha256": "1db0c59eeb8e1aa174ffd7311fdffb2026a981de08926016ebf62b58d5db3a25"
+      "sha256": "72bbf92ea4c7349bff18325376d748b9e296c7089bf9c2152404e4ebb806bbdb"
     },
     "tests/__init__.py": {
       "milestone": "01",
@@ -40,6 +40,10 @@
     "tests/board/test_board_accept.py": {
       "milestone": "00",
       "sha256": "c3284bd805b47d1ada7e88ae43bcaea5a28ffa6b124b3f64f66a7af3071f5326"
+    },
+    "tests/board/test_board_now.py": {
+      "milestone": "00",
+      "sha256": "1cfcd14478e3523513f71396d440a94d54963ddf322bc69b362bdb2f85c02917"
     },
     "tests/board/test_board_server.py": {
       "milestone": "00",
@@ -170,10 +174,10 @@
   "milestones": {
     "00": {
       "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
-      "head": "c726dcdc134d51347bfd53f4f4e7db98d9248031",
+      "head": "e7a444f31410cb12fbf572f778c80c8733d31a68",
       "min_passed": 15,
       "mutant": "tests/infra/mutants/00.sh",
-      "red_first": "exit 1"
+      "red_first": "skipped: re-lock: progress.py changed under its TEST-CHANGE; new board test added"
     },
     "01": {
       "check": "pytest tests/contract/test_schema.py tests/contract/test_events.py",

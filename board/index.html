@@ -11,6 +11,7 @@
   .mixed, .unset { background: #555; }
   #sessions { display: flex; gap: 8px; flex-wrap: wrap; }
   .sess { padding: 4px 8px; border-radius: 6px; background: #fff; border-left: 6px solid; }
+  #now { margin: 6px 0; font-size: 15px; }
   .sess.stuck { outline: 2px solid #c62828; }
   main { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 16px; }
   .col { background: #ebebe8; border-radius: 8px; padding: 8px; min-height: 120px; }
@@ -26,6 +27,7 @@
 <body>
 <header>
   <div id="mode" class="unset" data-testid="mode-banner">DATA MODE: loading</div>
+  <div id="now" data-testid="now"></div>
   <div id="sessions"></div>
   <small id="updated"></small>
 </header>
@@ -54,6 +56,18 @@ async function getJSON(url) {
 }
 
 const reviewText = r => r === "accepted" ? "accepted by JM, not reviewed" : `review ${esc(r)}`;
+
+const since = t => `since ${new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}, ${minsAgo(t)} min`;
+
+function workingNow(states) {
+  const lines = [];
+  for (const { s, st } of states) {
+    if (st && st.now) lines.push(`<div><b>Working on now:</b> ${esc(st.now.text)} <small>(${s.name}, ${since(st.now.since)})</small></div>`);
+    for (const job of Object.values((st && st.jobs) || {}))
+      lines.push(`<div><b>Running in the background:</b> ${esc(job.text)} <small>(${s.name}, ${since(job.since)})</small></div>`);
+  }
+  return lines.join("") || "<div><b>Working on now:</b> nothing is running</div>";
+}
 
 function stuckReason(state, m) {
   if (m.column === "blocked") return "blocked";
@@ -99,6 +113,7 @@ async function render() {
   banner.className = ["fake", "sim", "live"].includes(mode) ? mode : "mixed";
   banner.textContent = label;
 
+  document.getElementById("now").innerHTML = workingNow(states);
   document.getElementById("sessions").innerHTML = chips.join("");
   document.getElementById("board").innerHTML = COLUMNS.map(c =>
     `<div class="col" data-testid="col-${c}"><h2>${TITLES[c]} (${cols[c].length})</h2>${cols[c].join("")}</div>`).join("");
