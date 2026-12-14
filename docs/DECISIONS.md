@@ -162,3 +162,8 @@ Affects: milestone 00. Contract change: no.
 
 JM: "Make the board honest about 02: its card should say 'accepted by JM, not reviewed' instead of 'review pass'. Change the board or progress tool if it has no such state, with a test."
 progress.py gains "accept <ID>". init no longer drops the mutant, review and lock records. Affects: every session's board and progress files. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE scripts/progress.py · a "Working on now" line: progress.py now
+
+JM: "add a 'Working on now' line at the top of the board ... Give it a simple way to update, for example a 'progress.py now' command."
+Affects: every session's progress file and the board. Contract change: no.
