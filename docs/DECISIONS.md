@@ -157,3 +157,8 @@ Affects: milestone 02. Contract change: no.
 JM asked for a systematic guarantee that keys are never exposed, "log any locked-test change as a TEST-CHANGE".
 The new sentinel test showed an error carrying the other service's key would be printed.
 Affects: milestone 00. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE scripts/progress.py · an "accepted by JM, not reviewed" state; init keeps verdicts
+
+JM: "Make the board honest about 02: its card should say 'accepted by JM, not reviewed' instead of 'review pass'. Change the board or progress tool if it has no such state, with a test."
+progress.py gains "accept <ID>". init no longer drops the mutant, review and lock records. Affects: every session's board and progress files. Contract change: no.
