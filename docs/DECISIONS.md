@@ -82,3 +82,15 @@ A decision that touches the contract or another session's area is logged and mer
 ## 2026-12-13 · 0-integrator · TEST-CHANGE tests/dash/test_12_shell.py · 12: no .env copy, banner checked from pixels, start-up guard refuses
 
 ## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_03_harness.py · 03: no .env copy; reviewer tools, lessons template and feature lint checked
+
+## 2026-12-13 · 0-integrator · DISMISSED 02 enum values spelled out in test files
+- Date: 2026-12-13
+- Session: 0-integrator
+- Decision: tests may spell out expected values (for example 'hold' or 'fake') in asserts and in SQL that sets up or reads rows. "Import enums, never retype" applies to product code, not to expected values in tests. JM agreed ("Yes, log it: tests may spell out expected values").
+- Why: a test that imports a value cannot notice that the value was changed by mistake.
+- What it affects (tables, functions, files, other sessions): every session's tests; milestone reviews.
+- Contract change: no
+
+<!-- JM approved on 2026-12-13 ("Yes, add it"). -->
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_family_mode.py · 02: a staff hold on one resident must not reach another
