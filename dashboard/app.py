@@ -1,4 +1,4 @@
-"""The dashboard: mode banner, /health, needs-a-person, residents and call detail.
+"""The dashboard: banner, /health, needs-a-person, residents, call detail, trends and alerts.
 
 Run: python -m dashboard.app   (127.0.0.1:8000, or PORT)"""
 import os
@@ -11,14 +11,22 @@ import zoneinfo
 import psycopg
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from dashboard import actions, queries
+from dashboard import actions, panels, queries
 from db import contract
 
 BANNERS = {contract.DataSource.FAKE: "FAKE DATA", contract.DataSource.SIM: "SIMULATED",
            contract.DataSource.LIVE: "LIVE"}
+# A refused or failed request is still a page, so the banner is always there.
+NOT_FOUND = ("Not found", "There is no such page or record.")
+NOT_ALLOWED = ("Not allowed", "That request is not allowed.")
+FAILED = ("Something went wrong", "That did not work. Try again shortly.")
+UNREADABLE = ("Something went wrong", "Cannot read the database. Try again shortly.")
+REFUSALS = {403: NOT_ALLOWED, 404: NOT_FOUND, 405: NOT_ALLOWED, 422: NOT_FOUND}
 templates = Jinja2Templates(directory=pathlib.Path(__file__).parent / "templates")
 
 
@@ -71,10 +79,27 @@ def create_app() -> FastAPI:
     def sources():
         return contract.readable_sources(mode)
 
+    def refused(request, status, words):
+        return page(request, words[0], "error.html", status, message=words[1])
+
+    @app.exception_handler(StarletteHTTPException)
+    def http_error(request: Request, error: StarletteHTTPException):
+        return refused(request, error.status_code, REFUSALS.get(error.status_code, FAILED))
+
+    @app.exception_handler(RequestValidationError)
+    def bad_address(request: Request, error: RequestValidationError):
+        return refused(request, 422, REFUSALS[422])
+
+    @app.exception_handler(Exception)
+    def crashed(request: Request, error: Exception):
+        return refused(request, 500, FAILED)
+
     @app.exception_handler(psycopg.Error)
     def database_error(request: Request, error: psycopg.Error):
         print(f"database error: {type(error).__name__}", flush=True)  # never the message
-        return page(request, "Something went wrong", "error.html", 503)
+        return refused(request, 503, UNREADABLE)
+
+    panels.add_routes(app, page, url, sources)
 
     @app.get("/health")
     def health():

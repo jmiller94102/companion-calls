@@ -28,3 +28,15 @@ Symptom: test_c2_pages.py line 338: sensitive fact checked by id only, so droppi
 Root cause: the sweep broke filters, joins and conditions but never the displayed values, so a mark could be found by id, marker or count while its words were blank.
 Rule: compare every value a page shows with the words of its own database row, and before lock blank each template expression one at a time.
 Enforced by: three word assertions in the locked tests/dash/test_c2_pages.py (accept decision, DECISIONS.md), each shown red with its call.html expression blanked in a throwaway copy. Only these three values are covered by this entry.
+
+## 2026-12-14T20:32:48Z · C-dash · C3 · review failed
+Symptom: panels.py line 25 rounding differs from SQL (real::numeric keeps 6 significant digits; 128.49998 shows 128, SQL gives 129). test_c3_trends.py line 206 planted values are exact fractions so cannot catch it. Line 96 invisible trend or baseline lines pass. Lines 182 and 384 untagged text outside sections and cards never asserted. Line 441 writes-nothing compares only 4 tables. trends.html line 25 rea
+Root cause: the planted numbers were exact binary fractions, so Python and SQL could not disagree; the drawing check read attributes and computed stroke, never what was painted; the whole-page comparison stopped at the sections and cards; writes-nothing named four tables by hand.
+Rule: plant numbers that tell two roundings apart (assert that they do); prove graphics by the pixels they paint; compare the whole page, not only its parts; take the table list from the database.
+Enforced by: tests/dash/test_c3_review.py, each case shown red by tests/dash/mutants/C3_review_sweep.py (not yet locked; TEST-CHANGE asked in C-dash.md).
+
+## 2026-12-14T23:00:33Z · C-dash · C3 · review failed
+Symptom: test_c3_trends.py lines 640-647 line painting checked by column count only, a transform flipping or shifting the lines passes (trends.html lines 29-30). Lines 204-212 no baseline has spread 0, so a falsy test at panels.py line 56 passes and drops (spread 0.0). Line 807 assert on a constant list cannot fail. C3 decisions not yet in DECISIONS.md. No product defect found.
+Root cause: TODO
+Rule: TODO
+Enforced by: TODO
