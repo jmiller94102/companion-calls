@@ -49,3 +49,10 @@ rule (the schema stores no phone number). JM has not approved dropping either.
 - No reviewer has looked at the key guards, the accepted state, the now line or the audit checks.
 - integrity.py copy_repo copies .env into a temp folder for mutants (undecided).
 - make prove-red was not run after the new checks.
+
+## Milestone 13 (done 2026-12-14)
+Check 10 passed, mutant red, review PASS. Split: Deepgram nova-2, 50 segments, 7 resident clips.
+- Known split error: speakers.json gives "Okay. Great. So to" (25.97-28.93 s) to the resident; JM heard the companion.
+- Open: `make verify` in two sessions at once races on the four fake databases
+  (test_fake_dbs all-four and test_02_entry_points create-all). Rerun after the other run ends.
+  A real fix changes a locked test, so it needs JM's OK.

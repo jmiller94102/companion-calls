@@ -269,3 +269,33 @@ Decision: every orchestrator, feature session and sub-session ends its final mes
 Why: JM asked on 2026-12-14.
 Affects: all sessions, from their next message.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/golden/test_13_speaker_split.py · frames count only where someone speaks
+JM approved on 2026-12-14 ("Yes, match the plan").
+Why: plan 11.0.1 asks for 95% agreement over the 10 ms frames "where someone speaks"; the test also counted silence inside JM's marks. A frame now counts when its 10 ms of sample_call.wav has an RMS above 146 (16-bit). The 95% threshold, the 3000-frame minimum and the 0.5 s change rule are unchanged. Found only after JM's second labels scored 92.6%; with sound frames only they score 97.6 to 97.8% for thresholds 50, 146 and 400.
+Affects: milestone 13.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · milestone 13 passed; JM re-marked one start in the hand labels
+Decision: in sample_call.handlabels.csv the line 34.1,35.3,resident is 33.9,35.3,resident. JM re-listened on a one-button page and gave 33.9. JM had been told the old mark was just over the 0.5 s limit.
+Review: PASS. Known split error that still passes: sample_call.speakers.json gives "Okay. Great. So to" (25.97-28.93 s) to the resident; JM heard the companion. A2 reads this file.
+Affects: milestone 13, A2.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b2_extractor.py · add cases for B2's review findings
+JM approved on 2026-12-14 ("Fix and add tests"), after B2's second failed review.
+Why: the locked test cannot see the model's share step, and nothing tests the "-ed" date rule on names, the pet rule on people such as a dog walker, or a repeat that is later private or sensitive. Cases are added only; no label, threshold or existing assertion changes.
+Affects: B-sim. B2's block is cleared by JM for one more round; another failed review waits for JM.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · cover voice/pipeline.py
+JM approved on 2026-12-14 ("Yes, add it").
+Why: A3's voice/pipeline.py uses GROQ_API_KEY. Its check is tests/voice/test_a3_latency.py. Only the COVERED entry changes. Tried in a throwaway copy of companion-voice: 4 passed.
+Affects: all sessions; A-voice merges main. The file stays unlocked on main until 0-integrator's next lock.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · A3's check waits for Groq's daily limit
+Decision: A3 waits about a day for the TEST key's limit to reset; no paid tier now. A-voice's runner reports about 100 requests a day on gpt-oss-20b, and a check plus mutant needs about 100 (the limit was not checked by 0-integrator).
+Why: JM chose "Wait about a day" on 2026-12-14.
+Affects: A-voice.
+Contract change: no
