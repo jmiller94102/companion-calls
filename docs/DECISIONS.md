@@ -227,3 +227,57 @@ JM approved on 2026-12-14 ("Yes, unlock").
 Why: milestone 13's lock froze the draft transcript by mistake; JM has to correct it. It is locked again with the other label files once JM's corrections are in; run no 0-integrator lock before then.
 Affects: 0-integrator, milestone 13.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/sim/test_b1_one_day.py · count only chats; the unload comes first
+JM approved on 2026-12-14 ("Yes").
+Why: B1's review found that the model-unload /api/generate call is counted as a chat, so "turns + 1" passes with one canned line, and nothing asserts the unload comes before the first chat. Count /api/chat alone, keep the model, temperature and seed asserts on every request, and add the order assert.
+Affects: B-sim: merge main, unlock, edit, relock, rerun check and review. B1's block is cleared by JM for this.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · sweep every per-call and per-resident filter, add all gaps at once
+JM approved on 2026-12-14 ("Sweep, then one change"), after C2's third failed review.
+Why: the locked test misses a flag quote shown on other calls (dashboard/queries.py line 112), and there may be more gaps of the same kind.
+Affects: C-dash. It first breaks each per-call and per-resident filter in a throwaway copy, then adds assertions only, weakening and removing none, relocks, and reruns check, mutant and one review. C2's block is cleared by JM for this; another failed review waits for JM again.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · JM checked 10 of B2's labels
+JM confirmed to 0-integrator on 2026-12-14 that t01, t03, t04, t05, t09, t12, t15, t19, t20 and t22 are approved, with one fix (next entry).
+Why: docs/plan.md "Labels the agent writes".
+Affects: B-sim.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/b2_labels.json · t15: the cat Biscuit is not a person
+JM approved on 2026-12-14 ("Approved, but fix Biscuit").
+Why: t15 lists "person from turn 2: biscuit"; Biscuit is her cat. Drop that one person item; the cat fact stays. No other label changes and no threshold changes.
+Affects: B-sim: merge main, unlock, edit that one item, relock, rerun B2's check.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · cover voice/testing/replay_call.py
+JM approved on 2026-12-14 ("Yes, add it").
+Why: A2's replay_call.py sends audio with DEEPGRAM_API_KEY. Its check is tests/voice/test_a2_replay_key.py. Only the COVERED entry changes.
+Affects: all sessions; A-voice merges main. The file stays unlocked on main until 0-integrator's next lock, after JM's label files are in.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE fixtures/golden/sample_call.deepgram.json · the split uses Deepgram nova-2
+JM approved on 2026-12-14 ("Yes, use nova-2").
+Why: nova-3 gave the companion's "That's good to hear. What would you" to the resident, which JM heard as the companion; nova-2 gets it right and still finds two speakers. The model was chosen using JM's labels at that spot, so their agreement there is not independent evidence. Thresholds are unchanged. Speech-to-text for A1 stays on nova-3.
+Affects: milestone 13, and A2, which reads sample_call.speakers.json (turn count changes).
+Contract change: no
+
+## 2026-12-14 · 0-integrator · every session ends with one status line
+Decision: every orchestrator, feature session and sub-session ends its final message with "Done, nothing waiting on you" or "Stopped, needs you for: <reason>" (docs/ORCHESTRATOR.md "Status line"; one line in CLAUDE.md so subagents load it).
+Why: JM asked on 2026-12-14.
+Affects: all sessions, from their next message.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/golden/test_13_speaker_split.py · frames count only where someone speaks
+JM approved on 2026-12-14 ("Yes, match the plan").
+Why: plan 11.0.1 asks for 95% agreement over the 10 ms frames "where someone speaks"; the test also counted silence inside JM's marks. A frame now counts when its 10 ms of sample_call.wav has an RMS above 146 (16-bit). The 95% threshold, the 3000-frame minimum and the 0.5 s change rule are unchanged. Found only after JM's second labels scored 92.6%; with sound frames only they score 97.6 to 97.8% for thresholds 50, 146 and 400.
+Affects: milestone 13.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · milestone 13 passed; JM re-marked one start in the hand labels
+Decision: in sample_call.handlabels.csv the line 34.1,35.3,resident is 33.9,35.3,resident. JM re-listened on a one-button page and gave 33.9. JM had been told the old mark was just over the 0.5 s limit.
+Review: PASS. Known split error that still passes: sample_call.speakers.json gives "Okay. Great. So to" (25.97-28.93 s) to the resident; JM heard the companion. A2 reads this file.
+Affects: milestone 13, A2.
+Contract change: no
