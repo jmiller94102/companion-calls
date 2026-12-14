@@ -251,3 +251,21 @@ JM approved on 2026-12-14 ("Approved, but fix Biscuit").
 Why: t15 lists "person from turn 2: biscuit"; Biscuit is her cat. Drop that one person item; the cat fact stays. No other label changes and no threshold changes.
 Affects: B-sim: merge main, unlock, edit that one item, relock, rerun B2's check.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · cover voice/testing/replay_call.py
+JM approved on 2026-12-14 ("Yes, add it").
+Why: A2's replay_call.py sends audio with DEEPGRAM_API_KEY. Its check is tests/voice/test_a2_replay_key.py. Only the COVERED entry changes.
+Affects: all sessions; A-voice merges main. The file stays unlocked on main until 0-integrator's next lock, after JM's label files are in.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE fixtures/golden/sample_call.deepgram.json · the split uses Deepgram nova-2
+JM approved on 2026-12-14 ("Yes, use nova-2").
+Why: nova-3 gave the companion's "That's good to hear. What would you" to the resident, which JM heard as the companion; nova-2 gets it right and still finds two speakers. The model was chosen using JM's labels at that spot, so their agreement there is not independent evidence. Thresholds are unchanged. Speech-to-text for A1 stays on nova-3.
+Affects: milestone 13, and A2, which reads sample_call.speakers.json (turn count changes).
+Contract change: no
+
+## 2026-12-14 · 0-integrator · every session ends with one status line
+Decision: every orchestrator, feature session and sub-session ends its final message with "Done, nothing waiting on you" or "Stopped, needs you for: <reason>" (docs/ORCHESTRATOR.md "Status line"; one line in CLAUDE.md so subagents load it).
+Why: JM asked on 2026-12-14.
+Affects: all sessions, from their next message.
+Contract change: no
