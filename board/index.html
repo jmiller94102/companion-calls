@@ -53,6 +53,8 @@ async function getJSON(url) {
   catch { return null; }
 }
 
+const reviewText = r => r === "accepted" ? "accepted by JM, not reviewed" : `review ${esc(r)}`;
+
 function stuckReason(state, m) {
   if (m.column === "blocked") return "blocked";
   if ((m.attempts || 0) >= MAX_ATTEMPTS && m.column !== "done") return `${m.attempts} attempts`;
@@ -81,7 +83,7 @@ async function render() {
         ${m.id === st.current && col !== "done" ? `<small>${esc(st.activity)}</small>` : ""}
         ${lc ? `<small>check ${esc(lc.result)} (attempt ${m.attempts}), ${minsAgo(lc.at)} min ago</small>` : ""}
         ${m.mutant ? `<small>mutant ${esc(m.mutant.result)}</small>` : ""}
-        ${m.review ? `<small class="${m.review.result === "pass" ? "" : "flag"}">review ${esc(m.review.result)}</small>` : ""}
+        ${m.review ? `<small class="${m.review.result === "pass" ? "" : "flag"}">${reviewText(m.review.result)}</small>` : ""}
         ${m.blocker ? `<small class="flag">${esc(m.blocker)}</small>` : ""}
         ${why ? `<small class="flag" data-testid="stuck">STUCK: ${esc(why)}</small>` : ""}</div>`);
     }

@@ -168,6 +168,7 @@ evidence folders are named in the result. A green build alone is not verified.
     python -m dashboard.app                        # dashboard on localhost:8000 (C-dash)
     scripts/demo.sh                                # demo; refuses unless DATA_MODE=live
     python3 scripts/progress.py next|start|beat|lock|check|review|block|decision|show
+    python3 scripts/progress.py accept <ID> "why"  # only when JM says so: done, shown as accepted, not reviewed
     python3 scripts/integrity.py audit [--against main]|mutate <ID>|pack <ID>   # hashes; prove a check can fail; review pack
     make audit | audit-main | prove-red            # tamper checks (in make verify); all mutants red, each evening
     make verify-journeys                           # J1 to J5 on a fresh app, main, each evening

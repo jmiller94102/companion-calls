@@ -12,6 +12,7 @@ The session comes from the git branch, so every worktree finds its own file.
   progress.py lock A2               # after writing the check: lint, prove it fails, lock it
   progress.py check A2              # run A2's check definitively, then its mutant -> reviewing
   progress.py review A2 pass|fail "notes"   # reviewer's verdict; pass -> done
+  progress.py accept A2 "why"       # JM only: done without a reviewer's pass, and shown so
   progress.py block A2 "reason"     # column -> blocked
   progress.py decision "text"       # queue a decision for 0-integrator to log
   progress.py show                  # print the state
@@ -112,7 +113,10 @@ def cmd_init(state, args):
                       "column": old.get("column", "backlog"),
                       "attempts": old.get("attempts", 0),
                       "last_check": old.get("last_check"),
-                      "blocker": old.get("blocker")})
+                      "blocker": old.get("blocker"),
+                      # keep what was recorded: a verdict or a lock must survive a re-init
+                      **{k: old[k] for k in ("mutant", "review", "review_fails", "locked", "base")
+                         if k in old}})
     state["milestones"] = fresh
     save(state)
     print(f"{session()}: {len(fresh)} milestones")
@@ -259,6 +263,25 @@ def cmd_review(state, args):
     m["review_fails"] += 1
     fail(state, m, "review failed", notes or "no reason given",
          block=m["review_fails"] >= MAX_REVIEW_FAILS)
+
+
+def cmd_accept(state, args):
+    """JM accepts a milestone no reviewer passed. It counts as done and never says "pass"."""
+    m = find(state, args[0])
+    why = " ".join(args[1:]).strip()[:400]
+    if not why:
+        sys.exit("say why JM accepted it, and where DECISIONS.md records it")
+    if (m.get("last_check") or {}).get("result") != "pass" or \
+            (m.get("mutant") or {}).get("result") != "red":
+        sys.exit(f"{m['id']}: its check must pass and its mutant go red before it can be accepted")
+    if integrity.verify(quiet=True):
+        sys.exit(f"{m['id']}: a locked file changed; run progress.py check first")
+    m["review"] = {"result": "accepted", "notes": why, "at": now()}
+    m["column"], m["blocker"] = "done", None
+    state["activity"] = f"{m['id']} accepted by JM, not reviewed"
+    state["heartbeat_at"] = now()
+    save(state)
+    print(f"{m['id']}: DONE (accepted by JM, not reviewed)")
 
 
 def cmd_block(state, args):

@@ -25,8 +25,9 @@
       "sha256": "012fb9c274d647dddaf8e9eaf0c26cfea41369ec1d053e7ac4936c6cb2efdc29"
     },
     "scripts/progress.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
       "milestone": "00",
-      "sha256": "7c1e8ffdea56e200c105c3f1bc5d5648ce6cd0fc4dfbb2eca1f04dba8eed947a"
+      "sha256": "1db0c59eeb8e1aa174ffd7311fdffb2026a981de08926016ebf62b58d5db3a25"
     },
     "tests/__init__.py": {
       "milestone": "01",
@@ -35,6 +36,10 @@
     "tests/board/test_board.py": {
       "milestone": "00",
       "sha256": "2e695f60cf1f26b86e48b899b4de68bbaba8d9cac34f9536a07d6ac2df63078c"
+    },
+    "tests/board/test_board_accept.py": {
+      "milestone": "00",
+      "sha256": "c3284bd805b47d1ada7e88ae43bcaea5a28ffa6b124b3f64f66a7af3071f5326"
     },
     "tests/board/test_board_server.py": {
       "milestone": "00",
@@ -165,10 +170,10 @@
   "milestones": {
     "00": {
       "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
-      "head": "75bae5d903b9ac9c2f618646eaf97cfb6d1702d4",
+      "head": "c726dcdc134d51347bfd53f4f4e7db98d9248031",
       "min_passed": 15,
       "mutant": "tests/infra/mutants/00.sh",
-      "red_first": "skipped: new guard test added; no change to the 00 check"
+      "red_first": "exit 1"
     },
     "01": {
       "check": "pytest tests/contract/test_schema.py tests/contract/test_events.py",
