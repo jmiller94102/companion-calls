@@ -141,3 +141,13 @@ Affects: milestone 00; B-sim (judge, mission updater), C-dash (judge names); CLA
 
 JM approved on 2026-12-13 ("Update the locked 00 test (log it as a TEST-CHANGE and commit it)"). The different-family assertion is kept.
 Affects: milestone 00. Contract change: no.
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_00_connections.py · a failing test never prints a key; the approved model ids are fixed
+
+JM approved on 2026-12-13 ("Yes, fix all"). Review of 00: a failing test printed the key, and .env could swap the models.
+Affects: milestone 00. Contract change: no.
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_seed.py · the seeded judge is neither Llama nor gpt-oss
+
+JM approved on 2026-12-13 ("Yes, fix all"). Strengthens one check; nothing is removed.
+Affects: milestone 02. Contract change: no.
