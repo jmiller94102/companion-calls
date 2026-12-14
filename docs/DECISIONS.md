@@ -233,3 +233,9 @@ JM approved on 2026-12-14 ("Yes").
 Why: B1's review found that the model-unload /api/generate call is counted as a chat, so "turns + 1" passes with one canned line, and nothing asserts the unload comes before the first chat. Count /api/chat alone, keep the model, temperature and seed asserts on every request, and add the order assert.
 Affects: B-sim: merge main, unlock, edit, relock, rerun check and review. B1's block is cleared by JM for this.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · sweep every per-call and per-resident filter, add all gaps at once
+JM approved on 2026-12-14 ("Sweep, then one change"), after C2's third failed review.
+Why: the locked test misses a flag quote shown on other calls (dashboard/queries.py line 112), and there may be more gaps of the same kind.
+Affects: C-dash. It first breaks each per-call and per-resident filter in a throwaway copy, then adds assertions only, weakening and removing none, relocks, and reruns check, mutant and one review. C2's block is cleared by JM for this; another failed review waits for JM again.
+Contract change: no
