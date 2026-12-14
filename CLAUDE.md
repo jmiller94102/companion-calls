@@ -107,7 +107,7 @@ scripts/doctor.py, evidence folders named). A green build alone is not verified.
   alert to a person. Only a person closes a safety alert.
 - private and sensitive memories never reach the family update.
 - Made-up personas only. No real resident's recording or real names in fixtures or git.
-  JM's sample (fixtures/golden/raw/sample_call.wav) is acted by both voices.
+  JM's sample (fixtures/golden/raw/sample_call.wav) is a sanitized call JM approved (DECISIONS 2026-12-13).
 
 ## Keys, quotas and servers
 - Keys live in .env, never committed. Separate configs for LIVE, TEST and SIM.

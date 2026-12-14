@@ -191,3 +191,15 @@ Decision: a track saves replayed Deepgram, Groq and judge replies in tests/<area
 Why: a track may not write fixtures/. tests/** is already guarded, so no harness change is needed.
 Affects: A-voice, B-sim, C-dash.
 Contract change: no
+
+## 2026-12-13 · 0-integrator · JM's sample call is a sanitized real call, approved for use
+Decision: Resident_Sample.mp3, converted to fixtures/golden/raw/sample_call.wav, is the recording for milestone 13, A2 and J1. JM on 2026-12-13: "it is sanitized call so it is approved for use".
+Why: CLAUDE.md and plan 11.0.1 said both voices must be acted; this is an exception for this one file. No other real call may be used.
+Affects: all sessions. It is committed to local git; never pushed. The resident's lines carry no filler words in Deepgram's transcript, so A1 keeps the fallback clips unless JM's corrected transcript adds fillers.
+Contract change: no
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · cover scripts/split_speakers.py
+JM approved on 2026-12-13 ("Yes, add it").
+Why: milestone 13's script sends the recording to Deepgram with DEEPGRAM_API_KEY, and the sentinel rejects any new key user until it has a check. Only the COVERED entry changes.
+Affects: 0-integrator. Check: tests/golden/test_13_deepgram.py (live).
+Contract change: no
