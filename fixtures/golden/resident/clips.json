@@ -1,37 +1,37 @@
 [
  {
   "file": "sample_01.wav",
-  "start": 87.65,
-  "end": 100.735
+  "start": 87.73,
+  "end": 100.355
  },
  {
   "file": "sample_02.wav",
-  "start": 110.335,
-  "end": 155.21
+  "start": 110.415,
+  "end": 155.23
  },
  {
   "file": "sample_03.wav",
-  "start": 173.92,
-  "end": 189.275
+  "start": 174.0,
+  "end": 189.215
  },
  {
   "file": "sample_04.wav",
-  "start": 224.505,
-  "end": 238.86
+  "start": 224.585,
+  "end": 238.72
  },
  {
   "file": "sample_05.wav",
   "start": 257.43,
-  "end": 300.285
+  "end": 300.225
  },
  {
   "file": "sample_06.wav",
-  "start": 315.34,
-  "end": 342.98
+  "start": 315.25998,
+  "end": 342.92
  },
  {
   "file": "sample_07.wav",
-  "start": 372.15,
-  "end": 397.88
+  "start": 372.39,
+  "end": 397.82
  }
 ]
