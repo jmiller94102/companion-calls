@@ -32,3 +32,30 @@ and `now --done NAME` around background jobs, and `now --clear` when you stop.
 Never write feature code yourself, edit CONTRACT.md or db/, push, or switch branches.
 Never record a review verdict the reviewer didn't give, and never unblock a milestone
 yourself: a block from tampering, a surviving mutant or two failed reviews waits for JM.
+
+## What to read (track sessions)
+
+Read only your row, by section. Never read HARNESS.md, KIT.md, plan.md or CONTRACT.md whole.
+
+One section of a doc (give the exact heading line):
+
+    awk -v h='## Enums' '$0==h{f=1;n=index($0," ");print;next} f&&/^#+ /&&index($0," ")<=n{exit} f' CONTRACT.md
+
+One table's SQL from CONTRACT.md (change `turns`):
+
+    awk '/^create table turns /{f=1} f{print} f&&/^\);/{exit}' CONTRACT.md
+
+**Everyone, at start:** your section of docs/MILESTONES.md (`## A-voice`, `## B-sim` or `## C-dash`),
+your docs/progress/<session>.md if it exists, docs/LESSONS.md, and docs/DECISIONS.md: list its
+headings with `grep '^## ' docs/DECISIONS.md` and read the entries that touch your folders or the
+contract (TEST-CHANGE entries for other folders can be skipped).
+CONTRACT.md: `## Data mode: fake, sim or live`, `## Who writes and who reads`,
+`## Naming conventions`, `## Enums`, and the SQL of the tables your milestone reads or writes.
+
+| Session | Also, when the milestone needs it |
+| --- | --- |
+| A-voice | CONTRACT.md `## Events between components`. docs/operations.md `## Guardrails to check` and `## Alerts and escalation` (A5). docs/plan.md `### 11.1 Walking skeleton (day one)` (A4) |
+| B-sim | CONTRACT.md `## Events between components`, `## Example rows`, `## Seed dataset`. docs/speech-research.md `## What we can compute in this hackathon` and `## Database fields to add` (B3, B4). docs/operations.md `## Independent reviewer`, `## Guardrails to check`, `## Alerts and escalation` (B5) |
+| C-dash | docs/family-update.md `## Report sections`, `## What never goes in, and how concerns are handled`, `## Escalation: when a flag is open`, `## Privacy and consent`, `## How it's generated` (C4, C7). docs/speech-research.md `## Clinician summary format` (C3). docs/operations.md `## Operator dashboard`, `## Alerts and escalation` (C3) |
+
+A blocked check, lock or review: docs/HARNESS.md `## The check standard and the audit` only.
