@@ -227,3 +227,9 @@ JM approved on 2026-12-14 ("Yes, unlock").
 Why: milestone 13's lock froze the draft transcript by mistake; JM has to correct it. It is locked again with the other label files once JM's corrections are in; run no 0-integrator lock before then.
 Affects: 0-integrator, milestone 13.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/sim/test_b1_one_day.py · count only chats; the unload comes first
+JM approved on 2026-12-14 ("Yes").
+Why: B1's review found that the model-unload /api/generate call is counted as a chat, so "turns + 1" passes with one canned line, and nothing asserts the unload comes before the first chat. Count /api/chat alone, keep the model, temperature and seed asserts on every request, and add the order assert.
+Affects: B-sim: merge main, unlock, edit, relock, rerun check and review. B1's block is cleared by JM for this.
+Contract change: no
