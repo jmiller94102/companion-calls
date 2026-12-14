@@ -167,3 +167,9 @@ progress.py gains "accept <ID>". init no longer drops the mutant, review and loc
 
 JM: "add a 'Working on now' line at the top of the board ... Give it a simple way to update, for example a 'progress.py now' command."
 Affects: every session's progress file and the board. Contract change: no.
+
+## 2026-12-13 · 0-integrator · track folders get DEEPGRAM_API_KEY and GROQ_API_KEY
+Decision: .env.tracks (mode 600, ignored by git) holds those two lines of main's .env, copied by key name. No GEMINI_API_KEY.
+Why: .env has no separate TEST or SIM key names; JM said on 2026-12-13 that the two values are test keys.
+Affects: A-voice, B-sim, C-dash. If main's .env ever gets live keys under these names, make .env.tracks again from test keys.
+Contract change: no
