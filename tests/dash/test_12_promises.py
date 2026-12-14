@@ -68,3 +68,34 @@ def test_the_dashboard_listens_on_this_mac_only():
         stop(env)
     listening = [line[1:] for line in r.stdout.splitlines() if line.startswith("n")]
     assert listening == [f"127.0.0.1:{env['PORT']}"], listening
+
+
+def test_doctor_fails_a_database_at_another_schema_version():
+    url = seeded_url()
+    with contract.connect(url) as c:
+        c.execute("insert into schema_meta (version, note) values (99, 'test')")
+    try:
+        r = doctor_against(healthy())
+    finally:
+        with contract.connect(url) as c:
+            c.execute("delete from schema_meta where version = 99")
+    assert r.returncode != 0 and "FAIL database schema version matches" in r.stdout, \
+        r.stdout + r.stderr
+
+
+def test_doctor_in_sim_mode_fails_when_ollama_lacks_a_model(tmp_path):
+    """In a throwaway copy: sim/ belongs to B-sim, so no models.yaml is written here."""
+    for name in ["scripts/doctor.py", "db/contract.py"]:
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_text((ROOT / name).read_text())
+    (tmp_path / "sim").mkdir()
+    (tmp_path / "sim/models.yaml").write_text("resident: ollama/present:1b\n"
+                                              "companion: ollama/absent:1b\n")
+    (tmp_path / "ollama").write_text("#!/bin/sh\nprintf 'NAME ID\\npresent:1b x\\n'\n")
+    (tmp_path / "ollama").chmod(0o755)
+    env = dict(os.environ, DATA_MODE="sim", DATABASE_URL=contract.db_url("companion"),
+               PORT="1", PATH=f"{tmp_path}:{os.environ['PATH']}")
+    r = subprocess.run(["python3", "scripts/doctor.py", "--expect-sha", "0" * 40], cwd=tmp_path,
+                       env=env, capture_output=True, text=True, timeout=60)
+    assert "ok   ollama has present:1b" in r.stdout and "FAIL ollama has absent:1b" in r.stdout, \
+        r.stdout + r.stderr

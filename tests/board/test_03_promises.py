@@ -2,8 +2,10 @@
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -161,3 +163,24 @@ def flat(path):
     ("docs/ORCHESTRATOR.md", "read docs/DECISIONS.md")])
 def test_the_written_rule(path, words):
     assert words in flat(path)
+
+
+def test_the_board_server_listens_on_this_mac_only():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = str(s.getsockname()[1])
+    server = subprocess.Popen([sys.executable, "scripts/board_server.py"], cwd=ROOT,
+                              env=dict(os.environ, BOARD_PORT=port),
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        for _ in range(100):
+            r = subprocess.run(["lsof", "-nP", "-a", "-p", str(server.pid), "-iTCP",
+                                "-sTCP:LISTEN", "-Fn"], capture_output=True, text=True, timeout=30)
+            listening = [line[1:] for line in r.stdout.splitlines() if line.startswith("n")]
+            if listening or server.poll() is not None:
+                break
+            time.sleep(0.1)
+    finally:
+        server.terminate()
+        server.wait(timeout=10)
+    assert listening == [f"127.0.0.1:{port}"], listening

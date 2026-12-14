@@ -1,0 +1,128 @@
+[
+ {
+  "key": "merge_hook",
+  "promise": "A merge with a failing test is refused",
+  "tests": "tests/infra/test_03_harness.py -k pre_merge",
+  "state": "broken-before",
+  "why": "FAILED tests/infra/test_03_harness.py::test_pre_merge_hook_refuses_a_merge_with_a_failing_test"
+ },
+ {
+  "key": "track_folders",
+  "promise": "A track session edits only its own folders",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_a_track_edits_only_its_own_folders[A-voice-voice/brain.py-db/contract.py]"
+ },
+ {
+  "key": "deny_push",
+  "promise": "Sessions cannot push, switch branch or rebase",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_the_settings_deny[Bash(git push *)]"
+ },
+ {
+  "key": "deny_env",
+  "promise": "Claude is denied reading .env",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_the_settings_deny[Read(./.env)]"
+ },
+ {
+  "key": "skill_others",
+  "promise": "write-check, fix-failing-check and capture-lesson skills exist",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_the_skill_exists_with_its_header[write-check]"
+ },
+ {
+  "key": "check_needs_lock",
+  "promise": "No check before its lock",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_no_check_before_its_lock - asser..."
+ },
+ {
+  "key": "three_attempts",
+  "promise": "Three failed checks block",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_three_failed_checks_block - Asse..."
+ },
+ {
+  "key": "two_reviews",
+  "promise": "Two failed reviews block",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_two_failed_reviews_block - Asser..."
+ },
+ {
+  "key": "min_passed",
+  "promise": "A check cannot pass with fewer tests than locked",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_fewer_tests_than_were_locked_is_a_fail"
+ },
+ {
+  "key": "weak_command",
+  "promise": "A check command cannot hide failures",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_a_weakened_check_command_blocks"
+ },
+ {
+  "key": "unlock_needs_decision",
+  "promise": "A locked test unlocks only with a TEST-CHANGE on main",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_unlock_needs_a_logged_test_change"
+ },
+ {
+  "key": "strict_skips",
+  "promise": "A check that skips a test fails",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_a_skipped_test_fails_a_strict_run"
+ },
+ {
+  "key": "audit_against",
+  "promise": "make audit-main catches a lock that differs from main",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_audit_main_catches_a_rewritten_lock"
+ },
+ {
+  "key": "verify_audits",
+  "promise": "make verify runs audit and audit-main",
+  "tests": "tests/infra/test_03_harness.py -k make_verify_passes",
+  "state": "broken-before",
+  "why": "FAILED tests/infra/test_03_harness.py::test_make_verify_passes_in_under_180_seconds"
+ },
+ {
+  "key": "feature_map",
+  "promise": "audit refuses an incomplete feature map",
+  "tests": "tests/infra/test_03_harness.py -k incomplete_feature",
+  "state": "broken-before",
+  "why": "FAILED tests/infra/test_03_harness.py::test_audit_refuses_an_incomplete_feature_map"
+ },
+ {
+  "key": "board_review",
+  "promise": "The board shows each review's verdict",
+  "tests": "tests/board/test_board_accept.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_board_accept.py::test_the_card_says_who_passed_it - A..."
+ },
+ {
+  "key": "commit_rule",
+  "promise": "Commit small and often; only when verify and the key scan pass; never push",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_the_written_rule[CLAUDE.md-Commit small and often, never once per phase.]"
+ },
+ {
+  "key": "decisions_log",
+  "promise": "Sessions read the decisions log",
+  "tests": "tests/board/test_03_promises.py",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_the_written_rule[CLAUDE.md-Read at start and after every merge of main.]"
+ }
+]

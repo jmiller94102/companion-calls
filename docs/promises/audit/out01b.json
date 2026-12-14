@@ -1,0 +1,30 @@
+[
+ {
+  "key": "enum_doc_only",
+  "promise": "Enum values match CONTRACT.md's enum table (no SQL check)",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py tests/contract/test_01_promises.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_01_promises.py::test_backchannel_kinds_are_the_three_the_contract_names"
+ },
+ {
+  "key": "event_v",
+  "promise": "Events carry v: 1",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py tests/contract/test_01_promises.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_01_promises.py::test_an_event_is_version_1_unless_it_says_otherwise"
+ },
+ {
+  "key": "notify",
+  "promise": "Events are sent with pg_notify('call_events')",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py tests/contract/test_01_promises.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_01_promises.py::test_an_event_is_sent_on_the_call_events_channel"
+ },
+ {
+  "key": "event_mode",
+  "promise": "emit_event refuses another mode",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py tests/contract/test_01_promises.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_01_promises.py::test_a_partial_from_another_mode_is_refused[live]"
+ }
+]

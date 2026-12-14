@@ -3,7 +3,7 @@
 usage: audit.py <cases.py> <out.json>   cases.py defines CASES = [(key, promise, tests, mutate)]
 tests: pytest arguments (or "" for none written). mutate: list of (file, old, new) edits,
 or a shell string. A case whose tests stay green after the break is a missing check."""
-import json, os, pathlib, subprocess, sys
+import hashlib, json, os, pathlib, subprocess, sys
 
 R = pathlib.Path("/Users/joromini/python-projects/voice-companion/companion")
 S = pathlib.Path(__file__).parent
@@ -16,6 +16,13 @@ for name, old in [("db/contract.py", 'DEFAULT_SERVER = "postgresql://localhost:5
     f = C / name
     assert old in f.read_text()
     f.write_text(f.read_text().replace(old, old.replace("localhost:5432", "127.0.0.1:5499")))
+# docspec.py is locked, so the throwaway clone's own lock gets its new hash; the real one is untouched.
+for lock in (C / "docs/locks").glob("*.json"):
+    data = json.loads(lock.read_text())
+    for name, entry in data["files"].items():
+        if name in ("db/contract.py", "tests/contract/docspec.py"):
+            entry["sha256"] = hashlib.sha256((C / name).read_bytes()).hexdigest()
+    lock.write_text(json.dumps(data, indent=1) + "\n")
 subprocess.run("git -c user.email=a@example.com -c user.name=audit commit -qam throwaway-server", shell=True, cwd=C, check=True)
 # The secrets tests require the git hooks, as the real folder has them.
 subprocess.run("bash scripts/install-hooks.sh >/dev/null", shell=True, cwd=C, check=True)

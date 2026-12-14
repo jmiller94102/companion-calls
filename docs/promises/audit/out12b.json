@@ -1,0 +1,23 @@
+[
+ {
+  "key": "doctor_mode",
+  "promise": "doctor.py checks the data mode",
+  "tests": "tests/dash/test_12_promises.py",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_promises.py::test_doctor_fails_an_app_that_differs[data_mode-live-FAIL app data_mode matches]"
+ },
+ {
+  "key": "doctor_schema",
+  "promise": "doctor.py checks the schema version",
+  "tests": "tests/dash/test_12_promises.py",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_promises.py::test_doctor_fails_an_app_that_differs[schema_version-0-FAIL app schema_version matches]"
+ },
+ {
+  "key": "local_only",
+  "promise": "The dashboard listens on this Mac only",
+  "tests": "tests/dash/test_12_promises.py",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_promises.py::test_the_dashboard_listens_on_this_mac_only"
+ }
+]
