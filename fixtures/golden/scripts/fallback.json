@@ -1,0 +1,11 @@
+{
+ "about": "Made-up lines for Test Resident Alpha, spoken by the Kokoro voice (scripts/make_fallback_clips.py). The stand-in for milestone 13's resident clips. Fillers are um and uh.",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "clips": [
+  {"file": "resident/fallback_01.wav", "text": "Good morning. I slept, um, pretty well last night. I got up early and, uh, made myself a cup of tea. Then I sat by the window for a while and watched the birds at the feeder. There were, um, two cardinals this morning, and that always cheers me up."},
+  {"file": "resident/fallback_02.wav", "text": "Oh, the garden is coming along. I planted the tomatoes last week, and, uh, the basil is already up. My neighbor helps me carry the watering can, because it gets, um, heavy when it's full. I like to be out there before it gets too warm."},
+  {"file": "resident/fallback_03.wav", "text": "My granddaughter Lily called on Sunday. She is, um, starting a new class this fall, and she wanted to tell me all about it. We talked for, uh, almost an hour. She says she will visit next month, and I am, um, really looking forward to that."},
+  {"file": "resident/fallback_04.wav", "text": "Lunch was all right today. They served soup and, uh, a little salad. I sat with some people from down the hall, and we, um, talked about the book we are reading. It's a mystery, and I think I know who did it, but, uh, I'm not telling yet."}
+ ]
+}

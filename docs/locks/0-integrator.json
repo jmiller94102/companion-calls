@@ -13,6 +13,26 @@
       "milestone": "02",
       "sha256": "2653f1be195462d433db48167f20163e620f2e2cb75ee29cb7ce8d07afc40878"
     },
+    "fixtures/golden/resident/fallback_01.wav": {
+      "milestone": "00",
+      "sha256": "64f9f516f0be9e59a1f91cf42e77f6c1dec3a187701b5e1a6f7c2da4584684be"
+    },
+    "fixtures/golden/resident/fallback_02.wav": {
+      "milestone": "00",
+      "sha256": "15041a409f23c98f1ae9c175b8535fa089bab8934a7ce9a7d616eed2a6db27ec"
+    },
+    "fixtures/golden/resident/fallback_03.wav": {
+      "milestone": "00",
+      "sha256": "9961fb89efd395a1a415dd79c6217b0b716aaadb3622f40ef13dc145abc0506f"
+    },
+    "fixtures/golden/resident/fallback_04.wav": {
+      "milestone": "00",
+      "sha256": "c3e79d0dd33a71b5643888f74a072eecd6d93c426c28a8ffef020d8144e076d0"
+    },
+    "fixtures/golden/scripts/fallback.json": {
+      "milestone": "00",
+      "sha256": "f0ad09a738d8fe44352b6cbd5dd9c16e7ddb51dc9a2afdbec6c3cf39cbb15931"
+    },
     "fixtures/infra/hello.wav": {
       "milestone": "00",
       "sha256": "a9a7227346289de8479636430c62db03357a03fcfd94eb8047f67bfe4dda11ae"
@@ -203,10 +223,10 @@
   "milestones": {
     "00": {
       "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
-      "head": "9af558f54bca623646e97da49172260bb526877a",
+      "head": "19343a1ab3f793b911ff8865ddefa49a8918ac05",
       "min_passed": 15,
       "mutant": "tests/infra/mutants/00.sh",
-      "red_first": "skipped: Makefile PATH fix and its test"
+      "red_first": "skipped: fallback clips and their script"
     },
     "01": {
       "check": "pytest tests/contract/test_schema.py tests/contract/test_events.py",
