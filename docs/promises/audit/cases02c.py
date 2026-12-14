@@ -6,7 +6,7 @@ def sh(key, promise, tests, cmd):
 F = "tests/contract/test_fake_dbs.py "
 S = "tests/contract/test_seed.py "
 CASES = [
- sh("create_all_four", "All four fake databases exist", F + "-k all_four",
+ sh("create_all_four", "All four fake databases exist", "tests/contract/test_02_entry_points.py -k create_all",
     "perl -pi -e 's/for s in \"0abc\"\)/for s in \"0a\")/' scripts/seed.py"),
  e("reset_isolation", "Resetting one database leaves the others unchanged", "scripts/seed.py",
    """        c.execute(f'drop database if exists "{name}" with (force)')\n""",
