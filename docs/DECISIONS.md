@@ -125,3 +125,19 @@ Affects: A-voice (brain, director), B-sim (same director code), CONTRACT.md exam
 
 JM approved on 2026-12-13 ("Yes, use gpt-oss-20b ... update the locked 00 test").
 Affects: milestone 00. Contract change: no.
+
+## 2026-12-13 · 0-integrator · ACCEPTED 02 without a final review (JM)
+JM: "mark milestone 02 as done, not blocked. Its check passes, and I'm accepting it without another review."
+The last reviewer verdict was fail (narrow test gaps). The gaps were then closed in a sweep that no reviewer has seen.
+progress.py has no "accepted" state, so its record shows review "pass" with a note saying JM accepted it and no reviewer passed it.
+Affects: milestone 02 only; the review rule stays for every other milestone. Contract change: no.
+
+## 2026-12-13 · 0-integrator · the judge model is qwen/qwen3.8-27b on Groq
+JM: "Switch the judge model from Gemini to Groq's qwen/qwen3.8-27b, so the project uses only Deepgram and Groq on the free plan."
+Why: the Gemini judge kept timing out. The judge stays a different model family from the companion (gpt-oss): never gpt-oss or Llama.
+Affects: milestone 00; B-sim (judge, mission updater), C-dash (judge names); CLAUDE.md, CONTRACT.md, docs/plan.md, docs/operations.md, seed judge_reviews. Contract change: yes (v1.4, no schema change).
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_00_connections.py · the judge is now groq/qwen/qwen3.8-27b, not Gemini
+
+JM approved on 2026-12-13 ("Update the locked 00 test (log it as a TEST-CHANGE and commit it)"). The different-family assertion is kept.
+Affects: milestone 00. Contract change: no.
