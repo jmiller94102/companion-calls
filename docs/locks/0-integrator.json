@@ -39,7 +39,8 @@
     },
     "fixtures/golden/sample_call.txt": {
       "milestone": "13",
-      "sha256": "d0e16a1b4148911972757b571d61921151c80324efef9ccb72a657e9b93238ac"
+      "sha256": "d0e16a1b4148911972757b571d61921151c80324efef9ccb72a657e9b93238ac",
+      "unlocked": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.txt \u00b7 unlocked for JM's corrections"
     },
     "fixtures/golden/scripts/fallback.json": {
       "milestone": "00",
