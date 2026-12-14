@@ -151,3 +151,9 @@ Affects: milestone 00. Contract change: no.
 
 JM approved on 2026-12-13 ("Yes, fix all"). Strengthens one check; nothing is removed.
 Affects: milestone 02. Contract change: no.
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_00_connections.py · no function takes a key's value; every key is scrubbed; Groq's address is fixed
+
+JM asked for a systematic guarantee that keys are never exposed, "log any locked-test change as a TEST-CHANGE".
+The new sentinel test showed an error carrying the other service's key would be printed.
+Affects: milestone 00. Contract change: no.
