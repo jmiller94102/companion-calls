@@ -173,3 +173,9 @@ Decision: .env.tracks (mode 600, ignored by git) holds those two lines of main's
 Why: .env has no separate TEST or SIM key names; JM said on 2026-12-13 that the two values are test keys.
 Affects: A-voice, B-sim, C-dash. If main's .env ever gets live keys under these names, make .env.tracks again from test keys.
 Contract change: no
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE Makefile · SHELL := /bin/bash, so every target uses .venv
+JM approved on 2026-12-13 ("Yes, fix it").
+Why: macOS make 3.81 runs a plain recipe line itself with the shell's PATH, so verify-phase0, verify-contract, verify-board, verify-slow and verify-live ran a pytest outside .venv. A non-default SHELL makes every line go through the shell, which gets the exported PATH.
+Affects: all sessions. No target, marker or test list changes. Check: tests/infra/test_00_makefile.py.
+Contract change: no
