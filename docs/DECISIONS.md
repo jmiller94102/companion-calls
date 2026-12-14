@@ -215,3 +215,39 @@ JM approved on 2026-12-13 ("Yes, both").
 Why: the blocks came from 0-integrator locking new files on main that the branches did not have yet; no track edited a test. C-dash had already rerun its check before the approval.
 Affects: B-sim, C-dash. After any new lock on main, a track merges main before its next check; a block with any other cause still waits for JM.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · add the three cases C2's review found
+JM approved on 2026-12-14 ("Yes").
+Why: the locked test cannot catch a deleted "not a diagnosis" line (the seeded summary says it too), a lost per-resident filter on consent, or a lost source filter on acknowledge. Cases are added or tightened; none is weakened. They exist in tests/dash/test_c2_review.py.
+Affects: C-dash: merge main, unlock, add the cases, relock, rerun check and review. C2's block after two failed reviews is cleared by JM for this; another failed review blocks again.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE fixtures/golden/sample_call.txt · unlocked for JM's corrections
+JM approved on 2026-12-14 ("Yes, unlock").
+Why: milestone 13's lock froze the draft transcript by mistake; JM has to correct it. It is locked again with the other label files once JM's corrections are in; run no 0-integrator lock before then.
+Affects: 0-integrator, milestone 13.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/sim/test_b1_one_day.py · count only chats; the unload comes first
+JM approved on 2026-12-14 ("Yes").
+Why: B1's review found that the model-unload /api/generate call is counted as a chat, so "turns + 1" passes with one canned line, and nothing asserts the unload comes before the first chat. Count /api/chat alone, keep the model, temperature and seed asserts on every request, and add the order assert.
+Affects: B-sim: merge main, unlock, edit, relock, rerun check and review. B1's block is cleared by JM for this.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · sweep every per-call and per-resident filter, add all gaps at once
+JM approved on 2026-12-14 ("Sweep, then one change"), after C2's third failed review.
+Why: the locked test misses a flag quote shown on other calls (dashboard/queries.py line 112), and there may be more gaps of the same kind.
+Affects: C-dash. It first breaks each per-call and per-resident filter in a throwaway copy, then adds assertions only, weakening and removing none, relocks, and reruns check, mutant and one review. C2's block is cleared by JM for this; another failed review waits for JM again.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · JM checked 10 of B2's labels
+JM confirmed to 0-integrator on 2026-12-14 that t01, t03, t04, t05, t09, t12, t15, t19, t20 and t22 are approved, with one fix (next entry).
+Why: docs/plan.md "Labels the agent writes".
+Affects: B-sim.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/b2_labels.json · t15: the cat Biscuit is not a person
+JM approved on 2026-12-14 ("Approved, but fix Biscuit").
+Why: t15 lists "person from turn 2: biscuit"; Biscuit is her cat. Drop that one person item; the cat fact stays. No other label changes and no threshold changes.
+Affects: B-sim: merge main, unlock, edit that one item, relock, rerun B2's check.
+Contract change: no
