@@ -179,3 +179,15 @@ JM approved on 2026-12-13 ("Yes, fix it").
 Why: macOS make 3.81 runs a plain recipe line itself with the shell's PATH, so verify-phase0, verify-contract, verify-board, verify-slow and verify-live ran a pytest outside .venv. The recipes now call $(PYTEST), the .venv's pytest, or the one on PATH in a scratch copy with no .venv. (SHELL := /bin/bash was tried first and did not fix it.)
 Affects: all sessions. No target, marker or test list changes. Check: tests/infra/test_00_makefile.py.
 Contract change: no
+
+## 2026-12-13 · 0-integrator · A1 and A4 start on Kokoro fallback clips
+Decision: fixtures/golden/resident/fallback_01..04.wav, made by scripts/make_fallback_clips.py from fixtures/golden/scripts/fallback.json (the reference text; fillers are um and uh). JM asked for them on 2026-12-13 if JM's file could not be used.
+Why: milestone 13 is not done. JM's Resident_Sample.mp3 has no um or uh in Deepgram's transcript and may be a real resident's call, so it is not used or committed until JM says it was acted. Deepgram nova-3 on the clips: WER 0.000 to 0.041, 11 of 11 fillers found.
+Affects: A-voice (A1, A4). A2 and 13 still need a recording. Real clips replace these later through a TEST-CHANGE.
+Contract change: no
+
+## 2026-12-13 · 0-integrator · recorded service replies go under the track's own tests folder
+Decision: a track saves replayed Deepgram, Groq and judge replies in tests/<area>/recorded/ (A-voice: tests/voice/recorded/), not fixtures/recorded/. Its lock covers them like any test file.
+Why: a track may not write fixtures/. tests/** is already guarded, so no harness change is needed.
+Affects: A-voice, B-sim, C-dash.
+Contract change: no
