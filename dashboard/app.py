@@ -1,21 +1,58 @@
-"""The dashboard shell: mode banner, /health and the page routes. C-dash builds the pages.
+"""The dashboard: mode banner, /health, needs-a-person, residents and call detail.
 
 Run: python -m dashboard.app   (127.0.0.1:8000, or PORT)"""
 import os
 import pathlib
 import subprocess
+import urllib.parse
 import uuid
+import zoneinfo
 
+import psycopg
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from dashboard import queries
+from dashboard import actions, queries
 from db import contract
 
 BANNERS = {contract.DataSource.FAKE: "FAKE DATA", contract.DataSource.SIM: "SIMULATED",
            contract.DataSource.LIVE: "LIVE"}
 templates = Jinja2Templates(directory=pathlib.Path(__file__).parent / "templates")
+
+
+def local(at, timezone):
+    """A stored UTC time, in the resident's timezone."""
+    return at.astimezone(zoneinfo.ZoneInfo(timezone or "UTC")).strftime("%Y-%m-%d %H:%M")
+
+
+templates.env.filters["local"] = local
+# Templates compare against the contract's enums, never against a retyped string.
+templates.env.globals.update({e.__name__: e for e in (
+    contract.AlertLevel, contract.AlertStatus, contract.CallStatus, contract.DataSource,
+    contract.Speaker)})
+
+
+def resident_rows(conn, sources):
+    """One entry per resident; every number is counted here, in code."""
+    calls, alerts = queries.calls(conn, sources), queries.alerts(conn, sources)
+    flags = queries.new_flags(conn, sources)
+    updates = {u["resident_id"]: u for u in queries.family_updates(conn, sources)}
+    answers = {c["resident_id"]: c["checkin_answer"] for c in queries.checkins(conn, sources)}
+    pending = (contract.CallStatus.SCHEDULED, contract.CallStatus.IN_PROGRESS)
+    rows = []
+    for r in queries.residents(conn, sources):
+        mine = [c for c in calls if c["resident_id"] == r["id"]]
+        done = [c for c in mine if c["status"] == contract.CallStatus.COMPLETED]
+        rows.append({
+            "resident": r, "calls": mine, "answered": len(done),
+            "due": len([c for c in mine if c["status"] not in pending]),
+            "mood": next((c["mood"] for c in done if c["mood"] is not None), None),
+            "checkin": answers.get(r["id"]), "note": updates.get(r["id"]),
+            "new_flags": len([f for f in flags if f["resident_id"] == r["id"]]),
+            "open_alerts": len([a for a in alerts if a["resident_id"] == r["id"]])})
+    return rows
 
 
 def create_app() -> FastAPI:
@@ -26,10 +63,18 @@ def create_app() -> FastAPI:
                          text=True, check=True).stdout.strip()  # read once, at start-up
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
-    def page(request, heading):
-        return templates.TemplateResponse(request, "page.html", {
+    def page(request, heading, template="page.html", status=200, **data):
+        return templates.TemplateResponse(request, template, {
             "heading": heading, "mode": str(mode), "banner": BANNERS[mode],
-            "db": contract.db_name(url)})
+            "db": contract.db_name(url), **data}, status_code=status)
+
+    def sources():
+        return contract.readable_sources(mode)
+
+    @app.exception_handler(psycopg.Error)
+    def database_error(request: Request, error: psycopg.Error):
+        print(f"database error: {type(error).__name__}", flush=True)  # never the message
+        return page(request, "Something went wrong", "error.html", 503)
 
     @app.get("/health")
     def health():
@@ -42,18 +87,38 @@ def create_app() -> FastAPI:
 
     @app.get("/needs-a-person")
     def needs_a_person(request: Request):
-        return page(request, "Needs a person")
+        with contract.connect(url) as conn:
+            alerts = queries.needs_alerts(conn, sources())
+            flags = queries.new_flags(conn, sources())
+        return page(request, "Needs a person", "needs.html", alerts=alerts, flags=flags)
+
+    @app.post("/alerts/{alert_id}/acknowledge")
+    def acknowledge(request: Request, alert_id: uuid.UUID):
+        origin = request.headers.get("origin")  # a form on someone else's page sends theirs
+        if origin and urllib.parse.urlsplit(origin).netloc != request.headers.get("host"):
+            raise HTTPException(403)
+        with contract.connect(url) as conn:
+            if not actions.acknowledge(conn, sources(), alert_id):
+                raise HTTPException(404)
+        return RedirectResponse("/needs-a-person", status_code=303)
 
     @app.get("/residents")
     def residents(request: Request):
-        return page(request, "Residents")
+        with contract.connect(url) as conn:
+            rows = resident_rows(conn, sources())
+        return page(request, "Residents", "residents.html", rows=rows)
 
     @app.get("/calls/{call_id}")
     def call_detail(request: Request, call_id: uuid.UUID):
         with contract.connect(url) as conn:
-            if not queries.call(conn, contract.readable_sources(mode), call_id):
+            call = queries.call(conn, sources(), call_id)
+            if not call:
                 raise HTTPException(404)
-        return page(request, "Call detail")
+            turns = queries.turns(conn, sources(), call_id)
+            reviews = queries.reviews(conn, sources(), call_id)
+            marks = queries.marks(conn, sources(), call_id)
+        return page(request, "Call detail", "call.html", call=call, turns=turns,
+                    reviews=reviews, marks=marks)
 
     return app
 
