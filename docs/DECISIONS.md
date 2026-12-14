@@ -310,3 +310,14 @@ JM chose "Add 3 checks, accept" on 2026-12-14.
 Decision: once the three assertions are locked and C2's check passes with its mutant red, C-dash runs `progress.py accept C2`. Its card says "accepted by JM, not reviewed". No fifth review.
 Known: the reviewers found test gaps, no product bug; no reviewer has seen the last assertions.
 Affects: milestone C2 only; the review rule stays for every other milestone. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b2_extractor.py · three more cases before B2 is accepted
+JM approved on 2026-12-14 ("Fix all 3, accept").
+Why: after B2's third failed review, nothing tests that two facts or episodes on one line merge at the stricter share level (extractor.py:303) or that the model's animal filter drops an animal (:429), and "My son said he arrives on Sunday" is dated in the past (:114). Cases are added only; no label, threshold or existing assertion changes.
+Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · ACCEPT B2 without a passing review (JM)
+JM chose "Fix all 3, accept" on 2026-12-14.
+Decision: B-sim fixes the date bug, adds the three cases, and once B2's check passes with its mutant red runs `progress.py accept B2`. Its card says "accepted by JM, not reviewed". No further B2 review.
+Known: no reviewer has seen these last fixes.
+Affects: milestone B2 only; the review rule stays for every other milestone. Contract change: no.
