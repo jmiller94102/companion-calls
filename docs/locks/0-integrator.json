@@ -33,6 +33,14 @@
       "milestone": "00",
       "sha256": "c3e79d0dd33a71b5643888f74a072eecd6d93c426c28a8ffef020d8144e076d0"
     },
+    "fixtures/golden/sample_call.deepgram.json": {
+      "milestone": "13",
+      "sha256": "7781034b45d1fd8123959a8dee13c941c9fe1f10e488e6b248554a88d8cfd931"
+    },
+    "fixtures/golden/sample_call.txt": {
+      "milestone": "13",
+      "sha256": "d0e16a1b4148911972757b571d61921151c80324efef9ccb72a657e9b93238ac"
+    },
     "fixtures/golden/scripts/fallback.json": {
       "milestone": "00",
       "sha256": "f0ad09a738d8fe44352b6cbd5dd9c16e7ddb51dc9a2afdbec6c3cf39cbb15931"
@@ -225,7 +233,7 @@
     "tests/infra/test_secrets_sentinel.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py",
       "milestone": "13",
-      "sha256": "13b06d78c205dcb3c5fa7f655659322750ebfa051b4152edef34894ae97a085b"
+      "sha256": "e3aabffcabd3bfb4c316db3d201ae029c6b8d4ce438803a3711f25d192e2def2"
     },
     "tests/journeys/conftest.py": {
       "milestone": "00",
@@ -275,7 +283,7 @@
     },
     "13": {
       "check": "pytest tests/golden/test_13_speaker_split.py",
-      "head": "61c4a479b03cf12312abdebca55302bf2afa3f64",
+      "head": "423a6389dda91f710c7aaa41ec85ef9ffee17867",
       "min_passed": 10,
       "mutant": "tests/golden/mutants/13.sh",
       "red_first": "exit 1"
