@@ -1,18 +1,37 @@
 # A-voice progress
 
-Current milestone: A2 · Turns saved in the contract's shape
-Status: blocked (milestone 13: recording and draft transcript are in, sample_call.speakers.json is not)
-Last check: A1 `pytest tests/voice/test_a1_golden_transcript.py` PASS, 14 passed, mutant red, review PASS, 2026-12-13
-Next step: 0-integrator finishes milestone 13 (speaker roles and labels, then sample_call.speakers.json); merge main, `make verify`, `progress.py start A2`.
-Open questions: should tests/voice/test_a1_record_scrub.py join A1's lock? (not locked now)
+Current milestone: A3 · Latency budget
+Status: A1 and A2 done (check, mutant, review); A3 next
+Last check: A2 `pytest tests/voice/test_a2_turns_saved.py` PASS, 5 passed, mutant red, 2026-12-14
+Next step: run A3 with milestone-runner.
+Open questions:
+- Should tests/voice/test_a1_record_scrub.py and test_a2_replay_key.py join a lock? (neither is locked)
+- J1 runs through replay_call.py and also needs its empty (no_answer) and error (status=error) paths; today it saves nothing when speech-to-text fails.
+- replay_call.py leaves turns.private false; who detects "between us"?
 
-A1 is done. No journey was run for it: docs/features has no J*.md and nothing a person sees changed.
+No journey or verify-skill run: there is no J*.md yet and no page changed.
 
 Decisions to log:
-- `voice/stt.py: transcribe(wav_path, key_name="DEEPGRAM_API_KEY", transport=None) -> Transcript(text, words: list[Word])`,
-  raises `STTError` with no key in it. Deepgram nova-3, `filler_words=true`; fillers are um and uh.
+- `voice/testing/replay_call.py: replay(conn, resident_id, wav=, speakers=, reply=, transport=, key_name=, now=) -> call_id`;
+  CLI `python -m voice.testing.replay_call [--reply file] [--resident id]`. It reads no .env.
+- Turn values: started_ms/ended_ms come from the speakers file; words, asr_confidence, filler_count,
+  pause_count (gap over 250 ms), long_pause_count (over 2 s) and reply_delay_ms are set on resident turns only.
+- voice/stt.py: new `from_reply(body)` and `Transcript.punctuated`.
 
-## A1 promises (promise list kept here: A-voice cannot write docs/promises/)
+## A2 promises (A-voice cannot write docs/promises/)
+
+All in tests/voice/test_a2_turns_saved.py unless said.
+1. The whole recording is one call, one transcription: `test_the_whole_recording_…`
+2. Turn count equals the split's turns, back-to-back same role merged: that test and `test_turn_values_…`
+3. Each speaker is the split's role, not speech-to-text's: both
+4. Rows validate against db/contract.py: both
+5. data_source = fake, guard runs first: `test_the_whole_recording_…`, `test_the_command_…`
+6. No word lost or reordered: `test_the_whole_recording_…`
+7. Pause, filler, delay and confidence values: `test_turn_values_…`
+8. A failure or unknown resident saves nothing: the two tests named for it
+9. No key is printed: test_a2_replay_key.py, and test_secrets_sentinel.py once the entry is on main
+
+## A1 promises
 
 All in tests/voice/test_a1_golden_transcript.py unless said.
 1. At least 3 resident clips: `test_enough_clips`
@@ -26,8 +45,8 @@ All in tests/voice/test_a1_golden_transcript.py unless said.
 
 ## Notes for the next context
 
-- Audio is the Kokoro fallback (fixtures/golden/resident/fallback_01..04.wav); real clips later need a TEST-CHANGE.
+- A1 audio is the Kokoro fallback (fixtures/golden/resident/fallback_01..04.wav); real clips later need a TEST-CHANGE.
+- A2 uses fixtures/golden/sample_call.deepgram.json as the saved reply; the split is not yet checked by a person.
 - Run progress.py with `PATH="$PWD/.venv/bin:$PATH"`: otherwise it finds the system Python 3.12 pytest.
 - The edit hook refuses any shell command that has a redirect and names a locked path.
 - stt.py is file-based. A4's live pipeline will need its own streaming speech-to-text with `filler_words=true`.
-- A2 needs sample_call.wav and sample_call.speakers.json (milestone 13); the Kokoro fallback does not cover it.
