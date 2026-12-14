@@ -13,6 +13,10 @@
       "milestone": "02",
       "sha256": "2653f1be195462d433db48167f20163e620f2e2cb75ee29cb7ce8d07afc40878"
     },
+    "fixtures/golden/raw/sample_call.wav": {
+      "milestone": "13",
+      "sha256": "399ac070c7450d2ffdf9d2ed1e65c100cba0c9135ea855f3bd8db1fdc65de189"
+    },
     "fixtures/golden/resident/fallback_01.wav": {
       "milestone": "00",
       "sha256": "64f9f516f0be9e59a1f91cf42e77f6c1dec3a187701b5e1a6f7c2da4584684be"
@@ -28,6 +32,14 @@
     "fixtures/golden/resident/fallback_04.wav": {
       "milestone": "00",
       "sha256": "c3e79d0dd33a71b5643888f74a072eecd6d93c426c28a8ffef020d8144e076d0"
+    },
+    "fixtures/golden/sample_call.deepgram.json": {
+      "milestone": "13",
+      "sha256": "7781034b45d1fd8123959a8dee13c941c9fe1f10e488e6b248554a88d8cfd931"
+    },
+    "fixtures/golden/sample_call.txt": {
+      "milestone": "13",
+      "sha256": "d0e16a1b4148911972757b571d61921151c80324efef9ccb72a657e9b93238ac"
     },
     "fixtures/golden/scripts/fallback.json": {
       "milestone": "00",
@@ -164,6 +176,18 @@
       "milestone": "02",
       "sha256": "430bd0f3ff59d45d58af090e85f55e2f38143b0d39f8a11ab670a16d8de78a73"
     },
+    "tests/golden/mutants/13.sh": {
+      "milestone": "13",
+      "sha256": "971aea27e2d776e64a6f6f43b2757d08af9247817b703ee0de4f9290fe6b4e27"
+    },
+    "tests/golden/test_13_deepgram.py": {
+      "milestone": "13",
+      "sha256": "5dc2a5bc2a90e094b2beaf7e5dd600099740c902cfbc3f3d85b5410fc34809c4"
+    },
+    "tests/golden/test_13_speaker_split.py": {
+      "milestone": "13",
+      "sha256": "5ad73d286918103ef6a6e5211d27ba2f1dee986dc58e696223feb44694eb1c1d"
+    },
     "tests/infra/mutants/00.sh": {
       "milestone": "00",
       "sha256": "336f15341da7c6bef54d8c23432225dab07d64cc502d372ab2b38147b59def75"
@@ -207,8 +231,9 @@
       "sha256": "0fa1de0a7eb4740866d341835f77e0d8b88bc069352b4216217d43e286ae77b5"
     },
     "tests/infra/test_secrets_sentinel.py": {
-      "milestone": "00",
-      "sha256": "7e99302d823cae37e38590ce42ff778f824a3879a21f41f0865cde2bd0e97dbb"
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py",
+      "milestone": "13",
+      "sha256": "e3aabffcabd3bfb4c316db3d201ae029c6b8d4ce438803a3711f25d192e2def2"
     },
     "tests/journeys/conftest.py": {
       "milestone": "00",
@@ -255,6 +280,13 @@
       "min_passed": 12,
       "mutant": "tests/dash/mutants/12.sh",
       "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+    },
+    "13": {
+      "check": "pytest tests/golden/test_13_speaker_split.py",
+      "head": "423a6389dda91f710c7aaa41ec85ef9ffee17867",
+      "min_passed": 10,
+      "mutant": "tests/golden/mutants/13.sh",
+      "red_first": "exit 1"
     }
   },
   "session": "0-integrator"
