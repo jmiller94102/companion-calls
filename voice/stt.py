@@ -22,6 +22,7 @@ class STTError(RuntimeError):
 class Transcript:
     text: str  # punctuated, fillers kept
     words: list[Word]  # times are milliseconds from the start of the audio
+    punctuated: list[str] = dataclasses.field(default_factory=list)  # each word as written
 
 
 def _scrubbed(text):
@@ -31,14 +32,16 @@ def _scrubbed(text):
     return text[:300]
 
 
-def _parse(body):
+def from_reply(body):
+    """The transcript in one Deepgram reply, just received or saved earlier."""
     best = body["results"]["channels"][0]["alternatives"][0]
     words = []
     for item in best["words"]:
         word = item.get("punctuated_word", item["word"]).strip('.,!?;:"')
         words.append(Word(word=word, start_ms=round(item["start"] * 1000), end_ms=round(item["end"] * 1000),
                           conf=item["confidence"], filler=item["word"].lower() in FILLERS))
-    return Transcript(text=best["transcript"], words=words)
+    return Transcript(text=best["transcript"], words=words,
+                      punctuated=[i.get("punctuated_word", i["word"]) for i in best["words"]])
 
 
 def transcribe(wav_path, key_name="DEEPGRAM_API_KEY", transport=None):
@@ -52,7 +55,7 @@ def transcribe(wav_path, key_name="DEEPGRAM_API_KEY", transport=None):
             response = client.post(URL, params=PARAMS, content=audio, headers={
                 "Authorization": f"Token {os.environ[key_name].strip()}", "Content-Type": "audio/wav"})
         response.raise_for_status()
-        return _parse(response.json())
+        return from_reply(response.json())
     except Exception as e:
         failure = _scrubbed(f"{type(e).__name__}: {e}")
     # Raised outside the except block, so the original error and its headers are not chained.
