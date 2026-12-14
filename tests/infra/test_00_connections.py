@@ -14,6 +14,7 @@ TIMEOUT = 30
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"  # fixed here: .env must not swap the model being proved
 JUDGE_MODEL = "groq/qwen/qwen3.8-27b"
 OLLAMA = "http://localhost:11434"
+GROQ = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
 
 
 def key(name):
@@ -22,8 +23,13 @@ def key(name):
     return os.environ[name].strip()
 
 
-def scrubbed(err, secret):
-    return str(err).replace(secret, "***")[:300]
+def scrubbed(err):
+    """An error may carry any key, not only the one this call used."""
+    text = str(err)
+    for name, value in os.environ.items():
+        if name.endswith("_API_KEY") and value.strip():
+            text = text.replace(value.strip(), "***")
+    return text[:300]
 
 
 def ask(model, key_name):
@@ -32,10 +38,10 @@ def ask(model, key_name):
     secret = key(key_name)
     failure = None
     try:
-        r = litellm.completion(model=model, api_key=secret, temperature=0, timeout=TIMEOUT,
+        r = litellm.completion(model=model, api_key=secret, api_base=GROQ, temperature=0, timeout=TIMEOUT,
                                messages=[{"role": "user", "content": "Reply with the word ready."}])
     except Exception as e:  # re-raised below without the key
-        failure = scrubbed(e, secret)
+        failure = scrubbed(e)
     assert failure is None, f"{model}: {failure}"
     return (r.choices[0].message.content or "").strip()
 
@@ -54,7 +60,7 @@ def test_deepgram_hears_hello():
                        headers={"Authorization": f"Token {secret}", "Content-Type": "audio/wav"},
                        content=(ROOT / "fixtures/infra/hello.wav").read_bytes(), timeout=TIMEOUT)
     except Exception as e:  # re-raised below: httpx's own traceback would show the header
-        failure = scrubbed(e, secret)
+        failure = scrubbed(e)
     assert failure is None, f"Deepgram: {failure}"
     status = r.status_code
     assert status == 200, f"Deepgram answered {status}"

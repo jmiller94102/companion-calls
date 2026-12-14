@@ -36,6 +36,10 @@
       "milestone": "00",
       "sha256": "2e695f60cf1f26b86e48b899b4de68bbaba8d9cac34f9536a07d6ac2df63078c"
     },
+    "tests/board/test_board_server.py": {
+      "milestone": "00",
+      "sha256": "3ff431e8d79d1794dcc4a4b586894d827f7ea9173d48fd8cbe4de825711b53be"
+    },
     "tests/board/test_progress.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/board/test_progress.py \u00b7 mutant uses GNU sed -i, which macOS rejects; use perl -pi (same edit)",
       "milestone": "01",
@@ -118,10 +122,14 @@
       "milestone": "03",
       "sha256": "c4f3ff3ffc52b60e855fecca05b66f37eb47857cae4c8080d30781d823782ee3"
     },
+    "tests/infra/secrets_plugin.py": {
+      "milestone": "00",
+      "sha256": "f4e03c5303f6be5752a6e7b09a96b9d4dd94bf62696b72cf1e7dfda67d3b7666"
+    },
     "tests/infra/test_00_connections.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_00_connections.py \u00b7 brain model is now openai/gpt-oss-20b; the judge must not be gpt-oss either",
       "milestone": "00",
-      "sha256": "25a1b70b227ddf6a51022b7d9d2c6ec71dec47ef1ea460835f713b4e0357751f"
+      "sha256": "86624e6c59d60b37728a819bbcc90fde5a8dca85d6911840273d70984c421431"
     },
     "tests/infra/test_00_deps.py": {
       "milestone": "00",
@@ -131,6 +139,14 @@
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_03_harness.py \u00b7 03: no .env copy; reviewer tools, lessons template and feature lint checked",
       "milestone": "02",
       "sha256": "b0a52cf113893b421b750e9f210b8b8d22062de36dfdec9a7d003f7066f89e7c"
+    },
+    "tests/infra/test_secrets_scan.py": {
+      "milestone": "00",
+      "sha256": "0fa1de0a7eb4740866d341835f77e0d8b88bc069352b4216217d43e286ae77b5"
+    },
+    "tests/infra/test_secrets_sentinel.py": {
+      "milestone": "00",
+      "sha256": "7e99302d823cae37e38590ce42ff778f824a3879a21f41f0865cde2bd0e97dbb"
     },
     "tests/journeys/conftest.py": {
       "milestone": "00",
@@ -145,7 +161,7 @@
   "milestones": {
     "00": {
       "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
-      "head": "9a15959083d1a598b7741ea3363c1fdf8ad98361",
+      "head": "41a91dc2678d8a52784b7d26d5cc8e92bbc521a6",
       "min_passed": 15,
       "mutant": "tests/infra/mutants/00.sh",
       "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"

@@ -1,0 +1,60 @@
+"""No key is ever printed: every check that uses a key, run with fake keys and no network."""
+import ast
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+KEY_NAME = re.compile(r"\b[A-Z][A-Z0-9]*_API_KEY\b")
+# Product and script files that use a key, each with the check below that proves it never
+# prints one. A new one fails here until it has such a check.
+COVERED = {}
+
+
+def key_checks():
+    return sorted(p for p in (ROOT / "tests").rglob("test_*.py")
+                  if KEY_NAME.search(p.read_text()) and not p.name.startswith("test_secrets_"))
+
+
+def test_every_file_that_uses_a_key_has_a_check():
+    users = {str(p.relative_to(ROOT))
+             for folder in ["scripts", "db", "dashboard", "voice", "sim", "scoring"]
+             for p in (ROOT / folder).rglob("*.py") if "_API_KEY" in p.read_text()}
+    assert users == set(COVERED)
+    assert (ROOT / "tests/infra/test_00_connections.py") in key_checks()
+
+
+@pytest.mark.parametrize("failure", ["drop", "echo"])
+def test_no_check_prints_a_key(failure):
+    for check in key_checks():
+        names = sorted(set(KEY_NAME.findall(check.read_text())))
+        sentinels = {n: f"SENTINEL-{i}-not-a-real-key-{failure}" for i, n in enumerate(names)}
+        env = dict(os.environ, SECRETS_FAIL=failure, **sentinels)
+        r = subprocess.run([sys.executable, "-m", "pytest", str(check), "-vv", "-rA",
+                            "-p", "tests.infra.secrets_plugin"],
+                           cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
+        out = r.stdout + r.stderr
+        assert r.returncode == 1 and "forced network failure" in out, \
+            f"{check.name} did not fail on the network, so this proves nothing"
+        leaked = [n for n, value in sentinels.items() if value in out]
+        assert leaked == [], f"{check.name} printed the value of {leaked}"
+
+
+VALUE_NAMES = {"secret", "api_key", "apikey", "token", "password"}
+
+
+def test_no_function_takes_a_key_by_value():
+    """pytest and many loggers print a failing function's arguments: pass the key's name."""
+    taking = []
+    for folder in ["tests", "scripts", "db", "dashboard", "voice", "sim", "scoring"]:
+        for path in (ROOT / folder).rglob("*.py"):
+            for node in ast.walk(ast.parse(path.read_text())):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+                    args = node.args.posonlyargs + node.args.args + node.args.kwonlyargs
+                    taking += [f"{path.relative_to(ROOT)}:{node.lineno}: {a.arg}"
+                               for a in args if a.arg.lower() in VALUE_NAMES]
+    assert taking == []
