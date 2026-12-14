@@ -14,7 +14,8 @@ KEY_NAME = re.compile(r"\b[A-Z][A-Z0-9]*_API_KEY\b")
 # prints one. A new one fails here until it has such a check.
 COVERED = {"scripts/split_speakers.py": "tests/golden/test_13_deepgram.py",
            "voice/stt.py": "tests/voice/test_a1_golden_transcript.py",
-           "voice/testing/replay_call.py": "tests/voice/test_a2_replay_key.py"}
+           "voice/testing/replay_call.py": "tests/voice/test_a2_replay_key.py",
+           "voice/pipeline.py": "tests/voice/test_a3_latency.py"}
 
 
 def key_checks():
