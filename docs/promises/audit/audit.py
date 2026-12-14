@@ -17,6 +17,8 @@ for name, old in [("db/contract.py", 'DEFAULT_SERVER = "postgresql://localhost:5
     assert old in f.read_text()
     f.write_text(f.read_text().replace(old, old.replace("localhost:5432", "127.0.0.1:5499")))
 subprocess.run("git -c user.email=a@example.com -c user.name=audit commit -qam throwaway-server", shell=True, cwd=C, check=True)
+# The secrets tests require the git hooks, as the real folder has them.
+subprocess.run("bash scripts/install-hooks.sh >/dev/null", shell=True, cwd=C, check=True)
 # A clone holds no .env: the settings come from here, and there are no keys.
 ENV = dict(os.environ, DATA_MODE="fake", FAKE_DB="companion_fake_0", SEED="1234",
            PYTHONHASHSEED="0", STRICT_CHECKS="1", PGPORT="5499",

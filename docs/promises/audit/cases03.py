@@ -38,7 +38,7 @@ CASES = [
  sh("board_columns", "The board shows every column", S3 + "board_shows", "perl -pi -e 's/\"reviewing\", //' board/index.html"),
  sh("board_stuck", "The board marks a stuck session", "tests/board/test_board.py", "perl -pi -e 's/STUCK: /SLOW: /' board/index.html"),
  sh("board_banner", "The board shows the data mode", "tests/board/test_board.py", "perl -pi -e 's/fake: \"FAKE DATA\"/fake: \"DATA\"/' board/index.html"),
- sh("board_review", "The board shows each review's verdict", "tests/board/test_board.py", "perl -pi -e 's/review \\$\\{esc\\(m\\.review\\.result\\)\\}/review/' board/index.html"),
+ sh("board_review", "The board shows each review's verdict", "tests/board/test_board_accept.py", "perl -pi -e 's/`review \\$\\{esc\\(r\\)\\}`/\"review\"/' board/index.html"),
  sh("board_refuses_env", "The board server refuses .env", "tests/board/test_board_server.py", "perl -pi -e 's/if not ALLOWED\\.fullmatch\\(path\\):/if False:/; s/if any\\(part\\.startswith.*:/if False:/' scripts/board_server.py"),
  sh("secret_commit", "No commit carries a key", "tests/infra/test_secrets_scan.py", "perl -pi -e 's/problems \\+= scan\\(root, items\\)/pass/' scripts/secrets_scan.py"),
  sh("commit_rule", "Commit small and often; only when verify and the key scan pass; never push", "tests/infra/test_secrets_rules.py", "perl -pi -e 's/^- Never push\\.$//; s/Commit small and often/Commit/' CLAUDE.md"),
