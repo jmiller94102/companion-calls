@@ -1,0 +1,37 @@
+[
+ {
+  "key": "create_all_four",
+  "promise": "All four fake databases exist",
+  "tests": "tests/contract/test_02_entry_points.py -k create_all",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_entry_points.py::test_create_all_runs_the_guard_on_each_database"
+ },
+ {
+  "key": "reset_isolation",
+  "promise": "Resetting one database leaves the others unchanged",
+  "tests": "tests/contract/test_fake_dbs.py -k leaves_the_other",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_resetting_one_leaves_the_other_alone"
+ },
+ {
+  "key": "planted_cases",
+  "promise": "planted_cases.json lists exactly the seed's planted cases",
+  "tests": "tests/contract/test_seed.py -k planted_cases",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_planted_cases_are_exactly_those_listed"
+ },
+ {
+  "key": "fa4e_ids",
+  "promise": "Every seed id starts fa4e",
+  "tests": "tests/contract/test_seed.py -k starts_fa4e",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_every_row_is_fake_and_every_id_starts_fa4e"
+ },
+ {
+  "key": "resident_names",
+  "promise": "Residents are Test Resident Alpha to Delta",
+  "tests": "tests/contract/test_seed.py -k obviously_fake",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_residents_are_obviously_fake - Asser..."
+ }
+]

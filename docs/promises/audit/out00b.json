@@ -1,0 +1,9 @@
+[
+ {
+  "key": "live_unmarked",
+  "promise": "make verify leaves hosted services to verify-live",
+  "tests": "tests/infra/test_00_promises.py",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_promises.py::test_make_verify_leaves_the_hosted_services_alone"
+ }
+]

@@ -27,6 +27,18 @@ Notes for the next context:
 18. integrity.py copy_repo copies .env into a temp folder for mutants (item 9): the one place keys are still copied.
 19. The key guards were not reviewed by a subagent reviewer; only broken on purpose.
 
+## Promise counts (phase 0 audit, finished 2026-12-13)
+docs/promises/<ID>.md lists each promise, its test and its case; docs/promises/audit/report.py writes them.
+- 00: 27 promises, 27 guarded
+- 01: 34 promises, 34 guarded
+- 02: 93 promises, 93 guarded
+- 03: 39 promises, 39 guarded
+- 12: 27 promises, 27 guarded
+- All: 220 promises, 220 guarded
+
+Not counted: "an event with another version is refused" (no doc says so) and the 555-01xx fake phone
+rule (the schema stores no phone number). JM has not approved dropping either.
+
 ## Handoff (written 2026-12-13, session context nearly full)
 
 ### Done and committed (on main, nothing pushed)

@@ -1,0 +1,16 @@
+[
+ {
+  "key": "doctor_db_schema",
+  "promise": "doctor.py checks the database's schema version",
+  "tests": "tests/dash/test_12_promises.py",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_promises.py::test_doctor_fails_a_database_at_another_schema_version"
+ },
+ {
+  "key": "doctor_models",
+  "promise": "doctor.py checks Ollama's models in sim mode",
+  "tests": "tests/dash/test_12_promises.py",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_promises.py::test_doctor_in_sim_mode_fails_when_ollama_lacks_a_model"
+ }
+]

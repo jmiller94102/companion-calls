@@ -1,0 +1,23 @@
+[
+ {
+  "key": "merge_hook",
+  "promise": "A merge with a failing test is refused",
+  "tests": "tests/infra/test_03_harness.py -k pre_merge",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_pre_merge_hook_refuses_a_merge_with_a_failing_test"
+ },
+ {
+  "key": "verify_audits",
+  "promise": "make verify runs audit and audit-main",
+  "tests": "tests/infra/test_03_harness.py -k make_verify_passes",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_make_verify_passes_in_under_180_seconds"
+ },
+ {
+  "key": "feature_map",
+  "promise": "audit refuses an incomplete feature map",
+  "tests": "tests/infra/test_03_harness.py -k incomplete_feature",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_audit_refuses_an_incomplete_feature_map"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "key": "runner_agent",
+  "promise": "The milestone-runner agent exists with its header",
+  "tests": "tests/infra/test_03_harness.py -k skills_and_agents",
+  "state": "red",
+  "why": "FAILED tests/infra/test_03_harness.py::test_skills_and_agents_have_their_headers[.claude/agents/milestone-runner.md-milestone-runner]"
+ },
+ {
+  "key": "board_local",
+  "promise": "The board server listens on this Mac only",
+  "tests": "tests/board/test_03_promises.py -k listens",
+  "state": "red",
+  "why": "FAILED tests/board/test_03_promises.py::test_the_board_server_listens_on_this_mac_only"
+ }
+]
