@@ -337,3 +337,55 @@ JM approved on 2026-12-14 ("Replay, after B2").
 Why: B1 and B2's tests call the real local model in make verify (about 7 minutes a run), which breaks plan.md's offline, replayed tier.
 Decision: after B2 is accepted, B-sim records the model's replies under tests/<area>/recorded/ and make verify replays them; the real-model run moves to make verify-live. Every assertion and threshold stays. A missing or stale recording must fail, never pass or skip.
 Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · test within Groq's free daily limit for the whole hackathon
+Decision: no paid Groq tier. Every check, mutant and rehearsal is planned to fit the free daily limit; all tracks share the test key, so at most one Groq-heavy check a day. A check that cannot fit in a day is raised with JM before it is locked.
+Why: JM said on 2026-12-14 "we won't raise it during the hackathon".
+Affects: all sessions. Contract change: no.
+
+## 2026-12-14 · 0-integrator · voice schedule inside Groq's limit, proven by 2026-12-16
+Decision (JM approved on 2026-12-14, "Yes, with rehearsal"), times Pacific, request counts are estimates:
+- 12-14: rehearsal of 3 recorded clips against the real model, about 10 requests, at most 15. Not the locked test.
+- 12-15, about 11:00: A3 check (60 to 90 requests), then its mutant (stops after 2 replays).
+- 12-16: A4 on recorded clips (15 to 30), then one short live call for 06 (20 to 40).
+- Repeat runs and A4's mutant use recorded replies. Until 12-16 is done, only A-voice and 06 call openai/gpt-oss-20b.
+Facts: Groq reports 100 requests a day and 10 a minute on that model for the TEST key. "Try again in 14m24s" suggests a steady refill (inferred).
+Not covered: A5's safety check on replies needs its own design before it is locked.
+No locked test changes beyond A3's early stop, approved earlier.
+Affects: A-voice, 0-integrator. Contract change: no.
+
+## 2026-12-14 · 0-integrator · model fallback for development when gpt-oss-20b's daily limit runs out
+Decision (JM, 2026-12-14): on the daily-limit error from openai/gpt-oss-20b, development work falls back to openai/gpt-oss-120b, then qwen/qwen3.8-27b. gpt-oss-20b stays the main model and alone answers the planned voice proof runs (2026-12-15 and 16). Every request logs which model answered.
+How: off unless a development run switches it on, so checks, mutants, live calls and the demo never fall back and no locked test changes. A per-minute limit waits; it does not fall back.
+Facts (JM, from Groq's rate-limits page): each of the three models has its own 10 requests a minute and 100 a day.
+Note: qwen/qwen3.8-27b is also the judge (B5). Fallback use spends the judge's limit, and replies qwen wrote are never judged by it.
+Affects: A-voice now; any later Groq caller uses the same switch. Contract change: no.
+
+## 2026-12-14 · 0-integrator · the crisis and scam-talk safety check is deprioritized (JM)
+Decision (JM, 2026-12-14): A5 is not needed for the end-to-end run by 2026-12-16, and no Groq requests are spent on it during the hackathon.
+Follows: journey J5 (milestone 11) depends on A5, so it moves to the back with it. A-voice goes from A4 to A6; this is an exception to "the next milestone doesn't start until the current one is done". Neither is marked done or passed.
+Safety: the live companion's handling of crisis, abuse and scam talk is unproven. Don't rehearse or demo that talk, don't claim it, and use the companion with no real resident.
+Affects: A-voice, 0-integrator. Contract change: no.
+
+## 2026-12-14 · 0-integrator · the A3 check runs whole on 2026-12-15 at 08:30 Pacific
+Decision (JM, 2026-12-14, "Full run at 8:30"): nothing more is spent on gpt-oss-20b today; the locked check runs once, unsplit, at 08:30 instead of about 11:00. No test change.
+Why: JM asked to start it today and finish tomorrow. Splitting would not finish sooner (about 75 requests are needed either way) and the check only counts as one 20-reply run. Allowance at 08:30 should be about 90 (inferred from a steady refill).
+Affects: A-voice. Contract change: no.
+
+## 2026-12-14 · 0-integrator · ACCEPT C3 without a passing review (JM)
+JM, in the C-dash session on 2026-12-14: "Accept C3 as is" (read there by 0-integrator).
+Its check passes (44) and its mutant goes red; the second review failed on test gaps only, no product defect found.
+Known test gaps, to fix after the demo: flipped or shifted chart lines pass; a 0.0 spread is not covered; `assert len(RESIDENTS) == 4` cannot fail.
+Affects: milestone C3 only. Contract change: no.
+
+## 2026-12-14 · 0-integrator · C-dash's C3 and C2 page decisions
+- Speech trend lines and baselines need the resident's own speech_analysis consent shared with a clinician.
+- /trends draws words_per_minute, long_pause_count, fillers_per_100w, reply_delay_ms_median and repeats_across_days. B-sim writes their speech_baselines rows. Calls with quality_ok = false are left out.
+- /alerts lists every alert not closed, all four levels, read-only.
+- Needs-a-person lists urgent and same_day alerts not closed; weekly_trend and system are on the alerts panel.
+- Clinician flags show only with speech_analysis consent shared with the clinician.
+- acknowledged_by is the fixed text "dashboard" until there is a sign-in.
+- "Last check-in answer" counts only resident_ratings with source = checkin, never sim_private.
+- The dashboard's page test ids and acknowledge route are what journeys J1 and J2 drive.
+Known: no feature file or journey covers /trends, /alerts or the error pages.
+Affects: C-dash, B-sim (baselines). Contract change: no.
