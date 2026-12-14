@@ -115,3 +115,13 @@ Affects: milestone 02. Contract change: no.
 
 JM approved on 2026-12-14 ("Yes, sweep 02"). Breaking seeded facts one at a time left 32 of 33 breaks undetected. Adds checks only; no existing assertion is changed or removed.
 Affects: milestone 02. Contract change: no.
+
+## 2026-12-13 · 0-integrator · the companion's brain and director model is openai/gpt-oss-20b on Groq
+Groq no longer offers llama-3.1-8b-instant. JM chose openai/gpt-oss-20b, on Groq's free plan ("Yes, use gpt-oss-20b").
+The judge stays in another model family (Gemini or Qwen), never gpt-oss or Llama. Local simulation stays on Ollama llama3.1:8b.
+Affects: A-voice (brain, director), B-sim (same director code), CONTRACT.md example row, CLAUDE.md, seed director_moves. Contract change: yes (v1.3, example only, no schema change).
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_00_connections.py · brain model is now openai/gpt-oss-20b; the judge must not be gpt-oss either
+
+JM approved on 2026-12-13 ("Yes, use gpt-oss-20b ... update the locked 00 test").
+Affects: milestone 00. Contract change: no.
