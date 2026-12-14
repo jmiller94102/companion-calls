@@ -1,0 +1,22 @@
+# Direct dependencies. Lock with:
+#   uv pip compile --generate-hashes --python-version 3.11 requirements.in -o requirements.lock
+# Install only from the lock: uv pip sync --require-hashes requirements.lock
+pipecat-ai[deepgram,groq,silero,kokoro]
+litellm
+deepgram-sdk
+kokoro-onnx
+psycopg[binary]
+pgvector
+pydantic
+python-dotenv
+fastapi
+uvicorn
+jinja2
+httpx
+numpy
+soundfile
+jiwer
+pyyaml
+pytest
+playwright
+pip
