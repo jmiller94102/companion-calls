@@ -585,7 +585,7 @@ Safety caveats, plainly:
 - Auto mode cuts prompts but doesn't guarantee safety. Each session can still run code and change files in its folder without asking, so check the board and the commits each evening.
 - Never use `bypassPermissions` (also called skipping permissions) on your Mac. The docs say to use it only in isolated containers or VMs.
 - The keys in `.env` are readable by the code each session runs, even though Claude itself is denied reading the file. Use the separate TEST and SIM keys while running unattended, and keep the LIVE key out of the worktrees until Day 4.
-- The board server serves everything under `~/python-projects/voice-companion`, `.env` files included, so `scripts/board.sh` binds it to 127.0.0.1 and only your Mac can open it.
+- `scripts/board.sh` runs `scripts/board_server.py`, which serves only the board page, the progress files and the decisions log, on 127.0.0.1. Dotfiles such as `.env` are refused. The script further down in this doc is the old one.
 
 ## Optional: headless loop, one fresh run per milestone
 

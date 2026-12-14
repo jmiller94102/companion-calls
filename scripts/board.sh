@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Serves the folder that holds all four worktrees, on this Mac only.
-# 127.0.0.1 matters: this serves every file under ~/python-projects/voice-companion, .env files included.
-cd "$HOME/python-projects/voice-companion" || exit 1
-echo "Board: http://127.0.0.1:8765/companion/board/"
-exec python3 -m http.server 8765 --bind 127.0.0.1
+# Serves the build board on this Mac only: the page, progress files and decisions log.
+# Nothing else in the worktrees is reachable, and dotfiles such as .env are refused.
+exec python3 "$(cd "$(dirname "$0")" && pwd)/board_server.py"
