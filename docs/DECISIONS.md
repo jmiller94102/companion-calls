@@ -299,3 +299,14 @@ Decision: A3 waits about a day for the TEST key's limit to reset; no paid tier n
 Why: JM chose "Wait about a day" on 2026-12-14.
 Affects: A-voice.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · compare the words of three call-page marks
+JM approved on 2026-12-14 ("Add 3 checks, accept").
+Why: after C2's fourth failed review, the locked test never compares the words of the sensitive fact, the wrong memory or the retold story, so blanking them passes. Only those three assertions are added; nothing is removed or loosened. The pages render all three correctly today.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-14 · 0-integrator · ACCEPT C2 without a passing review (JM)
+JM chose "Add 3 checks, accept" on 2026-12-14.
+Decision: once the three assertions are locked and C2's check passes with its mutant red, C-dash runs `progress.py accept C2`. Its card says "accepted by JM, not reviewed". No fifth review.
+Known: the reviewers found test gaps, no product bug; no reviewer has seen the last assertions.
+Affects: milestone C2 only; the review rule stays for every other milestone. Contract change: no.
