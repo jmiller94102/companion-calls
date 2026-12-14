@@ -37,7 +37,7 @@ def transcribe(path):
     try:
         reply = httpx.post(
             "https://api.deepgram.com/v1/listen",
-            params={"model": "nova-3", "diarize": "true", "filler_words": "true",
+            params={"model": "nova-2", "diarize": "true", "filler_words": "true",
                     "punctuate": "true"},
             headers={"Authorization": "Token " + os.environ["DEEPGRAM_API_KEY"],
                      "Content-Type": "audio/wav"},
