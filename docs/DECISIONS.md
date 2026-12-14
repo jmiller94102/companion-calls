@@ -371,3 +371,21 @@ Affects: A-voice, 0-integrator. Contract change: no.
 Decision (JM, 2026-12-14, "Full run at 8:30"): nothing more is spent on gpt-oss-20b today; the locked check runs once, unsplit, at 08:30 instead of about 11:00. No test change.
 Why: JM asked to start it today and finish tomorrow. Splitting would not finish sooner (about 75 requests are needed either way) and the check only counts as one 20-reply run. Allowance at 08:30 should be about 90 (inferred from a steady refill).
 Affects: A-voice. Contract change: no.
+
+## 2026-12-14 · 0-integrator · ACCEPT C3 without a passing review (JM)
+JM, in the C-dash session on 2026-12-14: "Accept C3 as is" (read there by 0-integrator).
+Its check passes (44) and its mutant goes red; the second review failed on test gaps only, no product defect found.
+Known test gaps, to fix after the demo: flipped or shifted chart lines pass; a 0.0 spread is not covered; `assert len(RESIDENTS) == 4` cannot fail.
+Affects: milestone C3 only. Contract change: no.
+
+## 2026-12-14 · 0-integrator · C-dash's C3 and C2 page decisions
+- Speech trend lines and baselines need the resident's own speech_analysis consent shared with a clinician.
+- /trends draws words_per_minute, long_pause_count, fillers_per_100w, reply_delay_ms_median and repeats_across_days. B-sim writes their speech_baselines rows. Calls with quality_ok = false are left out.
+- /alerts lists every alert not closed, all four levels, read-only.
+- Needs-a-person lists urgent and same_day alerts not closed; weekly_trend and system are on the alerts panel.
+- Clinician flags show only with speech_analysis consent shared with the clinician.
+- acknowledged_by is the fixed text "dashboard" until there is a sign-in.
+- "Last check-in answer" counts only resident_ratings with source = checkin, never sim_private.
+- The dashboard's page test ids and acknowledge route are what journeys J1 and J2 drive.
+Known: no feature file or journey covers /trends, /alerts or the error pages.
+Affects: C-dash, B-sim (baselines). Contract change: no.
