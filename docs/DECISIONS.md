@@ -275,3 +275,9 @@ JM approved on 2026-12-14 ("Yes, match the plan").
 Why: plan 11.0.1 asks for 95% agreement over the 10 ms frames "where someone speaks"; the test also counted silence inside JM's marks. A frame now counts when its 10 ms of sample_call.wav has an RMS above 146 (16-bit). The 95% threshold, the 3000-frame minimum and the 0.5 s change rule are unchanged. Found only after JM's second labels scored 92.6%; with sound frames only they score 97.6 to 97.8% for thresholds 50, 146 and 400.
 Affects: milestone 13.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · milestone 13 passed; JM re-marked one start in the hand labels
+Decision: in sample_call.handlabels.csv the line 34.1,35.3,resident is 33.9,35.3,resident. JM re-listened on a one-button page and gave 33.9. JM had been told the old mark was just over the 0.5 s limit.
+Review: PASS. Known split error that still passes: sample_call.speakers.json gives "Okay. Great. So to" (25.97-28.93 s) to the resident; JM heard the companion. A2 reads this file.
+Affects: milestone 13, A2.
+Contract change: no
