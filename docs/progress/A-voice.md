@@ -1,9 +1,9 @@
 # A-voice progress
 
 Current milestone: A2 · Turns saved in the contract's shape
-Status: blocked (needs milestone 13's recording)
+Status: blocked (milestone 13: recording and draft transcript are in, sample_call.speakers.json is not)
 Last check: A1 `pytest tests/voice/test_a1_golden_transcript.py` PASS, 14 passed, mutant red, review PASS, 2026-12-13
-Next step: 0-integrator finishes milestone 13 (sample_call.wav and sample_call.speakers.json); merge main, `make verify`, `progress.py start A2`.
+Next step: 0-integrator finishes milestone 13 (speaker roles and labels, then sample_call.speakers.json); merge main, `make verify`, `progress.py start A2`.
 Open questions: should tests/voice/test_a1_record_scrub.py join A1's lock? (not locked now)
 
 A1 is done. No journey was run for it: docs/features has no J*.md and nothing a person sees changed.
