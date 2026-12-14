@@ -1,0 +1,23 @@
+{
+  "files": {
+    "tests/sim/mutants/B1.sh": {
+      "milestone": "B1",
+      "sha256": "8efa4033d0881857ae949343e06989014c00e7224de5f9ae2627abb047f5f731"
+    },
+    "tests/sim/test_b1_one_day.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/test_b1_one_day.py \u00b7 count only chats; the unload comes first",
+      "milestone": "B1",
+      "sha256": "2942b11ed4fc91b042338182824bbca632aa190b2d5b20e11429273818e74be6"
+    }
+  },
+  "milestones": {
+    "B1": {
+      "check": "pytest tests/sim/test_b1_one_day.py",
+      "head": "f2bf4d7fa6977cfb90dff17b3351acd1118eb9ac",
+      "min_passed": 13,
+      "mutant": "tests/sim/mutants/B1.sh",
+      "red_first": "skipped: count chats only; unload order"
+    }
+  },
+  "session": "B-sim"
+}
