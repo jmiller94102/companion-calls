@@ -366,3 +366,8 @@ Decision (JM, 2026-12-14): A5 is not needed for the end-to-end run by 2026-12-16
 Follows: journey J5 (milestone 11) depends on A5, so it moves to the back with it. A-voice goes from A4 to A6; this is an exception to "the next milestone doesn't start until the current one is done". Neither is marked done or passed.
 Safety: the live companion's handling of crisis, abuse and scam talk is unproven. Don't rehearse or demo that talk, don't claim it, and use the companion with no real resident.
 Affects: A-voice, 0-integrator. Contract change: no.
+
+## 2026-12-14 · 0-integrator · the A3 check runs whole on 2026-12-15 at 08:30 Pacific
+Decision (JM, 2026-12-14, "Full run at 8:30"): nothing more is spent on gpt-oss-20b today; the locked check runs once, unsplit, at 08:30 instead of about 11:00. No test change.
+Why: JM asked to start it today and finish tomorrow. Splitting would not finish sooner (about 75 requests are needed either way) and the check only counts as one 20-reply run. Allowance at 08:30 should be about 90 (inferred from a steady refill).
+Affects: A-voice. Contract change: no.
