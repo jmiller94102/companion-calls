@@ -35,7 +35,8 @@
     },
     "fixtures/golden/sample_call.deepgram.json": {
       "milestone": "13",
-      "sha256": "7781034b45d1fd8123959a8dee13c941c9fe1f10e488e6b248554a88d8cfd931"
+      "sha256": "7781034b45d1fd8123959a8dee13c941c9fe1f10e488e6b248554a88d8cfd931",
+      "unlocked": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.deepgram.json \u00b7 the split uses Deepgram nova-2"
     },
     "fixtures/golden/sample_call.txt": {
       "milestone": "13",

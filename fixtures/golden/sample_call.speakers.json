@@ -1,242 +1,252 @@
 [
  {
-  "start": 1.12,
-  "end": 2.24,
+  "start": 1.1999999,
+  "end": 2.02,
   "role": "resident"
  },
  {
-  "start": 3.1999998,
+  "start": 3.28,
   "end": 7.84,
   "role": "companion"
  },
  {
-  "start": 8.72,
-  "end": 9.76,
+  "start": 8.8,
+  "end": 9.7,
   "role": "resident"
  },
  {
   "start": 11.12,
-  "end": 31.09,
+  "end": 24.265,
+  "role": "companion"
+ },
+ {
+  "start": 25.97,
+  "end": 28.93,
+  "role": "resident"
+ },
+ {
+  "start": 28.93,
+  "end": 31.33,
   "role": "companion"
  },
  {
   "start": 33.489998,
-  "end": 37.57,
+  "end": 35.11,
   "role": "resident"
  },
  {
-  "start": 37.57,
-  "end": 38.77,
+  "start": 35.89,
+  "end": 39.03,
   "role": "companion"
  },
  {
   "start": 40.475,
-  "end": 41.915,
+  "end": 41.775,
   "role": "resident"
  },
  {
-  "start": 43.515,
-  "end": 46.395,
+  "start": 43.434998,
+  "end": 46.335,
   "role": "companion"
  },
  {
-  "start": 48.075,
-  "end": 49.115,
+  "start": 47.995,
+  "end": 48.815,
   "role": "resident"
  },
  {
-  "start": 49.915,
-  "end": 53.675,
+  "start": 49.995,
+  "end": 53.855,
   "role": "companion"
  },
  {
-  "start": 56.91,
-  "end": 64.27,
+  "start": 56.989998,
+  "end": 64.05,
   "role": "resident"
  },
  {
   "start": 64.99,
-  "end": 69.79,
+  "end": 69.97,
   "role": "companion"
  },
  {
-  "start": 72.244995,
-  "end": 76.325,
+  "start": 72.16499,
+  "end": 76.185,
   "role": "resident"
  },
  {
-  "start": 77.125,
-  "end": 84.245,
+  "start": 77.204994,
+  "end": 84.425,
   "role": "companion"
  },
  {
-  "start": 87.65,
-  "end": 100.735,
+  "start": 87.73,
+  "end": 100.355,
   "role": "resident"
  },
  {
-  "start": 102.015,
-  "end": 108.815,
+  "start": 102.095,
+  "end": 108.835,
   "role": "companion"
  },
  {
-  "start": 110.335,
-  "end": 155.21,
+  "start": 110.415,
+  "end": 155.23,
   "role": "resident"
  },
  {
   "start": 156.09001,
-  "end": 161.555,
+  "end": 161.415,
   "role": "companion"
  },
  {
   "start": 161.795,
-  "end": 163.395,
+  "end": 163.175,
   "role": "resident"
  },
  {
   "start": 164.355,
-  "end": 172.48,
+  "end": 172.34,
   "role": "companion"
  },
  {
-  "start": 173.92,
-  "end": 189.275,
+  "start": 174.0,
+  "end": 189.215,
   "role": "resident"
  },
  {
   "start": 190.635,
-  "end": 197.275,
+  "end": 197.455,
   "role": "companion"
  },
  {
-  "start": 198.77,
-  "end": 203.41,
+  "start": 198.69,
+  "end": 203.27,
   "role": "resident"
  },
  {
-  "start": 205.25,
-  "end": 212.13,
+  "start": 205.41,
+  "end": 212.45,
   "role": "companion"
  },
  {
-  "start": 212.13,
-  "end": 215.945,
+  "start": 213.785,
+  "end": 215.485,
   "role": "resident"
  },
  {
-  "start": 216.585,
-  "end": 224.105,
+  "start": 216.505,
+  "end": 223.965,
   "role": "companion"
  },
  {
-  "start": 224.505,
-  "end": 238.86,
+  "start": 224.585,
+  "end": 238.72,
   "role": "resident"
  },
  {
   "start": 239.9,
-  "end": 250.475,
+  "end": 250.575,
   "role": "companion"
  },
  {
   "start": 257.43,
-  "end": 300.285,
+  "end": 300.225,
   "role": "resident"
  },
  {
-  "start": 301.485,
-  "end": 314.06,
+  "start": 301.565,
+  "end": 314.0,
   "role": "companion"
  },
  {
-  "start": 315.34,
-  "end": 342.98,
+  "start": 315.25998,
+  "end": 342.92,
   "role": "resident"
  },
  {
   "start": 344.34,
-  "end": 356.125,
+  "end": 356.045,
   "role": "companion"
  },
  {
-  "start": 356.125,
-  "end": 359.565,
+  "start": 356.045,
+  "end": 359.425,
   "role": "resident"
  },
  {
-  "start": 360.36502,
-  "end": 361.885,
+  "start": 360.445,
+  "end": 361.805,
   "role": "companion"
  },
  {
-  "start": 361.885,
-  "end": 363.245,
+  "start": 361.805,
+  "end": 363.425,
   "role": "resident"
  },
  {
-  "start": 364.55,
-  "end": 370.39,
+  "start": 364.47,
+  "end": 370.17,
   "role": "companion"
  },
  {
-  "start": 372.15,
-  "end": 397.88,
+  "start": 372.39,
+  "end": 397.82,
   "role": "resident"
  },
  {
   "start": 399.0,
-  "end": 399.8,
+  "end": 400.28,
   "role": "companion"
  },
  {
-  "start": 400.12,
-  "end": 407.32,
+  "start": 400.28,
+  "end": 407.58,
   "role": "resident"
  },
  {
   "start": 408.765,
-  "end": 415.645,
+  "end": 415.505,
   "role": "companion"
  },
  {
-  "start": 417.085,
-  "end": 483.94,
+  "start": 417.165,
+  "end": 483.8,
   "role": "resident"
  },
  {
   "start": 484.74,
-  "end": 495.745,
+  "end": 495.605,
   "role": "companion"
  },
  {
-  "start": 496.38498,
-  "end": 497.425,
+  "start": 496.54498,
+  "end": 497.365,
   "role": "resident"
  },
  {
-  "start": 498.54498,
-  "end": 500.785,
+  "start": 498.465,
+  "end": 500.725,
   "role": "companion"
  },
  {
-  "start": 501.025,
-  "end": 501.985,
+  "start": 500.945,
+  "end": 502.085,
   "role": "resident"
  },
  {
-  "start": 503.457,
-  "end": 508.417,
+  "start": 503.53702,
+  "end": 508.277,
   "role": "companion"
  },
  {
-  "start": 509.057,
-  "end": 511.697,
+  "start": 509.217,
+  "end": 511.557,
   "role": "resident"
  },
  {
   "start": 512.577,
-  "end": 514.737,
+  "end": 514.812,
   "role": "companion"
  }
 ]
