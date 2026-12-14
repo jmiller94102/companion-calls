@@ -287,3 +287,15 @@ JM approved on 2026-12-14 ("Fix and add tests"), after B2's second failed review
 Why: the locked test cannot see the model's share step, and nothing tests the "-ed" date rule on names, the pet rule on people such as a dog walker, or a repeat that is later private or sensitive. Cases are added only; no label, threshold or existing assertion changes.
 Affects: B-sim. B2's block is cleared by JM for one more round; another failed review waits for JM.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · cover voice/pipeline.py
+JM approved on 2026-12-14 ("Yes, add it").
+Why: A3's voice/pipeline.py uses GROQ_API_KEY. Its check is tests/voice/test_a3_latency.py. Only the COVERED entry changes. Tried in a throwaway copy of companion-voice: 4 passed.
+Affects: all sessions; A-voice merges main. The file stays unlocked on main until 0-integrator's next lock.
+Contract change: no
+
+## 2026-12-14 · 0-integrator · A3's check waits for Groq's daily limit
+Decision: A3 waits about a day for the TEST key's limit to reset; no paid tier now. A-voice's runner reports about 100 requests a day on gpt-oss-20b, and a check plus mutant needs about 100 (the limit was not checked by 0-integrator).
+Why: JM chose "Wait about a day" on 2026-12-14.
+Affects: A-voice.
+Contract change: no
