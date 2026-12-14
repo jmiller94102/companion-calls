@@ -203,3 +203,15 @@ JM approved on 2026-12-13 ("Yes, add it").
 Why: milestone 13's script sends the recording to Deepgram with DEEPGRAM_API_KEY, and the sentinel rejects any new key user until it has a check. Only the COVERED entry changes.
 Affects: 0-integrator. Check: tests/golden/test_13_deepgram.py (live).
 Contract change: no
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · cover voice/stt.py; listed files count once they exist
+JM approved on 2026-12-13 ("Yes, my version").
+Why: A-voice's voice/stt.py uses DEEPGRAM_API_KEY. It is on track-a-voice only, so the sentinel now compares the key users with the listed files that exist in this checkout, and requires each listed check to be one it runs. A new unlisted key user still fails.
+Affects: all sessions. A-voice merges main to pick it up.
+Contract change: no
+
+## 2026-12-13 · 0-integrator · B1 and C2 "tampered" blocks cleared (JM)
+JM approved on 2026-12-13 ("Yes, both").
+Why: the blocks came from 0-integrator locking new files on main that the branches did not have yet; no track edited a test. C-dash had already rerun its check before the approval.
+Affects: B-sim, C-dash. After any new lock on main, a track merges main before its next check; a block with any other cause still waits for JM.
+Contract change: no
