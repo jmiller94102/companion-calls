@@ -281,3 +281,9 @@ Decision: in sample_call.handlabels.csv the line 34.1,35.3,resident is 33.9,35.3
 Review: PASS. Known split error that still passes: sample_call.speakers.json gives "Okay. Great. So to" (25.97-28.93 s) to the resident; JM heard the companion. A2 reads this file.
 Affects: milestone 13, A2.
 Contract change: no
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b2_extractor.py · add cases for B2's review findings
+JM approved on 2026-12-14 ("Fix and add tests"), after B2's second failed review.
+Why: the locked test cannot see the model's share step, and nothing tests the "-ed" date rule on names, the pet rule on people such as a dog walker, or a repeat that is later private or sensitive. Cases are added only; no label, threshold or existing assertion changes.
+Affects: B-sim. B2's block is cleared by JM for one more round; another failed review waits for JM.
+Contract change: no
