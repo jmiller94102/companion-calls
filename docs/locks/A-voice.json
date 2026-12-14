@@ -1,0 +1,42 @@
+{
+  "files": {
+    "tests/voice/mutants/A1.sh": {
+      "milestone": "A1",
+      "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
+    },
+    "tests/voice/record_a1.py": {
+      "milestone": "A1",
+      "sha256": "dc353a75f22a441c05b8caacf1a32625ecc675dac41f3e52ef063fe586843bdc"
+    },
+    "tests/voice/recorded/a1_fallback_01.json": {
+      "milestone": "A1",
+      "sha256": "20c858d3aebf351d5f89a7e7c05f8432372e737806e6d5276ee274a634ce5471"
+    },
+    "tests/voice/recorded/a1_fallback_02.json": {
+      "milestone": "A1",
+      "sha256": "b9cb386c6ac4b5e4f7d0581f8b0642ed7eafc9de03cf66bd648a581b8c6d3b10"
+    },
+    "tests/voice/recorded/a1_fallback_03.json": {
+      "milestone": "A1",
+      "sha256": "80539c236402248f662f77bfad95889cf8337d3fa32c4ae814379919e4f4208c"
+    },
+    "tests/voice/recorded/a1_fallback_04.json": {
+      "milestone": "A1",
+      "sha256": "bbc16f0ddd43ae9a53a82ce43739e37506dc696b43f89d689fc025690058c448"
+    },
+    "tests/voice/test_a1_golden_transcript.py": {
+      "milestone": "A1",
+      "sha256": "9019e59624f6bb8d9c446c6f06f48fa4a91edc319c14e3864991f294b1c779c6"
+    }
+  },
+  "milestones": {
+    "A1": {
+      "check": "pytest tests/voice/test_a1_golden_transcript.py",
+      "head": "9db131e484f007f5e1142326f20246a3d39e90b4",
+      "min_passed": 14,
+      "mutant": "tests/voice/mutants/A1.sh",
+      "red_first": "exit 1"
+    }
+  },
+  "session": "A-voice"
+}
