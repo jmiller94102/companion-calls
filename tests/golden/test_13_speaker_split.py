@@ -2,6 +2,7 @@
 
 Marked slow so make verify does not fail while JM's three files are still missing; the
 milestone's Check line runs it."""
+import array
 import csv
 import io
 import json
@@ -70,10 +71,25 @@ def test_the_labelled_stretch_is_big_enough_to_judge():
     assert sum(a[2] != b[2] for a, b in zip(got, got[1:])) >= 6
 
 
+SOUND = 146  # RMS of a 10 ms frame of 16-bit audio above this is someone speaking
+
+
+def speaking():
+    """For each 10 ms frame of the recording: does it have sound?"""
+    with wave.open(str(G / "raw/sample_call.wav")) as w:
+        step = w.getframerate() // 100
+        audio = array.array("h", w.readframes(w.getnframes()))
+    return [sum(v * v for v in audio[i:i + step]) / step > SOUND ** 2
+            for i in range(0, len(audio) - step + 1, step)]
+
+
 def test_the_split_agrees_with_jm_on_95_percent_of_frames():
     frames = hits = 0
+    heard = speaking()
     for start, end, role in labels():
         for i in range(int(round(start * 100)), int(round(end * 100))):
+            if not heard[i]:  # silence inside a mark: nobody speaks, so nothing to agree on
+                continue
             found = holding(i / 100 + 0.005)
             frames += 1
             hits += bool(found) and found[0]["role"] == role

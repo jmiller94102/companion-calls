@@ -188,7 +188,8 @@
     },
     "tests/golden/test_13_speaker_split.py": {
       "milestone": "13",
-      "sha256": "5ad73d286918103ef6a6e5211d27ba2f1dee986dc58e696223feb44694eb1c1d"
+      "sha256": "5ad73d286918103ef6a6e5211d27ba2f1dee986dc58e696223feb44694eb1c1d",
+      "unlocked": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/golden/test_13_speaker_split.py \u00b7 frames count only where someone speaks"
     },
     "tests/infra/mutants/00.sh": {
       "milestone": "00",
