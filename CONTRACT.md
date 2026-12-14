@@ -645,7 +645,7 @@ values ('fa4e0000-0000-0000-0000-00000000c304', 7, 'resident',
 
 insert into director_moves (call_id, turn_no, move, reason, model, latency_ms)
 values ('fa4e0000-0000-0000-0000-00000000c304', 8, 'label',
-        'She sounds frustrated about losing the word', 'groq/llama-3.1-8b-instant', 140);
+        'She sounds frustrated about losing the word', 'groq/openai/gpt-oss-20b', 140);
 
 insert into clinician_flags (resident_id, weeks_sustained, metrics, excerpts, summary, status, data_source)
 values ('fa4e0000-0000-0000-0000-00000000a003', 2,
@@ -741,9 +741,12 @@ These run in `make verify` before every merge, so the contract checks itself.
 | `tests/contract/test_seed.py` | The seed loads into the session's fake database with 4 residents, 28 calls (25 answered), every planted case present, every row `data_source = 'fake'` and every id starting `fa4e` |
 | `tests/test_data_mode.py` | Live startup refuses a fake database, a fake row can't be written to `companion`, and no dashboard query returns a fake row in live mode |
 | `tests/contract/test_family_mode.py` | The update mode rule returns normal, quiet and hold for each seeded resident as listed above |
-| tests/contract/test\_fake\_dbs.py | All four fake databases exist with the schema; a row written to companion\_fake\_b is still there after companion\_fake\_a is reset; assert\_data\_mode accepts companion\_fake\_a under fake and refuses it under sim and live |
+| tests/contract/test\_fake\_dbs.py | All four fake databases exist with the schema; a row written to one fake database is still there after another is reset (proved on two throwaway companion\_fake\_scratch databases, so no session's database is dropped); assert\_data\_mode accepts companion\_fake\_a under fake and refuses it under sim and live |
 
 ## Changelog
 
 - v1, 2026-12-12: first version.
 - v1.1, 2026-12-13: one fake database per session (agreed by JM); no persona, character or archetype field (JM: archetypes emerge later and are not predefined); turns and interest facts are kept. No schema change, so schema\_meta stays at version 1.
+- v1.2, 2026-12-13: the fake-database isolation test uses two throwaway databases. No schema change, so schema\_meta stays at version 1.
+- v1.3, 2026-12-13: the companion's model is openai/gpt-oss-20b on Groq (llama-3.1-8b-instant was retired). Only the example row changed, so schema_meta stays at version 1.
+- v1.4, 2026-12-13: the judge is qwen/qwen3.8-27b on Groq, a different model family from the companion's. No schema change, so schema_meta stays at version 1.
