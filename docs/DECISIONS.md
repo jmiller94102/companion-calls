@@ -94,3 +94,9 @@ A decision that touches the contract or another session's area is logged and mer
 <!-- JM approved on 2026-12-13 ("Yes, add it"). -->
 
 ## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_family_mode.py · 02: a staff hold on one resident must not reach another
+
+<!-- JM approved on 2026-12-13 ("Yes, add all four"). -->
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_family_mode.py · 02: a mid-week date must not count this week's own note as the previous one
+
+## 2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_seed.py · 02: planted alert level and kind, Bravo's gentle note, no private or sensitive text in family updates
