@@ -1,8 +1,9 @@
 {
   "files": {
     "Makefile": {
+      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile \u00b7 SHELL := /bin/bash, so every target uses .venv",
       "milestone": "00",
-      "sha256": "2dbbd1aad4ff5588cf2bc8985c41c37884dd97aaf223d172fe6cee36f9412760"
+      "sha256": "2dd4742539375c96d503b5af4ff88987851d4e7a86e02a4b5694bc9b7f7e9cec"
     },
     "docs/MILESTONES.md": {
       "milestone": "00",
@@ -164,6 +165,10 @@
       "milestone": "00",
       "sha256": "494a18fa0566dad56e6fd3bb604b724dcef52737b6def93dbdef29c485848f36"
     },
+    "tests/infra/test_00_makefile.py": {
+      "milestone": "00",
+      "sha256": "e09da81b1fe358f6db5c6bf50c1005cafc98d923c69b069fa1c06da3dceefa2e"
+    },
     "tests/infra/test_00_promises.py": {
       "milestone": "00",
       "sha256": "ecd7ebca3589561ff86ba9352abafb86683b02b26b69dedf35c2607dcf8d5dad"
@@ -198,10 +203,10 @@
   "milestones": {
     "00": {
       "check": "pytest tests/infra/test_00_deps.py tests/infra/test_00_connections.py",
-      "head": "9a37b29eb33ca6a181c047266b137aea103357fb",
+      "head": "9af558f54bca623646e97da49172260bb526877a",
       "min_passed": 15,
       "mutant": "tests/infra/mutants/00.sh",
-      "red_first": "skipped: audit checks added"
+      "red_first": "skipped: Makefile PATH fix and its test"
     },
     "01": {
       "check": "pytest tests/contract/test_schema.py tests/contract/test_events.py",

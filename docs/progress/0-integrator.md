@@ -46,9 +46,6 @@ rule (the schema stores no phone number). JM has not approved dropping either.
 - Not started: track sessions, milestone 13 (needs JM's recording), 04 to 11.
 
 ### Open items from this work
-- Makefile: on macOS make 3.81, targets with a plain `pytest` line (verify-phase0, verify-contract,
-  verify-board) use the shell's PATH, not .venv. Workaround: PATH=$PWD/.venv/bin:$PATH make <target>.
-  The Makefile is locked: a fix needs a TEST-CHANGE that JM approves.
 - No reviewer has looked at the key guards, the accepted state, the now line or the audit checks.
 - integrity.py copy_repo copies .env into a temp folder for mutants (undecided).
 - make prove-red was not run after the new checks.

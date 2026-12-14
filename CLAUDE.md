@@ -126,7 +126,6 @@ scripts/doctor.py, evidence folders named). A green build alone is not verified.
     python scripts/seed.py --reset --shift-to-today   # fake week into your FAKE_DB
     python3 scripts/progress.py next|start|beat|now|lock|check|review|block|decision|show
     python3 scripts/integrity.py audit|mutate <ID>|pack <ID>
-- If a make target says a package is missing, run it as `PATH=$PWD/.venv/bin:$PATH make <target>`.
 
 ## Reference docs (read one section, only when needed)
 docs/plan.md scope · docs/KIT.md loop and board · docs/HARNESS.md checks and journeys ·
