@@ -12,7 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 KEY_NAME = re.compile(r"\b[A-Z][A-Z0-9]*_API_KEY\b")
 # Product and script files that use a key, each with the check below that proves it never
 # prints one. A new one fails here until it has such a check.
-COVERED = {"scripts/split_speakers.py": "tests/golden/test_13_deepgram.py"}
+COVERED = {"scripts/split_speakers.py": "tests/golden/test_13_deepgram.py",
+           "voice/stt.py": "tests/voice/test_a1_golden_transcript.py"}
 
 
 def key_checks():
@@ -24,7 +25,9 @@ def test_every_file_that_uses_a_key_has_a_check():
     users = {str(p.relative_to(ROOT))
              for folder in ["scripts", "db", "dashboard", "voice", "sim", "scoring"]
              for p in (ROOT / folder).rglob("*.py") if "_API_KEY" in p.read_text()}
-    assert users == set(COVERED)
+    present = {f for f in COVERED if (ROOT / f).exists()}  # a track file arrives with its merge
+    assert users == present
+    assert {ROOT / COVERED[f] for f in present} <= set(key_checks())
     assert (ROOT / "tests/infra/test_00_connections.py") in key_checks()
 
 
