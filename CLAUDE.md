@@ -44,6 +44,8 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
 - Never edit another session's progress files or fake a heartbeat or check result.
 - Before running unattended, write a "Finish when:" command in your progress .md.
 - A reviewer finding you think is wrong: ask 0-integrator (DISMISSED entry, after JM agrees).
+- End every final message, subagents too, with "Done, nothing waiting on you" or "Stopped, needs you
+  for: <reason>" as the last line (docs/ORCHESTRATOR.md "Status line").
 
 ## Commits
 - Commit small and often, never once per phase. One per finished milestone, one per fix or guard.

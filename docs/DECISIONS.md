@@ -263,3 +263,9 @@ JM approved on 2026-12-14 ("Yes, use nova-2").
 Why: nova-3 gave the companion's "That's good to hear. What would you" to the resident, which JM heard as the companion; nova-2 gets it right and still finds two speakers. The model was chosen using JM's labels at that spot, so their agreement there is not independent evidence. Thresholds are unchanged. Speech-to-text for A1 stays on nova-3.
 Affects: milestone 13, and A2, which reads sample_call.speakers.json (turn count changes).
 Contract change: no
+
+## 2026-12-14 · 0-integrator · every session ends with one status line
+Decision: every orchestrator, feature session and sub-session ends its final message with "Done, nothing waiting on you" or "Stopped, needs you for: <reason>" (docs/ORCHESTRATOR.md "Status line"; one line in CLAUDE.md so subagents load it).
+Why: JM asked on 2026-12-14.
+Affects: all sessions, from their next message.
+Contract change: no
