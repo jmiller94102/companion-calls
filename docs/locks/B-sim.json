@@ -1,5 +1,23 @@
 {
   "files": {
+    "tests/scoring/b2_labels.json": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/b2_labels.json \u00b7 t15: the cat Biscuit is not a person",
+      "milestone": "B2",
+      "sha256": "10dd5707bc545fadec06eccbab137e3ff3af2af38d563e6b9006b5589e1a9296"
+    },
+    "tests/scoring/mutants/B2.sh": {
+      "milestone": "B2",
+      "sha256": "147c89f7587b82cb5342fcffcb49e257b7fdad455efdb3cf6948e040171e9485"
+    },
+    "tests/scoring/test_b2_extractor.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b2_extractor.py \u00b7 add cases for B2's review findings",
+      "milestone": "B2",
+      "sha256": "2875a8f9285a2b1f14aa0412ea5edfdfbe36bd88d47bde4fc19d5432c6024b69"
+    },
+    "tests/scoring/test_b2_guards.py": {
+      "milestone": "B2",
+      "sha256": "1dc3039a7828d3c9711bb649fb7a184b79c961a75ff546b271efa8216dc6e38d"
+    },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
       "sha256": "8efa4033d0881857ae949343e06989014c00e7224de5f9ae2627abb047f5f731"
@@ -17,6 +35,13 @@
       "min_passed": 13,
       "mutant": "tests/sim/mutants/B1.sh",
       "red_first": "skipped: count chats only; unload order"
+    },
+    "B2": {
+      "check": "pytest tests/scoring/test_b2_extractor.py",
+      "head": "30b8881668a06075f531885bc613268f5e011520",
+      "min_passed": 96,
+      "mutant": "tests/scoring/mutants/B2.sh",
+      "red_first": "skipped: review cases added"
     }
   },
   "session": "B-sim"
