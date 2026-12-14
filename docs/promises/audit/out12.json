@@ -1,0 +1,170 @@
+[
+ {
+  "key": "serve",
+  "promise": "make serve-restart starts the app",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "home200",
+  "promise": "Home returns 200 with its heading",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "route_needs",
+  "promise": "The needs-a-person page",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/needs-a-person]"
+ },
+ {
+  "key": "route_residents",
+  "promise": "The residents page",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/residents]"
+ },
+ {
+  "key": "route_call",
+  "promise": "The call detail page",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/calls/fa4e0000-0000-0000-0000-00000000c304]"
+ },
+ {
+  "key": "call_404",
+  "promise": "An unknown call is 404",
+  "tests": "tests/dash/test_12_shell.py -k 'unknown_call'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_an_unknown_call_is_not_found - Faile..."
+ },
+ {
+  "key": "banner_text",
+  "promise": "The banner reads exactly FAKE DATA",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "banner_red",
+  "promise": "The fake banner is red",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "banner_sticky",
+  "promise": "The banner stays visible after scrolling",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "banner_opacity",
+  "promise": "The banner is not see-through",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "banner_text_white",
+  "promise": "The banner is readable",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "banner_cover",
+  "promise": "Nothing covers the banner",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "db_name",
+  "promise": "The banner shows the database name",
+  "tests": "tests/dash/test_12_shell.py -k 'heading'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_each_page_has_its_heading_and_a_red_fake_banner[/]"
+ },
+ {
+  "key": "sim_amber",
+  "promise": "Sim is amber SIMULATED",
+  "tests": "tests/dash/test_12_shell.py -k 'follow_the_mode'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_the_banner_health_and_doctor_follow_the_mode[sim-amber]"
+ },
+ {
+  "key": "live_green",
+  "promise": "Live is green LIVE",
+  "tests": "tests/dash/test_12_shell.py -k 'follow_the_mode'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_the_banner_health_and_doctor_follow_the_mode[live-green]"
+ },
+ {
+  "key": "health_sha",
+  "promise": "/health gives the build's sha",
+  "tests": "tests/dash/test_12_shell.py -k 'health'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_the_banner_health_and_doctor_follow_the_mode[sim-amber]"
+ },
+ {
+  "key": "health_mode",
+  "promise": "/health gives the data mode",
+  "tests": "tests/dash/test_12_shell.py -k 'follow_the_mode'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_the_banner_health_and_doctor_follow_the_mode[sim-amber]"
+ },
+ {
+  "key": "health_schema",
+  "promise": "/health gives the schema version",
+  "tests": "tests/dash/test_12_shell.py -k 'health'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_the_banner_health_and_doctor_follow_the_mode[sim-amber]"
+ },
+ {
+  "key": "sha_at_start",
+  "promise": "The sha is read once, at start-up",
+  "tests": "tests/dash/test_12_shell.py -k 'stale'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_a_commit_makes_the_running_app_stale_and_restart_replaces_it"
+ },
+ {
+  "key": "doctor_fresh",
+  "promise": "doctor.py passes a fresh app and fails a stale one",
+  "tests": "tests/dash/test_12_shell.py -k 'doctor'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_doctor_passes_a_fresh_app_and_fails_a_stale_one"
+ },
+ {
+  "key": "doctor_mode",
+  "promise": "doctor.py checks the data mode",
+  "tests": "tests/dash/test_12_shell.py -k 'doctor or follow'",
+  "state": "green",
+  "why": "3 passed, 9 deselected in 7.88s"
+ },
+ {
+  "key": "doctor_schema",
+  "promise": "doctor.py checks the schema version",
+  "tests": "tests/dash/test_12_shell.py -k 'doctor or follow'",
+  "state": "green",
+  "why": "3 passed, 9 deselected in 7.64s"
+ },
+ {
+  "key": "startup_guard",
+  "promise": "The app refuses the wrong database",
+  "tests": "tests/dash/test_12_shell.py -k 'wrong_database'",
+  "state": "red",
+  "why": "FAILED tests/dash/test_12_shell.py::test_the_app_refuses_to_start_on_the_wrong_database[fake-companion]"
+ },
+ {
+  "key": "local_only",
+  "promise": "The dashboard listens on this Mac only",
+  "tests": "tests/dash/test_12_shell.py -k 'heading or health'",
+  "state": "green",
+  "why": "7 passed, 5 deselected in 9.37s"
+ }
+]

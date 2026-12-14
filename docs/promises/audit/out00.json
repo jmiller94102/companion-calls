@@ -1,0 +1,184 @@
+[
+ {
+  "key": "py311",
+  "promise": "Python is 3.11",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k python_is",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_python_is_3_11 - assert (3, 12) == (..."
+ },
+ {
+  "key": "pin_eq",
+  "promise": "Every package is pinned with ==",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k pinned_and_hashed",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_every_requirement_is_pinned_and_hashed"
+ },
+ {
+  "key": "pin_hash",
+  "promise": "Every package has a sha256 hash",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k pinned_and_hashed",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_every_requirement_is_pinned_and_hashed"
+ },
+ {
+  "key": "in_in_lock",
+  "promise": "Every package in requirements.in is in the lock",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k pinned_and_hashed",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_every_requirement_is_pinned_and_hashed"
+ },
+ {
+  "key": "pip_check",
+  "promise": "pip check is clean",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k pip_check",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_pip_check_is_clean - AssertionError:..."
+ },
+ {
+  "key": "lock_equal",
+  "promise": "Installed versions equal the lock",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k installed_versions",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_installed_versions_equal_the_lock - ..."
+ },
+ {
+  "key": "pg17",
+  "promise": "Postgres server is major 17",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k postgres_major",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_postgres_major_and_vector - assert (..."
+ },
+ {
+  "key": "vector",
+  "promise": "The vector extension is available",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k postgres_major",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_postgres_major_and_vector - assert 0..."
+ },
+ {
+  "key": "m_llama",
+  "promise": "Ollama has llama3.1:8b",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k ollama_has",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_ollama_has_both_models - AssertionEr..."
+ },
+ {
+  "key": "m_nomic",
+  "promise": "Ollama has nomic-embed-text",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k ollama_has",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_ollama_has_both_models - AssertionEr..."
+ },
+ {
+  "key": "chromium",
+  "promise": "Playwright's Chromium opens a page",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k chromium",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_chromium_opens_a_page - playwright._..."
+ },
+ {
+  "key": "kokoro",
+  "promise": "Kokoro turns text into audio",
+  "tests": "tests/infra/test_00_deps.py -p fakes -k kokoro",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_deps.py::test_kokoro_speaks - AssertionError: Koko..."
+ },
+ {
+  "key": "pg_dbs",
+  "promise": "Postgres opens companion and companion_fake_0",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k postgres_opens",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_postgres_opens[companion_fake_0]"
+ },
+ {
+  "key": "dg_status",
+  "promise": "Deepgram accepts the TEST key",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k deepgram",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_deepgram_hears_hello - Assert..."
+ },
+ {
+  "key": "dg_words",
+  "promise": "Deepgram hears 'hello' in the recording",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k deepgram",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_deepgram_hears_hello - Assert..."
+ },
+ {
+  "key": "groq",
+  "promise": "The Groq brain model replies",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k groq_replies",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_groq_replies - AssertionError..."
+ },
+ {
+  "key": "judge",
+  "promise": "The judge model replies",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k judge_model",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_judge_model_replies - Asserti..."
+ },
+ {
+  "key": "embed",
+  "promise": "Ollama returns a 768-number embedding",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k embeds",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_ollama_embeds_768 - assert 5 ..."
+ },
+ {
+  "key": "ollama_reply",
+  "promise": "Ollama replies",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k ollama_replies",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_ollama_replies - AssertionErr..."
+ },
+ {
+  "key": "family",
+  "promise": "The judge is a different model family",
+  "tests": "tests/infra/test_00_connections.py -p fakes -k judge_model",
+  "state": "red",
+  "why": "FAILED tests/infra/test_00_connections.py::test_judge_model_replies - Asserti..."
+ },
+ {
+  "key": "temp0",
+  "promise": "Model calls run at temperature 0",
+  "tests": "!python3 scripts/integrity.py audit",
+  "state": "red",
+  "why": "make audit FAILED:\n  tests/infra/test_00_connections.py: locked by 00 but changed"
+ },
+ {
+  "key": "timeout",
+  "promise": "Every call has a 30 s timeout",
+  "tests": "!python3 scripts/integrity.py audit",
+  "state": "red",
+  "why": "make audit FAILED:\n  tests/infra/test_00_connections.py: locked by 00 but changed"
+ },
+ {
+  "key": "models_fixed",
+  "promise": ".env cannot swap the models being proved",
+  "tests": "!python3 scripts/integrity.py audit",
+  "state": "red",
+  "why": "make audit FAILED:\n  tests/infra/test_00_connections.py: locked by 00 but changed"
+ },
+ {
+  "key": "groq_address",
+  "promise": "The Groq key goes only to Groq",
+  "tests": "!python3 scripts/integrity.py audit",
+  "state": "red",
+  "why": "make audit FAILED:\n  tests/infra/test_00_connections.py: locked by 00 but changed"
+ },
+ {
+  "key": "no_key_printed",
+  "promise": "No key is ever printed",
+  "tests": "tests/infra/test_secrets_sentinel.py",
+  "state": "red",
+  "why": "FAILED tests/infra/test_secrets_sentinel.py::test_no_check_prints_a_key[echo]"
+ },
+ {
+  "key": "mutant",
+  "promise": "The 00 mutant turns the check red",
+  "tests": "!python3 scripts/integrity.py audit",
+  "state": "red",
+  "why": "make audit FAILED:\n  tests/infra/mutants/00.sh: locked by 00 but changed"
+ }
+]

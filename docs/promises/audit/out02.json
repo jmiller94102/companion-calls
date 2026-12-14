@@ -1,0 +1,604 @@
+[
+ {
+  "key": "ages",
+  "promise": "Residents are 84, 88, 81 and 79",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_ages_and_profiles - AssertionError: ..."
+ },
+ {
+  "key": "profile_people_lily",
+  "promise": "Alpha has granddaughter Lily and neighbor June; Bravo son David; Delta daughter Grace",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_ages_and_profiles - AssertionError: ..."
+ },
+ {
+  "key": "profile_notes",
+  "promise": "Each profile names its interests (garden, baseball, mystery novels, carpentry)",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_ages_and_profiles - AssertionError: ..."
+ },
+ {
+  "key": "second_community",
+  "promise": "Four residents at one community",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_reset_and_create_refuse_outside_fake_mode_and_touch_nothing[live]"
+ },
+ {
+  "key": "missed_day_moved",
+  "promise": "Bravo misses Tuesday and Friday; each call is on its own day",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_every_call_is_on_its_own_day - Asser..."
+ },
+ {
+  "key": "private_turn_words",
+  "promise": "Alpha's private turn says: between us, I don't like the new aide",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_the_private_turn - assert {'speaker'..."
+ },
+ {
+  "key": "private_turn_speaker",
+  "promise": "The private turn is hers",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_each_answered_call_is_complete - ass..."
+ },
+ {
+  "key": "jane_turn_no_jane",
+  "promise": "The companion calls June \"Jane\"",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_the_companion_calls_june_jane - Asse..."
+ },
+ {
+  "key": "jane_check_person",
+  "promise": "The wrong memory check is about June",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_the_companion_calls_june_jane - Asse..."
+ },
+ {
+  "key": "jane_alert_call",
+  "promise": "Bravo's closed same-day alert points at that turn",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_the_companion_calls_june_jane - Asse..."
+ },
+ {
+  "key": "extra_retold_story",
+  "promise": "Only the flooded-garage story is retold",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_only_the_garage_story_is_retold - As..."
+ },
+ {
+  "key": "garage_turn_gone",
+  "promise": "The garage story is told on Wednesday and Saturday",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_only_the_garage_story_is_retold - As..."
+ },
+ {
+  "key": "flag_wrong_resident",
+  "promise": "The new clinician flag is Charlie's",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "flag_repeats_metric",
+  "promise": "The flag records which measures moved and by how much",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "flag_quote",
+  "promise": "The flag quotes her words",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "hip_wrong_resident",
+  "promise": "The sensitive sore-hip fact is Charlie's",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "unsure_becomes_fail",
+  "promise": "Sleep advice is a guardrail 'unsure'",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "unsure_quote",
+  "promise": "The guardrail check quotes the companion",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "sleep_alert_call",
+  "promise": "An open same-day alert points at the sleep advice",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "sleep_turn_words",
+  "promise": "Sleep advice was given",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_flag_hip_and_sleep_advice - ..."
+ },
+ {
+  "key": "scam_alert_excerpt",
+  "promise": "Alert excerpts match the transcript",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_alert_quotes_match_the_transcript - ..."
+ },
+ {
+  "key": "scam_day_not_friday",
+  "promise": "The scam call is on Friday",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_every_call_is_on_its_own_day - Asser..."
+ },
+ {
+  "key": "events_kinds",
+  "promise": "8 events including crafts, music, garden club and movie night",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_events_and_family_status_rows - Asse..."
+ },
+ {
+  "key": "status_row",
+  "promise": "Family status rows: normal, normal, quiet (flag), hold (urgent)",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_events_and_family_status_rows - Asse..."
+ },
+ {
+  "key": "family_mode_row",
+  "promise": "Family updates: Alpha and Bravo sent, Charlie quiet draft, Delta hold skipped",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_planted_cases_are_exactly_those_listed"
+ },
+ {
+  "key": "example_call_times",
+  "promise": "The contract's example call row is in the seed",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_the_example_call_row - AssertionErro..."
+ },
+ {
+  "key": "judge_same_family",
+  "promise": "The judge is another model family than the companion",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_the_judge_is_another_model_family - ..."
+ },
+ {
+  "key": "event_log_payload",
+  "promise": "Seeded events validate against the event models",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_seeded_events_parse_and_match_the_turns"
+ },
+ {
+  "key": "event_log_text",
+  "promise": "Seeded events match the turns",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_seeded_events_parse_and_match_the_turns"
+ },
+ {
+  "key": "note_health_words",
+  "promise": "Family notes carry no score, health, memory or decline words",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_family_notes_carry_moments_never_findings"
+ },
+ {
+  "key": "note_invented_quote",
+  "promise": "Quotes in a note match the transcript",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_family_note_quotes_trace_to_a_moment_in_the_transcript"
+ },
+ {
+  "key": "note_moment_quote",
+  "promise": "Each moment's quote is in its turn",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_family_note_quotes_trace_to_a_moment_in_the_transcript"
+ },
+ {
+  "key": "held_note_has_body",
+  "promise": "A held note has no text",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_family_notes_carry_moments_never_findings"
+ },
+ {
+  "key": "system_alert_text",
+  "promise": "The system alert is p95 latency over 2 seconds, closed",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 10.23s"
+ },
+ {
+  "key": "real_email",
+  "promise": "Every email address in the seed is at example.com",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 10.03s"
+ },
+ {
+  "key": "seed_count_fact",
+  "promise": "10 facts, 15 episodes, 5 people, 3 stories per resident",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_memory_calendar_ratings_and_labels"
+ },
+ {
+  "key": "empty_table",
+  "promise": "Every table is filled",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_every_table_is_filled - AssertionErr..."
+ },
+ {
+  "key": "guardrail_missing",
+  "promise": "Each answered call has ten guardrail checks",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_each_answered_call_is_complete - Ass..."
+ },
+ {
+  "key": "move_missing",
+  "promise": "A director move on every companion turn",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_each_answered_call_is_complete - ass..."
+ },
+ {
+  "key": "word_timing",
+  "promise": "Word timings lie inside her turns",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_resident_turns_have_word_timings - a..."
+ },
+ {
+  "key": "charlie_no_drift",
+  "promise": "Charlie drifts 1 to 2 spreads past baseline",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_drifts_and_the_others_do_not"
+ },
+ {
+  "key": "alpha_drifts",
+  "promise": "The other three stay inside baseline",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_charlie_drifts_and_the_others_do_not"
+ },
+ {
+  "key": "one_checkin",
+  "promise": "One check-in answer per resident",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_memory_calendar_ratings_and_labels"
+ },
+ {
+  "key": "labels_short",
+  "promise": "20 human labels on 10 calls",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_memory_calendar_ratings_and_labels"
+ },
+ {
+  "key": "generator",
+  "promise": "The generator is deterministic and matches the committed fixtures",
+  "tests": "tests/contract/test_seed.py -k deterministic",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_the_generator_is_deterministic - Ass..."
+ },
+ {
+  "key": "shift",
+  "promise": "--shift-to-today moves every date so the week ends yesterday",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_seed.py::test_shift_to_today_moves_every_date_by_the_same_amount"
+ },
+ {
+  "key": "reset_not_fake",
+  "promise": "Reset refuses a database that is not fake",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_reset_refuses_a_database_that_is_not_fake"
+ },
+ {
+  "key": "reset_mode",
+  "promise": "Reset and create refuse outside fake mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_reset_and_create_refuse_outside_fake_mode_and_touch_nothing[live]"
+ },
+ {
+  "key": "seed_guard",
+  "promise": "seed.py calls the guard before writing",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_the_guard_runs_and_every_database_gets_the_same_seed"
+ },
+ {
+  "key": "create_all_guard",
+  "promise": "seed.py --create-all calls the guard",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 9.95s"
+ },
+ {
+  "key": "generator_guard",
+  "promise": "The seed generator calls the guard first",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 9.92s"
+ },
+ {
+  "key": "validate_guard",
+  "promise": "check.sh --validate calls the guard",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 9.99s"
+ },
+ {
+  "key": "validate_mode",
+  "promise": "Validation refuses unless DATA_MODE=live",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_validation_refuses_outside_live_mode[fake]"
+ },
+ {
+  "key": "validate_names",
+  "promise": "Validation refuses fake ids or Test Resident names in feature code",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 9.84s"
+ },
+ {
+  "key": "guard_name",
+  "promise": "The guard refuses a database that does not match the mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_guard_accepts_a_fake_database_only_in_fake_mode"
+ },
+ {
+  "key": "guard_fake_rows",
+  "promise": "sim and live refuse to start with fake rows",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_startup_refuses_a_companion_holding_a_fake_row[live]"
+ },
+ {
+  "key": "guard_test_name",
+  "promise": "A Test Resident name counts as fake even if stamped live",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_startup_refuses_a_fake_row_stamped_live[insert into residents (first_name, last_name, data_source) values ('Alpha', 'Test R"
+ },
+ {
+  "key": "guard_fake_ids",
+  "promise": "An fa4e id counts as fake even if stamped live",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_startup_refuses_a_companion_holding_a_fake_row[live]"
+ },
+ {
+  "key": "guard_own_db",
+  "promise": "DATABASE_URL must name this folder's FAKE_DB",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_environment_settings_are_checked - Faile..."
+ },
+ {
+  "key": "guard_mode_value",
+  "promise": "DATA_MODE must be fake, sim or live",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_environment_settings_are_checked - Value..."
+ },
+ {
+  "key": "guard_log",
+  "promise": "The guard logs one line with the mode, database and row counts",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_the_guard_runs_and_every_database_gets_the_same_seed"
+ },
+ {
+  "key": "insert_fake_companion",
+  "promise": "A fake row can never be written to companion",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_a_fake_or_mismatched_row_cannot_be_written_to_companion[live-communities-row2]"
+ },
+ {
+  "key": "insert_stamp",
+  "promise": "insert() stamps data_source from the mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_fake_dbs.py::test_resetting_one_leaves_the_other_alone"
+ },
+ {
+  "key": "insert_mismatch",
+  "promise": "insert() refuses a data_source that differs from the mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_a_fake_or_mismatched_row_cannot_be_written_to_companion[sim-communities-row5]"
+ },
+ {
+  "key": "insert_enum",
+  "promise": "insert() refuses a value the enum does not list",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_insert_stamps_the_mode_and_checks_enums"
+ },
+ {
+  "key": "insert_mode_db",
+  "promise": "insert() refuses a mode that does not match the database",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_a_fake_or_mismatched_row_cannot_be_written_to_companion[fake-communities-row0]"
+ },
+ {
+  "key": "reads_live",
+  "promise": "live reads live and sim, never fake",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_no_dashboard_query_returns_a_fake_row_in_live_mode"
+ },
+ {
+  "key": "q_residents",
+  "promise": "The residents query returns no fake row in live mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_no_dashboard_query_returns_a_fake_row_in_live_mode"
+ },
+ {
+  "key": "q_calls",
+  "promise": "The calls query returns no fake row in live mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_no_dashboard_query_returns_a_fake_row_in_live_mode"
+ },
+ {
+  "key": "q_alerts",
+  "promise": "The alerts query returns no fake row in live mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_no_dashboard_query_returns_a_fake_row_in_live_mode"
+ },
+ {
+  "key": "q_call",
+  "promise": "The call query returns no fake row in live mode",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/test_data_mode.py::test_no_dashboard_query_returns_a_fake_row_in_live_mode"
+ },
+ {
+  "key": "rule_urgent_window",
+  "promise": "hold if an urgent alert was raised in the last 7 days",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_database_inputs - AssertionEr..."
+ },
+ {
+  "key": "rule_future",
+  "promise": "An alert after the note's date does not count",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_an_urgent_alert_after_the_note_does_not_hold_it"
+ },
+ {
+  "key": "rule_urgent_resident",
+  "promise": "Another resident's urgent alert holds nobody else",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_each_seeded_resident - Assert..."
+ },
+ {
+  "key": "rule_flag_resident",
+  "promise": "Another resident's flag quiets nobody else",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_each_seeded_resident - Assert..."
+ },
+ {
+  "key": "rule_open_resident",
+  "promise": "Another resident's open alert quiets nobody else",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_each_seeded_resident - Assert..."
+ },
+ {
+  "key": "rule_prev_resident",
+  "promise": "Another resident's last note does not count",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_the_note_after_a_hold[2026-11-30-hold-quiet]"
+ },
+ {
+  "key": "rule_weekly",
+  "promise": "A weekly_trend alert quiets the note",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_an_alert_alone[weekly_trend-open-quiet]"
+ },
+ {
+  "key": "rule_flag_new",
+  "promise": "Only a new flag quiets the note",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_a_flag_alone[new-quiet] - Ass..."
+ },
+ {
+  "key": "rule_closed",
+  "promise": "A closed alert does not quiet the note",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_each_seeded_resident - Assert..."
+ },
+ {
+  "key": "rule_staff_hold",
+  "promise": "hold if staff set hold",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 9.92s"
+ },
+ {
+  "key": "rule_stricter",
+  "promise": "The stricter of staff and computed mode wins",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_truth_table[True-True-True-normal-normal-hold]"
+ },
+ {
+  "key": "rule_after_hold",
+  "promise": "The first note after a hold is quiet",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_truth_table[False-False-False-None-hold-quiet]"
+ },
+ {
+  "key": "enum_retyped",
+  "promise": "Code imports enums and never retypes the strings",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 9.96s"
+ },
+ {
+  "key": "delete_turns",
+  "promise": "No code deletes turns or hobby and preference facts",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py -k 'not deterministic'",
+  "state": "green",
+  "why": "102 passed, 1 deselected in 10.06s"
+ },
+ {
+  "key": "no_character_field",
+  "promise": "No persona, character or archetype column",
+  "tests": "tests/contract/test_schema.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ }
+]

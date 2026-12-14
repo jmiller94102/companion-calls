@@ -1,0 +1,72 @@
+[
+ {
+  "key": "system_alert_text",
+  "promise": "The system alert is p95 latency over 2 seconds, closed",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_promises.py::test_the_system_alert_is_latency_over_two_seconds"
+ },
+ {
+  "key": "real_email",
+  "promise": "Every email address in the seed is at example.com",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_promises.py::test_every_email_address_in_the_seed_is_at_example_com"
+ },
+ {
+  "key": "create_all_guard",
+  "promise": "seed.py --create-all calls the guard",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_entry_points.py::test_create_all_runs_the_guard_on_each_database"
+ },
+ {
+  "key": "generator_guard",
+  "promise": "The seed generator calls the guard first",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_entry_points.py::test_the_seed_generator - Asse..."
+ },
+ {
+  "key": "validate_guard",
+  "promise": "check.sh --validate calls the guard",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_entry_points.py::test_validation - AssertionErr..."
+ },
+ {
+  "key": "validate_names",
+  "promise": "Validation refuses fake ids or Test Resident names in feature code",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_entry_points.py::test_validation_refuses_fake_names_in_feature_code"
+ },
+ {
+  "key": "rule_staff_hold",
+  "promise": "hold if staff set hold",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_family_mode.py::test_truth_table[False-False-False-hold-None-hold]"
+ },
+ {
+  "key": "enum_retyped",
+  "promise": "Code imports enums and never retypes the strings",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_promises.py::test_no_enum_value_is_typed_by_hand"
+ },
+ {
+  "key": "delete_turns",
+  "promise": "No code deletes turns or hobby and preference facts",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_promises.py::test_no_code_deletes_turns_or_facts"
+ },
+ {
+  "key": "doctor_guard",
+  "promise": "doctor.py calls the guard first",
+  "tests": "tests/contract/test_seed.py tests/contract/test_fake_dbs.py tests/test_data_mode.py tests/contract/test_family_mode.py tests/contract/test_02_promises.py tests/contract/test_02_entry_points.py -k 'not deterministic'",
+  "state": "red",
+  "why": "FAILED tests/contract/test_02_entry_points.py::test_doctor - AssertionError: ..."
+ }
+]

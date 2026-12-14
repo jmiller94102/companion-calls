@@ -1,0 +1,240 @@
+[
+ {
+  "key": "table",
+  "promise": "Every table in the contract exists",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "column",
+  "promise": "Every column exists",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "type",
+  "promise": "Column types match",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "notnull",
+  "promise": "Not-null columns match",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "default",
+  "promise": "Column defaults match",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "vector_size",
+  "promise": "Embeddings are vector(768)",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "enum_value",
+  "promise": "Every enum value is in its check constraint",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "enum_py",
+  "promise": "contract.py enums equal the checks",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_contract_py_enums_equal_the_checks"
+ },
+ {
+  "key": "enum_doc_only",
+  "promise": "Enum values match CONTRACT.md's enum table (no SQL check)",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "green",
+  "why": "82 passed in 1.30s"
+ },
+ {
+  "key": "range",
+  "promise": "Scales are checked: scores 1 to 5",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "mood_range",
+  "promise": "Mood is -2 to +2",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "fk",
+  "promise": "Foreign keys match",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "cascade",
+  "promise": "Child rows go with their call",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "unique",
+  "promise": "Unique constraints match",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "index",
+  "promise": "Indexes match",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "view",
+  "promise": "The call_transcripts view gives the transcript",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "extension",
+  "promise": "vector and pgcrypto extensions",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "version",
+  "promise": "Schema version is 1",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_extensions_view_and_version - asse..."
+ },
+ {
+  "key": "call_events_serial",
+  "promise": "Only call_events uses a bigserial id",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "timestamptz",
+  "promise": "Times are timestamptz",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_schema_file_equals_the_contract_doc"
+ },
+ {
+  "key": "ds_tables",
+  "promise": "data_source sits on the listed tables",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_schema.py::test_contract_py_enums_equal_the_checks"
+ },
+ {
+  "key": "event_type",
+  "promise": "Every event type has a model",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_event_types_match_the_doc - Assert..."
+ },
+ {
+  "key": "payload_required",
+  "promise": "Every payload field is required",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_every_payload_field_is_required[director.move-reason]"
+ },
+ {
+  "key": "ignore_unknown",
+  "promise": "Readers ignore fields they don't know",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_unknown_fields_are_ignored_and_bad_values_refused"
+ },
+ {
+  "key": "event_v",
+  "promise": "Events carry v: 1",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "green",
+  "why": "82 passed in 1.21s"
+ },
+ {
+  "key": "event_v_checked",
+  "promise": "An event with another version is refused",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "green",
+  "why": "82 passed in 1.20s"
+ },
+ {
+  "key": "partial_not_stored",
+  "promise": "turn.partial is never stored",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_emit_event_stores_all_but_partials_and_refuses_another_mode"
+ },
+ {
+  "key": "event_stored",
+  "promise": "Events are stored in call_events",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_emit_event_stores_all_but_partials_and_refuses_another_mode"
+ },
+ {
+  "key": "notify",
+  "promise": "Events are sent with pg_notify('call_events')",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "green",
+  "why": "82 passed in 1.23s"
+ },
+ {
+  "key": "event_mode",
+  "promise": "emit_event refuses another mode",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "green",
+  "why": "82 passed in 1.26s"
+ },
+ {
+  "key": "judge_shape",
+  "promise": "Judge output validates",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_every_json_example_in_the_doc_validates"
+ },
+ {
+  "key": "family_shape",
+  "promise": "Family sections validate",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_every_json_example_in_the_doc_validates"
+ },
+ {
+  "key": "moment_shape",
+  "promise": "Moments validate",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_every_json_example_in_the_doc_validates"
+ },
+ {
+  "key": "word_shape",
+  "promise": "turns.words validates",
+  "tests": "tests/contract/test_schema.py tests/contract/test_events.py",
+  "state": "red",
+  "why": "FAILED tests/contract/test_events.py::test_every_json_example_in_the_doc_validates"
+ }
+]
