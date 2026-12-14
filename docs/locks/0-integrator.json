@@ -17,6 +17,10 @@
       "milestone": "13",
       "sha256": "399ac070c7450d2ffdf9d2ed1e65c100cba0c9135ea855f3bd8db1fdc65de189"
     },
+    "fixtures/golden/resident/clips.json": {
+      "milestone": "13",
+      "sha256": "a477d392ca3335c1f6e86b307fab9c4a330458f49330753e5ac13498b14529a9"
+    },
     "fixtures/golden/resident/fallback_01.wav": {
       "milestone": "00",
       "sha256": "64f9f516f0be9e59a1f91cf42e77f6c1dec3a187701b5e1a6f7c2da4584684be"
@@ -33,19 +37,59 @@
       "milestone": "00",
       "sha256": "c3e79d0dd33a71b5643888f74a072eecd6d93c426c28a8ffef020d8144e076d0"
     },
-    "fixtures/golden/sample_call.deepgram.json": {
+    "fixtures/golden/resident/sample_01.wav": {
       "milestone": "13",
-      "sha256": "7781034b45d1fd8123959a8dee13c941c9fe1f10e488e6b248554a88d8cfd931",
-      "unlocked": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.deepgram.json \u00b7 the split uses Deepgram nova-2"
+      "sha256": "62473e0bb18e221959c9bd380fdeafaf955963a691fe878188760ae2894a5220"
+    },
+    "fixtures/golden/resident/sample_02.wav": {
+      "milestone": "13",
+      "sha256": "f9eb45985f47aa89f12a99447a7445bca175b0b59895f455b3d57deffbfb3048"
+    },
+    "fixtures/golden/resident/sample_03.wav": {
+      "milestone": "13",
+      "sha256": "1109af76ca834ad76ebf85c7e7af53767bfd838e2df0b3019409e49282c33d92"
+    },
+    "fixtures/golden/resident/sample_04.wav": {
+      "milestone": "13",
+      "sha256": "d4b7bdae4eb06fc30dfd5ee9aa8c8c3f48e849756cf1af14675df56f470fb8d1"
+    },
+    "fixtures/golden/resident/sample_05.wav": {
+      "milestone": "13",
+      "sha256": "0e825f1662de2cff6e6de88ae669a721221643cdc5be5b05441c497af82ebf87"
+    },
+    "fixtures/golden/resident/sample_06.wav": {
+      "milestone": "13",
+      "sha256": "d89a612b38348bceae6b8eec446d26ac00517bad09dbd6b9e6f6a121c43fb9be"
+    },
+    "fixtures/golden/resident/sample_07.wav": {
+      "milestone": "13",
+      "sha256": "6f6063156578ac2872152d50c6808a18747867f63bc96a27c40dab0464226dd8"
+    },
+    "fixtures/golden/sample_call.deepgram.json": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.deepgram.json \u00b7 the split uses Deepgram nova-2",
+      "milestone": "13",
+      "sha256": "8bc9e0f1d9c4b8e6307e6b126f612572ea8fb5c579f8c8c50973300739965371"
+    },
+    "fixtures/golden/sample_call.handlabels.csv": {
+      "milestone": "13",
+      "sha256": "e7603af84cbccd85faee2faa1e5130ad58f251772c0115599dcf6719c71c7001"
+    },
+    "fixtures/golden/sample_call.speakers.json": {
+      "milestone": "13",
+      "sha256": "39e7d1cd39785913af95f4d92a40c466bc807b90a8c228afa2ae233acea47563"
     },
     "fixtures/golden/sample_call.txt": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.txt \u00b7 unlocked for JM's corrections",
       "milestone": "13",
-      "sha256": "d0e16a1b4148911972757b571d61921151c80324efef9ccb72a657e9b93238ac",
-      "unlocked": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.txt \u00b7 unlocked for JM's corrections"
+      "sha256": "8b078e6954da43c2420a59904e9426bcb30f2106123c8523756838bce9395233"
     },
     "fixtures/golden/scripts/fallback.json": {
       "milestone": "00",
       "sha256": "f0ad09a738d8fe44352b6cbd5dd9c16e7ddb51dc9a2afdbec6c3cf39cbb15931"
+    },
+    "fixtures/golden/speaker_roles.json": {
+      "milestone": "13",
+      "sha256": "44796a1917e97a4e2c94aef81fd600bd2bcb01449a0fda842cd13d96e303c5f9"
     },
     "fixtures/infra/hello.wav": {
       "milestone": "00",
@@ -187,9 +231,9 @@
       "sha256": "5dc2a5bc2a90e094b2beaf7e5dd600099740c902cfbc3f3d85b5410fc34809c4"
     },
     "tests/golden/test_13_speaker_split.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/golden/test_13_speaker_split.py \u00b7 frames count only where someone speaks",
       "milestone": "13",
-      "sha256": "5ad73d286918103ef6a6e5211d27ba2f1dee986dc58e696223feb44694eb1c1d",
-      "unlocked": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/golden/test_13_speaker_split.py \u00b7 frames count only where someone speaks"
+      "sha256": "e18a27e5aed790a9d754edc70620f8cc77282595c67bd89e3b3cc3e948e78317"
     },
     "tests/infra/mutants/00.sh": {
       "milestone": "00",
@@ -236,8 +280,7 @@
     "tests/infra/test_secrets_sentinel.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py",
       "milestone": "13",
-      "sha256": "e3aabffcabd3bfb4c316db3d201ae029c6b8d4ce438803a3711f25d192e2def2",
-      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py"
+      "sha256": "7c4e33bbae3b94c2f318598fbfdee719e5e2b40b89f3d3efd4f35b9ce03e42e0"
     },
     "tests/journeys/conftest.py": {
       "milestone": "00",
@@ -287,10 +330,10 @@
     },
     "13": {
       "check": "pytest tests/golden/test_13_speaker_split.py",
-      "head": "423a6389dda91f710c7aaa41ec85ef9ffee17867",
+      "head": "200b6ab291564ca84f2809e73f76f3b1d25ab1fb",
       "min_passed": 10,
       "mutant": "tests/golden/mutants/13.sh",
-      "red_first": "exit 1"
+      "red_first": "skipped: JM's labels are in"
     }
   },
   "session": "0-integrator"
