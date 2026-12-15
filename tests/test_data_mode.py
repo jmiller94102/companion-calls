@@ -94,14 +94,24 @@ def dashboard_queries():
 
 def test_no_dashboard_query_returns_a_fake_row_in_live_mode():
     with contract.connect(seeded_url()) as c:
-        for name, query in dashboard_queries().items():
-            params = list(inspect.signature(query).parameters)
-            assert params[:2] == ["conn", "sources"], name
-            extra = [fid("c304") for _ in params[2:]]
-            shown = query(c, contract.readable_sources("fake"), *extra)
-            assert shown, f"{name} shows nothing in fake mode, so this proves nothing"
-            assert not query(c, contract.readable_sources("live"), *extra), name
-            assert not query(c, contract.readable_sources("sim"), *extra), name
+        # The seed has no call in progress. Plant one, and an event of it, for this test only.
+        resident = c.execute("select id from residents where data_source = 'fake' "
+                             "order by id limit 1").fetchone()["id"]
+        c.execute("insert into calls (id, resident_id, data_source, scheduled_at, started_at, status) "
+                  "values (%s, %s, 'fake', now(), now(), 'in_progress')", [fid("c6e1"), resident])
+        c.execute("insert into call_events (call_id, type, payload) values (%s, 'call.started', "
+                  "'{\"seq\": 1}'::jsonb)", [fid("c6e1")])
+        try:
+            for name, query in dashboard_queries().items():
+                params = list(inspect.signature(query).parameters)
+                assert params[:2] == ["conn", "sources"], name
+                extra = [fid("c304") for _ in params[2:]]
+                shown = query(c, contract.readable_sources("fake"), *extra)
+                assert shown, f"{name} shows nothing in fake mode, so this proves nothing"
+                assert not query(c, contract.readable_sources("live"), *extra), name
+                assert not query(c, contract.readable_sources("sim"), *extra), name
+        finally:
+            c.rollback()
 
 
 def test_what_each_mode_reads():
