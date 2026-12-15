@@ -427,3 +427,9 @@ JM approved on 2026-12-15 ("Yes, with a diff").
 Why: the locked test has 7 mistakes of its own (a helper where None means "use the default", so two cases test the good draft; an UPDATE that hits a primary key; whole-word checks done as substrings; "quoted" allowed inside a quote; wrong-resident plants; a facts insert missing two columns; "5 of 7" for "5 of 5"; dates where a datetime is needed), so the code cannot pass. About 14 gaps found by C-dash's sweep are added.
 Terms: C-dash writes down every case it changes or drops with the reason; none may be easier to pass than before. 0-integrator keeps the list in the log.
 Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · fix the test's own mistakes
+JM approved on 2026-12-15 ("Yes, fix them").
+Why: the test plants values the contract rejects (move "ask_open_question", guardrail "scam_talk", risk_level "low"; valid are steer, honest_ai, none), so three event types go untested, and one planted goal text collides with a seed goal. Four of its 30 cases fail for those reasons. Fix the planted values only; no case is weakened or dropped, and C-dash lists each case it changes.
+Known limit: the live page polls the stored call_events rows, not the NOTIFY channel the contract names, so a notify-only turn.partial never shows. Not fixed before the demo.
+Affects: C-dash. Contract change: no.
