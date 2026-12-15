@@ -181,3 +181,61 @@ No product defect found. Known test gaps, to fix after the demo:
 - Chart lines drawn flipped or shifted still pass (painting is checked by column count only).
 - No baseline has spread 0, so a "(spread 0.0)" could be dropped unnoticed.
 - The assert that the resident list has 4 entries cannot fail.
+
+## C7 family note and its weekly job (2026-12-15): STOPPED, needs a TEST-CHANGE
+Code: dashboard/family_note.py (own guard check_draft, plain code, no model call), dashboard/banned_words.txt (the banned list).
+Not wired into the app; no page. The C4 preview and family.py are untouched; C7 shares no guard code with them.
+The job: run_week(conn, week_of, now, sources, resident_id, write=False); `python -m dashboard.family_note [week] [--write]`
+(dry run by default, assert_data_mode first). Mode = contract.family_update_mode only. A hold gives a skipped_hold row, no text.
+Locked check: tests/dash/test_c7_family_note.py (157). The code was drafted before the check, then set aside (a one-line
+placeholder, as for C4) so the lock saw red.
+The locked file has mistakes of mine, found when the code first met it. Code side fixed; these are the test:
+- guard(None) means "use the default" in its own helper, so the None-note and None-moments cases test the good draft.
+- test_a_consent_for_calls_alone...: its UPDATE hits the (resident, kind) primary key.
+- "dan" checked as a substring (matches "Dana"); "hi" matches "this"; "quoted" is allowed inside a quote (apostrophes).
+- the flagged/alerted test plants Charlie's stamps and Delta's gift cards on the wrong residents.
+- the facts insert lacks first_seen_at and last_confirmed_at.
+- "5 of 7" should be "5 of 5" (a call of another source is not scheduled for this mode).
+- three runs pass a date where contract.family_update_mode needs a datetime.
+A corrected copy (156 tests, all pass against the code) is kept in the scratchpad, test_c7_fixed.py.
+Code decisions: a sentence the guard refuses is dropped (guardrail_result redrafted); no moments gives the days line only
+(template_fallback); numbers under 3 digits are not telling words; fillers, lines with double quote marks and lines over 30
+words are not moments; text of alerts and flags counts as hidden.
+
+## C7 TEST-CHANGE applied (2026-12-15), written BEFORE the re-lock
+Authority: DECISIONS.md "TEST-CHANGE tests/dash/test_c7_family_note.py" (JM: "Yes, with a diff").
+Count before: 157 tests (locked). Count after: 188 (157 original ids kept, one of them re-written, plus 31 new ids).
+Nothing was made easier to pass. Every banned-word and private-text check is the same or stricter.
+
+Changed (the test's own mistakes):
+1. guard(): None meant "use the default", so the None-note and None-moments cases tested the good draft. Now a sentinel (USUAL),
+   so None really is passed. Stricter: those cases now test what they name.
+2. test_a_consent_for_calls_alone_is_not_consent_for_the_family: its UPDATE hit the (resident, kind) primary key. Re-written, not
+   dropped: delete the family_update row, make a "calls" consent (consented, clinician_and_family), expect no-consent. Same promise.
+3. Banned/private word lists in the "no private text in any note" loop: "quoted" dropped from the list because "quoted" is
+   a plain word that can sit inside her own quote; replaced by a stricter check (no curly quote marks in the body, in both places
+   where the list was used). Substring checks of "dan", "hi", "um," became whole-word checks (\b..\b) because a substring hit
+   "Dana", "this". Whole-word is the right test of the word; the private lines themselves are still checked by every other case.
+4. The flagged/alerted test planted Charlie's stamps and Delta's gift cards on the wrong residents (and turn numbers could clash);
+   now each is planted on its own resident's completed call with turn_no 101, and the gift-card assert checks Delta.
+5. The facts insert lacked first_seen_at and last_confirmed_at (NOT NULL); added.
+6. "5 of 7" -> "5 of 5": a call of another source is not scheduled for this mode, so the days line says 5 of 5.
+7. Three runs passed a date where contract.family_update_mode needs a datetime: now a datetime (NEXT_MONDAY, and Wednesday 23:00).
+8. Two parametrize args named "secret" -> "hidden_line" (tests/infra's test_no_function_takes_a_key_by_value reads every function's
+   argument names; ids unchanged).
+Dropped: none.
+
+Added (13 new test functions, 31 ids), one per planted break the sweep found surviving (12 survivors + the 2 whose patterns missed):
+same_root prefix match and capitalised plain word as a name (leaks, 3 ids); short start and lower-case plain word do not leak (2);
+non-plain quote marks refused (5); two sentences under one id with a lower-case second one (3); duplicate moment id cited once (1);
+her_lines drops private turns (1); hidden_of holds private turns, flag quote and flag summary (1); one wording, one moment (1);
+ten moments at most (1); line with double quote marks is no moment (1); 3 to 30 words only (1); banned word under an ending (10);
+a look-alike is not banned (1). The "banned irregular" break is an equivalent break: every irregular form in the list
+(died, dying, dead, death) is also listed on its own.
+
+C7 after the TEST-CHANGE: locked at 188; progress.py check C7 passes (188 passed, mutant red) before and after merging main (bd3084a).
+Code fixes for the three outside failures: JOY word list built from one string and the NoteCheck enum used in dashboard/family_note.py
+(enum promises); the test's "secret" argument names renamed (key-by-value check). All 12 sweep survivors are now killed.
+make verify (before the merge of main): 927 passed, 1 failed, the Ollama models dependency check (deps file in tests/infra): the
+ollama command is not on the restricted PATH used for the run. No C7 or dashboard test failed.
+Not re-run after the merge of main (A's files only). No verdict recorded, nothing committed beyond the merge.
