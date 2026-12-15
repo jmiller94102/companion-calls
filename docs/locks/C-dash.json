@@ -20,6 +20,14 @@
       "milestone": "C3",
       "sha256": "275ee5209de6621558ea3f91a6ec6c54359c3f7c879e98c2855ffd919654d2c0"
     },
+    "tests/dash/mutants/C4.sh": {
+      "milestone": "C4",
+      "sha256": "2cf590434b4c53dd628bac9720a66f7a1d51ee0d84a5e28581b9f72800fc2783"
+    },
+    "tests/dash/mutants/C4_sweep.py": {
+      "milestone": "C4",
+      "sha256": "e93483d8fac675ba53db1e370933991b0cddf2708a7bc83b964ae0ddd67a3267"
+    },
     "tests/dash/test_c2_banner.py": {
       "milestone": "C3",
       "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
@@ -37,6 +45,15 @@
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c3_trends.py \u00b7 assertions for C3's review findings",
       "milestone": "C3",
       "sha256": "931b3b4526add100a90b69afad60a3e7859f60e7b0c3cbc40269696b07d032ee"
+    },
+    "tests/dash/test_c4_family.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py \u00b7 cases for C4's privacy findings",
+      "milestone": "C4",
+      "sha256": "bc48294e527e160ed070f671dee27461f40f95c92a1d56d36b38a94168ccf989"
+    },
+    "tests/dash/verify_c4.py": {
+      "milestone": "C4",
+      "sha256": "6816edc78c75fbdd0f4aed47fc6236c88a6b581893861ab63e6bd8dd0e972c8c"
     }
   },
   "milestones": {
@@ -52,6 +69,13 @@
       "head": "39ac2e9a7178fc7b4d02318880fa1dd1103e0c71",
       "min_passed": 44,
       "mutant": "tests/dash/mutants/C3.sh",
+      "red_first": "skipped: review cases added"
+    },
+    "C4": {
+      "check": "pytest tests/dash/test_c4_family.py",
+      "head": "266cb9cd46b2c7c113b2f02fd4c102699b7038ff",
+      "min_passed": 251,
+      "mutant": "tests/dash/mutants/C4.sh",
       "red_first": "skipped: review cases added"
     }
   },

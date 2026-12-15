@@ -1,6 +1,35 @@
 # C-dash progress
 
-Current milestone: C3, TEST-CHANGE applied, waiting for the second review (1 of 2 failed). C2 committed (d808e34). Uncommitted: the orchestrator commits.
+PAUSED by JM (2026-12-14): weekly allowance tight until Thursday, voice loop first. Start nothing until told.
+Current milestone: C4, BLOCKED after its second failed review; committed as unfinished work. C3 is done (59ec51a).
+DO NOT rely on the family preview's guard yet, and C7 must not send through it. Open from the second review:
+- Private text can leak: "Will Harris" passes "Will came by"; private "He is dying" passes "someone who died".
+- people.relationship is not hidden (queries.py): a private person's "boyfriend" still shows.
+- Finding and health words pass: pausing, repetition, unwell, cancer, stroke, tripped, nurse, prescription.
+- Unverified quotes pass in ornament quotes and nested single quotes.
+- Stale locked files: mutants/C4_sweep.py (no data-mode guard, old patterns), verify_c4.py (expects a 500).
+- No feature file for /family (0-integrator).
+C4 status (2026-12-14): locked check 251 passed, mutant red; `make verify` 711 passed, 30 deselected; main merged (e0ea990).
+C4 verify: fresh app on 8768, doctor exit 0. tests/dash/verify_c4.py (locked) now gives 28 checks, 2 failed: its
+error-crash step still expects the old 500 from a badly shaped note (logs/evidence/C4/20261215T020817-*).
+tests/dash/verify_c4_changed.py covers that and a real crash: 9 checks, 0 failed (logs/evidence/C4/20261215T020838-*).
+verify_c4.py's crash step needs a TEST-CHANGE. The locked test's seeded-week word check still misses words beside
+punctuation; test_no_finding_word_on_the_seeded_week_even_beside_punctuation in the same file covers it.
+C4 lock: locked while dashboard/family.py existed but was not loaded by the app (red), then wired, as for C3.
+C4 sweep: the full run left five survivors. Three were weak cases (two test cases and one sweep pattern, fixed before lock);
+all five are red on rerun. The other breaks were not rerun after those edits.
+C4 after the failed review (2026-12-14): privacy, finding-word, quote and note-shape findings fixed in dashboard/family.py;
+the review cases were added to the locked test under JM's TEST-CHANGE. A badly shaped note now withholds only itself.
+C4 guard limits: any one telling word shared with a private or sensitive text withholds the note (so real notes will often
+be withheld); a synonym or a paraphrase with no shared word is not caught. C7 reuses `family.passes`.
+C4 still open: tests/dash/mutants/C4_sweep.py (locked) copies .env and never calls assert_data_mode(), and some of its
+edit patterns no longer match family.py, so it stops at startup. Both need a TEST-CHANGE.
+C4 next step: milestone review, then commit.
+
+Decisions to log
+- C7's family note must pass dashboard/family.py `passes(note, lines, hidden)`: one shared telling word withholds it.
+
+Earlier (C3), kept for reference:
 Status (2026-12-14): locked check 44 passed, mutant red; `make verify` 460 passed, 30 deselected.
 The review cases are now inside tests/dash/test_c3_trends.py (test_c3_review.py deleted); whole-page and painted-chart
 assertions run at the end of every check_trends and check_alerts; "from 1 call" is fixed in trends.html. A full run takes about 3 minutes.
@@ -17,6 +46,8 @@ Open questions:
 - For 0-integrator: no docs/features/J*.md or journey covers these pages, so a journey path is missing.
 - test_c2_review.py and mutants/C2_sweep.py were locked by the earlier relock; does 0-integrator want that?
 Decisions to log:
+- C4: the family preview renders from family_updates.sections, not body_md, so C7 must keep the two in step.
+- C4: /family is linked from the home page, not the nav, because the locked C3 test fixes the nav list.
 - C3: speech trend lines and baselines need her own speech_analysis consent shared with a clinician.
 - C3: trends draws words_per_minute, long_pause_count, fillers_per_100w, reply_delay_ms_median, repeats_across_days; B-sim writes their speech_baselines rows; quality_ok=false calls are left out.
 - C3: /alerts lists every alert not closed, all four levels, read-only.
@@ -31,6 +62,17 @@ Notes for the next context:
 - Run tests and progress.py with `.venv/bin` first on PATH, or lock says "collects 0 tests" and doctor.py finds no psycopg. Keep /usr/sbin on PATH too (tests use lsof).
 - Every public function in queries.py must take (conn, sources[, call_id]) and return rows for c304 (locked tests/test_data_mode.py).
 - Not built: closing an alert, audio player, trend arrow and sort on residents.
+
+## C4 promises
+Locked check: test_c4_family.py. Each was broken on purpose by mutants/C4_sweep.py (run by hand, breaks temporary copies only).
+- Every resident's section, line by line and nothing else on the page; her own words, recipients and family name; newest note only.
+- Mode is the strictest of the stored status, the note's mode and db/contract.py family_update_mode; hold shows no email and none of its words.
+- Quiet: at most two moments, things to talk about, the days line, a plain subject; no week sentence, story, people or gentle note.
+- No email without her own family_update consent, an active recipient and written sections; the reason is said.
+- Never findings: a note holding a finding word is withheld. Quotes are hers, word for word, not private, from that week in her time.
+- Nothing private or sensitive of hers (turns, facts, episodes, stories, people) reaches a preview.
+- Only this mode's sources; sim rows tagged SIM; viewing writes to no table; database down or a crash is a banner page.
+- Text never runs as HTML; banner; linked from the home page. No key printed (tests/infra/test_secrets_sentinel.py).
 
 ## C3 promises
 Locked check: test_c3_trends.py. Each was broken on purpose by mutants/C3_sweep.py (run by hand, breaks temporary copies only).
