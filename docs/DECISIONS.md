@@ -342,3 +342,14 @@ Affects: B-sim. Contract change: no.
 Decision: no paid Groq tier. Every check, mutant and rehearsal is planned to fit the free daily limit; all tracks share the test key, so at most one Groq-heavy check a day. A check that cannot fit in a day is raised with JM before it is locked.
 Why: JM said on 2026-12-14 "we won't raise it during the hackathon".
 Affects: all sessions. Contract change: no.
+
+## 2026-12-14 · 0-integrator · voice schedule inside Groq's limit, proven by 2026-12-16
+Decision (JM approved on 2026-12-14, "Yes, with rehearsal"), times Pacific, request counts are estimates:
+- 12-14: rehearsal of 3 recorded clips against the real model, about 10 requests, at most 15. Not the locked test.
+- 12-15, about 11:00: A3 check (60 to 90 requests), then its mutant (stops after 2 replays).
+- 12-16: A4 on recorded clips (15 to 30), then one short live call for 06 (20 to 40).
+- Repeat runs and A4's mutant use recorded replies. Until 12-16 is done, only A-voice and 06 call openai/gpt-oss-20b.
+Facts: Groq reports 100 requests a day and 10 a minute on that model for the TEST key. "Try again in 14m24s" suggests a steady refill (inferred).
+Not covered: A5's safety check on replies needs its own design before it is locked.
+No locked test changes beyond A3's early stop, approved earlier.
+Affects: A-voice, 0-integrator. Contract change: no.
