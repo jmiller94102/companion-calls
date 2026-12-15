@@ -389,3 +389,8 @@ Affects: milestone C3 only. Contract change: no.
 - The dashboard's page test ids and acknowledge route are what journeys J1 and J2 drive.
 Known: no feature file or journey covers /trends, /alerts or the error pages.
 Affects: C-dash, B-sim (baselines). Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b3_metrics.py · two mistakes in the test itself
+JM approved on 2026-12-14 ("Yes, fix both"); 0-integrator checked both.
+Why: the mood-words case expects word_count 35 where its lines have 34 (so 400/35 becomes 400/34), and the column test calls .split() on contract.TABLES["call_speech_metrics"], which is already a dict. No other change; no formal check had run.
+Affects: B-sim. Contract change: no.
