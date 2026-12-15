@@ -405,3 +405,13 @@ Affects: C-dash. Contract change: no.
 JM approved on 2026-12-14 ("Yes, add them"), after B3's first failed review.
 Why: nothing pins the 3-to-10-day repeat window (days 3 and 10 count, 2 and 11 do not) or the at-most-3-words short answer (4 words is not short). Cases are added only.
 Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · B3's boundary cases withdrawn; B-sim pauses; the voice loop comes first
+JM, typed in the B-sim session on 2026-12-14 (read there by 0-integrator): leave the locked B3 test as it is until after the demo; "The weekly Claude allowance is tight until Thursday morning and the voice loop comes first", so B-sim wraps up what is half-done and pauses until told.
+Replaces the B3 TEST-CHANGE approval logged above: don't apply it. B3 is committed as not passed review; it is not accepted.
+Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · C-dash resumes with C5, C7 and C6
+JM typed "Resume" to 0-integrator, answering its note that C-dash was paused and waiting for that word to start C5, C7 and C6 with C4 left as committed.
+Terms: C4 stays unfinished and untouched; nothing from the family preview or C7's note is sent or demoed, since the shared guard lets private text through; usage stays modest and the voice loop comes first. B-sim stays paused.
+Affects: C-dash. Contract change: no.
