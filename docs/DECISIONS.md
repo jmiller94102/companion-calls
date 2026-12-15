@@ -389,3 +389,19 @@ Affects: milestone C3 only. Contract change: no.
 - The dashboard's page test ids and acknowledge route are what journeys J1 and J2 drive.
 Known: no feature file or journey covers /trends, /alerts or the error pages.
 Affects: C-dash, B-sim (baselines). Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b3_metrics.py · two mistakes in the test itself
+JM approved on 2026-12-14 ("Yes, fix both"); 0-integrator checked both.
+Why: the mood-words case expects word_count 35 where its lines have 34 (so 400/35 becomes 400/34), and the column test calls .split() on contract.TABLES["call_speech_metrics"], which is already a dict. No other change; no formal check had run.
+Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/dash/test_c4_family.py · cases for C4's privacy findings
+JM approved on 2026-12-14 ("Yes, add cases"), after C4's first failed review.
+Why: partial private text can reach the family preview, finding words (memories, fall, fell, worry, flagged, scored) pass, "painting" is taken for pain, quotes are matched loosely, and a non-string section value gives 500. Cases are added only; nothing is removed or loosened.
+Also: C7's family note reuses the same guard as C4's preview.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b3_metrics.py · boundary cases for B3's review findings
+JM approved on 2026-12-14 ("Yes, add them"), after B3's first failed review.
+Why: nothing pins the 3-to-10-day repeat window (days 3 and 10 count, 2 and 11 do not) or the at-most-3-words short answer (4 words is not short). Cases are added only.
+Affects: B-sim. Contract change: no.
