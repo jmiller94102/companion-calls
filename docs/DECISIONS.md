@@ -433,3 +433,13 @@ JM approved on 2026-12-15 ("Yes, fix them").
 Why: the test plants values the contract rejects (move "ask_open_question", guardrail "scam_talk", risk_level "low"; valid are steer, honest_ai, none), so three event types go untested, and one planted goal text collides with a seed goal. Four of its 30 cases fail for those reasons. Fix the planted values only; no case is weakened or dropped, and C-dash lists each case it changes.
 Known limit: the live page polls the stored call_events rows, not the NOTIFY channel the contract names, so a notify-only turn.partial never shows. Not fixed before the demo.
 Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · the live view links from the home page only
+JM approved on 2026-12-15 ("Yes, home page only").
+Why: a "Live view" link in the top menu breaks about 130 cases of the locked C3 and C4 tests, which fix the menu. C6 links from the home page as C4 and C5 did, and the one C6 case that clicked the menu link clicks the home-page link instead. No other case changes.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/test_data_mode.py · the live-mode guard plants an in-progress call
+JM approved on 2026-12-15 ("Plant a call in the test").
+Why: test_no_dashboard_query_returns_a_fake_row_in_live_mode wants every public dashboard query to return rows on the seed, but the seed has no call in progress, so C6's live_calls returns none. The seed stays as it is (the locked seed tests fix 28 calls). The guard plants one in-progress fake call and one call event in its own transaction and rolls it back. Every assertion stays, including that live and sim readers see nothing.
+Affects: C-dash, all sessions (the guard runs in make verify). Contract change: no.
