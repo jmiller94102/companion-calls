@@ -1,7 +1,23 @@
 # C-dash progress
 
-PAUSED by JM (2026-12-14): weekly allowance tight until Thursday, voice loop first. Start nothing until told.
-Current milestone: C4, BLOCKED after its second failed review; committed as unfinished work. C3 is done (59ec51a).
+JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 is left as committed.
+Current milestone: C5, check passed (25 passed, mutant red), waiting for review; not committed. C3 is done (59ec51a).
+C5 (2026-12-14): dashboard/sim.py, two templates, three queries, home links. Sweep before lock: 41 breaks, all red.
+C5 verify: fresh app on 8768, doctor exit 0 in fake and sim; 9 paths, 21 checks, 0 failed, under logs/evidence/C5/
+(20261215T032142 success and reload, T032143 error, T032148 empty, T032208 sim on an empty companion). No cancel action.
+C5 lock also picked up tests/dash/verify_c4_changed.py (a C4 helper). No feature file or journey covers these pages.
+C5 `make verify`: 736 passed, 30 deselected.
+C5 next step: milestone review, then commit, then C7.
+C5 after the failed review: fixed a kappa just below zero printing "-0.00", and live mode pooling sim and live labels on
+/agreement (now one block per source, sim tagged). Cases: tests/dash/test_c5_review.py (unlocked).
+A TEST-CHANGE to the locked C5 check would fold in its four cases: kappa just below zero, live split and tag, a non-empty
+sim mission list, last pass over a newer row. The list case plants sim rows in the fake database; the real start reads
+`companion`, which a test cannot write, so requiring a non-empty list there needs a real sim run first.
+Open for 0-integrator: compare the sim residents' private ratings too? Build missions on vs off somewhere?
+C4 is BLOCKED after its second failed review; committed as unfinished work.
+Decisions to log (C5):
+- Ratings agreement = judge's last pass vs each human label, quadratic weighted kappa; sim_private ratings not compared.
+- /missions and /agreement are linked from the home page only; missions on vs off is not built.
 DO NOT rely on the family preview's guard yet, and C7 must not send through it. Open from the second review:
 - Private text can leak: "Will Harris" passes "Will came by"; private "He is dying" passes "someone who died".
 - people.relationship is not hidden (queries.py): a private person's "boyfriend" still shows.
@@ -62,6 +78,17 @@ Notes for the next context:
 - Run tests and progress.py with `.venv/bin` first on PATH, or lock says "collects 0 tests" and doctor.py finds no psycopg. Keep /usr/sbin on PATH too (tests use lsof).
 - Every public function in queries.py must take (conn, sources[, call_id]) and return rows for c304 (locked tests/test_data_mode.py).
 - Not built: closing an alert, audio player, trend arrow and sort on residents.
+
+## C5 promises
+Locked check: test_c5_sim.py. Each was broken once in a throwaway copy before the lock (sweep script kept out of git).
+- /missions lists every mission of this mode's sources, oldest call first, each card and the whole page equal to its rows.
+- Each card: resident, SIM tag, her local call time, call status, call link, sim run label, day and missions on or off.
+- Each goal: its words, kind, status, covered turn (0 included), who added it, why; none of another mission's.
+- /agreement: judge's last pass against each human label, weighted kappa (quadratic), overall and per score, equals SQL.
+- A score either side left empty is not compared; no variation is "not defined"; counts of calls, labelers, same, pairs.
+- Sim mode: amber SIMULATED banner, every mission tagged SIM, no fake row. A real sim start reads companion.
+- Each query filters by source; empty messages; database down or a crash is a banner page; words never run as HTML.
+- Opening either page writes to no table; both linked from the home page (not the nav, which the C3 test fixes).
 
 ## C4 promises
 Locked check: test_c4_family.py. Each was broken on purpose by mutants/C4_sweep.py (run by hand, breaks temporary copies only).
