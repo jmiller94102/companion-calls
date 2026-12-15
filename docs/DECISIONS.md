@@ -443,3 +443,8 @@ Affects: C-dash. Contract change: no.
 JM approved on 2026-12-15 ("Plant a call in the test").
 Why: test_no_dashboard_query_returns_a_fake_row_in_live_mode wants every public dashboard query to return rows on the seed, but the seed has no call in progress, so C6's live_calls returns none. The seed stays as it is (the locked seed tests fix 28 calls). The guard plants one in-progress fake call and one call event in its own transaction and rolls it back. Every assertion stays, including that live and sim readers see nothing.
 Affects: C-dash, all sessions (the guard runs in make verify). Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · seed goals exclude the test's own planted goals
+JM approved on 2026-12-15 ("Yes, allow it"). Second fix to this file's own mistakes.
+Why: "the seed goal text never appears" reads every row of mission_goals, including goals the test planted for the mode's own call, so it fails for sim and live whatever is planted. The list now leaves out goals the test planted (the ones containing its markup). Real seed goals are still checked as strictly; nothing else changes.
+Affects: C-dash. Contract change: no.
