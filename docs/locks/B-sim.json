@@ -9,39 +9,76 @@
       "milestone": "B2",
       "sha256": "147c89f7587b82cb5342fcffcb49e257b7fdad455efdb3cf6948e040171e9485"
     },
+    "tests/scoring/recorded/b2_extractor.json": {
+      "milestone": "B2",
+      "sha256": "d8bc24670eb2409475d62525aef93f1007d08a378e4d95f342fcafd17fc56d76"
+    },
+    "tests/scoring/recorded/b2_guards.json": {
+      "milestone": "B2",
+      "sha256": "61c72290ba58e921f15f0fd58bb86207e4cba11840d985a2712ede3eefa66a66"
+    },
     "tests/scoring/test_b2_extractor.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b2_extractor.py \u00b7 add cases for B2's review findings",
       "milestone": "B2",
-      "sha256": "2875a8f9285a2b1f14aa0412ea5edfdfbe36bd88d47bde4fc19d5432c6024b69"
+      "sha256": "77e95aa6dd07ca7a30e381a0a90f8b2e9b3bc6f2146270166d1275c0508e0432"
+    },
+    "tests/scoring/test_b2_extractor_live.py": {
+      "milestone": "B2",
+      "sha256": "7c20ed9b2e8311bb491aa917ebc3bf6dec49ab6b5f9a722a65048057041ff2b2"
     },
     "tests/scoring/test_b2_guards.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/test_b1_one_day.py tests/scoring/test_b2_extractor.py tests/scoring/test_b2_guards.py \u00b7 replay the model in make verify, after B2",
       "milestone": "B2",
-      "sha256": "1dc3039a7828d3c9711bb649fb7a184b79c961a75ff546b271efa8216dc6e38d"
+      "sha256": "a4fd422fb8859c58bd0da3c95a126145ec47a488c4b912880bdf9da7197e01e5"
+    },
+    "tests/scoring/test_b2_guards_live.py": {
+      "milestone": "B2",
+      "sha256": "4f83d3733c878b1893727b2512f32930c2cc1da1e964093008eba0c0dc88f1ca"
     },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
       "sha256": "8efa4033d0881857ae949343e06989014c00e7224de5f9ae2627abb047f5f731"
     },
+    "tests/sim/recorded/b1_first.json": {
+      "milestone": "B1",
+      "sha256": "eaa22a0c82dca19ae3d9bff35fceb6593d15386a9b2006027637062b367a0202"
+    },
+    "tests/sim/recorded/b1_other_seed.json": {
+      "milestone": "B1",
+      "sha256": "f702e288959b4bd6119bfe5dfb3d72635b01f5bbf793ee39768ff08252d86f1a"
+    },
+    "tests/sim/recorded/b1_second.json": {
+      "milestone": "B1",
+      "sha256": "7cf8d2bcb8234dae351b15dfd23d5db9527439ee6913ab7b8be93e7d631b5ec4"
+    },
+    "tests/sim/replay.py": {
+      "milestone": "B1",
+      "sha256": "26057ce551de155ef769f68631248b383d0156ef976d1e015b2d851b9553fc65"
+    },
+    "tests/sim/test_b1_live.py": {
+      "milestone": "B1",
+      "sha256": "b6b2449a54a687f0cd4cf892ea9776b1edea53f36d34a726f88d879fa40644e4"
+    },
     "tests/sim/test_b1_one_day.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/test_b1_one_day.py \u00b7 count only chats; the unload comes first",
       "milestone": "B1",
-      "sha256": "2942b11ed4fc91b042338182824bbca632aa190b2d5b20e11429273818e74be6"
+      "sha256": "1596dc8058410eacec949e6a0f5c572343aa3566cff3632fe09dc7ceee0f0f1b"
     }
   },
   "milestones": {
     "B1": {
       "check": "pytest tests/sim/test_b1_one_day.py",
-      "head": "f2bf4d7fa6977cfb90dff17b3351acd1118eb9ac",
+      "head": "00db8ef2160ddee5fcacb8881aee21514d82a7a9",
       "min_passed": 13,
       "mutant": "tests/sim/mutants/B1.sh",
-      "red_first": "skipped: count chats only; unload order"
+      "red_first": "skipped: replay"
     },
     "B2": {
       "check": "pytest tests/scoring/test_b2_extractor.py",
-      "head": "30b8881668a06075f531885bc613268f5e011520",
+      "head": "00db8ef2160ddee5fcacb8881aee21514d82a7a9",
       "min_passed": 96,
       "mutant": "tests/scoring/mutants/B2.sh",
-      "red_first": "skipped: review cases added"
+      "red_first": "skipped: replay"
     }
   },
   "session": "B-sim"
