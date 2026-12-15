@@ -400,3 +400,24 @@ JM approved on 2026-12-14 ("Yes, add cases"), after C4's first failed review.
 Why: partial private text can reach the family preview, finding words (memories, fall, fell, worry, flagged, scored) pass, "painting" is taken for pain, quotes are matched loosely, and a non-string section value gives 500. Cases are added only; nothing is removed or loosened.
 Also: C7's family note reuses the same guard as C4's preview.
 Affects: C-dash. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b3_metrics.py · boundary cases for B3's review findings
+JM approved on 2026-12-14 ("Yes, add them"), after B3's first failed review.
+Why: nothing pins the 3-to-10-day repeat window (days 3 and 10 count, 2 and 11 do not) or the at-most-3-words short answer (4 words is not short). Cases are added only.
+Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · B3's boundary cases withdrawn; B-sim pauses; the voice loop comes first
+JM, typed in the B-sim session on 2026-12-14 (read there by 0-integrator): leave the locked B3 test as it is until after the demo; "The weekly Claude allowance is tight until Thursday morning and the voice loop comes first", so B-sim wraps up what is half-done and pauses until told.
+Replaces the B3 TEST-CHANGE approval logged above: don't apply it. B3 is committed as not passed review; it is not accepted.
+Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · C-dash resumes with C5, C7 and C6
+JM typed "Resume" to 0-integrator, answering its note that C-dash was paused and waiting for that word to start C5, C7 and C6 with C4 left as committed.
+Terms: C4 stays unfinished and untouched; nothing from the family preview or C7's note is sent or demoed, since the shared guard lets private text through; usage stays modest and the voice loop comes first. B-sim stays paused.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-14 · 0-integrator · ACCEPT C5 without a passing review, after its fixes (JM)
+JM chose "Fix, then accept" on 2026-12-14, after C5's first failed review.
+Decision: C-dash fixes the code (the -0.00 kappa, the untagged sim labels pooled with live labels in live mode, the other display bug) and, once C5's check passes with its mutant red, runs `progress.py accept C5`. No further review and no test change.
+Known test gaps, to fix after the demo: the real-sim case compares two empty lists and passes with a mission hidden; "last pass" is not pinned; neither new page is tested in live mode.
+Affects: milestone C5 only. Contract change: no.
