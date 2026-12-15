@@ -1,4 +1,10 @@
 
+## 2026-12-14 · B-sim · B3 · two locked test cases are wrong, and an enum word again
+Symptom: 20 of 22 pass. A hand count says 35 words where the eight lines hold 34; the column test splits contract.TABLES["call_speech_metrics"] as a string, but it is a dict. Also scoring/metrics.py listed 'missed' and 'worried' as hand-typed enum values.
+Root cause: the test was locked while every test failed on the missing import, so its own mistakes could not show; I counted words by eye and guessed the shape of contract.TABLES.
+Rule: before locking, count words with code and print the shape of any contract object the test reads; never reshape a string to get past the enum lint: vocabulary she might say goes in a data file (scoring/her_words.json), and the contract promise tests are run after adding strings.
+Enforced by: not yet (the lock cannot tell a wrong expected value from missing code); enum words by the contract promise tests in `make verify`
+
 ## 2026-12-14T06:14:05Z · B-sim · B1 · locked test changed
 Symptom: fixtures/golden/resident/fallback_01.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_02.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_03.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_04.wav: locked on main but the lock is gone here; fixtures/golden/scripts/fallback.json: locked on main but the lock is gone here
 Root cause: no test was edited. Main gained 6d17150 (new locked golden fixtures) after this branch's last merge, and `audit --against main` reads a branch that is behind as one that dropped the locks.
@@ -64,3 +70,15 @@ Symptom: a verify run on the merge listed files under sim/.b2copy/ in test_every
 Root cause: the throwaway copy for the step-removal check was put under sim/, which the key sentinel scans, while that run was still going; AdminShutdown is a shared fake database being dropped under it.
 Rule: never keep a throwaway copy in a scanned code folder while any verify runs; confirm no verify is running before making one.
 Enforced by: tests/infra/test_secrets_sentinel.py (goes red on such a copy); the ordering is by hand
+
+## 2026-12-14 · B-sim · B3 · make verify failed twice on another session's fake database
+Symptom: test_every_database_has_the_same_schema[companion_fake_c] failed in two full runs and passed alone.
+Root cause: C-dash's tests were resetting companion_fake_c while this verify read it.
+Rule: before make verify, wait until no other session's pytest or seed.py is running; then rerun, never edit.
+Enforced by: not yet (contract tests read every session's fake database)
+
+## 2026-12-15T01:42:15Z · B-sim · B3 · review failed
+Symptom: test_b3_metrics.py:238 the 3-to-10-day window is not pinned: range(2,10) or range(4,12) still passes; assert days 3 and 10 count 1, days 2 and 11 count 0, one earlier call at a time. test_b3_metrics.py:139 the at-most-3-words short-answer limit has no 4-word case; SHORT_ANSWER_WORDS = 4 passes; add a 4-word turn expecting 0.0.
+Root cause: my B3 cases tested values inside each limit, never just past it on both sides.
+Rule: for every threshold or range, write a case on each edge and one step outside it, before locking.
+Enforced by: not yet

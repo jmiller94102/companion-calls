@@ -9,6 +9,10 @@
       "milestone": "B2",
       "sha256": "147c89f7587b82cb5342fcffcb49e257b7fdad455efdb3cf6948e040171e9485"
     },
+    "tests/scoring/mutants/B3.sh": {
+      "milestone": "B3",
+      "sha256": "cafae358f8f7a8c9061d2b534c86df79c6806b294b8a979fbffa1271fde888a2"
+    },
     "tests/scoring/recorded/b2_extractor.json": {
       "milestone": "B2",
       "sha256": "d8bc24670eb2409475d62525aef93f1007d08a378e4d95f342fcafd17fc56d76"
@@ -34,6 +38,11 @@
     "tests/scoring/test_b2_guards_live.py": {
       "milestone": "B2",
       "sha256": "4f83d3733c878b1893727b2512f32930c2cc1da1e964093008eba0c0dc88f1ca"
+    },
+    "tests/scoring/test_b3_metrics.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b3_metrics.py \u00b7 two mistakes in the test itself",
+      "milestone": "B3",
+      "sha256": "f24c09f9c85deea4443ddb04734fefa31cef098432378d7bc9e9e2a79e99b28a"
     },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
@@ -79,6 +88,13 @@
       "min_passed": 96,
       "mutant": "tests/scoring/mutants/B2.sh",
       "red_first": "skipped: replay"
+    },
+    "B3": {
+      "check": "pytest tests/scoring/test_b3_metrics.py",
+      "head": "38c5a5ab76056a27a99ddefe7ce03a4a0905e155",
+      "min_passed": 22,
+      "mutant": "tests/scoring/mutants/B3.sh",
+      "red_first": "skipped: relock after TEST-CHANGE on main a5283bd; the code already exists and the mutant proves the check"
     }
   },
   "session": "B-sim"

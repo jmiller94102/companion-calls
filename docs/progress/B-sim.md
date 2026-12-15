@@ -1,8 +1,13 @@
 # B-sim progress
 
-Current milestone: B2 · Memory extractor
-Status: B2 done 2026-12-14, accepted by JM, not reviewed (ACCEPT entry on main, 7d77cbd); check 96
-passed, mutant red. Next: replay the model in make verify (main 413c4bc), then B3.
+Current milestone: B3 · Speech metrics in code
+Status: B3 check passed 2026-12-14 (22 passed, mutant red) under the TEST-CHANGE on main (a5283bd).
+Code in scoring/metrics.py, her word lists in scoring/her_words.json. make verify 492 passed.
+PAUSED by JM (weekly allowance; voice loop first). Start no new step until told.
+B3 is NOT done: its review failed. JM: leave the locked test until after the demo. Then, with a
+TEST-CHANGE, add: repeat window days 3 and 10 count, days 2 and 11 do not; a 4-word answer is not
+short (test_b3_metrics.py:238 and :139). Then review, then B4, B8, B5, B7.
+B2 done, accepted by JM, not reviewed; its replay is committed (38c5a5a).
 Open questions (limits kept on purpose): the prompt was tuned on the labeled set, so its
 precision and recall overstate new calls. Dates use listed past verbs: an unlisted tense gives
 no date; a past verb in a side clause ("the pills the doctor gave me on Monday") can still date
@@ -11,6 +16,12 @@ comes from its cited line, not from later lines that continue it. A day named af
 verb needs its own past tense, so "Fred told me a joke on Monday" now gets no date; only the
 listed reporting verbs count ("she rang to remind me he comes on Sunday" is still dated).
 Decisions to log:
+- B3: call_metrics(turns, said_on, earlier=[(date, turns)]) in scoring/metrics.py; it leaves
+  pronoun_noun_ratio, idea_density, recall, laughs, self_raised_topics and audio columns null
+- B3: quality_ok needs word times on every turn, confidence >= 0.80 and 30 s of her speech (the
+  research doc suggested 2 minutes, which the short sim calls would likely fail)
+- B3: repeats are word overlap (content words, Jaccard >= 0.6), not embeddings; across days is 3
+  to 10 days back and counts her turns
 - B2: a memory's share_level covers every line it came from, and for a person every line naming
   them (stricter than before); B8 writes it as given
 - sim.run unloads the shared Ollama model (keep_alive 0) at the start of each run
