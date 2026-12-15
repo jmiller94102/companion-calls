@@ -1,5 +1,9 @@
 {
   "files": {
+    "tests/voice/budgets.py": {
+      "milestone": "A3",
+      "sha256": "a0b9a8540fa2b9bf72552bd8dce110a3f7e030d0a4c61615aadffee9eaadb366"
+    },
     "tests/voice/mutants/A1.sh": {
       "milestone": "A1",
       "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
@@ -11,6 +15,10 @@
     "tests/voice/mutants/A2.sh": {
       "milestone": "A2",
       "sha256": "8eea28332e6b0a41090ff65119df6bcae8004cdf3f45a742b4f6f493945dff3a"
+    },
+    "tests/voice/mutants/A3.sh": {
+      "milestone": "A3",
+      "sha256": "f5f933027d9c7e915c16ab286963ccaa083bddc779250cff7d9d9d25f1dbb28c"
     },
     "tests/voice/record_a1.py": {
       "milestone": "A1",
@@ -40,9 +48,22 @@
       "milestone": "A2",
       "sha256": "02b4df0850673dcffbe3e10f37140a9fbfa4a99f98ba8f0aceaea7881fb62067"
     },
+    "tests/voice/test_a2_replay_key.py": {
+      "milestone": "A3",
+      "sha256": "9ea4ae7ac68208bf45ddba5e4c8eb4579b85f8637b714d84aa66d5f0eaed6cd6"
+    },
     "tests/voice/test_a2_turns_saved.py": {
       "milestone": "A2",
       "sha256": "8e5594b75ebef825a2b3b5909660623fb44be3691542599090b4130c67cc7747"
+    },
+    "tests/voice/test_a3_brain_offline.py": {
+      "milestone": "A3",
+      "sha256": "a160d199b6565f8a9ab350e9d2e59442efb8deb59d885a047a92e41a367e884c"
+    },
+    "tests/voice/test_a3_latency.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_latency.py \u00b7 stop at the second reply over budget",
+      "milestone": "A3",
+      "sha256": "eb189195f7ee017f1dbbff3044a066a2e10f549a521418c6e277d82cdc149501"
     }
   },
   "milestones": {
@@ -58,6 +79,13 @@
       "head": "ec8a589212e59a3aec11c0c40f72d0ff56878ff2",
       "min_passed": 5,
       "mutant": "tests/voice/mutants/A2.sh",
+      "red_first": "exit 1"
+    },
+    "A3": {
+      "check": "pytest tests/voice/test_a3_latency.py",
+      "head": "8bcb10bf5461056a39b5d23dd3a11502e3a47d06",
+      "min_passed": 2,
+      "mutant": "tests/voice/mutants/A3.sh",
       "red_first": "exit 1"
     }
   },

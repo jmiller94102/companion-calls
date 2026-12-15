@@ -16,3 +16,15 @@ Symptom: voice/testing/replay_call.py held a fake resident id and name; scripts/
 Root cause: the command's default resident was hard-coded from the seed.
 Rule: Feature code reads seed residents from the database; fake ids and names stay in tests and db/seed.
 Enforced by: tests/contract/test_02_entry_points.py.
+
+## 2026-12-14 · A-voice · A3 · direct test runs used up the brain's daily quota
+Symptom: tuning runs hit Groq's 10 requests a minute, then its 100 a day, before the formal check ran.
+Root cause: I tuned latency with full live runs and did not read the key's limits first; drafting at pauses multiplies requests.
+Rule: Read a hosted service's per-minute and per-day limits before tuning against it; tune with a faked brain and keep live runs for the check.
+Enforced by: nothing yet; the Pace class in voice/pipeline.py covers only the per-minute limit.
+
+## 2026-12-14 · A-voice · A3 · a burst of drafts could pass the brain's per-minute limit
+Symptom: in the rehearsal one clip would have sent a 10th request inside 60 s; offline, 3 replays sent 18 in 60 s.
+Root cause: the pace only waited before listening, at an average rate. Nothing bounded a window or the drafts of one turn, and the pace test counted an even 2 to 4 sends.
+Rule: A hard rate limit is enforced where the request is sent, over a sliding window, and tested with bursts.
+Enforced by: tests/voice/test_a3_pace.py.
