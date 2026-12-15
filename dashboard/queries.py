@@ -252,3 +252,22 @@ def rating_pairs(conn, sources):
         "join (select distinct on (call_id) * from judge_reviews "
         "order by call_id, pass desc, created_at desc) j on j.call_id = h.call_id "
         "where c.data_source = any(%s) order by h.call_id, h.labeler", [sources]).fetchall()
+
+
+# The live view (C6): calls in progress and the events stored for them, of this mode's sources only.
+def live_calls(conn, sources):
+    return conn.execute(
+        "select c.id, c.scheduled_at, c.status, c.data_source, r.first_name, r.last_name, r.timezone "
+        "from calls c join residents r on r.id = c.resident_id "
+        "where c.status = %s and c.data_source = any(%s) order by c.scheduled_at, r.first_name, c.id",
+        [CallStatus.IN_PROGRESS, sources]).fetchall()
+
+
+def live_events(conn, sources):
+    """Every stored event of a call in progress, in the order the call sent them (seq as a number)."""
+    return conn.execute(
+        "select e.call_id, e.payload from call_events e join calls c on c.id = e.call_id "
+        "where c.status = %s and c.data_source = any(%s) "
+        "order by e.call_id, case when e.payload->>'seq' ~ '^[0-9]{1,9}$' "
+        "then (e.payload->>'seq')::int else 2147483647 end, e.id",
+        [CallStatus.IN_PROGRESS, sources]).fetchall()

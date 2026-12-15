@@ -17,7 +17,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from dashboard import actions, family, panels, queries, sim
+from dashboard import actions, family, live, panels, queries, sim
 from db import contract
 
 BANNERS = {contract.DataSource.FAKE: "FAKE DATA", contract.DataSource.SIM: "SIMULATED",
@@ -103,6 +103,7 @@ def create_app() -> FastAPI:
     panels.add_routes(app, page, url, sources)
     family.add_routes(app, page, url, sources)
     sim.add_routes(app, page, url, sources)
+    live.add_routes(app, page, url, sources)
 
     @app.get("/health")
     def health():

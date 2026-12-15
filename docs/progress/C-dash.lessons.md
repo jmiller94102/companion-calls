@@ -64,3 +64,9 @@ Symptom: test_c5_sim.py line 396 real-sim check compares two empty lists, passes
 Root cause: the real-sim case ran against an empty database so two empty lists matched; the planted values never sat just beside a rounding edge (a kappa a hair below zero); the pages were never run in live mode, where sim and live labels meet; and the newest-row case had the newest row also be the one expected.
 Rule: a "list equals database" case needs a non-empty database or it is not a case; plant values on both sides of every rounding edge; run each new page in all three modes; when ordering matters, make the wanted row not the newest.
 Enforced by: tests/dash/test_c5_review.py covers the two bug cases; the gaps in the locked test are logged by JM's ACCEPT C5 (DECISIONS.md) to fix after the demo.
+
+## 2026-12-15T19:10:17Z · C-dash · C6 · review failed
+Symptom: docs/features has no J file for the live view (/live, /live/feed, home-page link); only TEMPLATE.md. docs/ belongs to 0-integrator. No product, test or mutant problem found; 30 of 30 locked tests passed.
+Root cause: TODO
+Rule: TODO
+Enforced by: TODO

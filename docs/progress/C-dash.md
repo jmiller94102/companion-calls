@@ -239,3 +239,15 @@ Code fixes for the three outside failures: JOY word list built from one string a
 make verify (before the merge of main): 927 passed, 1 failed, the Ollama models dependency check (deps file in tests/infra): the
 ollama command is not on the restricted PATH used for the run. No C7 or dashboard test failed.
 Not re-run after the merge of main (A's files only). No verdict recorded, nothing committed beyond the merge.
+
+## C6 test changes (TEST-CHANGE approved by JM, logged on main)
+Changed in tests/dash/test_c6_live.py, nothing else, no case made easier to pass:
+- test_the_home_page_and_the_bar_link_to_it: the second click used the top nav, which must stay Home, Needs a person, Residents, Trends, Alerts (locked C3 and C4). It now opens "/" and clicks the "Live view" link in main. Same assertion (URL ends with /live).
+- Planted values the contract rejects: move "ask_open_question" to "steer", guardrail "scam_talk" to "honest_ai", risk_level "low" to "none". Expected lines are built from the same values, so they follow.
+- Goal text "Ask about the garden {MARKUP}" to "Ask about the sunroom {MARKUP}" (planted in plant_source and the expectation in test_a_goal_is_named_only_from_a_call_of_this_modes_sources); it collided with other "garden" text on the page.
+Code: nav link removed from page.html (home-page link stays); dashboard/live.py reads the latency event type from contract.PAYLOADS instead of retyping it (test_no_dashboard_file_retypes_an_enum_value).
+
+## C6 second test change (TEST-CHANGE approved by JM, DECISIONS.md "seed goals exclude the test's own planted goals")
+One line in tests/dash/test_c6_live.py, in test_the_page_names_each_call_by_source_and_never_borrows: seed_text now skips mission_goals rows whose text contains MARKUP (the goals the test's own `world` fixture planted for the mode's own call). Reason: the old list included those, so the "no seed goal text on the page" check failed for sim and live whatever the code did. No assertion removed or loosened.
+Proof it still bites: in a throwaway edit of dashboard/live.py (restored after) the "goal not listed" text was set to the real seed goal "Ask about the ball game"; the sim and live cases went red, fake stayed green.
+Result before re-lock: 30 passed. An earlier verify overlapped my own pytest run on companion_fake_c, so its counts from that window are not trusted.

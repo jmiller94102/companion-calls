@@ -1,0 +1,17 @@
+{% from "macros.html" import sim %}
+<p data-testid="live-notice">Calls happening now, with every event stored for each so far. The page updates itself while it stays open.</p>
+{% if not calls %}<p data-testid="empty">No call is happening now.</p>
+{% else %}<p data-testid="live-count">{{ calls | length }} call{{ '' if calls | length == 1 else 's' }} happening now.</p>{% endif %}
+{% for c in calls %}
+<section data-testid="live-call" data-id="{{ c.id }}">
+  <h2>{{ c.first_name }} {{ c.last_name or '' }} {{ sim(c) }}</h2>
+  <div>Call {{ c.scheduled_at | local(c.timezone) }} · {{ c.status | replace('_', ' ') }} · <a href="/calls/{{ c.id }}">open the call</a></div>
+  {% if not c.events %}<div>No events yet.</div>{% endif %}
+  {% for e in c.events %}
+  <div class="turn" data-testid="live-event" data-seq="{{ e.seq }}">
+    <div class="said">{{ e.lines[0] }}</div>
+    {% for line in e.lines[1:] %}<div class="move">{{ line }}</div>{% endfor %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
