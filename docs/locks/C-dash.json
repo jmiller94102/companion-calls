@@ -32,6 +32,10 @@
       "milestone": "C5",
       "sha256": "a53ad76464b81e9a50767a99c3883c4818de036d95160dc2099a1ee9dd1af079"
     },
+    "tests/dash/mutants/C7.sh": {
+      "milestone": "C7",
+      "sha256": "88160d920ab20d2402af8cdfc05d608de84cb08deca033763cf614e3f9be067e"
+    },
     "tests/dash/test_c2_banner.py": {
       "milestone": "C3",
       "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
@@ -55,9 +59,18 @@
       "milestone": "C4",
       "sha256": "bc48294e527e160ed070f671dee27461f40f95c92a1d56d36b38a94168ccf989"
     },
+    "tests/dash/test_c5_review.py": {
+      "milestone": "C7",
+      "sha256": "bdc5b0cd63fa5c5945c3aa730d123067e26b6f73775ddf907bfc807bdd05fb61"
+    },
     "tests/dash/test_c5_sim.py": {
       "milestone": "C5",
       "sha256": "1f97a43d6787864f86d1ed949c1d1186383bd9e6ebe274afa1fe92d7dc7304c0"
+    },
+    "tests/dash/test_c7_family_note.py": {
+      "changed_by_decision": "2026-12-15 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c7_family_note.py \u00b7 fix the test's own mistakes and add cases",
+      "milestone": "C7",
+      "sha256": "ca9f4df6320689f733f473a82b6c693dbd289a279cf7c5425141f0ec60dd4640"
     },
     "tests/dash/verify_c4.py": {
       "milestone": "C4",
@@ -96,6 +109,13 @@
       "min_passed": 25,
       "mutant": "tests/dash/mutants/C5.sh",
       "red_first": "exit 1"
+    },
+    "C7": {
+      "check": "pytest tests/dash/test_c7_family_note.py",
+      "head": "6882ac67c19e2d3bbaa06a2b48c50a6917cbea1a",
+      "min_passed": 188,
+      "mutant": "tests/dash/mutants/C7.sh",
+      "red_first": "skipped: fixed the test's own mistakes, added sweep gaps"
     }
   },
   "session": "C-dash"
