@@ -1,0 +1,99 @@
+# A-voice progress
+
+Current milestone: A3 done (2026-12-15); next A4 (A5 blocked, deprioritized)
+Status: A1 and A2 done (check, mutant, review). A3 code written, formal check not run. The A3
+test is changed (approved TEST-CHANGE) and still UNLOCKED: the relock runs the live test
+Last check: A3 `pytest tests/voice/test_a3_latency.py` PASS 2 passed (9m17s, real Deepgram+Groq), mutant red (exit 1, reason not printed), review PASS 2026-12-15
+Previous: A2 `pytest tests/voice/test_a2_turns_saved.py` PASS, 5 passed, mutant red, 2026-12-14
+Next step: get a ruling on the relock (below), then `progress.py lock A3`, then, once the Groq
+quota is full again (about 2026-12-15), `python3 scripts/progress.py check A3` in the background.
+
+## A3 relock (not done)
+`lock A3` runs the check once to see it red, and that check calls Deepgram and Groq. With the
+code written and quota left, it would be green over all 20 replays (refused without
+--allow-green) and spend the quota the formal check needs.
+
+## A3 test change, 2026-12-14
+- The test now fails at the second replay over P95_BUDGET_S, so a red mutant costs about 2 replays.
+- Offline, stand-in brain and speech-to-text: all 20 replays ran, 2 passed,
+  p95 1.368 s, 51 requests, at most 9 in any 60 s, about 8 minutes.
+- With mutants/A3.sh's 2 s delay: failed at replay 2 on that assertion (3.312 s, 3.232 s), 40 s.
+- FOR THE REAL RUN: read the mutant's red. It must be the latency assertion ("a second replay is
+  over 1.5 s"), not BrainFailed or a rate limit, or it is no proof.
+
+## A3 rehearsal, 2026-12-14 14:55 PST (not the check)
+- 3 clips (sample_01 to 03), real Deepgram and Groq: all heard and answered, no errors, no 429.
+  Only warning: Pipecat's VAD stop_secs note, once per clip.
+- Latency 1.246 s, 1.223 s, 9.171 s. The third is not valid: the rehearsal script held a request
+  (8.4 s) to stay under 10 in 60 s.
+- 10 Groq requests (2, 5, 3 per clip), 4 of them with no response (cancelled drafts, inferred).
+  Groq reported 18 left today after the last.
+- FIXED offline, 2026-12-14: the burst. At most 9 sends in 61 s (counted in `_write`), a draft
+  waits 0.15 s before it is sent, at most 4 drafts a call, room for 5 made before listening (wait
+  up to 24 s), a per-minute 429 is waited out. Tests: tests/voice/test_a3_pace.py (not locked;
+  the next `lock A3` takes it).
+- Check moved to 2026-12-15 08:30 Pacific.
+- Not covered: the count is per process. The mutant starts right after the check with an empty
+  count, so Groq may answer 429 there; read that the mutant's red is the latency assertion.
+- Late transcripts after a turn ended each opened a turn and sent at once; from the second turn
+  in a call that request now waits 0.15 s too.
+
+## A3 state
+- Real runs, never a full pass: replays 2 to 11 of the last one were 1.09 to 1.37 s (budget p95 1.5 s).
+- Offline walk of the locked test with the final code: 5, then 2,5,3,5, then 12 transcripts at
+  the first pause all passed; p95 1.444, 1.438, 1.445 s (budget 1.5, so little to spare); at
+  most 7 requests in any 60 s; none held after listening began; longest respond() 33.6 s of 40.
+- The first words of a process are now spoken to nobody before listening; cold, replay 1 was 2.1 s.
+- QUOTA: 2 to 4 requests a replay, about 55 for the check at least, out of about 100 a day.
+  A mutant that runs out of quota goes red for the wrong reason (BrainFailed, not latency).
+- A failed finished turn: one more try, then FALLBACK is spoken and `respond()` raises
+  `BrainFailed`. One such replay fails the whole check; A4's live loop must catch it.
+- Offline tests: tests/voice/test_a3_brain_offline.py (not locked).
+- The test counts audio before her last second ends as a failed sample (at most 1 of 20).
+
+Open questions:
+- Should tests/voice/test_a1_record_scrub.py and test_a2_replay_key.py join a lock? (neither is locked)
+- J1 runs through replay_call.py and also needs its empty (no_answer) and error (status=error) paths; today it saves nothing when speech-to-text fails.
+- replay_call.py leaves turns.private false; who detects "between us"?
+
+No journey or verify-skill run: there is no J*.md yet and no page changed.
+
+Decisions to log:
+- `voice/testing/replay_call.py: replay(conn, resident_id, wav=, speakers=, reply=, transport=, key_name=, now=) -> call_id`;
+  CLI `python -m voice.testing.replay_call [--reply file] [--resident id]`. It reads no .env.
+- Turn values: started_ms/ended_ms come from the speakers file; words, asr_confidence, filler_count,
+  pause_count (gap over 250 ms), long_pause_count (over 2 s) and reply_delay_ms are set on resident turns only.
+- voice/stt.py: new `from_reply(body)` and `Transcript.punctuated`.
+
+## A2 promises (A-voice cannot write docs/promises/)
+
+All in tests/voice/test_a2_turns_saved.py unless said.
+1. The whole recording is one call, one transcription: `test_the_whole_recording_…`
+2. Turn count equals the split's turns, back-to-back same role merged: that test and `test_turn_values_…`
+3. Each speaker is the split's role, not speech-to-text's: both
+4. Rows validate against db/contract.py: both
+5. data_source = fake, guard runs first: `test_the_whole_recording_…`, `test_the_command_…`
+6. No word lost or reordered: `test_the_whole_recording_…`
+7. Pause, filler, delay and confidence values: `test_turn_values_…`
+8. A failure or unknown resident saves nothing: the two tests named for it
+9. No key is printed: test_a2_replay_key.py, and test_secrets_sentinel.py once the entry is on main
+
+## A1 promises
+
+All in tests/voice/test_a1_golden_transcript.py unless said.
+1. At least 3 resident clips: `test_enough_clips`
+2. WER at most 0.15 per clip: `test_replayed_…` and `test_live_…_meet_thresholds`
+3. At least 80% of labeled fillers found, with at least 80% precision: same two
+4. Every word timed, never backwards: same two; Deepgram's own times: `test_timestamps_are_deepgrams_in_ms`
+5. Deepgram is asked for fillers, with this clip's audio: `test_request_asks_deepgram_for_fillers`
+6. Text keeps the fillers (text and words agree): the two threshold tests
+7. No key is printed: `test_failure_raises_without_the_key`, tests/infra/test_secrets_sentinel.py
+8. The recorder never prints the key: tests/voice/test_a1_record_scrub.py (break proof: mutants/A1_record_scrub.py)
+
+## Notes for the next context
+
+- A1 audio is the Kokoro fallback (fixtures/golden/resident/fallback_01..04.wav); real clips later need a TEST-CHANGE.
+- A2 uses fixtures/golden/sample_call.deepgram.json as the saved reply; the split is not yet checked by a person.
+- Run progress.py with `PATH="$PWD/.venv/bin:$PATH"`: otherwise it finds the system Python 3.12 pytest.
+- The edit hook refuses any shell command that has a redirect and names a locked path.
+- stt.py is file-based. A4's live pipeline will need its own streaming speech-to-text with `filler_words=true`.
