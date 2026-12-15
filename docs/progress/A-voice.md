@@ -1,9 +1,56 @@
 # A-voice progress
 
-Current milestone: A3 · Latency budget
-Status: A1 and A2 done (check, mutant, review); A3 next
-Last check: A2 `pytest tests/voice/test_a2_turns_saved.py` PASS, 5 passed, mutant red, 2026-12-14
-Next step: run A3 with milestone-runner.
+Current milestone: A3 done (2026-12-15); next A4 (A5 blocked, deprioritized)
+Status: A1 and A2 done (check, mutant, review). A3 code written, formal check not run. The A3
+test is changed (approved TEST-CHANGE) and still UNLOCKED: the relock runs the live test
+Last check: A3 `pytest tests/voice/test_a3_latency.py` PASS 2 passed (9m17s, real Deepgram+Groq), mutant red (exit 1, reason not printed), review PASS 2026-12-15
+Previous: A2 `pytest tests/voice/test_a2_turns_saved.py` PASS, 5 passed, mutant red, 2026-12-14
+Next step: get a ruling on the relock (below), then `progress.py lock A3`, then, once the Groq
+quota is full again (about 2026-12-15), `python3 scripts/progress.py check A3` in the background.
+
+## A3 relock (not done)
+`lock A3` runs the check once to see it red, and that check calls Deepgram and Groq. With the
+code written and quota left, it would be green over all 20 replays (refused without
+--allow-green) and spend the quota the formal check needs.
+
+## A3 test change, 2026-12-14
+- The test now fails at the second replay over P95_BUDGET_S, so a red mutant costs about 2 replays.
+- Offline, stand-in brain and speech-to-text: all 20 replays ran, 2 passed,
+  p95 1.368 s, 51 requests, at most 9 in any 60 s, about 8 minutes.
+- With mutants/A3.sh's 2 s delay: failed at replay 2 on that assertion (3.312 s, 3.232 s), 40 s.
+- FOR THE REAL RUN: read the mutant's red. It must be the latency assertion ("a second replay is
+  over 1.5 s"), not BrainFailed or a rate limit, or it is no proof.
+
+## A3 rehearsal, 2026-12-14 14:55 PST (not the check)
+- 3 clips (sample_01 to 03), real Deepgram and Groq: all heard and answered, no errors, no 429.
+  Only warning: Pipecat's VAD stop_secs note, once per clip.
+- Latency 1.246 s, 1.223 s, 9.171 s. The third is not valid: the rehearsal script held a request
+  (8.4 s) to stay under 10 in 60 s.
+- 10 Groq requests (2, 5, 3 per clip), 4 of them with no response (cancelled drafts, inferred).
+  Groq reported 18 left today after the last.
+- FIXED offline, 2026-12-14: the burst. At most 9 sends in 61 s (counted in `_write`), a draft
+  waits 0.15 s before it is sent, at most 4 drafts a call, room for 5 made before listening (wait
+  up to 24 s), a per-minute 429 is waited out. Tests: tests/voice/test_a3_pace.py (not locked;
+  the next `lock A3` takes it).
+- Check moved to 2026-12-15 08:30 Pacific.
+- Not covered: the count is per process. The mutant starts right after the check with an empty
+  count, so Groq may answer 429 there; read that the mutant's red is the latency assertion.
+- Late transcripts after a turn ended each opened a turn and sent at once; from the second turn
+  in a call that request now waits 0.15 s too.
+
+## A3 state
+- Real runs, never a full pass: replays 2 to 11 of the last one were 1.09 to 1.37 s (budget p95 1.5 s).
+- Offline walk of the locked test with the final code: 5, then 2,5,3,5, then 12 transcripts at
+  the first pause all passed; p95 1.444, 1.438, 1.445 s (budget 1.5, so little to spare); at
+  most 7 requests in any 60 s; none held after listening began; longest respond() 33.6 s of 40.
+- The first words of a process are now spoken to nobody before listening; cold, replay 1 was 2.1 s.
+- QUOTA: 2 to 4 requests a replay, about 55 for the check at least, out of about 100 a day.
+  A mutant that runs out of quota goes red for the wrong reason (BrainFailed, not latency).
+- A failed finished turn: one more try, then FALLBACK is spoken and `respond()` raises
+  `BrainFailed`. One such replay fails the whole check; A4's live loop must catch it.
+- Offline tests: tests/voice/test_a3_brain_offline.py (not locked).
+- The test counts audio before her last second ends as a failed sample (at most 1 of 20).
+
 Open questions:
 - Should tests/voice/test_a1_record_scrub.py and test_a2_replay_key.py join a lock? (neither is locked)
 - J1 runs through replay_call.py and also needs its empty (no_answer) and error (status=error) paths; today it saves nothing when speech-to-text fails.
