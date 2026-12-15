@@ -400,3 +400,8 @@ JM approved on 2026-12-14 ("Yes, add cases"), after C4's first failed review.
 Why: partial private text can reach the family preview, finding words (memories, fall, fell, worry, flagged, scored) pass, "painting" is taken for pain, quotes are matched loosely, and a non-string section value gives 500. Cases are added only; nothing is removed or loosened.
 Also: C7's family note reuses the same guard as C4's preview.
 Affects: C-dash. Contract change: no.
+
+## 2026-12-14 · 0-integrator · TEST-CHANGE tests/scoring/test_b3_metrics.py · boundary cases for B3's review findings
+JM approved on 2026-12-14 ("Yes, add them"), after B3's first failed review.
+Why: nothing pins the 3-to-10-day repeat window (days 3 and 10 count, 2 and 11 do not) or the at-most-3-words short answer (4 words is not short). Cases are added only.
+Affects: B-sim. Contract change: no.
