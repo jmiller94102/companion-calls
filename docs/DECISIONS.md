@@ -421,3 +421,9 @@ JM chose "Fix, then accept" on 2026-12-14, after C5's first failed review.
 Decision: C-dash fixes the code (the -0.00 kappa, the untagged sim labels pooled with live labels in live mode, the other display bug) and, once C5's check passes with its mutant red, runs `progress.py accept C5`. No further review and no test change.
 Known test gaps, to fix after the demo: the real-sim case compares two empty lists and passes with a mission hidden; "last pass" is not pinned; neither new page is tested in live mode.
 Affects: milestone C5 only. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c7_family_note.py · fix the test's own mistakes and add cases
+JM approved on 2026-12-15 ("Yes, with a diff").
+Why: the locked test has 7 mistakes of its own (a helper where None means "use the default", so two cases test the good draft; an UPDATE that hits a primary key; whole-word checks done as substrings; "quoted" allowed inside a quote; wrong-resident plants; a facts insert missing two columns; "5 of 7" for "5 of 5"; dates where a datetime is needed), so the code cannot pass. About 14 gaps found by C-dash's sweep are added.
+Terms: C-dash writes down every case it changes or drops with the reason; none may be easier to pass than before. 0-integrator keeps the list in the log.
+Affects: C-dash. Contract change: no.
