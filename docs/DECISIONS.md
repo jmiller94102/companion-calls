@@ -448,3 +448,8 @@ Affects: C-dash, all sessions (the guard runs in make verify). Contract change: 
 JM approved on 2026-12-15 ("Yes, allow it"). Second fix to this file's own mistakes.
 Why: "the seed goal text never appears" reads every row of mission_goals, including goals the test planted for the mode's own call, so it fails for sim and live whatever is planted. The list now leaves out goals the test planted (the ones containing its markup). Real seed goals are still checked as strictly; nothing else changes.
 Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · C4 family-preview guard is fixed after the demo
+JM decided on 2026-12-15: fix C4's guard after the demo, not before.
+Why: the family-update preview still lets private text through (C4 failed two reviews and is committed as unfinished). The fix costs allowance that Wednesday's voice proof needs. Until then C4 and anything from C7's note stay out of the demo, nothing goes through the family guard, and no real resident is used.
+Affects: C-dash (C4 stays blocked). Contract change: no.
