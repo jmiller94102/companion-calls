@@ -161,3 +161,61 @@ def marks(conn, sources, call_id):
                       "and (c.scheduled_at at time zone r.timezone)::date = any(s.told_on) "
                       "order by s.id", sources, call_id)
     return found
+
+
+# The family update preview (C4). Its own queries, so the preview sees only what it may use.
+def family_notes(conn, sources):
+    """The newest family note of each resident, whole."""
+    return conn.execute(
+        "select distinct on (resident_id) * from family_updates where data_source = any(%s) "
+        "order by resident_id, week_of desc", [sources]).fetchall()
+
+
+def family_consents(conn, sources):
+    """The residents who let a family update go to their family."""
+    return conn.execute(
+        "select r.id as resident_id from residents r join consents c on c.resident_id = r.id "
+        f"where r.data_source = any(%s) and c.kind = '{ConsentKind.FAMILY_UPDATE}' "
+        "and c.consented and c.withdrawn_at is null "
+        f"and c.share_with in ('{ShareWith.FAMILY}', '{ShareWith.CLINICIAN_AND_FAMILY}')",
+        [sources]).fetchall()
+
+
+def family_recipients(conn, sources):
+    return conn.execute(
+        "select f.resident_id, f.name from family_recipients f "
+        "join residents r on r.id = f.resident_id "
+        "where r.data_source = any(%s) and f.active order by f.name, f.id", [sources]).fetchall()
+
+
+def family_names(conn, sources):
+    """What her family calls her, for the sign-off."""
+    return conn.execute(
+        "select r.id as resident_id, coalesce(nullif(p.family_name, ''), "
+        "nullif(r.preferred_name, ''), r.first_name) as name from residents r "
+        "left join family_prefs p on p.resident_id = r.id where r.data_source = any(%s)",
+        [sources]).fetchall()
+
+
+def family_lines(conn, sources):
+    """Her own words that were not said in private, each with its date where she lives."""
+    return conn.execute(
+        "select c.resident_id, t.text, (c.scheduled_at at time zone r.timezone)::date as day "
+        "from turns t join calls c on c.id = t.call_id join residents r on r.id = c.resident_id "
+        "where c.data_source = any(%s) and t.speaker = %s and not t.private",
+        [sources, Speaker.RESIDENT]).fetchall()
+
+
+def family_hidden(conn, sources):
+    """Everything private or sensitive of each resident: none of it may reach her family."""
+    memory = "".join(
+        f" union all select resident_id, {column} from {table} "
+        f"where data_source = any(%(sources)s) and share_level <> '{ShareLevel.SHARE}' "
+        f"and {column} is not null"
+        for table, column in (("facts", "text"), ("episodes", "text"), ("stories", "summary"),
+                              ("people", "name"), ("people", "details"),
+                              ("people", "status_notes")))
+    return conn.execute(
+        "select c.resident_id, t.text from turns t join calls c on c.id = t.call_id "
+        "where c.data_source = any(%(sources)s) and t.private" + memory,
+        {"sources": sources}).fetchall()

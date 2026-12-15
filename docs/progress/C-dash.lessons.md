@@ -37,6 +37,24 @@ Enforced by: tests/dash/test_c3_review.py, each case shown red by tests/dash/mut
 
 ## 2026-12-14T23:00:33Z · C-dash · C3 · review failed
 Symptom: test_c3_trends.py lines 640-647 line painting checked by column count only, a transform flipping or shifting the lines passes (trends.html lines 29-30). Lines 204-212 no baseline has spread 0, so a falsy test at panels.py line 56 passes and drops (spread 0.0). Line 807 assert on a constant list cannot fail. C3 decisions not yet in DECISIONS.md. No product defect found.
+Root cause: the check proved things were present, not placed or distinct: line painting by column count, no planted zero spread, and one assert on a constant.
+Rule: plant the zero and the empty value of every number shown; never assert what cannot fail; give each mode and resident distinct words so a swap or leak shows.
+Enforced by: tests/dash/test_c4_family.py plants distinct words per resident and mode. The three C3 gaps stay open until after the demo (JM accepted C3 as is).
+
+## 2026-12-14 · C-dash · C4 · surviving breaks in the hand sweep, before lock
+Symptom: breaks "open quote allowed", "private words quotable" and "UTC day" left the C4 check green.
+Root cause: the unclosed-quote case used words that fail anyway; the private turn was the quoted words exactly, so the hidden-words rule withheld it too; the UTC-day pattern edited an earlier query (queries.marks) first.
+Rule: a case for one rule must pass every other rule, and a break's pattern must match only the line it means to break.
+Enforced by: the two changed quote cases and the "as day" sweep pattern, locked with C4; the five survivors are red on rerun.
+
+## 2026-12-15T01:40:31Z · C-dash · C4 · review failed
+Symptom: family.py line 51 catches private text only when the whole stored string appears, partial private text reaches the email. family.py line 16 finding list misses memories, fall, fell, worry, flagged, scored. Line 17 pain pattern also matches painting. Line 45 quotes match as substrings and single-quoted speech is unchecked. Line 63 a non-string section value gives 500 for every resident. test_c4_fam
+Root cause: the cases used only the examples that the first code already handled (whole secret, one form of each finding word, a quote never said, well-formed sections).
+Rule: a case for what may never reach a family must try parts, other forms and other punctuation of it, and a wrongly shaped value; unsure means withheld.
+Enforced by: the cases added to tests/dash/test_c4_family.py under JM's TEST-CHANGE of 2026-12-14.
+
+## 2026-12-15T02:10:47Z · C-dash · C4 · review failed
+Symptom: family.py private text leaks: Will Harris passes Will came by; private He is dying passes someone who died. queries.py lines 114-116 people.relationship not hidden. Finding words pass: pausing, repetition, unwell, cancer, stroke, tripped, nurse, prescription. Curly ornament quotes and nested single quotes pass unverified. C4_sweep.py and verify_c4.py are locked and stale. No feature file for /fami
 Root cause: TODO
 Rule: TODO
 Enforced by: TODO
