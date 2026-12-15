@@ -1,8 +1,9 @@
 """B2: the memory extractor against labeled transcripts, on local Ollama at temperature 0.
 
 The labels are in b2_labels.json. The matcher is fixed here: same kind, every `has` entry found
-in the item, each item and each label used once. Ollama is reached through a recording proxy, so
-the requests themselves prove it is local, temperature 0 and seeded.
+in the item, each item and each label used once. The model's replies are replayed from recorded/
+(tests/sim/replay.py), so nothing calls Ollama, and the requests themselves prove it is local,
+temperature 0 and seeded. test_b2_extractor_live.py runs these same tests against the real model.
 
 extract(turns, said_on) is the model plus the code guards; clean(raw, turns, said_on) is the
 code guards alone, fed hand-made model output.
@@ -12,15 +13,13 @@ import json
 import os
 import pathlib
 import re
-import threading
-import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
 from db import contract
+from tests.sim import replay
 
-OLLAMA = "http://127.0.0.1:11434"
+RECORDED = pathlib.Path(__file__).parent / "recorded"
 LABELS = json.loads((pathlib.Path(__file__).parent / "b2_labels.json").read_text())["transcripts"]
 SEED = int(os.environ.get("SEED", "1234"))
 KINDS = {"person", "fact", "episode", "story"}
@@ -105,53 +104,25 @@ def test_the_matcher_scores_known_good_and_known_bad():
 
 # ---------- the model run ----------
 
-class Proxy(BaseHTTPRequestHandler):
-    seen = []
-
-    def _forward(self, body):
-        req = urllib.request.Request(OLLAMA + self.path, data=body, method=self.command,
-                                     headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=600) as r:
-            data = r.read()
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_POST(self):
-        body = self.rfile.read(int(self.headers["Content-Length"]))
-        self.seen.append((self.path, json.loads(body)))
-        self._forward(body)
-
-    def do_GET(self):
-        self._forward(None)
-
-    def log_message(self, *args):
-        pass
+@pytest.fixture(scope="module")
+def model_mode():
+    return replay.REPLAY
 
 
 @pytest.fixture(scope="module")
-def run():
+def run(model_mode):
     from scoring.extractor import extract
     from sim import llm
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Proxy)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    saved = os.environ.get("OLLAMA_URL")
-    os.environ["OLLAMA_URL"] = f"http://127.0.0.1:{server.server_port}"
-    try:
-        llm.reset(SEED)  # an empty prompt cache, so a run repeats
-        items = {t["id"]: [m.model_dump() for m in
-                           extract(turns_of(t), dt.date.fromisoformat(t["said_on"]), seed=SEED)]
-                 for t in LABELS}
-        scores = {t["id"]: match(items[t["id"]], t["expect"]) for t in LABELS}
-        yield {"items": items, "scores": scores, "requests": list(Proxy.seen)}
-    finally:
-        server.shutdown()
-        if saved is None:
-            os.environ.pop("OLLAMA_URL", None)
-        else:
-            os.environ["OLLAMA_URL"] = saved
+    with replay.stand(model_mode, RECORDED / "b2_extractor.json") as model:
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setenv("OLLAMA_URL", model.url)
+            llm.reset(SEED)  # an empty prompt cache, so a run repeats
+            items = {t["id"]: [m.model_dump() for m in
+                               extract(turns_of(t), dt.date.fromisoformat(t["said_on"]), seed=SEED)]
+                     for t in LABELS}
+    scores = {t["id"]: match(items[t["id"]], t["expect"]) for t in LABELS}
+    yield {"items": items, "scores": scores, "requests": list(model.seen)}
+    model.finish()
 
 
 def totals(run):

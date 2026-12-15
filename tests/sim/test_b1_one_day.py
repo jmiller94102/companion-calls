@@ -1,58 +1,33 @@
 """B1: a persona and one simulated day, on local Ollama at temperature 0 with SIM_SEED=7.
 
 Runs the real entry point (python -m sim.run) in its own process against this folder's fake
-database, which is rebuilt before and after. Ollama is reached through a recording proxy, so
-the requests themselves prove the model, temperature and seed.
+database, which is rebuilt before and after. The model's replies are replayed from recorded/
+(tests/sim/replay.py), so nothing calls Ollama, and the requests themselves prove the model,
+temperature and seed. test_b1_live.py runs these same tests against the real model; the same-seed
+hash compares two separately recorded runs there as here.
 """
 import hashlib
 import json
 import os
+import pathlib
 import random
 import subprocess
 import sys
-import threading
-import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
 from db import contract
+from tests.sim import replay
 
-OLLAMA = "http://127.0.0.1:11434"
+RECORDED = pathlib.Path(__file__).parent / "recorded"
 MODEL = "llama3.1:8b"
 WRITES = {"residents", "sim_runs", "calls", "turns", "director_moves", "resident_ratings"}
 CARD_KEYS = {"name", "age", "history", "family", "friends", "favorite_story", "hearing_problem",
              "habits", "decline"}
 
 
-class Proxy(BaseHTTPRequestHandler):
-    seen = []
-
-    def _forward(self, body):
-        req = urllib.request.Request(OLLAMA + self.path, data=body, method=self.command,
-                                     headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=600) as r:
-            data = r.read()
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_POST(self):
-        body = self.rfile.read(int(self.headers["Content-Length"]))
-        self.seen.append((self.path, json.loads(body)))
-        self._forward(body)
-
-    def do_GET(self):
-        self._forward(None)
-
-    def log_message(self, *args):
-        pass
-
-
 def env_with(**extra):
-    env = dict(os.environ, DATA_MODE="fake", SIM_SEED="7", OLLAMA_URL=OLLAMA)
+    env = dict(os.environ, DATA_MODE="fake", SIM_SEED="7", OLLAMA_URL=replay.NOWHERE)
     env.pop("DATABASE_URL", None)
     env.update(extra)
     return env
@@ -63,8 +38,8 @@ def reset_db():
                    env=env_with(), check=True, capture_output=True, timeout=120)
 
 
-def sim(**extra):
-    return subprocess.run([sys.executable, "-m", "sim.run", "--days", "1"], cwd=contract.ROOT,
+def sim(mode=replay.REPLAY, **extra):
+    return subprocess.run(replay.sim_command(mode, "--days", "1"), cwd=contract.ROOT,
                           env=env_with(**extra), capture_output=True, text=True, timeout=1500)
 
 
@@ -79,9 +54,9 @@ def snapshot():
                     for r in c.execute(f"select * from {t}").fetchall()} for t in contract.TABLES}
 
 
-def run_once(**extra):
+def run_once(mode, **extra):
     before = snapshot()
-    done = sim(**extra)
+    done = sim(mode, **extra)
     after = snapshot()
     assert done.returncode == 0, done.stdout[-2000:] + done.stderr[-4000:]
     new = {t: [json.loads(r) for r in after[t] - before[t]] for t in contract.TABLES}
@@ -98,19 +73,25 @@ def transcript_hash(run):
 
 
 @pytest.fixture(scope="module")
-def runs():
+def model_mode():
+    return replay.REPLAY
+
+
+@pytest.fixture(scope="module")
+def runs(model_mode):
     assert os.environ.get("FAKE_DB", "").startswith("companion_fake"), "FAKE_DB must be a fake db"
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Proxy)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    proxy = f"http://127.0.0.1:{server.server_port}"
     reset_db()
     try:
-        first = run_once(OLLAMA_URL=proxy)
-        requests = list(Proxy.seen)
-        yield {"first": first, "requests": requests, "second": run_once(),
-               "other_seed": run_once(SIM_SEED="8")}
+        out, models = {}, []
+        for name, seed in (("first", "7"), ("second", "7"), ("other_seed", "8")):
+            with replay.stand(model_mode, RECORDED / f"b1_{name}.json") as model:
+                out[name] = run_once(model_mode, OLLAMA_URL=model.url, SIM_SEED=seed)
+                models.append(model)
+        out["requests"] = list(models[0].seen)
+        yield out
+        for model in models:
+            model.finish()
     finally:
-        server.shutdown()
         reset_db()
 
 
@@ -246,7 +227,7 @@ def test_wrong_data_mode_refuses_before_writing():
 
 def test_no_model_means_no_completed_call():
     before = snapshot()
-    done = sim(OLLAMA_URL="http://127.0.0.1:1")
+    done = sim(OLLAMA_URL=replay.NOWHERE)
     assert done.returncode != 0
     after = snapshot()
     new = {t: [json.loads(r) for r in after[t] - before[t]] for t in contract.TABLES}

@@ -1,14 +1,19 @@
 """B2's review findings, on lines that are not in the labeled set: what may be shared, pets,
-dates and feelings. Model cases run on the local Ollama at temperature 0 with the seed."""
+dates and feelings. Model cases replay the replies recorded from the local Ollama at temperature 0
+with the seed (tests/sim/replay.py); test_b2_guards_live.py runs them against the real model."""
+import contextlib
 import datetime as dt
 import os
+import pathlib
 
 import pytest
 
 from db import contract
 from scoring import extractor
 from sim import llm
+from tests.sim import replay
 
+RECORDED = pathlib.Path(__file__).parent / "recorded" / "b2_guards.json"
 SEED = int(os.environ.get("SEED", "1234"))
 TODAY = dt.date(2026, 12, 3)  # a Thursday
 ASKED = "How have you been?"
@@ -49,9 +54,31 @@ def people(memories):
     return {m.name for m in memories if m.kind == extractor.PERSON}
 
 
+@pytest.fixture(scope="module")
+def model_mode():
+    return replay.REPLAY
+
+
+@contextlib.contextmanager
+def recording(mode, section):
+    """sim.llm pointed at one test's recording, checked for leftovers on the way out."""
+    with replay.stand(mode, RECORDED, section) as model:
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setenv("OLLAMA_URL", model.url)
+            yield
+    model.finish()
+
+
 @pytest.fixture(scope="module", autouse=True)
-def cold_model():
-    llm.reset(SEED)
+def cold_model(model_mode):
+    with recording(model_mode, "reset"):
+        llm.reset(SEED)
+
+
+@pytest.fixture(autouse=True)
+def recorded_model(cold_model, model_mode, request):
+    with recording(model_mode, request.node.name):
+        yield
 
 
 @pytest.mark.parametrize("line", NEVER_SHARED)
