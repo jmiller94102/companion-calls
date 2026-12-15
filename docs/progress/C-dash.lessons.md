@@ -55,6 +55,12 @@ Enforced by: the cases added to tests/dash/test_c4_family.py under JM's TEST-CHA
 
 ## 2026-12-15T02:10:47Z · C-dash · C4 · review failed
 Symptom: family.py private text leaks: Will Harris passes Will came by; private He is dying passes someone who died. queries.py lines 114-116 people.relationship not hidden. Finding words pass: pausing, repetition, unwell, cancer, stroke, tripped, nurse, prescription. Curly ornament quotes and nested single quotes pass unverified. C4_sweep.py and verify_c4.py are locked and stale. No feature file for /fami
-Root cause: TODO
-Rule: TODO
-Enforced by: TODO
+Root cause: the guard matches shared words and fixed word lists, and the cases tried only the forms those lists already held, so first names, short private sentences, people.relationship, other health words and other quote marks were never tried.
+Rule: list every stored column and every word form that may not reach a family and try each; a word list cannot prove privacy, so the guard is not relied on until it is redesigned.
+Enforced by: not enforced yet. C4 stays blocked and unfinished (DECISIONS.md, C-dash resumes); nothing from the family preview is sent or demoed. New cases need a TEST-CHANGE.
+
+## 2026-12-15T03:31:13Z · C-dash · C5 · review failed
+Symptom: test_c5_sim.py line 396 real-sim check compares two empty lists, passes with a mission hidden. sim.py line 28 kappa just below zero prints -0.00 where SQL gives 0.00. queries.py line 94 live mode pools sim and live labels with no SIM tag, and neither new page is tested in live mode. test_c5_sim.py line 300 last pass not pinned. Test additions need a TEST-CHANGE.
+Root cause: the real-sim case ran against an empty database so two empty lists matched; the planted values never sat just beside a rounding edge (a kappa a hair below zero); the pages were never run in live mode, where sim and live labels meet; and the newest-row case had the newest row also be the one expected.
+Rule: a "list equals database" case needs a non-empty database or it is not a case; plant values on both sides of every rounding edge; run each new page in all three modes; when ordering matters, make the wanted row not the newest.
+Enforced by: tests/dash/test_c5_review.py covers the two bug cases; the gaps in the locked test are logged by JM's ACCEPT C5 (DECISIONS.md) to fix after the demo.

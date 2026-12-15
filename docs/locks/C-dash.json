@@ -28,6 +28,10 @@
       "milestone": "C4",
       "sha256": "e93483d8fac675ba53db1e370933991b0cddf2708a7bc83b964ae0ddd67a3267"
     },
+    "tests/dash/mutants/C5.sh": {
+      "milestone": "C5",
+      "sha256": "a53ad76464b81e9a50767a99c3883c4818de036d95160dc2099a1ee9dd1af079"
+    },
     "tests/dash/test_c2_banner.py": {
       "milestone": "C3",
       "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
@@ -51,9 +55,17 @@
       "milestone": "C4",
       "sha256": "bc48294e527e160ed070f671dee27461f40f95c92a1d56d36b38a94168ccf989"
     },
+    "tests/dash/test_c5_sim.py": {
+      "milestone": "C5",
+      "sha256": "1f97a43d6787864f86d1ed949c1d1186383bd9e6ebe274afa1fe92d7dc7304c0"
+    },
     "tests/dash/verify_c4.py": {
       "milestone": "C4",
       "sha256": "6816edc78c75fbdd0f4aed47fc6236c88a6b581893861ab63e6bd8dd0e972c8c"
+    },
+    "tests/dash/verify_c4_changed.py": {
+      "milestone": "C5",
+      "sha256": "51a8e12d7110d4496d53e5b33f2123769f90f6d3c0a9cc67f738506c8f3f8a7b"
     }
   },
   "milestones": {
@@ -77,6 +89,13 @@
       "min_passed": 251,
       "mutant": "tests/dash/mutants/C4.sh",
       "red_first": "skipped: review cases added"
+    },
+    "C5": {
+      "check": "pytest tests/dash/test_c5_sim.py",
+      "head": "00954b2d5a439ab60046b59f55beda5c9be15c2c",
+      "min_passed": 25,
+      "mutant": "tests/dash/mutants/C5.sh",
+      "red_first": "exit 1"
     }
   },
   "session": "C-dash"

@@ -219,3 +219,36 @@ def family_hidden(conn, sources):
         "select c.resident_id, t.text from turns t join calls c on c.id = t.call_id "
         "where c.data_source = any(%(sources)s) and t.private" + memory,
         {"sources": sources}).fetchall()
+
+
+# The sim run views (C5). A mission and its goals follow their call's source.
+def missions(conn, sources):
+    """Every mission: its call, whose it is and, on a sim call, the run it belongs to."""
+    return conn.execute(
+        "select m.id, m.call_id, c.scheduled_at, c.status, c.data_source, c.sim_day, "
+        "r.first_name, r.last_name, r.timezone, s.label, s.missions_on "
+        "from missions m join calls c on c.id = m.call_id "
+        "join residents r on r.id = c.resident_id "
+        "left join sim_runs s on s.id = c.sim_run_id "
+        "where c.data_source = any(%s) order by c.scheduled_at, r.first_name, m.id",
+        [sources]).fetchall()
+
+
+def mission_goals(conn, sources):
+    return conn.execute(
+        "select g.* from mission_goals g join missions m on m.id = g.mission_id "
+        "join calls c on c.id = m.call_id where c.data_source = any(%s) order by g.id",
+        [sources]).fetchall()
+
+
+def rating_pairs(conn, sources):
+    """Each human label beside the judge's last pass on the same call."""
+    return conn.execute(
+        "select h.call_id, c.data_source, h.labeler, h.empathy, h.listening, h.question_quality, h.move_fit, "
+        "h.mission_progress, j.empathy as judged_empathy, j.listening as judged_listening, "
+        "j.question_quality as judged_question_quality, j.move_fit as judged_move_fit, "
+        "j.mission_progress as judged_mission_progress "
+        "from human_labels h join calls c on c.id = h.call_id "
+        "join (select distinct on (call_id) * from judge_reviews "
+        "order by call_id, pass desc, created_at desc) j on j.call_id = h.call_id "
+        "where c.data_source = any(%s) order by h.call_id, h.labeler", [sources]).fetchall()

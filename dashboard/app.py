@@ -1,4 +1,5 @@
-"""The dashboard: banner, /health, needs-a-person, residents, call detail, trends, alerts and family.
+"""The dashboard: banner, /health, needs-a-person, residents, call detail, trends, alerts, family, missions
+and ratings agreement.
 
 Run: python -m dashboard.app   (127.0.0.1:8000, or PORT)"""
 import os
@@ -16,7 +17,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from dashboard import actions, family, panels, queries
+from dashboard import actions, family, panels, queries, sim
 from db import contract
 
 BANNERS = {contract.DataSource.FAKE: "FAKE DATA", contract.DataSource.SIM: "SIMULATED",
@@ -101,6 +102,7 @@ def create_app() -> FastAPI:
 
     panels.add_routes(app, page, url, sources)
     family.add_routes(app, page, url, sources)
+    sim.add_routes(app, page, url, sources)
 
     @app.get("/health")
     def health():
