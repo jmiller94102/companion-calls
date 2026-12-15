@@ -67,6 +67,6 @@ Enforced by: tests/dash/test_c5_review.py covers the two bug cases; the gaps in 
 
 ## 2026-12-15T19:10:17Z · C-dash · C6 · review failed
 Symptom: docs/features has no J file for the live view (/live, /live/feed, home-page link); only TEMPLATE.md. docs/ belongs to 0-integrator. No product, test or mutant problem found; 30 of 30 locked tests passed.
-Root cause: TODO
-Rule: TODO
-Enforced by: TODO
+Root cause: C-dash can't write docs/, and every new page of C2 to C7 was built and checked without its feature file or journey; nobody asked 0-integrator for one when the milestone started, so the review found it at the end.
+Rule: when a milestone adds a page a person will notice, ask 0-integrator for its feature file (docs/features/J*.md) and journey at the start of the milestone, not at review.
+Enforced by: review check 7 (feature map) caught it; J6.md and tests/journeys/test_j6_live_view.py now exist on main. C2 to C5 and C7 still have none, logged for after the demo.
