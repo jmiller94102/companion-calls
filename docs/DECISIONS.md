@@ -473,3 +473,8 @@ Affects: A-voice (A3 numbers, A4 recording, the live call). Contract change: no.
 JM approved on 2026-12-16 ("Yes, rename it").
 Why: JM saved the key as FIREWORKS_API_KEY, not the FIREWORKS_AI_API_KEY the first version assumed. Only that name changes in the file's two tests; every assertion stays.
 Affects: A-voice (unlock, edit the name, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · Groq for now; Fireworks switch-over is decided after a speed check
+JM answered on 2026-12-16 ("Use Groq for now and after the speed test we will start switching over to fireworks"), after another session had relayed a "Run the speed check" for Nemotron Lightning 3.5 30B that A-voice stopped.
+Why: Groq's gpt-oss-20b is the proven brain; Fireworks has not answered a single timed replay (gpt-oss-20b gave 404; Nemotron is a different model). Until JM says run it, no Fireworks request is sent. The Fireworks switch stays off by default and keeps the gpt-oss name. Any later move to Fireworks is a new decision here, with its speed numbers and a check that replies and the judge still hold.
+Affects: A-voice (A4 recording on Groq at 12:30). Contract change: no.
