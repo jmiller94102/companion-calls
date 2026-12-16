@@ -45,3 +45,17 @@ Root cause: a test of a gate let the script go on to the real work when the gate
 Rule: a test that runs a script must stop it from reaching make (MAKEFLAGS=n) or anything that runs the tests
 Enforced by: tests/test_data_mode.py
 Promoted: no
+
+## 2026-12-16 · 0-integrator · wait loop that matches itself
+Symptom: sessions waited an hour for check 04 that had already ended; the wait loop never exited
+Root cause: `pgrep -f 'tests/integration/test_04_merge.py'` matches the loop's own shell command line
+Rule: wait with scripts/wait-quiet.sh, or write the pattern as '[t]ests/...' so it cannot match itself
+Enforced by: scripts/wait-quiet.sh, CLAUDE.md "Commits"
+Promoted: yes, CLAUDE.md "Commits", 2026-12-16
+
+## 2026-12-16 · 0-integrator · committed main's lock left stale after a merge
+Symptom: every track's git merge main failed make audit on scripts/integrity.py until 0-integrator re-locked
+Root cause: unlock wrote the fixed lock only in the working tree; the merge commit left the old sha in committed main
+Rule: after merging a branch that changes a locked file, run integrity.py relock and commit the lock file at once
+Enforced by: CLAUDE.md "Commits"; integrity.py relock (TEST-CHANGE 2026-12-16)
+Promoted: yes, CLAUDE.md "Commits", 2026-12-16
