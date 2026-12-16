@@ -72,21 +72,28 @@ def turn_rows(call_id, turns):
 
 
 def replay(conn, resident_id, wav=AUDIO, speakers=SPEAKERS, reply=None, transport=None,
-           key_name="DEEPGRAM_API_KEY", now=None):
+           key_name="DEEPGRAM_API_KEY", now=None, said=None, duration=None):
     """Saves one completed call and its turns, all or nothing. Returns the call's id.
-    Takes the key's name; `transport` replaces the network."""
+    Takes the key's name; `transport` replaces the network. `said` is the companion's words when
+    speech-to-text did not hear them (a call she was answered in); `duration` is the call's
+    seconds when the audio is only her side."""
     mode = contract.data_mode()
     resident = conn.execute("select data_source from residents where id = %s", [resident_id]).fetchone()
     if resident is None or resident["data_source"] != mode:
         raise ValueError(f"no {mode} resident {resident_id}")
     turns = split_turns(json.loads(pathlib.Path(speakers).read_text()))
-    with wave.open(str(wav)) as audio:
-        duration = round(audio.getnframes() / audio.getframerate())
+    if duration is None:
+        with wave.open(str(wav)) as audio:
+            duration = round(audio.getnframes() / audio.getframerate())
     if reply:
         transcript = stt.from_reply(json.loads(pathlib.Path(reply).read_text()))
     else:
         transcript = stt.transcribe(wav, key_name=key_name, transport=transport)
     place_words(turns, transcript)
+    if said is not None:
+        for turn in turns:
+            if turn["role"] == contract.Speaker.COMPANION:
+                turn["text"] = [said]
 
     ended = now or dt.datetime.now(dt.UTC)
     started = ended - dt.timedelta(seconds=duration)
