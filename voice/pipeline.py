@@ -53,6 +53,10 @@ from pipecat.workers.runner import WorkerRunner
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
+# Off by default. BRAIN_PROVIDER=fireworks in the environment of a run (not .env) swaps the brain.
+FIREWORKS_MODEL = "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
+FIREWORKS_URL = "https://api.fireworks.ai/inference/v1"  # fixed, like BRAIN_URL
+FIREWORKS_KEY_NAME = "FIREWORKS_AI_API_KEY"
 VOICE = "af_heart"
 SAMPLE_RATE = 16000
 PAUSE_S = 0.3  # silence before the turn model is asked whether she has finished
@@ -312,8 +316,10 @@ class Brain(FrameProcessor):
         asked = await OpenAILLMAdapter().get_llm_invocation_params(
             LLMContext(messages), system_instruction=PROMPT, convert_developer_to_user=False)
         await _pace.take()
+        model, url = ((FIREWORKS_MODEL, FIREWORKS_URL) if self._key_name == FIREWORKS_KEY_NAME
+                      else (BRAIN_MODEL, BRAIN_URL))
         response = await litellm.acompletion(
-            model=BRAIN_MODEL, api_base=BRAIN_URL, api_key=os.environ[self._key_name].strip(),
+            model=model, api_base=url, api_key=os.environ[self._key_name].strip(),
             messages=asked["messages"], reasoning_effort="low", temperature=0.6, max_tokens=400,
             timeout=BRAIN_DEADLINE_S, max_retries=0)  # _ask decides what is tried again
         return response.choices[0].message.content or ""
@@ -447,6 +453,8 @@ async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
                   brain_key_name="GROQ_API_KEY"):
     """Listens until she has had her answer. Takes the keys' names, never their values."""
     _quiet_logs()
+    if os.environ.get("BRAIN_PROVIDER") == "fireworks":
+        brain_key_name = FIREWORKS_KEY_NAME
     await _warm_up()  # both before listening, so neither is a silence after her words
     await _pace.wait()
     pipeline, ears, brain, mouth = _build(speaker, stt_key_name, brain_key_name)
