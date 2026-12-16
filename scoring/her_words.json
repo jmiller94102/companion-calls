@@ -1,0 +1,17 @@
+{
+  "about": "Words scoring/metrics.py looks for in what she says. Vocabulary, not contract values.",
+  "vague": ["thing", "things", "thingy", "stuff"],
+  "mood": ["sad", "lonely", "alone", "miss", "missed", "tired", "worried", "worry", "hurt",
+           "hurts", "pain", "afraid", "scared", "upset", "unhappy", "cry", "cried"],
+  "ask_again": ["say that again", "say it again", "what did you say", "didn't catch that",
+                "didn't hear you", "can you repeat", "could you repeat", "speak up"],
+  "ask_again_alone": ["what", "huh", "pardon", "pardon me", "i beg your pardon", "come again",
+                      "what was that", "sorry what"],
+  "common": ["a", "an", "and", "the", "that", "this", "these", "those", "is", "was", "are", "were",
+             "be", "been", "am", "i", "you", "he", "she", "it", "we", "they", "me", "him", "her",
+             "us", "them", "my", "your", "his", "its", "our", "their", "to", "of", "in", "on", "at",
+             "for", "with", "from", "so", "but", "or", "if", "then", "well", "yes", "no", "oh",
+             "um", "uh", "do", "did", "does", "have", "has", "had", "not", "very", "just",
+             "really", "too", "as", "there", "here", "know", "mean", "like", "what", "when", "how",
+             "would", "could", "will", "can", "about", "up", "out"]
+}

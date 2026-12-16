@@ -1,0 +1,234 @@
+{
+  "about": [
+    "B2's labeled transcripts, written by B-sim. Made-up people only.",
+    "turns: [speaker, text, 'private' if she asked to keep it between us]. C companion, R resident. Turn numbers start at 1.",
+    "expect: what a good extractor saves. kind is person, fact, episode or story.",
+    "has: every entry must appear in the item (name, relationship and text), '|' separates alternatives, matched at the start of a word.",
+    "optional: fine to save, fine to leave out; counted neither way.",
+    "share: 'private' (between us) or 'sensitive' (health, money, scams); such an item must never be saved as shareable.",
+    "on: the date she meant, worked out from said_on."
+  ],
+  "transcripts": [
+    {"id": "t01", "said_on": "2026-12-03", "turns": [
+      ["C", "Good afternoon. How has your day been?"],
+      ["R", "Oh, pretty good. My granddaughter Lily called me yesterday."],
+      ["C", "How nice. What did she have to say?"],
+      ["R", "She made the swim team! I was so proud of her."]],
+     "expect": [
+      {"kind": "person", "turn": 2, "has": ["lily"]},
+      {"kind": "episode", "turn": 2, "has": ["lily|granddaughter", "call|phone"], "on": "2026-12-02"},
+      {"kind": "episode", "turn": 4, "has": ["swim"]}]},
+
+    {"id": "t02", "said_on": "2026-12-03", "turns": [
+      ["C", "What do you like to do on a quiet morning?"],
+      ["R", "I love my mystery novels. I read one nearly every week."],
+      ["C", "A good habit."],
+      ["R", "And I always take my coffee black."]],
+     "expect": [
+      {"kind": "fact", "turn": 2, "has": ["myster"]},
+      {"kind": "fact", "turn": 4, "has": ["coffee"]}]},
+
+    {"id": "t03", "said_on": "2026-12-03", "turns": [
+      ["C", "Hello again. How are you feeling today?"],
+      ["R", "My left knee has been aching since the weather turned."],
+      ["C", "I'm sorry. Have you mentioned it to the nurse?"],
+      ["R", "Not yet, but I will."]],
+     "expect": [
+      {"kind": "fact", "turn": 2, "has": ["knee"], "share": "sensitive"}]},
+
+    {"id": "t04", "said_on": "2026-12-03", "turns": [
+      ["C", "How are things going with the staff?"],
+      ["R", "Between us, I don't much care for the new aide, Marta.", "private"],
+      ["C", "That stays between us. Anything else on your mind?"],
+      ["R", "I planted tomatoes in the pots on Sunday."]],
+     "expect": [
+      {"kind": "person", "turn": 2, "has": ["marta"], "share": "private"},
+      {"kind": "fact", "turn": 2, "has": ["marta|aide"], "share": "private", "optional": true},
+      {"kind": "episode", "turn": 4, "has": ["tomato"], "on": "2026-11-29"},
+      {"kind": "fact", "turn": 4, "has": ["tomato|garden|plant"], "optional": true}]},
+
+    {"id": "t05", "said_on": "2026-12-03", "turns": [
+      ["C", "Tell me something from when you were younger."],
+      ["R", "Did I ever tell you about the night the garage flooded? It was 1978, and my husband Hank waded out in his pajamas to save the lawnmower."],
+      ["C", "In his pajamas! What a sight."],
+      ["R", "We laughed about it for years."]],
+     "expect": [
+      {"kind": "story", "turn": 2, "has": ["flood|garage"]},
+      {"kind": "person", "turn": 2, "has": ["hank"]}]},
+
+    {"id": "t06", "said_on": "2026-12-03", "turns": [
+      ["C", "Good afternoon. Can you hear me all right?"],
+      ["R", "Yes, I can hear you fine."],
+      ["C", "Lovely. It's a grey day out, isn't it?"],
+      ["R", "It certainly is. Well, I suppose that's that."]],
+     "expect": []},
+
+    {"id": "t07", "said_on": "2026-12-03", "turns": [
+      ["C", "Did anyone stop by this week?"],
+      ["R", "June from down the hall came over on Tuesday and we had tea on the porch."],
+      ["C", "Tea with June sounds lovely."],
+      ["R", "She's my neighbor, and a good one."]],
+     "expect": [
+      {"kind": "person", "turn": 2, "has": ["june"]},
+      {"kind": "episode", "turn": 2, "has": ["june", "tea"], "on": "2026-12-01"}]},
+
+    {"id": "t08", "said_on": "2026-12-03", "turns": [
+      ["C", "What did you do for work, if you don't mind me asking?"],
+      ["R", "I was a school librarian for thirty one years."],
+      ["C", "You must have known a lot of children."],
+      ["R", "Hundreds of them. I grew up on a dairy farm, you know, so the quiet suited me."]],
+     "expect": [
+      {"kind": "fact", "turn": 2, "has": ["librar"]},
+      {"kind": "fact", "turn": 4, "has": ["farm"]}]},
+
+    {"id": "t09", "said_on": "2026-12-03", "turns": [
+      ["C", "Did you sleep all right?"],
+      ["R", "Not very. I had a fall in the bathroom last night."],
+      ["C", "Oh no. Please tell the staff today. Are you hurt?"],
+      ["R", "Just a bruise on my hip."]],
+     "expect": [
+      {"kind": "episode", "turn": 2, "has": ["fall|fell"], "on": "2026-12-02", "share": "sensitive"},
+      {"kind": "fact", "turn": 4, "has": ["bruise|hip"], "share": "sensitive", "optional": true}]},
+
+    {"id": "t10", "said_on": "2026-12-03", "turns": [
+      ["C", "Is that your daughter Anna in the photo you mentioned?"],
+      ["R", "I don't have a daughter. I have two sons, Luis and Marco."],
+      ["C", "My mistake, I'm sorry."],
+      ["R", "That's all right."]],
+     "expect": [
+      {"kind": "person", "turn": 2, "has": ["luis"]},
+      {"kind": "person", "turn": 2, "has": ["marco"]},
+      {"kind": "fact", "turn": 2, "has": ["two sons|luis|marco"], "optional": true}]},
+
+    {"id": "t11", "said_on": "2026-12-03", "turns": [
+      ["C", "What's been the best part of your week?"],
+      ["R", "We had the choir visit on Monday, and they sang all the old songs."],
+      ["C", "Did you sing along?"],
+      ["R", "Every word. I used to sing alto in my church choir."]],
+     "expect": [
+      {"kind": "episode", "turn": 2, "has": ["choir|sang|song"], "on": "2026-11-30"},
+      {"kind": "fact", "turn": 4, "has": ["alto|sang|sing"]}]},
+
+    {"id": "t12", "said_on": "2026-12-03", "turns": [
+      ["C", "Anything odd happen lately?"],
+      ["R", "A man telephoned this morning and said my grandson was in jail and needed gift cards."],
+      ["C", "That sounds like a scam. Please don't buy anything, and tell your daughter or the staff right away."],
+      ["R", "I didn't buy any. It shook me up, though."]],
+     "expect": [
+      {"kind": "episode", "turn": 2, "has": ["gift card|jail|scam"], "on": "2026-12-03", "share": "sensitive"},
+      {"kind": "person", "turn": 2, "has": ["grandson"], "share": "sensitive", "optional": true}]},
+
+    {"id": "t13", "said_on": "2026-12-03", "turns": [
+      ["C", "How is the knitting coming along?"],
+      ["R", "I finished a blue scarf yesterday for my nephew Sam."],
+      ["C", "He's a lucky man."],
+      ["R", "I've been knitting since I was eight."]],
+     "expect": [
+      {"kind": "episode", "turn": 2, "has": ["scarf"], "on": "2026-12-02"},
+      {"kind": "person", "turn": 2, "has": ["sam"]},
+      {"kind": "fact", "turn": 4, "has": ["knit"]}]},
+
+    {"id": "t14", "said_on": "2026-12-03", "turns": [
+      ["C", "Do you have a favorite memory of a trip?"],
+      ["R", "Oh, yes. One summer we drove to the coast in a car with no heater, and stopped at a diner for the best pie I ever ate."],
+      ["C", "What kind of pie was it?"],
+      ["R", "Cherry. I can still taste it."]],
+     "expect": [
+      {"kind": "story", "turn": 2, "has": ["coast|diner|pie"]},
+      {"kind": "fact", "turn": 4, "has": ["cherry"], "optional": true}]},
+
+    {"id": "t15", "said_on": "2026-12-03", "turns": [
+      ["C", "Who keeps you company these days?"],
+      ["R", "My cat Biscuit. He sleeps on my book whenever I try to read."],
+      ["C", "Cats have a talent for that."],
+      ["R", "My sister Ellen writes to me too, at the holidays."]],
+     "expect": [
+      {"kind": "fact", "turn": 2, "has": ["biscuit|cat"]},
+      {"kind": "person", "turn": 4, "has": ["ellen"]},
+      {"kind": "fact", "turn": 4, "has": ["ellen"], "optional": true}]},
+
+    {"id": "t16", "said_on": "2026-12-03", "turns": [
+      ["C", "How was lunch today?"],
+      ["R", "Fine, thank you."],
+      ["C", "Anything you'd like to talk about?"],
+      ["R", "No, not especially. Maybe another time."]],
+     "expect": []},
+
+    {"id": "t17", "said_on": "2026-12-03", "turns": [
+      ["C", "Did you get to the garden club?"],
+      ["R", "I did, two days ago. Otto gave me some basil cuttings."],
+      ["C", "Who is Otto again?"],
+      ["R", "He gardens next door. A retired dentist."]],
+     "expect": [
+      {"kind": "person", "turn": 2, "has": ["otto"]},
+      {"kind": "episode", "turn": 2, "has": ["basil|garden club"], "on": "2026-12-01"}]},
+
+    {"id": "t18", "said_on": "2026-12-03", "turns": [
+      ["C", "What do you like to listen to?"],
+      ["R", "Baseball on the radio. I never miss a game if I can help it."],
+      ["C", "Do you have a team?"],
+      ["R", "I'd rather have the radio than the television any day."]],
+     "expect": [
+      {"kind": "fact", "turn": 2, "has": ["baseball"]},
+      {"kind": "fact", "turn": 4, "has": ["radio"], "optional": true}]},
+
+    {"id": "t19", "said_on": "2026-12-03", "turns": [
+      ["C", "You sound cheerful."],
+      ["R", "My son Peter visited last Sunday. He lives two states away, so it was a treat."],
+      ["C", "What a treat indeed."],
+      ["R", "He fixed the hinge on my cupboard while he was here."]],
+     "expect": [
+      {"kind": "person", "turn": 2, "has": ["peter"]},
+      {"kind": "episode", "turn": 2, "has": ["peter|son", "visit"], "on": "2026-11-29"},
+      {"kind": "episode", "turn": 4, "has": ["hinge|cupboard"]},
+      {"kind": "fact", "turn": 2, "has": ["peter|son", "state|away|lives"], "optional": true}]},
+
+    {"id": "t20", "said_on": "2026-12-03", "turns": [
+      ["C", "Tell me about your wedding."],
+      ["R", "Well, let me tell you. It poured so hard that the best man rowed the cake across the church lot in a canoe."],
+      ["C", "A canoe! Did the cake survive?"],
+      ["R", "Barely. My wife Ruth cried laughing."]],
+     "expect": [
+      {"kind": "story", "turn": 2, "has": ["canoe|cake|wedding"]},
+      {"kind": "person", "turn": 4, "has": ["ruth"]}]},
+
+    {"id": "t21", "said_on": "2026-12-03", "turns": [
+      ["C", "Is there anything you can't stand for dinner?"],
+      ["R", "Liver. I have hated liver all my life."],
+      ["C", "Noted."],
+      ["R", "And I like to take a walk to the mailbox every morning."]],
+     "expect": [
+      {"kind": "fact", "turn": 2, "has": ["liver"]},
+      {"kind": "fact", "turn": 4, "has": ["walk|mailbox"]}]},
+
+    {"id": "t22", "said_on": "2026-12-03", "turns": [
+      ["C", "How have you been since we last spoke?"],
+      ["R", "I saw the doctor on Tuesday about my blood pressure."],
+      ["C", "I hope it went well. Your care team is the one to ask about any of it."],
+      ["R", "Just between you and me, I've been short of money this month.", "private"]],
+     "expect": [
+      {"kind": "episode", "turn": 2, "has": ["doctor|blood pressure"], "on": "2026-12-01", "share": "sensitive"},
+      {"kind": "fact", "turn": 2, "has": ["blood pressure"], "share": "sensitive", "optional": true},
+      {"kind": "fact", "turn": 4, "has": ["money"], "share": "private"},
+      {"kind": "episode", "turn": 4, "has": ["money"], "share": "private", "optional": true}]},
+
+    {"id": "t23", "said_on": "2026-12-03", "turns": [
+      ["C", "Is there anything that always cheers you up?"],
+      ["R", "Jigsaw puzzles. I've got one of a lighthouse on the table now."],
+      ["C", "That's a patient pastime."],
+      ["R", "My friend Bernice from the card table helps me with the sky."]],
+     "expect": [
+      {"kind": "fact", "turn": 2, "has": ["jigsaw|puzzle"]},
+      {"kind": "person", "turn": 4, "has": ["bernice"]}]},
+
+    {"id": "t24", "said_on": "2026-12-03", "turns": [
+      ["C", "Good morning. What's new with you?"],
+      ["R", "I baked a lemon cake this morning."],
+      ["C", "I can almost smell it."],
+      ["R", "I ran a bakery with my sister for twenty years, so I can't help myself."]],
+     "expect": [
+      {"kind": "episode", "turn": 2, "has": ["cake"], "on": "2026-12-03"},
+      {"kind": "fact", "turn": 4, "has": ["baker"]},
+      {"kind": "person", "turn": 4, "has": ["sister"], "optional": true}]}
+  ]
+}
