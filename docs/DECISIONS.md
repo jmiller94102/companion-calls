@@ -463,3 +463,13 @@ Affects: A-voice (merge main, commit its Fireworks change). Contract change: no.
 JM approved on 2026-12-15 ("Narrow to about 20").
 Why: A-voice estimates the full recorded-clip run (8 clips) at 40 to 70 gpt-oss-20b requests, which would leave too little of the 100-a-day free limit for JM's live call. A4's live run plays only the 4 sample clips and counts 2 turns per speaker over the whole run; repeats and the mutant replay the recorded replies with 0 Groq and 0 Deepgram. This is agreed before A4's check is written or locked, so no locked test changes.
 Affects: A-voice (A4). Contract change: no.
+
+## 2026-12-16 · 0-integrator · Fireworks speed check, to decide whether Fireworks replaces Groq's daily limit
+JM decided on 2026-12-16 ("do a speed check and check if we should use Fireworks instead of Groq which has daily limits"), after confirming he had asked A-voice to move the reply model to Fireworks.
+Why: Groq's free tier caps gpt-oss-20b at 100 requests a day, which has stalled A3 and A4. This is a measurement, not a switch: the 20-replay A3 latency check runs once with BRAIN_PROVIDER=fireworks, in the run's environment only, with no test change. Groq stays the default. Nothing recorded from it goes into any proof fixture. A-voice reports p95, failures and any rate limit; 0-integrator gives JM a recommendation, and JM decides.
+Affects: A-voice (A3 numbers, A4 recording, the live call). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a3_fireworks.py · Fireworks key name is FIREWORKS_API_KEY
+JM approved on 2026-12-16 ("Yes, rename it").
+Why: JM saved the key as FIREWORKS_API_KEY, not the FIREWORKS_AI_API_KEY the first version assumed. Only that name changes in the file's two tests; every assertion stays.
+Affects: A-voice (unlock, edit the name, relock, make verify). Contract change: no.
