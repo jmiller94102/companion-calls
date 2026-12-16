@@ -2,12 +2,14 @@
 """Build and load the fake databases.
 
   seed.py --create-all           create the four fake databases that are missing, with the schema
+  seed.py --create-all --db NAME create only that one fake database if it is missing
   seed.py --load-companion       load the schema into companion if it is empty (never drops)
   seed.py --reset                drop this session's fake database (FAKE_DB), rebuild, load the seed
   seed.py --reset --db NAME      the same for a named fake database
   seed.py --reset --shift-to-today   dates moved so the last seed day is yesterday
 """
 import argparse
+import contextlib
 import datetime as dt
 import json
 import os
@@ -24,10 +26,23 @@ FAKE_DBS = tuple(f"{contract.FAKE_PREFIX}_{s}" for s in "0abc")
 LAST_SEED_DAY = dt.date(2026, 12, 6)
 # Parents before children.
 LOAD_ORDER = [t for t in contract.TABLES if t != "schema_meta"]
+# One fixed Postgres advisory lock key: every create holds it around the exists check,
+# CREATE DATABASE and schema load, so concurrent --create-all runs serialize and never
+# race on pg_database or schema_meta (DECISIONS 2026-12-16).
+CREATE_LOCK_KEY = 0x5EED_FA4E
 
 
 def admin():
     return psycopg.connect(contract.db_url("postgres"), autocommit=True)
+
+
+@contextlib.contextmanager
+def create_lock(c):
+    c.execute("select pg_advisory_lock(%s)", [CREATE_LOCK_KEY])
+    try:
+        yield
+    finally:
+        c.execute("select pg_advisory_unlock(%s)", [CREATE_LOCK_KEY])
 
 
 def exists(c, name):
@@ -57,10 +72,10 @@ def require_fake_mode(name):
 
 def create(name):
     require_fake_mode(name)
-    with admin() as c:
+    with admin() as c, create_lock(c):
         if not exists(c, name):
             c.execute(f'create database "{name}"')
-    load_schema(name)
+        load_schema(name)
 
 
 def shift(value, kind, days):
@@ -111,10 +126,11 @@ def main():
     if not (a.create_all or a.load_companion or a.reset):
         p.error("say what to do: --create-all, --load-companion or --reset")
     if a.create_all:
-        for name in FAKE_DBS:
+        names = [a.db] if a.db else FAKE_DBS
+        for name in names:
             create(name)
             contract.assert_data_mode(contract.DataSource.FAKE, contract.db_url(name))
-        print("fake databases ready:", ", ".join(FAKE_DBS))
+        print("fake databases ready:", ", ".join(names))
     if a.load_companion:
         with admin() as c:
             if not exists(c, contract.LIVE_DB):
