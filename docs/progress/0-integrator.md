@@ -56,3 +56,22 @@ Check 10 passed, mutant red, review PASS. Split: Deepgram nova-2, 50 segments, 7
 - Open: `make verify` in two sessions at once races on the four fake databases
   (test_fake_dbs all-four and test_02_entry_points create-all). Rerun after the other run ends.
   A real fix changes a locked test, so it needs JM's OK.
+
+## Milestone 04 (evening merge, 2026-12-16)
+Evening merge on main: contract/decisions nothing to merge; B was already merged (6c1cd2c);
+A merged --no-ff (c68538a, make verify 559 passed); C merged --no-ff (7db0a6d, make verify
+1192 passed). make prove-red baseline: all 18 locked mutants red.
+Check tests/integration/test_04_merge.py (slow): 4 tests, locked with --allow-green (the merge is
+already on main). progress.py check 04: PASS, 4 passed in 38m40s, mutant red (tests/integration/
+mutants/04.sh edits a locked test, rewrites its lock hash, merges --no-ff with no TEST-CHANGE).
+First review: FAIL (2026-12-16). Findings:
+1. test_04_merge.py lock_problems reads TEST-CHANGE headings from the merge commit itself, so a
+   branch can self-approve a lock rewrite in the same merge. Fix needs a TEST-CHANGE decision for
+   tests/integration/test_04_merge.py: read the newest heading for the path from the merge's first
+   parent (main before the merge), not from the merge commit.
+2. scripts/integrity.py copy_repo copies .env (LIVE keys on main) into mutant temp folders; the
+   approved DECISIONS 2026-12-16 TEST-CHANGE "mutant copies never carry LIVE keys" covers it, as
+   does "unlock accepts only a new TEST-CHANGE heading".
+Uncommitted: tests/integration/test_04_merge.py, tests/integration/mutants/04.sh,
+docs/promises/04.md, docs/locks/0-integrator.json (04 locked), lessons entry.
+Another session committed 1033a61..b1cc5a2 on main while this session was running.
