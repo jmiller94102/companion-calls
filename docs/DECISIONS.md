@@ -508,3 +508,18 @@ Affects: A-voice (A4 recording and check). Contract change: no.
 JM approved on 2026-12-16 ("We only want the cap for the Groq only").
 Why: in test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests, `assert 4 <= recording["brain_requests"] <= 20` becomes `assert recording["brain_requests"] >= 4`, plus `<= 20` only when recording["brain_model"] is Groq's. This replaces the "4 to 40" entry above; the brain_model line change in the first A4 entry stays. Every other assertion stays.
 Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · unlock accepts only a new TEST-CHANGE heading
+JM approved on 2026-12-16 ("approve all three TEST-CHANGEs"; open item 5).
+Why: approved_change() returns the first "## ... TEST-CHANGE ... <path>" heading on main, so an old entry can unlock the same file again later without JM agreeing to that change. cmd_unlock must use the newest heading for the path, and refuse it when that heading is the one a previous re-lock already recorded in the file's changed_by_decision, demanding a fresh entry for the next unlock.
+Affects: 0-integrator (mutants and lock/unlock in scripts/integrity.py; tests/infra/test_03_harness.py and tests/board/test_progress.py stay green; new checks in a new test file). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · mutant copies never carry LIVE keys
+JM approved on 2026-12-16 ("approve all three TEST-CHANGEs"; open items 9 and 18).
+Why: copy_repo copies .env into every mutant temp folder, the one place LIVE keys leave main's folder. The temp copy's .env must be written filtered, like .env.tracks: data-mode settings (DATA_MODE, FAKE_DB) and TEST and SIM keys only, never the LIVE keys or the live DATABASE_URL line. Every locked mutant's check must still run and turn red for the right reason (spot-check a few locked ids with integrity.py mutate).
+Affects: 0-integrator (make prove-red, every mutant). Contract change: no.
+
+## 2026-12-16 · 0-integrator · C4 family-preview fix starts now
+JM decided on 2026-12-16 ("start C4's fix"), replacing the 2026-12-15 "C4 family-preview guard is fixed after the demo" entry: the fix now comes before the demo. A5 and B3 stay parked.
+Why: C4 failed review for private-text leaks in dashboard/family.py and dashboard/queries.py (a "Will Harris" name passes "Will came by"; private "He is dying" passes "someone who died"; people.relationship not hidden at queries.py lines 114-116; finding words pass: pausing, repetition, unwell, cancer, stroke, tripped, nurse, prescription; curly ornament quotes and nested single quotes pass unverified; C4_sweep.py and verify_c4.py are locked and stale, with no feature file for /fami). C-dash may set C4 back to in_progress. Any TEST-CHANGE C4's stale locked sweep files need is logged by 0-integrator on main first.
+Affects: C-dash (C4 unblocked; merge main before working). Contract change: no.
