@@ -478,3 +478,13 @@ Affects: A-voice (unlock, edit the name, relock, make verify). Contract change: 
 JM answered on 2026-12-16 ("Use Groq for now and after the speed test we will start switching over to fireworks"), after another session had relayed a "Run the speed check" for Nemotron Lightning 3.5 30B that A-voice stopped.
 Why: Groq's gpt-oss-20b is the proven brain; Fireworks has not answered a single timed replay (gpt-oss-20b gave 404; Nemotron is a different model). Until JM says run it, no Fireworks request is sent. The Fireworks switch stays off by default and keeps the gpt-oss name. Any later move to Fireworks is a new decision here, with its speed numbers and a check that replies and the judge still hold.
 Affects: A-voice (A4 recording on Groq at 12:30). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 recording on Fireworks, through the Nexus router (auto)
+JM decided on 2026-12-16 ("Record it now here instead, with the voice companion's brain on Fireworks", then "Try Nexus router"), after a probe showed the saved FIREWORKS_API_KEY is on a Nexus plan: Nemotron Lightning 3.5 30B returned 403 ("not included"), while model `auto` answered.
+Why: Clip 4 of the A4 recording is the one missing piece and make verify stays red until a_run exists; Groq's daily limit stalled it. Run once, in the run's environment only: BRAIN_PROVIDER=fireworks, model `auto` (the Nexus router; the model it picks is recorded in the file as routed_to), reasoning_effort="none", at most 20 brain requests, Deepgram for the speech-to-text. The default brain stays Groq gpt-oss-20b and pipeline.py is not changed; voice/testing/file_caller.py sets the model and reasoning for this run only. This overrides the 2026-12-16 line that nothing recorded on Fireworks goes into a proof fixture, for tests/voice/recorded/a4_run.json only. The recording is of whichever model the router picks, so a rerun may differ; the offline check replays the file and stays deterministic.
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · the recording may be Fireworks Nexus auto
+JM approved on 2026-12-16 ("Approve, proceed").
+Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts the recording's brain_model equals Groq's gpt-oss-20b. Only that one assertion changes: brain_model must be that or "fireworks_ai/nexus-auto", and pipeline.BRAIN_MODEL must still be Groq's. Every other assertion, the 4 to 20 request bound and all fixtures stay.
+Affects: A-voice (unlock, edit the line, relock, make verify). Contract change: no.
