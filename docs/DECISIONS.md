@@ -542,3 +542,13 @@ Why: C4's fix on track-c-dash (dashboard/family.py and dashboard/queries.py) pas
 - tests/dash/verify_c4.py (locked, stale): the error-crash step expects a 500 for sections='[1]', which is now withheld with 200; use verify_c4_changed.py's withheld step and a real crash.
 Every existing assertion stays or gets stricter; no case is removed. C-dash merges main, unlocks the three files on track-c-dash, edits, and re-locks with C4. docs/features/ is outside C-dash's edit folders, so 0-integrator adds the /family feature file on main when merging C4.
 Affects: C-dash (unlock, edit, relock, make verify), 0-integrator (merge C4; docs/features feature file for /family). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A5 and B3 unparked; B4 follows, to unblock J4 and J5
+JM decided on 2026-12-16 ("can you complete the dependencies so we can start J1-J5?"). Replaces the 2026-12-14 entries "the crisis and scam-talk safety check is deprioritized (JM)" and "B3's boundary cases withdrawn; B-sim pauses; the voice loop comes first".
+Why: journey J5 (milestone 11) needs A5 (live guardrails); journey J4 (milestone 10) needs B4 (baselines and flags), which waits on B3 (speech metrics) passing review. A-voice finishes A4, then starts A5 (at least 10 crisis, abuse and scam fixtures and 10 harmless lookalikes; 0 missed, at most 1 false alarm; temperature 0; 3 runs, all pass). B-sim finishes B3 with the two boundary cases below, then B4, then B8, B5, B7 in order. A5's fixtures and check design are A-voice's; bulk runs use local Ollama per CLAUDE.md, and any live Groq spend needs its own budget note before it runs. Until A5 passes, the live companion's handling of crisis, abuse and scam talk is unproven: no real resident, and don't demo or claim it.
+Affects: A-voice (A5), B-sim (B3, B4), 0-integrator (J4, J5). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/scoring/test_b3_metrics.py · the two boundary cases B3's review named
+JM approved on 2026-12-16 ("can you complete the dependencies so we can start J1-J5?"). Replaces the 2026-12-14 withdrawal of the B3 boundary cases.
+Why: B3's review failed on two missing boundary cases: test_b3_metrics.py:238 pins nothing about the 3-to-10-day repeat window (days 3 and 10 count 1, days 2 and 11 count 0, one earlier call at a time); test_b3_metrics.py:139 has no 4-word short-answer case (SHORT_ANSWER_WORDS = 4 passes; add a 4-word turn expecting 0.0). Cases are added only; nothing is removed or loosened. B-sim merges main, unlocks the file, adds them, re-locks with B3 and re-reviews.
+Affects: B-sim (unlock, add, relock, review). Contract change: no.
