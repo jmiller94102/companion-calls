@@ -94,3 +94,21 @@ Symptom: a failing test prints the key (secret is a traceback argument); BRAIN_M
 Root cause: the key was passed as a function argument, which pytest prints on failure; the approved model ids were only defaults that .env could override
 Rule: pass a key's name, not its value, into any function that can fail; a check hard-codes the models it proves
 Enforced by: tests/infra/test_00_connections.py
+
+## 2026-12-16T21:58:47Z · 0-integrator · 04 · review failed
+Symptom: lock_problems reads TEST-CHANGE headings from the merge commit itself, so a branch can self-approve a lock rewrite in the same merge; and integrity.py copy_repo copies .env into mutant temp folders (both need changes to locked files)
+Root cause: the check read TEST-CHANGE headings from the merge commit itself, so a branch could approve its own lock rewrite inside the merge; approved_change() also returns the oldest heading for a path; and integrity.py copy_repo copies the whole .env, LIVE keys included, into every mutant temp folder.
+Rule: read a merge's TEST-CHANGE allowance from the first parent (main before the merge) and use the newest heading for that path; mutant copies get only data-mode settings and TEST/SIM keys, never LIVE keys or the live DATABASE_URL line.
+Enforced by: not yet (tests/integration/test_04_merge.py needs a TEST-CHANGE decision from JM; the .env filter and newest-heading unlock are approved in DECISIONS.md 2026-12-16 for scripts/integrity.py)
+
+## 2026-12-16 · 0-integrator · parallel sessions · wait loop that matches itself
+Symptom: three sessions waited an hour for check 04 that had already ended; the pgrep wait loop never exited
+Root cause: `pgrep -f 'tests/integration/test_04_merge.py'` matches the loop's own shell command line
+Rule: wait with scripts/wait-quiet.sh, or write the pattern as '[t]ests/...' so it cannot match itself
+Enforced by: scripts/wait-quiet.sh, CLAUDE.md "Commits"
+
+## 2026-12-16 · 0-integrator · merges · committed main's lock left stale after a merge
+Symptom: every track's git merge main failed make audit on scripts/integrity.py until 0-integrator re-locked
+Root cause: unlock wrote the fixed lock only in the working tree; the merge commit left the old sha in committed main
+Rule: after merging a branch that changes a locked file, run integrity.py relock and commit the lock file at once
+Enforced by: CLAUDE.md "Commits"; integrity.py relock (TEST-CHANGE 2026-12-16)
