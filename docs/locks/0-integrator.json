@@ -290,7 +290,8 @@
     "tests/test_data_mode.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/test_data_mode.py \u00b7 02 review: guard counts Test Resident names and fa4e ids",
       "milestone": "02",
-      "sha256": "caed5263dcbb9a5c405d82a3a8b6d22ef8a7f04df415378850008641f1838be4"
+      "sha256": "caed5263dcbb9a5c405d82a3a8b6d22ef8a7f04df415378850008641f1838be4",
+      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/test_data_mode.py \u00b7 02 review: guard counts Test Resident names and fa4e ids"
     }
   },
   "milestones": {
