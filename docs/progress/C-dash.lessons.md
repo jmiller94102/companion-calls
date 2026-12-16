@@ -70,3 +70,9 @@ Symptom: docs/features has no J file for the live view (/live, /live/feed, home-
 Root cause: C-dash can't write docs/, and every new page of C2 to C7 was built and checked without its feature file or journey; nobody asked 0-integrator for one when the milestone started, so the review found it at the end.
 Rule: when a milestone adds a page a person will notice, ask 0-integrator for its feature file (docs/features/J*.md) and journey at the start of the milestone, not at review.
 Enforced by: review check 7 (feature map) caught it; J6.md and tests/journeys/test_j6_live_view.py now exist on main. C2 to C5 and C7 still have none, logged for after the demo.
+
+## 2026-12-16T21:38:21Z · C-dash · C4 · review failed (second review) · fix landed
+Symptom: C4's second review found private names and short phrases, people.relationship, eight finding words, ornament and nested quotes passing dashboard/family.py.
+Root cause: the guard was a hand-kept word list and regex set; C7's family_note.py had already solved names and forms on main, but C4 kept its own weaker copy.
+Rule: when a sibling module on main already passes the cases a guard misses, port that proven logic (telling_words, same_root, IRREGULAR, IRREGULAR die) instead of extending the old list; add the new cases in an unlocked review file first, red then green.
+Enforced by: tests/dash/test_c4_review.py (60 cases, unlocked, red on the old code); needs a TEST-CHANGE to fold into locked tests/dash/test_c4_family.py and C4_sweep.py.
