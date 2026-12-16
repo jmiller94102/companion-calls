@@ -63,6 +63,7 @@ def run_together(cmds, name):
         assert code == 0, stdout + stderr
         assert f"DATA_MODE=fake db={name} rows: " in stdout, stdout
     assert SCHEMA_TABLES <= has_schema(name)
+    return out
 
 
 def test_two_create_all_runs_at_once_both_succeed():
@@ -70,7 +71,7 @@ def test_two_create_all_runs_at_once_both_succeed():
     drop(name)
     try:
         cmd = [sys.executable, str(ROOT / "scripts/seed.py"), "--create-all", "--db", name]
-        run_together([cmd, cmd], name)
+        assert len(run_together([cmd, cmd], name)) == 2
     finally:
         drop(name)
 
@@ -80,6 +81,6 @@ def test_create_all_serializes_when_both_find_the_database_missing():
     drop(name)
     try:
         cmd = [sys.executable, "-c", SLOW_EXISTS, str(ROOT), name]
-        run_together([cmd, cmd], name)
+        assert len(run_together([cmd, cmd], name)) == 2
     finally:
         drop(name)
