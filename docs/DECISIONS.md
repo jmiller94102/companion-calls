@@ -488,3 +488,13 @@ Affects: A-voice (A4 recording and check). Contract change: no.
 JM approved on 2026-12-16 ("Approve, proceed").
 Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts the recording's brain_model equals Groq's gpt-oss-20b. Only that one assertion changes: brain_model must be that or "fireworks_ai/nexus-auto", and pipeline.BRAIN_MODEL must still be Groq's. Every other assertion, the 4 to 20 request bound and all fixtures stay.
 Affects: A-voice (unlock, edit the line, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 live run cap raised from 20 to 40 brain requests
+JM decided on 2026-12-16 ("Raise cap to 40"), after the Fireworks Nexus run hit 20 requests during clip 3 with 2 of 4 clips saved (the earlier Groq run hit 20 at clip 4). The pipeline sends draft requests while she is still speaking, so four clips need more than 20.
+Why: the 2026-12-15 "about 20 Groq requests" rule was set for Groq's 100-a-day free limit; the run now goes to Fireworks, which has no such limit on this key. RECORD_LIMIT in voice/testing/file_caller.py becomes 40, and the recording's request count may be 4 to 40. Repeats and the mutant still replay the file with 0 live requests. Correction to the entry above: the recording file is tests/voice/recorded/a4_run.json (it says "a_run").
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · request bound 4 to 40
+JM approved on 2026-12-16 ("Raise cap to 40").
+Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts 4 <= brain_requests <= 20, and the other test bounds the replay at 3 times that count. Only the upper number in the first assertion (20 to 40) and its message change, in the same edit as the brain_model line in the entry above. Every other assertion stays.
+Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
