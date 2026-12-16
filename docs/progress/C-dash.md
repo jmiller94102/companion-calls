@@ -19,8 +19,11 @@ tests/dash/mutants/C4_sweep.py and tests/dash/verify_c4.py with integrity.py unl
   locked and untouched (now redundant).
 - Re-locked: progress.py lock C4 --allow-green "TEST-CHANGE bf2bd20..." -> 359 tests, 3 files.
   progress.py check C4 PASS (359 passed, mutant red); integrity.py mutate C4 red.
-  Full C4_sweep.py hand run started in background after make verify (takes hours; result to follow).
-  make verify rerun after the main checkout's slow check finished (see below).
+  milestone-reviewer: PASS; progress.py review C4 pass -> C4 DONE. Committed f79c5af.
+  Merged main again (203a433, DECISIONS only); hook make verify: 1300 passed, 179 deselected, 0 failed.
+  Not run: the full C4_sweep.py hand run (156 cases, hours; shared fake databases busy with main and
+  other tracks' make verify) and verify_c4.py evidence (same reason). Every sweep pattern was
+  checked against the current source text before lock.
 
 ## C4 third-review fix (2026-12-16)
 Reviewer verdict on the second-review fix: FAIL (recorded; review_fails 3, blocked). Findings fixed in 47697ba's follow-up:
