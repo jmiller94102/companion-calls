@@ -1,0 +1,23 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+<p data-testid="missions-notice">The checklist planned for each call, oldest call first.</p>
+{% if not missions %}<p data-testid="empty">No missions yet.</p>
+{% else %}<p data-testid="mission-count">{{ missions | length }} mission{{ '' if missions | length == 1 else 's' }}.</p>{% endif %}
+
+{% for m in missions %}
+<section data-testid="mission" data-id="{{ m.id }}">
+  <h2>{{ m.first_name }} {{ m.last_name or '' }} {{ sim(m) }}</h2>
+  <div>Call {{ m.scheduled_at | local(m.timezone) }} · {{ m.status | replace('_', ' ') }} ·
+    <a href="/calls/{{ m.call_id }}">open the call</a></div>
+  {% if m.label %}<div>Sim run {{ m.label }}{% if m.sim_day is not none %}, day {{ m.sim_day }}{% endif %}, missions {{ 'on' if m.missions_on else 'off' }}.</div>{% endif %}
+  {% if not m.goals %}<div>No goals.</div>{% endif %}
+  {% for g in m.goals %}
+  <div class="turn" data-testid="goal" data-id="{{ g.id }}">
+    <div class="said">{{ g.text }}</div>
+    <div class="move">{{ g.kind | replace('_', ' ') }} · {{ g.status | replace('_', ' ') }}{% if g.covered_turn_no is not none %} at turn {{ g.covered_turn_no }}{% endif %} · added by {{ g.added_by | replace('_', ' ') }}{% if g.why %} · why: {{ g.why }}{% endif %}</div>
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,138 @@
+{
+  "files": {
+    "tests/dash/mutants/C2.sh": {
+      "milestone": "C2",
+      "sha256": "5a3590552c83de251539e19b8fd63caa313a0391a55041ddf710f42322f8437b"
+    },
+    "tests/dash/mutants/C2_sweep.py": {
+      "milestone": "C2",
+      "sha256": "a430f1ff43aa977fcaca509dd0ba7453270d6a22afc89615fd1d2ec4df31d79b"
+    },
+    "tests/dash/mutants/C3.sh": {
+      "milestone": "C3",
+      "sha256": "37f4803216dd8f7205d5691ac265c8a7dc96e84bee5da98bf432d148f0384838"
+    },
+    "tests/dash/mutants/C3_review_sweep.py": {
+      "milestone": "C3",
+      "sha256": "df3ee37c5fa7a9243a5d100f31f8812d35d027e5fad6638b59dac6e41e1ff3d0"
+    },
+    "tests/dash/mutants/C3_sweep.py": {
+      "milestone": "C3",
+      "sha256": "275ee5209de6621558ea3f91a6ec6c54359c3f7c879e98c2855ffd919654d2c0"
+    },
+    "tests/dash/mutants/C4.sh": {
+      "milestone": "C4",
+      "sha256": "2cf590434b4c53dd628bac9720a66f7a1d51ee0d84a5e28581b9f72800fc2783"
+    },
+    "tests/dash/mutants/C4_sweep.py": {
+      "milestone": "C4",
+      "sha256": "e93483d8fac675ba53db1e370933991b0cddf2708a7bc83b964ae0ddd67a3267"
+    },
+    "tests/dash/mutants/C5.sh": {
+      "milestone": "C5",
+      "sha256": "a53ad76464b81e9a50767a99c3883c4818de036d95160dc2099a1ee9dd1af079"
+    },
+    "tests/dash/mutants/C6.sh": {
+      "milestone": "C6",
+      "sha256": "eb0dcf7ef38fda4e4926df62b92171081fcef25be0e0fd130fa4bed7c96ce495"
+    },
+    "tests/dash/mutants/C7.sh": {
+      "milestone": "C7",
+      "sha256": "88160d920ab20d2402af8cdfc05d608de84cb08deca033763cf614e3f9be067e"
+    },
+    "tests/dash/test_c2_banner.py": {
+      "milestone": "C3",
+      "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
+    },
+    "tests/dash/test_c2_pages.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c2_pages.py \u00b7 add the three cases C2's review found",
+      "milestone": "C2",
+      "sha256": "b51908c1462fcae4a1037523d47faa67cd459215d8b5e1d1910dbf5fe252bf74"
+    },
+    "tests/dash/test_c2_review.py": {
+      "milestone": "C2",
+      "sha256": "b735f7d0ee5641f6550bdd9e0c58ba7e130cf865f5e85fd7beebe1d309d72bf6"
+    },
+    "tests/dash/test_c3_trends.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c3_trends.py \u00b7 assertions for C3's review findings",
+      "milestone": "C3",
+      "sha256": "931b3b4526add100a90b69afad60a3e7859f60e7b0c3cbc40269696b07d032ee"
+    },
+    "tests/dash/test_c4_family.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py \u00b7 cases for C4's privacy findings",
+      "milestone": "C4",
+      "sha256": "bc48294e527e160ed070f671dee27461f40f95c92a1d56d36b38a94168ccf989"
+    },
+    "tests/dash/test_c5_review.py": {
+      "milestone": "C7",
+      "sha256": "bdc5b0cd63fa5c5945c3aa730d123067e26b6f73775ddf907bfc807bdd05fb61"
+    },
+    "tests/dash/test_c5_sim.py": {
+      "milestone": "C5",
+      "sha256": "1f97a43d6787864f86d1ed949c1d1186383bd9e6ebe274afa1fe92d7dc7304c0"
+    },
+    "tests/dash/test_c6_live.py": {
+      "changed_by_decision": "2026-12-15 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c6_live.py \u00b7 fix the test's own mistakes",
+      "milestone": "C6",
+      "sha256": "70176cda15aebace31b08163adee95ea4dfe83564295cfc6928bc56999f749f6"
+    },
+    "tests/dash/test_c7_family_note.py": {
+      "changed_by_decision": "2026-12-15 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c7_family_note.py \u00b7 fix the test's own mistakes and add cases",
+      "milestone": "C7",
+      "sha256": "ca9f4df6320689f733f473a82b6c693dbd289a279cf7c5425141f0ec60dd4640"
+    },
+    "tests/dash/verify_c4.py": {
+      "milestone": "C4",
+      "sha256": "6816edc78c75fbdd0f4aed47fc6236c88a6b581893861ab63e6bd8dd0e972c8c"
+    },
+    "tests/dash/verify_c4_changed.py": {
+      "milestone": "C5",
+      "sha256": "51a8e12d7110d4496d53e5b33f2123769f90f6d3c0a9cc67f738506c8f3f8a7b"
+    }
+  },
+  "milestones": {
+    "C2": {
+      "check": "pytest tests/dash/test_c2_pages.py",
+      "head": "db5405119ba6adaca1031a15d70374fa2a45dbe9",
+      "min_passed": 62,
+      "mutant": "tests/dash/mutants/C2.sh",
+      "red_first": "skipped: review assertions added"
+    },
+    "C3": {
+      "check": "pytest tests/dash/test_c3_trends.py",
+      "head": "39ac2e9a7178fc7b4d02318880fa1dd1103e0c71",
+      "min_passed": 44,
+      "mutant": "tests/dash/mutants/C3.sh",
+      "red_first": "skipped: review cases added"
+    },
+    "C4": {
+      "check": "pytest tests/dash/test_c4_family.py",
+      "head": "266cb9cd46b2c7c113b2f02fd4c102699b7038ff",
+      "min_passed": 251,
+      "mutant": "tests/dash/mutants/C4.sh",
+      "red_first": "skipped: review cases added"
+    },
+    "C5": {
+      "check": "pytest tests/dash/test_c5_sim.py",
+      "head": "00954b2d5a439ab60046b59f55beda5c9be15c2c",
+      "min_passed": 25,
+      "mutant": "tests/dash/mutants/C5.sh",
+      "red_first": "exit 1"
+    },
+    "C6": {
+      "check": "pytest tests/dash/test_c6_live.py",
+      "head": "b5212b1f4e3b36ac1b08a6dde8587ca7151912bc",
+      "min_passed": 30,
+      "mutant": "tests/dash/mutants/C6.sh",
+      "red_first": "skipped: seed goal list excludes the test's own plants"
+    },
+    "C7": {
+      "check": "pytest tests/dash/test_c7_family_note.py",
+      "head": "6882ac67c19e2d3bbaa06a2b48c50a6917cbea1a",
+      "min_passed": 188,
+      "mutant": "tests/dash/mutants/C7.sh",
+      "red_first": "skipped: fixed the test's own mistakes, added sweep gaps"
+    }
+  },
+  "session": "C-dash"
+}
