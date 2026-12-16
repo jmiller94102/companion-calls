@@ -1,0 +1,46 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+<style>
+  .chart { display: block; width: 100%; }
+  .points { columns: 3; list-style: none; padding: 0; font-size: 13px; }
+</style>
+<p data-testid="trends-notice">Changes in conversation, for a clinician to review. Research prototype, not a diagnosis. Each line is one measure across calls; the dashed line is that person's own baseline.</p>
+{% if not rows %}<p data-testid="empty">No residents yet.</p>{% endif %}
+
+{% for row in rows %}
+{% set r = row.resident %}
+<section data-testid="resident" data-id="{{ r.id }}">
+  <h2>{{ r.first_name }} {{ r.last_name or '' }} {{ sim(r) }}</h2>
+  {% if not row.consented %}
+  <p data-testid="no-consent">Speech measures are not shown: there is no consent to share speech analysis with a clinician.</p>
+  {% elif not row.metrics %}
+  <p data-testid="empty">No speech measures yet.</p>
+  {% else %}
+  {% if row.left_out %}<p data-testid="left-out">{{ row.left_out }} call{{ '' if row.left_out == 1 else 's' }} left out: poor line quality.</p>{% endif %}
+  {% for m in row.metrics %}
+  <div data-testid="metric" data-metric="{{ m.column }}">
+    <h3>{{ m.label }}</h3>
+    {% set b = m.baseline %}
+    <p data-testid="baseline">{% if b %}Baseline {{ b.median }}{% if b.spread is not none %} (spread {{ b.spread }}){% endif %}{% if b.n_calls is not none %}, from {{ b.n_calls }} call{{ '' if b.n_calls == 1 else 's' }}{% endif %}{% if b.start and b.end %}, {{ b.start }} to {{ b.end }}{% endif %}.{% else %}No baseline yet.{% endif %}</p>
+    {% if m.chart %}
+    {% set c = m.chart %}
+    <svg class="chart" data-testid="chart" viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-label="{{ m.label }}, values listed below">
+      {% if c.base is not none %}<line data-testid="baseline-line" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ c.base }}" y2="{{ c.base }}" stroke="#888" stroke-dasharray="4 4"/>{% endif %}
+      <polyline data-testid="trend-line" points="{% for x, y in c.dots %}{{ x }},{{ y }} {% endfor %}" fill="none" stroke="#1565c0" stroke-width="2"/>
+      {% for x, y in c.dots %}<circle data-testid="dot" cx="{{ x }}" cy="{{ y }}" r="3" fill="#1565c0"/>{% endfor %}
+    </svg>
+    <ul class="points">
+    {% for p in m.points %}
+      <li data-testid="point" data-call="{{ p.id }}"><a href="/calls/{{ p.id }}">{{ p.at | local(r.timezone) }}</a>: {{ p.value }} {{ sim(p) }}</li>
+    {% endfor %}
+    </ul>
+    {% else %}
+    <p data-testid="no-values">No values yet.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

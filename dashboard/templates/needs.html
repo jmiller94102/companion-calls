@@ -1,0 +1,37 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+{% if not alerts and not flags %}<p data-testid="empty">Nothing needs a person right now.</p>{% endif %}
+
+{% for a in alerts %}
+<section data-testid="alert" data-id="{{ a.id }}" data-level="{{ a.level }}" data-status="{{ a.status }}">
+  <h2>{{ a.first_name or 'System' }}: {{ a.kind | replace('_', ' ') }} {{ sim(a) }}</h2>
+  <p><span class="tag{% if a.level == AlertLevel.URGENT %} warn{% endif %}">{{ a.level | replace('_', ' ') }}</span>
+     {{ a.status }} · {{ a.created_at | local(a.timezone) }}
+     {% if a.call_id %}· <a href="/calls/{{ a.call_id }}">open the call</a>{% endif %}</p>
+  {% for q in a.excerpt or [] %}
+  <blockquote>Turn {{ q.turn_no }}, {{ q.speaker }}: <span class="said">{{ q.text }}</span></blockquote>
+  {% endfor %}
+  {% if a.companion_said %}<p>The companion said: {{ a.companion_said }}</p>{% endif %}
+  {% if a.status == AlertStatus.OPEN %}
+  <form method="post" action="/alerts/{{ a.id }}/acknowledge"><button data-testid="acknowledge">Acknowledge</button></form>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% for f in flags %}
+<section data-testid="clinician-flag" data-id="{{ f.id }}">
+  <h2>{{ f.first_name }}: changes in conversation {{ sim(f) }}</h2>
+  <p>For a clinician to review. Research prototype, not a diagnosis. Raised {{ f.created_at | local(f.timezone) }}.</p>
+  {% if f.summary %}<p>{{ f.summary }}</p>{% endif %}
+  <ul>
+  {% for name, change in f.metrics.items() %}
+    <li>{{ name | replace('_', ' ') }}: {% if change is mapping %}baseline {{ change.baseline }}, now {{ change.now }}{% else %}{{ change }}{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% for e in f.excerpts %}
+  <blockquote>“{{ e.quote }}” <a href="/calls/{{ e.call_id }}">turn {{ e.turn_no }}</a></blockquote>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}
