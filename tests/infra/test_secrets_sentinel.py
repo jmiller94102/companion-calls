@@ -16,6 +16,10 @@ COVERED = {"scripts/split_speakers.py": "tests/golden/test_13_deepgram.py",
            "voice/stt.py": "tests/voice/test_a1_golden_transcript.py",
            "voice/testing/replay_call.py": "tests/voice/test_a2_replay_key.py",
            "voice/pipeline.py": "tests/voice/test_a3_latency.py"}
+# Checks that name a key but call a fake model and never touch the network, so the forced
+# network failure cannot fail them. They use a made-up value and print nothing real. Each
+# one is listed by hand, and the product file it covers must still have a networked check.
+FAKE_MODEL_CHECKS = {"tests/voice/test_a3_fireworks.py"}
 
 
 def key_checks():
@@ -36,6 +40,8 @@ def test_every_file_that_uses_a_key_has_a_check():
 @pytest.mark.parametrize("failure", ["drop", "echo"])
 def test_no_check_prints_a_key(failure):
     for check in key_checks():
+        if str(check.relative_to(ROOT)) in FAKE_MODEL_CHECKS:
+            continue
         names = sorted(set(KEY_NAME.findall(check.read_text())))
         sentinels = {n: f"SENTINEL-{i}-not-a-real-key-{failure}" for i, n in enumerate(names)}
         env = dict(os.environ, SECRETS_FAIL=failure, **sentinels)

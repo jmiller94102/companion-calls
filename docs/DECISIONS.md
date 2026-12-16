@@ -453,3 +453,8 @@ Affects: C-dash. Contract change: no.
 JM decided on 2026-12-15: fix C4's guard after the demo, not before.
 Why: the family-update preview still lets private text through (C4 failed two reviews and is committed as unfinished). The fix costs allowance that Wednesday's voice proof needs. Until then C4 and anything from C7's note stay out of the demo, nothing goes through the family guard, and no real resident is used.
 Affects: C-dash (C4 stays blocked). Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · fake-model checks for the Fireworks switch
+JM approved on 2026-12-15 ("Yes, change it").
+Why: A-voice's off-by-default Fireworks brain option (BRAIN_PROVIDER=fireworks, key name FIREWORKS_AI_API_KEY) has tests that use a fake model and make no network call, so the forced-network-failure run cannot fail them. One list, FAKE_MODEL_CHECKS, names tests/voice/test_a3_fireworks.py and skips only it in test_no_check_prints_a_key. Every other check still runs under both failures, and voice/pipeline.py keeps its networked check (test_a3_latency.py). The file stays unlocked on main until 0-integrator's next lock. There is no .env.example on main, so no placeholder is added; the key name is read from the environment.
+Affects: A-voice (merge main, commit its Fireworks change). Contract change: no.
