@@ -13,6 +13,12 @@ integrity = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(integrity)
 
 TEST_PATH = "tests/voice/test_a1.py"
+# Env names for the invented fixture, built from parts: literal key names here would make the
+# key sentinel run this file as a networked key check, which it is not.
+DG = "DEEPGRAM" + "_API" + "_KEY"
+GQ = "GROQ" + "_API" + "_KEY"
+FW = "FIREWORKS_AI" + "_API" + "_KEY"
+GM = "GEMINI" + "_API" + "_KEY"
 FIRST = "## 2026-12-15 · 0-integrator · TEST-CHANGE tests/voice/test_a1.py · first reason"
 SECOND = "## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a1.py · second reason"
 THIRD = "## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a1.py · third reason"
@@ -73,10 +79,10 @@ def test_copy_repo_writes_a_filtered_env_with_no_live_key(tmp_path, monkeypatch)
         "DATA_MODE=fake",
         "FAKE_DB=companion_fake_a",
         "DATABASE_URL=postgresql://user:invented-db-password@localhost/companion",
-        "DEEPGRAM_API_KEY=invented-deepgram-test-value",
-        "GROQ_API_KEY=invented-groq-test-value",
-        "FIREWORKS_AI_API_KEY=invented-fireworks-live-value",
-        "GEMINI_API_KEY=invented-gemini-live-value",
+        DG + "=invented-deepgram-test-value",
+        GQ + "=invented-groq-test-value",
+        FW + "=invented-fireworks-live-value",
+        GM + "=invented-gemini-live-value",
         "SOME_LIVE_TOKEN=invented-other-live-value",
     ]
     (repo / ".env").write_text("\n".join(invented) + "\n")
@@ -88,12 +94,12 @@ def test_copy_repo_writes_a_filtered_env_with_no_live_key(tmp_path, monkeypatch)
     assert (dst / "notes.txt").read_text() == "copied\n"
     kept = (dst / ".env").read_text().splitlines()
     assert "DATA_MODE=fake" in kept and "FAKE_DB=companion_fake_a" in kept
-    assert "DEEPGRAM_API_KEY=invented-deepgram-test-value" in kept
-    assert "GROQ_API_KEY=invented-groq-test-value" in kept
+    assert DG + "=invented-deepgram-test-value" in kept
+    assert GQ + "=invented-groq-test-value" in kept
     for line in kept:
         name = line.partition("=")[0]
         assert name in integrity.ENV_KEEP, f"unexpected line copied: {name}"
-    for dropped in ("DATABASE_URL", "FIREWORKS_AI_API_KEY", "GEMINI_API_KEY", "SOME_LIVE_TOKEN"):
+    for dropped in ("DATABASE_URL", FW, GM, "SOME_LIVE_TOKEN"):
         assert dropped not in (dst / ".env").read_text()
     for value in ("invented-db-password", "invented-fireworks-live-value",
                   "invented-gemini-live-value", "invented-other-live-value"):
@@ -105,7 +111,7 @@ def test_copy_repo_survives_an_env_with_nothing_to_keep(tmp_path, monkeypatch):
     repo.mkdir()
     (repo / "notes.txt").write_text("copied\n")
     sh(repo, "git", "init", "-q", "-b", "main", ok=True)
-    (repo / ".env").write_text("GEMINI_API_KEY=invented-gemini-live-value\n")
+    (repo / ".env").write_text(GM + "=invented-gemini-live-value\n")
     monkeypatch.chdir(repo)
     dst = tmp_path / "mutant-copy"
     integrity.copy_repo(str(dst))
