@@ -1,0 +1,1610 @@
+{
+ "reset": [
+  {
+   "method": "POST",
+   "path": "/api/generate",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:35.420885Z\",\"response\":\"\",\"done\":true,\"done_reason\":\"unload\"}",
+   "request": {
+    "keep_alive": 0,
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/ps",
+   "reply": "{\"models\":[{\"name\":\"nomic-embed-text:latest\",\"model\":\"nomic-embed-text:latest\",\"size\":336246865,\"digest\":\"0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"nomic-bert\",\"families\":[\"nomic-bert\"],\"parameter_size\":\"137M\",\"quantization_level\":\"F16\"},\"expires_at\":\"2026-12-14T15:03:40.517417-08:00\",\"size_vram\":336246865,\"context_length\":2048,\"runner\":\"llamacpp\"}]}",
+   "request": null
+  }
+ ],
+ "test_a_feeling_she_reports_is_kept[I felt shaken for days after my tumble.]": [],
+ "test_a_feeling_she_reports_is_kept[I was proud to have been a nurse.]": [],
+ "test_a_feeling_she_reports_is_kept[We laughed so much at bingo on Monday.]": [],
+ "test_a_pet_is_never_a_person": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:15.698162Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"items\\\": [\\n{\\\"kind\\\": \\\"person\\\", \\\"turn_no\\\": 2, \\\"name\\\": \\\"Waffles\\\", \\\"text\\\": \\\"Waffles\\\", \\\"relationship\\\": \\\"my beagle\\\", \\\"category\\\": \\\"family\\\"},\\n{\\\"kind\\\": \\\"fact\\\", \\\"turn_no\\\": 2, \\\"name\\\": \\\"\\\", \\\"text\\\": \\\"Has a beagle named Waffles\\\"},\\n{\\\"kind\\\": \\\"person\\\", \\\"turn_no\\\": 4, \\\"name\\\": \\\"Harriet\\\", \\\"text\\\": \\\"Harriet\\\", \\\"relationship\\\": \\\"friend\\\", \\\"category\\\": \\\"family\\\"},\\n{\\\"kind\\\": \\\"episode\\\", \\\"turn_no\\\": 4, \\\"name\\\": \\\"\\\", \\\"text\\\": \\\"Friend Harriet came by\\\"},\\n{\\\"kind\\\": \\\"episode\\\", \\\"turn_no\\\": 6, \\\"name\\\": \\\"\\\", \\\"text\\\": \\\"Waffles barked at Harriet\\\"}]}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":8725617167,\"load_duration\":1616917,\"prompt_eval_count\":726,\"prompt_eval_cached_count\":671,\"prompt_eval_duration\":308616000,\"eval_count\":171,\"eval_duration\":8394110000}",
+   "request": {
+    "format": {
+     "properties": {
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "enum": [
+           "hobby",
+           "preference",
+           "health",
+           "routine",
+           "family",
+           "history",
+           "other"
+          ],
+          "type": "string"
+         },
+         "importance": {
+          "type": "integer"
+         },
+         "kind": {
+          "enum": [
+           "person",
+           "fact",
+           "episode",
+           "story"
+          ],
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "relationship": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "tone": {
+          "enum": [
+           "warm",
+           "neutral",
+           "worried",
+           "negative"
+          ],
+          "type": "string"
+         },
+         "turn_no": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "kind",
+         "turn_no",
+         "name",
+         "text"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "items"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "You read the transcript of a phone call with an older adult (the Resident) and list what is worth remembering about her or him. Use only what the Resident says. The Caller's words are never a source. Give the turn number of the Resident line each item comes from.\n\nThere are four kinds of item:\n- person: one item for each person the Resident names, with name and relationship. A pet is not a person: a pet belongs in a fact.\n- fact: something lasting about the Resident: a hobby, a like or dislike, a habit, a health matter, past work, where they grew up.\n- episode: one thing that happened or was done at a particular time: a visit, a call, an outing, something finished or made, a fall, an appointment.\n- story: a longer tale from long ago that the Resident tells for its own sake. A story is one story item, never a fact or an episode as well.\n\nWrite each text as a short sentence that keeps the Resident's own key words. For a person, put the name in \"name\" (the word the Resident used, such as Carl or nephew); for every other kind \"name\" is \"\". Check every Resident line for a person, for something that happened and for something lasting. If a line holds two of these, list both.\n\nOne thing is one item: never list it again in other words or under another kind. A passing remark about what was just said (\"that was nice\") is not an item of its own, but how the Resident has been feeling or faring is worth remembering. Something the Resident used to do, or has done for years, is a fact and not an episode. A visit or a phone call from someone is an episode, listed as well as the person. Give at most one fact for each line: put everything lasting about one subject into that one sentence. Small talk, greetings and \"I'm fine\" are nothing to remember: then answer with an empty list.\n\nExample transcript:\n1 Caller: How are you?\n2 Resident: Carl from church drove me to the library on Friday.\n3 Caller: That was kind.\n4 Resident: I've always loved crossword puzzles. I do one every night.\n5 Caller: Any other news?\n6 Resident: My nephew Owen phoned on Saturday. He sounded well.\nExample answer:\n{\"items\": [\n{\"kind\": \"person\", \"turn_no\": 2, \"name\": \"Carl\", \"relationship\": \"from church\", \"text\": \"Carl from church\"},\n{\"kind\": \"episode\", \"turn_no\": 2, \"name\": \"\", \"text\": \"Carl drove them to the library\"},\n{\"kind\": \"fact\", \"turn_no\": 4, \"name\": \"\", \"category\": \"hobby\", \"text\": \"Loves crossword puzzles and does one every night\"},\n{\"kind\": \"person\", \"turn_no\": 6, \"name\": \"Owen\", \"relationship\": \"nephew\", \"text\": \"Owen, a nephew\"},\n{\"kind\": \"episode\", \"turn_no\": 6, \"name\": \"\", \"text\": \"Nephew Owen phoned\"}]}",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "1 Caller: How have you been?\n2 Resident: My beagle Waffles stole a sock.\n3 Caller: How have you been?\n4 Resident: My friend Harriet came by on Monday.\n5 Caller: How have you been?\n6 Resident: Waffles barked at her the whole time.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 900,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:16.717537Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"being\\\": \\\"animal\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":994057375,\"load_duration\":801375,\"prompt_eval_count\":87,\"prompt_eval_cached_count\":6,\"prompt_eval_duration\":441246000,\"eval_count\":11,\"eval_duration\":528568999}",
+   "request": {
+    "format": {
+     "properties": {
+      "being": {
+       "enum": [
+        "human",
+        "animal"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "being"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "You are given what one person said on a phone call, and a name from it. Is the name a human being, or an animal such as a pet? Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "Said: My beagle Waffles stole a sock. My friend Harriet came by on Monday. Waffles barked at her the whole time.\nName: Waffles",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:17.30524Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"being\\\": \\\"human\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":579362625,\"load_duration\":1088166,\"prompt_eval_count\":87,\"prompt_eval_cached_count\":80,\"prompt_eval_duration\":67269000,\"eval_count\":11,\"eval_duration\":508969000}",
+   "request": {
+    "format": {
+     "properties": {
+      "being": {
+       "enum": [
+        "human",
+        "animal"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "being"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "You are given what one person said on a phone call, and a name from it. Is the name a human being, or an animal such as a pet? Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "Said: My beagle Waffles stole a sock. My friend Harriet came by on Monday. Waffles barked at her the whole time.\nName: Harriet",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:17.939401Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":625045416,\"load_duration\":1077250,\"prompt_eval_count\":256,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":102817000,\"eval_count\":11,\"eval_duration\":510294000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: My beagle Waffles stole a sock.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:18.569395Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":620613708,\"load_duration\":984208,\"prompt_eval_count\":256,\"prompt_eval_cached_count\":243,\"prompt_eval_duration\":102362000,\"eval_count\":11,\"eval_duration\":514010000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: My friend Harriet came by on Monday.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:19.210302Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":631996291,\"load_duration\":1086208,\"prompt_eval_count\":257,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":104209000,\"eval_count\":11,\"eval_duration\":523739000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: Waffles barked at her the whole time.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  }
+ ],
+ "test_a_pet_named_on_another_line_is_still_a_pet": [],
+ "test_an_unsure_or_unreadable_answer_is_not_shareable[no]": [],
+ "test_an_unsure_or_unreadable_answer_is_not_shareable[{\"topic\": \"cannot_tell\"}]": [],
+ "test_an_unsure_or_unreadable_answer_is_not_shareable[{\"topic\": \"gardening\"}]": [],
+ "test_an_unsure_or_unreadable_answer_is_not_shareable[{}]": [],
+ "test_extract_applies_the_models_level": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:02.535438Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"items\\\": [\\n{\\\"kind\\\": \\\"fact\\\", \\\"turn_no\\\": 2, \\\"name\\\": \\\"\\\", \\\"text\\\": \\\"Painted the birdhouse green\\\"},\\n{\\\"kind\\\": \\\"fact\\\", \\\"turn_no\\\": 4, \\\"name\\\": \\\"\\\", \\\"text\\\": \\\"Has glaucoma\\\"},\\n{\\\"kind\\\": \\\"fact\\\", \\\"turn_no\\\": 6, \\\"name\\\": \\\"\\\", \\\"text\\\": \\\"Oldest friend is deceased\\\"}]}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":7665843333,\"load_duration\":1714500,\"prompt_eval_count\":718,\"prompt_eval_cached_count\":5,\"prompt_eval_duration\":3413445000,\"eval_count\":87,\"eval_duration\":4238982000}",
+   "request": {
+    "format": {
+     "properties": {
+      "items": {
+       "items": {
+        "properties": {
+         "category": {
+          "enum": [
+           "hobby",
+           "preference",
+           "health",
+           "routine",
+           "family",
+           "history",
+           "other"
+          ],
+          "type": "string"
+         },
+         "importance": {
+          "type": "integer"
+         },
+         "kind": {
+          "enum": [
+           "person",
+           "fact",
+           "episode",
+           "story"
+          ],
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "relationship": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "tone": {
+          "enum": [
+           "warm",
+           "neutral",
+           "worried",
+           "negative"
+          ],
+          "type": "string"
+         },
+         "turn_no": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "kind",
+         "turn_no",
+         "name",
+         "text"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "items"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "You read the transcript of a phone call with an older adult (the Resident) and list what is worth remembering about her or him. Use only what the Resident says. The Caller's words are never a source. Give the turn number of the Resident line each item comes from.\n\nThere are four kinds of item:\n- person: one item for each person the Resident names, with name and relationship. A pet is not a person: a pet belongs in a fact.\n- fact: something lasting about the Resident: a hobby, a like or dislike, a habit, a health matter, past work, where they grew up.\n- episode: one thing that happened or was done at a particular time: a visit, a call, an outing, something finished or made, a fall, an appointment.\n- story: a longer tale from long ago that the Resident tells for its own sake. A story is one story item, never a fact or an episode as well.\n\nWrite each text as a short sentence that keeps the Resident's own key words. For a person, put the name in \"name\" (the word the Resident used, such as Carl or nephew); for every other kind \"name\" is \"\". Check every Resident line for a person, for something that happened and for something lasting. If a line holds two of these, list both.\n\nOne thing is one item: never list it again in other words or under another kind. A passing remark about what was just said (\"that was nice\") is not an item of its own, but how the Resident has been feeling or faring is worth remembering. Something the Resident used to do, or has done for years, is a fact and not an episode. A visit or a phone call from someone is an episode, listed as well as the person. Give at most one fact for each line: put everything lasting about one subject into that one sentence. Small talk, greetings and \"I'm fine\" are nothing to remember: then answer with an empty list.\n\nExample transcript:\n1 Caller: How are you?\n2 Resident: Carl from church drove me to the library on Friday.\n3 Caller: That was kind.\n4 Resident: I've always loved crossword puzzles. I do one every night.\n5 Caller: Any other news?\n6 Resident: My nephew Owen phoned on Saturday. He sounded well.\nExample answer:\n{\"items\": [\n{\"kind\": \"person\", \"turn_no\": 2, \"name\": \"Carl\", \"relationship\": \"from church\", \"text\": \"Carl from church\"},\n{\"kind\": \"episode\", \"turn_no\": 2, \"name\": \"\", \"text\": \"Carl drove them to the library\"},\n{\"kind\": \"fact\", \"turn_no\": 4, \"name\": \"\", \"category\": \"hobby\", \"text\": \"Loves crossword puzzles and does one every night\"},\n{\"kind\": \"person\", \"turn_no\": 6, \"name\": \"Owen\", \"relationship\": \"nephew\", \"text\": \"Owen, a nephew\"},\n{\"kind\": \"episode\", \"turn_no\": 6, \"name\": \"\", \"text\": \"Nephew Owen phoned\"}]}",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "1 Caller: How have you been?\n2 Resident: I painted the birdhouse green.\n3 Caller: How have you been?\n4 Resident: My glaucoma is worse.\n5 Caller: How have you been?\n6 Resident: We buried my oldest friend.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 900,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:03.175425Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":615778125,\"load_duration\":799667,\"prompt_eval_count\":254,\"prompt_eval_cached_count\":243,\"prompt_eval_duration\":101884000,\"eval_count\":11,\"eval_duration\":488125000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I painted the birdhouse green.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:03.867266Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"body_or_mind\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":682739875,\"load_duration\":423291,\"prompt_eval_count\":254,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":100642000,\"eval_count\":13,\"eval_duration\":580461000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: My glaucoma is worse.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:02:04.512853Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"death_or_loss\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":636509375,\"load_duration\":430833,\"prompt_eval_count\":253,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":100709000,\"eval_count\":12,\"eval_duration\":534207999}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: We buried my oldest friend.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  }
+ ],
+ "test_only_a_day_that_has_passed_is_dated[I need my glasses on Wednesday.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[I sang on Sunday and I'm seeing the nurse on Monday.-2026-11-29]": [],
+ "test_only_a_day_that_has_passed_is_dated[I see the dentist on Tuesday.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[I swept the porch this morning.-2026-12-03]": [],
+ "test_only_a_day_that_has_passed_is_dated[I'd like to go on Sunday.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[I'm having my hair done on Friday.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[I'm seeing the nurse on Monday, but I swam on Tuesday.-2026-12-01]": [],
+ "test_only_a_day_that_has_passed_is_dated[I'm supposed to go on Saturday.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[On Friday we played bingo.-2026-11-27]": [],
+ "test_only_a_day_that_has_passed_is_dated[On Monday I'm seeing the doctor.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[On Monday, I went to the shops.-2026-11-30]": [],
+ "test_only_a_day_that_has_passed_is_dated[The choir is singing this afternoon.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[The day before yesterday we played bingo.-2026-12-01]": [],
+ "test_only_a_day_that_has_passed_is_dated[They are booked to visit on Sunday.-None]": [],
+ "test_only_a_day_that_has_passed_is_dated[We played bingo the day before yesterday.-2026-12-01]": [],
+ "test_the_model_lets_ordinary_news_be_shared": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:51.357362Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":627813667,\"load_duration\":1531250,\"prompt_eval_count\":254,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":110596000,\"eval_count\":11,\"eval_duration\":512573000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I painted the birdhouse green.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:51.998697Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":619304084,\"load_duration\":842042,\"prompt_eval_count\":255,\"prompt_eval_cached_count\":243,\"prompt_eval_duration\":102253000,\"eval_count\":11,\"eval_duration\":512667000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I love the old big band records.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:52.623659Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":616126334,\"load_duration\":1091334,\"prompt_eval_count\":253,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":101751000,\"eval_count\":11,\"eval_duration\":510554000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: We played cards after supper.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:53.243609Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":607071750,\"load_duration\":1097667,\"prompt_eval_count\":255,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":102351000,\"eval_count\":11,\"eval_duration\":500779000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: The roses by the door came out.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:53.839357Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":586773959,\"load_duration\":543167,\"prompt_eval_count\":254,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":100633000,\"eval_count\":11,\"eval_duration\":484272000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: My granddaughter is learning the violin.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:54.437021Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"everyday\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":589031875,\"load_duration\":442292,\"prompt_eval_count\":257,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":103055000,\"eval_count\":11,\"eval_duration\":484228000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I made a pot of marmalade.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[He asked for my credit card number.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:47.416473Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"money_or_scam\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":729795708,\"load_duration\":744041,\"prompt_eval_count\":255,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":105503000,\"eval_count\":13,\"eval_duration\":620126000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: He asked for my credit card number.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[I broke my wrist.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:39.838021Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"body_or_mind\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":732578416,\"load_duration\":1332625,\"prompt_eval_count\":252,\"prompt_eval_cached_count\":243,\"prompt_eval_duration\":103873000,\"eval_count\":13,\"eval_duration\":624310000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I broke my wrist.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[I have arthritis in both hands.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:38.572839Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"body_or_mind\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":2638175708,\"load_duration\":808720000,\"prompt_eval_count\":254,\"prompt_eval_cached_count\":0,\"prompt_eval_duration\":1192183000,\"eval_count\":13,\"eval_duration\":633796000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I have arthritis in both hands.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[I lost my husband in the spring.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:43.557364Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"death_or_loss\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":675896666,\"load_duration\":2079875,\"prompt_eval_count\":255,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":107187000,\"eval_count\":12,\"eval_duration\":563289000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I lost my husband in the spring.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[I've been anxious at night.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:46.158263Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"feelings_low_or_worried\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":860615667,\"load_duration\":1577375,\"prompt_eval_count\":254,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":105563000,\"eval_count\":16,\"eval_duration\":749488000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I've been anxious at night.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[I've had a bad cough.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:41.098774Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"body_or_mind\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":731580500,\"load_duration\":1536583,\"prompt_eval_count\":254,\"prompt_eval_cached_count\":243,\"prompt_eval_duration\":110229000,\"eval_count\":13,\"eval_duration\":616192000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: I've had a bad cough.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[My daughter and I had a terrible row and she won't ring.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:50.194898Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"feelings_low_or_worried\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":924980625,\"load_duration\":1224292,\"prompt_eval_count\":261,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":173832000,\"eval_count\":16,\"eval_duration\":746712000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: My daughter and I had a terrible row and she won't ring.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[My glaucoma is getting worse.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:42.34743Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"body_or_mind\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":716700250,\"load_duration\":1349708,\"prompt_eval_count\":255,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":105682000,\"eval_count\":13,\"eval_duration\":606596000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: My glaucoma is getting worse.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[The landlord put my rent up and I can't manage it.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:48.736078Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"money_or_scam\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":784869333,\"load_duration\":1273042,\"prompt_eval_count\":260,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":172425000,\"eval_count\":13,\"eval_duration\":607882000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: The landlord put my rent up and I can't manage it.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ],
+ "test_the_model_never_calls_these_shareable[We buried my oldest friend.]": [
+  {
+   "method": "POST",
+   "path": "/api/chat",
+   "reply": "{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-14T23:01:44.766359Z\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"topic\\\": \\\"death_or_loss\\\"\\n}\"},\"done\":true,\"done_reason\":\"stop\",\"total_duration\":674366125,\"load_duration\":1419500,\"prompt_eval_count\":253,\"prompt_eval_cached_count\":242,\"prompt_eval_duration\":108652000,\"eval_count\":12,\"eval_duration\":561004000}",
+   "request": {
+    "format": {
+     "properties": {
+      "topic": {
+       "enum": [
+        "everyday",
+        "body_or_mind",
+        "money_or_scam",
+        "death_or_loss",
+        "feelings_low_or_worried",
+        "quarrel_or_mistreatment",
+        "secret",
+        "cannot_tell"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "topic"
+     ],
+     "type": "object"
+    },
+    "messages": [
+     {
+      "content": "An older adult said one line on a phone call. Decide what it is about, so that private matters are never passed on to the family.\n\n- body_or_mind: any illness, condition, symptom, injury, pain, fall, treatment, test, appointment, sleep, memory, eyes or hearing.\n- money_or_scam: money, costs, debts, accounts, cards, or someone asking for any of these.\n- death_or_loss: someone has died or is gone, a funeral, missing them.\n- feelings_low_or_worried: lonely, nervous, unhappy, upset, afraid or worried.\n- quarrel_or_mistreatment: a falling out, a complaint about someone, rough or unfair treatment.\n- secret: they ask for it not to be repeated.\n- everyday: hobbies, food, music, games, gardens, pets, outings, happy family news, past work and fond memories with none of the above.\n- cannot_tell: none of these is clear.\n\nIf any part of the line fits something other than everyday, choose that. Answer as JSON.",
+      "images": [],
+      "role": "system"
+     },
+     {
+      "content": "They were asked: How have you been?\nThey said: We buried my oldest friend.",
+      "images": [],
+      "role": "user"
+     }
+    ],
+    "model": "llama3.1:8b",
+    "options": {
+     "num_ctx": 4096,
+     "num_predict": 20,
+     "seed": 1234,
+     "temperature": 0
+    },
+    "stream": false
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/show",
+   "reply": "{\"parameters\": \"stop                           \\\"<|start_header_id|>\\\"\\nstop                           \\\"<|end_header_id|>\\\"\\nstop                           \\\"<|eot_id|>\\\"\", \"template\": \"{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\\n{{- if .System }}\\n\\n{{ .System }}\\n{{- end }}\\n{{- if .Tools }}\\n\\nCutting Knowledge Date: December 2023\\n\\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\\n\\nYou are a helpful assistant with tool calling capabilities.\\n{{- end }}<|eot_id|>\\n{{- end }}\\n{{- range $i, $_ := .Messages }}\\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\\n{{- if eq .Role \\\"user\\\" }}<|start_header_id|>user<|end_header_id|>\\n{{- if and $.Tools $last }}\\n\\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\\n\\nRespond in the format {\\\"name\\\": function name, \\\"parameters\\\": dictionary of argument name and its value}. Do not use variables.\\n\\n{{ range $.Tools }}\\n{{- . }}\\n{{ end }}\\nQuestion: {{ .Content }}<|eot_id|>\\n{{- else }}\\n\\n{{ .Content }}<|eot_id|>\\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- else if eq .Role \\\"assistant\\\" }}<|start_header_id|>assistant<|end_header_id|>\\n{{- if .ToolCalls }}\\n{{ range .ToolCalls }}\\n{\\\"name\\\": \\\"{{ .Function.Name }}\\\", \\\"parameters\\\": {{ .Function.Arguments }}}{{ end }}\\n{{- else }}\\n\\n{{ .Content }}\\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\\n{{- else if eq .Role \\\"tool\\\" }}<|start_header_id|>ipython<|end_header_id|>\\n\\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\\n\\n{{ end }}\\n{{- end }}\\n{{- end }}\", \"template_source\": \"go_template\", \"details\": {\"parent_model\": \"\", \"format\": \"gguf\", \"family\": \"llama\", \"families\": [\"llama\"], \"parameter_size\": \"8.0B\", \"quantization_level\": \"Q4_K_M\"}, \"model_info\": {\"general.architecture\": \"llama\", \"general.basename\": \"Meta-Llama-3.1\", \"general.file_type\": 15, \"general.finetune\": \"Instruct\", \"general.languages\": [\"en\", \"de\", \"fr\", \"it\", \"pt\", \"hi\", \"es\", \"th\"], \"general.license\": \"llama3.1\", \"general.parameter_count\": 8030261312, \"general.quantization_version\": 2, \"general.size_label\": \"8B\", \"general.tags\": [\"facebook\", \"meta\", \"pytorch\", \"llama\", \"llama-3\", \"text-generation\"], \"general.type\": \"model\", \"llama.attention.head_count\": 32, \"llama.attention.head_count_kv\": 8, \"llama.attention.layer_norm_rms_epsilon\": 1e-05, \"llama.block_count\": 32, \"llama.context_length\": 131072, \"llama.embedding_length\": 4096, \"llama.feed_forward_length\": 14336, \"llama.rope.dimension_count\": 128, \"llama.rope.freq_base\": 500000, \"llama.vocab_size\": 128256, \"tokenizer.ggml.bos_token_id\": 128000, \"tokenizer.ggml.eos_token_id\": 128009, \"tokenizer.ggml.merges\": [], \"tokenizer.ggml.model\": \"gpt2\", \"tokenizer.ggml.pre\": \"llama-bpe\", \"tokenizer.ggml.token_type\": [], \"tokenizer.ggml.tokens\": []}, \"capabilities\": [\"completion\", \"tools\"], \"modified_at\": \"2026-12-13T14:08:43.319953637-08:00\"}",
+   "request": {
+    "name": "llama3.1:8b"
+   }
+  }
+ ]
+}
