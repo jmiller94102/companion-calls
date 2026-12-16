@@ -1,7 +1,29 @@
 # C-dash progress
 
-JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 is left as committed.
-Current milestone: C5, check passed (25 passed, mutant red), waiting for review; not committed. C3 is done (59ec51a).
+JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
+Current milestone: C4, fix landed 2026-12-16; check 251 passed, mutant red; waiting for review and a TEST-CHANGE.
+
+## C4 second-review fix (2026-12-16)
+Merged main (b6e51e4, includes DECISIONS "C4 family-preview fix starts now"); progress.py start C4.
+Code: dashboard/family.py now uses the proven C7-style guard: telling_words names a capitalised word
+unless it is a function word ("Will" counts, "The" does not); IRREGULAR adds died/dying/dies/dead/death
+-> die, fell/fallen, slept, took/taken; same_root matches endings; SMALL_WORDS adds new/old (seeded
+Charlie note says "new mysteries"). FINDING_WORDS adds paus*, repeat*/repet*, unwell, cancer*, stroke*,
+trip(s|ped|ping), nurs(e|es|ed|ing), prescri*. Quotes: odd_quote refuses any Pi/Pf mark or ornament not
+in “ ” ‘ ’ " ', and a leftover single quote is refused unless it is a lone plural possessive (the
+Smiths' kettle). dashboard/queries.py family_hidden adds people.relationship.
+Tests: tests/dash/test_c4_review.py (unlocked, 60 cases: 54 unit + 6 DB/preview), red on old code
+(34 failed), all green after. Locked check unchanged: progress.py check C4 PASS, 251 passed, mutant red.
+NOT run: make verify (main checkout's slow check owns the shared DBs). verify skill evidence not redone.
+TEST-CHANGE still needed from 0-integrator on main (C4 stays in review/blocked until then):
+1. tests/dash/test_c4_family.py: fold in tests/dash/test_c4_review.py (add only, nothing loosened).
+2. tests/dash/mutants/C4_sweep.py (locked): add assert_data_mode() at start, stop copying .env, and
+   fix stale patterns (hidden case sensitive, hidden inside words, curly quotes unseen, finding-word
+   patterns) that no longer match the rewritten family.py.
+3. tests/dash/verify_c4.py (locked): error-crash step expects 500 from sections='[1]' which is now
+   withheld (200); use verify_c4_changed.py's withheld step and a real crash (renamed column).
+4. No feature file or journey covers /family (docs/features/J*.md); 0-integrator to add.
+Not done (C4 open): a synonym/paraphrase with no shared word still passes; unsure means withheld.
 C5 (2026-12-14): dashboard/sim.py, two templates, three queries, home links. Sweep before lock: 41 breaks, all red.
 C5 verify: fresh app on 8768, doctor exit 0 in fake and sim; 9 paths, 21 checks, 0 failed, under logs/evidence/C5/
 (20261215T032142 success and reload, T032143 error, T032148 empty, T032208 sim on an empty companion). No cancel action.

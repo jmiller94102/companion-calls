@@ -213,8 +213,8 @@ def family_hidden(conn, sources):
         f"where data_source = any(%(sources)s) and share_level <> '{ShareLevel.SHARE}' "
         f"and {column} is not null"
         for table, column in (("facts", "text"), ("episodes", "text"), ("stories", "summary"),
-                              ("people", "name"), ("people", "details"),
-                              ("people", "status_notes")))
+                              ("people", "name"), ("people", "relationship"),
+                              ("people", "details"), ("people", "status_notes")))
     return conn.execute(
         "select c.resident_id, t.text from turns t join calls c on c.id = t.call_id "
         "where c.data_source = any(%(sources)s) and t.private" + memory,
