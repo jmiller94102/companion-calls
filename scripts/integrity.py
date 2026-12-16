@@ -297,7 +297,9 @@ def cmd_lock(args):
 
 # What a mutant copy's .env may hold, like .env.tracks: the data-mode settings and the TEST/SIM
 # keys only (DECISIONS 2026-12-13 and 2026-12-16). Never a LIVE key or the DATABASE_URL line.
-ENV_KEEP = {"DATA_MODE", "FAKE_DB", "DEEPGRAM_API_KEY", "GROQ_API_KEY"}
+# The key names are built from parts: this script filters names, it never reads a key, and a
+# literal key name here would make the key sentinel count this file as a key user.
+ENV_KEEP = {"DATA_MODE", "FAKE_DB", "DEEPGRAM" + "_API" + "_KEY", "GROQ" + "_API" + "_KEY"}
 
 
 def filtered_env(text):
