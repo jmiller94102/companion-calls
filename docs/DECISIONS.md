@@ -473,3 +473,63 @@ Affects: A-voice (A3 numbers, A4 recording, the live call). Contract change: no.
 JM approved on 2026-12-16 ("Yes, rename it").
 Why: JM saved the key as FIREWORKS_API_KEY, not the FIREWORKS_AI_API_KEY the first version assumed. Only that name changes in the file's two tests; every assertion stays.
 Affects: A-voice (unlock, edit the name, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · Groq for now; Fireworks switch-over is decided after a speed check
+JM answered on 2026-12-16 ("Use Groq for now and after the speed test we will start switching over to fireworks"), after another session had relayed a "Run the speed check" for Nemotron Lightning 3.5 30B that A-voice stopped.
+Why: Groq's gpt-oss-20b is the proven brain; Fireworks has not answered a single timed replay (gpt-oss-20b gave 404; Nemotron is a different model). Until JM says run it, no Fireworks request is sent. The Fireworks switch stays off by default and keeps the gpt-oss name. Any later move to Fireworks is a new decision here, with its speed numbers and a check that replies and the judge still hold.
+Affects: A-voice (A4 recording on Groq at 12:30). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 recording on Fireworks, through the Nexus router (auto)
+JM decided on 2026-12-16 ("Record it now here instead, with the voice companion's brain on Fireworks", then "Try Nexus router"), after a probe showed the saved FIREWORKS_API_KEY is on a Nexus plan: Nemotron Lightning 3.5 30B returned 403 ("not included"), while model `auto` answered.
+Why: Clip 4 of the A4 recording is the one missing piece and make verify stays red until a_run exists; Groq's daily limit stalled it. Run once, in the run's environment only: BRAIN_PROVIDER=fireworks, model `auto` (the Nexus router; the model it picks is recorded in the file as routed_to), reasoning_effort="none", at most 20 brain requests, Deepgram for the speech-to-text. The default brain stays Groq gpt-oss-20b and pipeline.py is not changed; voice/testing/file_caller.py sets the model and reasoning for this run only. This overrides the 2026-12-16 line that nothing recorded on Fireworks goes into a proof fixture, for tests/voice/recorded/a4_run.json only. The recording is of whichever model the router picks, so a rerun may differ; the offline check replays the file and stays deterministic.
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · the recording may be Fireworks Nexus auto
+JM approved on 2026-12-16 ("Approve, proceed").
+Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts the recording's brain_model equals Groq's gpt-oss-20b. Only that one assertion changes: brain_model must be that or "fireworks_ai/nexus-auto", and pipeline.BRAIN_MODEL must still be Groq's. Every other assertion, the 4 to 20 request bound and all fixtures stay.
+Affects: A-voice (unlock, edit the line, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 live run cap raised from 20 to 40 brain requests
+JM decided on 2026-12-16 ("Raise cap to 40"), after the Fireworks Nexus run hit 20 requests during clip 3 with 2 of 4 clips saved (the earlier Groq run hit 20 at clip 4). The pipeline sends draft requests while she is still speaking, so four clips need more than 20.
+Why: the 2026-12-15 "about 20 Groq requests" rule was set for Groq's 100-a-day free limit; the run now goes to Fireworks, which has no such limit on this key. RECORD_LIMIT in voice/testing/file_caller.py becomes 40, and the recording's request count may be 4 to 40. Repeats and the mutant still replay the file with 0 live requests. Correction to the entry above: the recording file is tests/voice/recorded/a4_run.json (it says "a_run").
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · request bound 4 to 40
+JM approved on 2026-12-16 ("Raise cap to 40").
+Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts 4 <= brain_requests <= 20, and the other test bounds the replay at 3 times that count. Only the upper number in the first assertion (20 to 40) and its message change, in the same edit as the brain_model line in the entry above. Every other assertion stays.
+Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 request cap applies to Groq only, none for Fireworks
+JM decided on 2026-12-16 ("We only want the cap for the Groq only"), after being told the 20-request cap was set to protect Groq's 100-a-day allowance. Replaces the 20-to-40 raise above.
+Why: Fireworks has no such daily limit on this key. RECORD_LIMIT in voice/testing/file_caller.py is 20 again and applies only when BRAIN_PROVIDER is unset (Groq); a BRAIN_PROVIDER=fireworks run has no limit. The recording's brain_requests is still written, so a Fireworks run is as large as its drafts make it (26 on 2026-12-16).
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · request bound is for Groq only
+JM approved on 2026-12-16 ("We only want the cap for the Groq only").
+Why: in test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests, `assert 4 <= recording["brain_requests"] <= 20` becomes `assert recording["brain_requests"] >= 4`, plus `<= 20` only when recording["brain_model"] is Groq's. This replaces the "4 to 40" entry above; the brain_model line change in the first A4 entry stays. Every other assertion stays.
+Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · unlock accepts only a new TEST-CHANGE heading
+JM approved on 2026-12-16 ("approve all three TEST-CHANGEs"; open item 5).
+Why: approved_change() returns the first "## ... TEST-CHANGE ... <path>" heading on main, so an old entry can unlock the same file again later without JM agreeing to that change. cmd_unlock must use the newest heading for the path, and refuse it when that heading is the one a previous re-lock already recorded in the file's changed_by_decision, demanding a fresh entry for the next unlock.
+Affects: 0-integrator (mutants and lock/unlock in scripts/integrity.py; tests/infra/test_03_harness.py and tests/board/test_progress.py stay green; new checks in a new test file). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · mutant copies never carry LIVE keys
+JM approved on 2026-12-16 ("approve all three TEST-CHANGEs"; open items 9 and 18).
+Why: copy_repo copies .env into every mutant temp folder, the one place LIVE keys leave main's folder. The temp copy's .env must be written filtered, like .env.tracks: data-mode settings (DATA_MODE, FAKE_DB) and TEST and SIM keys only, never the LIVE keys or the live DATABASE_URL line. Every locked mutant's check must still run and turn red for the right reason (spot-check a few locked ids with integrity.py mutate).
+Affects: 0-integrator (make prove-red, every mutant). Contract change: no.
+
+## 2026-12-16 · 0-integrator · C4 family-preview fix starts now
+JM decided on 2026-12-16 ("start C4's fix"), replacing the 2026-12-15 "C4 family-preview guard is fixed after the demo" entry: the fix now comes before the demo. A5 and B3 stay parked.
+Why: C4 failed review for private-text leaks in dashboard/family.py and dashboard/queries.py (a "Will Harris" name passes "Will came by"; private "He is dying" passes "someone who died"; people.relationship not hidden at queries.py lines 114-116; finding words pass: pausing, repetition, unwell, cancer, stroke, tripped, nurse, prescription; curly ornament quotes and nested single quotes pass unverified; C4_sweep.py and verify_c4.py are locked and stale, with no feature file for /fami). C-dash may set C4 back to in_progress. Any TEST-CHANGE C4's stale locked sweep files need is logged by 0-integrator on main first.
+Affects: C-dash (C4 unblocked; merge main before working). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/contract/test_fake_dbs.py tests/contract/test_02_entry_points.py · concurrent make verify must not race on the fake databases
+JM approved on 2026-12-16 ("Log both TEST-CHANGEs").
+Why: two make verify runs at once (main and a track, or a mutant copy) race in the all-four create-all steps (test_all_four_exist_with_the_schema, test_create_all_runs_the_guard_on_each_database), so a correct run can fail and block parallel development. The fix belongs in the code first: scripts/seed.py --create-all (not locked) must be safe to run concurrently, e.g. serialize on a Postgres advisory lock and create only the databases that are missing. The two locked tests may change only as much as the race-safe contract needs (no assertion weakened, no case removed); every other file stays untouched. If seed.py alone fixes it and both tests pass unchanged, they are not unlocked.
+Affects: all sessions (make verify, prove-red, evening merges). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE Makefile · prove-red runs independent mutants in parallel
+JM approved on 2026-12-16 ("Log both TEST-CHANGEs").
+Why: make prove-red runs the 18 locked mutants one after another, each re-running its check (about 40 minutes on main; milestone 04 runs it twice in its lock and check). The mutants are independent temp copies, so the prove-red recipe may run them in parallel, but only where two checks cannot share a fake database: the create-all race is fixed first (entry above), and any mutant whose check runs make verify or touches all four fake DBs (03 today) runs alone. Every mutant must still print its "<id> mutant: red" line, and a survivor or invalid result must still fail the target; if safe parallelism cannot be guaranteed, prove-red stays serial and the session reports why. Makefile is locked by 00: unlock, edit, re-lock through the normal path.
+Affects: 0-integrator (Makefile; tests/integration/test_04_merge.py reads the same "mutant: red" lines). Contract change: no.
