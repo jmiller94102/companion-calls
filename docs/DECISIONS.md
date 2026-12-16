@@ -552,3 +552,12 @@ Affects: A-voice (A5), B-sim (B3, B4), 0-integrator (J4, J5). Contract change: n
 JM approved on 2026-12-16 ("can you complete the dependencies so we can start J1-J5?"). Replaces the 2026-12-14 withdrawal of the B3 boundary cases.
 Why: B3's review failed on two missing boundary cases: test_b3_metrics.py:238 pins nothing about the 3-to-10-day repeat window (days 3 and 10 count 1, days 2 and 11 count 0, one earlier call at a time); test_b3_metrics.py:139 has no 4-word short-answer case (SHORT_ANSWER_WORDS = 4 passes; add a 4-word turn expecting 0.0). Cases are added only; nothing is removed or loosened. B-sim merges main, unlocks the file, adds them, re-locks with B3 and re-reviews.
 Affects: B-sim (unlock, add, relock, review). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/integration/test_04_merge.py · a merge cannot approve its own lock rewrite
+JM approved on 2026-12-16 ("should we Log the 04 TEST-CHANGE and merge key-guards?").
+Why: milestone 04's review failed: lock_problems reads approved TEST-CHANGE headings from docs/DECISIONS.md as it stands in the merge commit itself, so a branch that adds a TEST-CHANGE heading and rewrites a lock hash and is then merged --no-ff passes its own approval. The check must read approved headings only from the merge's first parent (main before the merge); a heading added by the merged branch does not count for that merge. 04's other finding (copy_repo copies .env into mutant temp folders) is fixed on the key-guards branch under the earlier TEST-CHANGE scripts/integrity.py · mutant copies never carry LIVE keys. Change only that lookup in lock_problems, plus a case proving a branch that adds its own heading and rewrites a lock hash is caught; every other assertion stays. test_04_merge.py is locked by 04: 0-integrator unlocks, edits and re-locks with 04, then re-reviews.
+Affects: 0-integrator (04 re-review). Contract change: no.
+
+## 2026-12-16 · 0-integrator · B3: there was never a demo
+JM, 2026-12-16: "There was never a demo, it was more of a end to end test today." The 2026-12-14 pause of B3 ("leave the locked test until after the demo") is superseded by the 2026-12-16 unpark entry: B3's two boundary cases, re-review and then B4 proceed now, with no demo condition.
+Affects: B-sim (B3, B4). Contract change: no.
