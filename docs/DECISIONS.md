@@ -421,3 +421,40 @@ JM chose "Fix, then accept" on 2026-12-14, after C5's first failed review.
 Decision: C-dash fixes the code (the -0.00 kappa, the untagged sim labels pooled with live labels in live mode, the other display bug) and, once C5's check passes with its mutant red, runs `progress.py accept C5`. No further review and no test change.
 Known test gaps, to fix after the demo: the real-sim case compares two empty lists and passes with a mission hidden; "last pass" is not pinned; neither new page is tested in live mode.
 Affects: milestone C5 only. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c7_family_note.py · fix the test's own mistakes and add cases
+JM approved on 2026-12-15 ("Yes, with a diff").
+Why: the locked test has 7 mistakes of its own (a helper where None means "use the default", so two cases test the good draft; an UPDATE that hits a primary key; whole-word checks done as substrings; "quoted" allowed inside a quote; wrong-resident plants; a facts insert missing two columns; "5 of 7" for "5 of 5"; dates where a datetime is needed), so the code cannot pass. About 14 gaps found by C-dash's sweep are added.
+Terms: C-dash writes down every case it changes or drops with the reason; none may be easier to pass than before. 0-integrator keeps the list in the log.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · fix the test's own mistakes
+JM approved on 2026-12-15 ("Yes, fix them").
+Why: the test plants values the contract rejects (move "ask_open_question", guardrail "scam_talk", risk_level "low"; valid are steer, honest_ai, none), so three event types go untested, and one planted goal text collides with a seed goal. Four of its 30 cases fail for those reasons. Fix the planted values only; no case is weakened or dropped, and C-dash lists each case it changes.
+Known limit: the live page polls the stored call_events rows, not the NOTIFY channel the contract names, so a notify-only turn.partial never shows. Not fixed before the demo.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · the live view links from the home page only
+JM approved on 2026-12-15 ("Yes, home page only").
+Why: a "Live view" link in the top menu breaks about 130 cases of the locked C3 and C4 tests, which fix the menu. C6 links from the home page as C4 and C5 did, and the one C6 case that clicked the menu link clicks the home-page link instead. No other case changes.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/test_data_mode.py · the live-mode guard plants an in-progress call
+JM approved on 2026-12-15 ("Plant a call in the test").
+Why: test_no_dashboard_query_returns_a_fake_row_in_live_mode wants every public dashboard query to return rows on the seed, but the seed has no call in progress, so C6's live_calls returns none. The seed stays as it is (the locked seed tests fix 28 calls). The guard plants one in-progress fake call and one call event in its own transaction and rolls it back. Every assertion stays, including that live and sim readers see nothing.
+Affects: C-dash, all sessions (the guard runs in make verify). Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · seed goals exclude the test's own planted goals
+JM approved on 2026-12-15 ("Yes, allow it"). Second fix to this file's own mistakes.
+Why: "the seed goal text never appears" reads every row of mission_goals, including goals the test planted for the mode's own call, so it fails for sim and live whatever is planted. The list now leaves out goals the test planted (the ones containing its markup). Real seed goals are still checked as strictly; nothing else changes.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · C4 family-preview guard is fixed after the demo
+JM decided on 2026-12-15: fix C4's guard after the demo, not before.
+Why: the family-update preview still lets private text through (C4 failed two reviews and is committed as unfinished). The fix costs allowance that Wednesday's voice proof needs. Until then C4 and anything from C7's note stay out of the demo, nothing goes through the family guard, and no real resident is used.
+Affects: C-dash (C4 stays blocked). Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · fake-model checks for the Fireworks switch
+JM approved on 2026-12-15 ("Yes, change it").
+Why: A-voice's off-by-default Fireworks brain option (BRAIN_PROVIDER=fireworks, key name FIREWORKS_AI_API_KEY) has tests that use a fake model and make no network call, so the forced-network-failure run cannot fail them. One list, FAKE_MODEL_CHECKS, names tests/voice/test_a3_fireworks.py and skips only it in test_no_check_prints_a_key. Every other check still runs under both failures, and voice/pipeline.py keeps its networked check (test_a3_latency.py). The file stays unlocked on main until 0-integrator's next lock. There is no .env.example on main, so no placeholder is added; the key name is read from the environment.
+Affects: A-voice (merge main, commit its Fireworks change). Contract change: no.
