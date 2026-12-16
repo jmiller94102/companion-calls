@@ -223,9 +223,15 @@ def family_hidden(conn, sources):
         "union all select a.resident_id, a.companion_said from alerts a "
         "where a.data_source = any(%(sources)s) and a.resident_id is not null "
         "and a.companion_said is not null")
+    flags = (
+        " union all select f.resident_id, e->>'quote' as text from clinician_flags f, "
+        "jsonb_array_elements(coalesce(f.excerpts, '[]'::jsonb)) e "
+        "where f.data_source = any(%(sources)s) and e->>'quote' is not null "
+        "union all select f.resident_id, f.summary from clinician_flags f "
+        "where f.data_source = any(%(sources)s) and f.summary is not null")
     return conn.execute(
         "select c.resident_id, t.text from turns t join calls c on c.id = t.call_id "
-        "where c.data_source = any(%(sources)s) and t.private" + memory + alerts,
+        "where c.data_source = any(%(sources)s) and t.private" + memory + alerts + flags,
         {"sources": sources}).fetchall()
 
 

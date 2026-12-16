@@ -1,8 +1,9 @@
 """The C4 promise sweep: break one promise at a time in a temporary copy and run the check.
 
-Every case must go red. dashboard/ here is never touched. Run by hand, .venv/bin first on PATH:
-    python tests/dash/mutants/C4_sweep.py [name part ...]
-Cases share this folder's fake database, so run no other tests meanwhile."""
+Every case must go red. dashboard/ here is never touched. The data-mode guard runs first; the
+copy carries no .env (the data-mode settings come from this process's environment). Run by hand,
+.venv/bin first on PATH, with no other tests running (cases share this folder's fake database):
+    python tests/dash/mutants/C4_sweep.py [name part ...]"""
 import os
 import pathlib
 import shutil
@@ -11,20 +12,12 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from db import contract  # noqa: E402
+
 CHECK = "tests/dash/test_c4_family.py"
 Q, F, A = "dashboard/queries.py", "dashboard/family.py", "dashboard/app.py"
 T, B = "dashboard/templates/family.html", "dashboard/templates/page.html"
-
-# Adds the page to the app and the home page where the folder has not done so yet.
-WIRING = [
-    (A, "from dashboard import actions, panels, queries\n",
-        "from dashboard import actions, family, panels, queries\n"),
-    (A, "    panels.add_routes(app, page, url, sources)\n",
-        "    panels.add_routes(app, page, url, sources)\n"
-        "    family.add_routes(app, page, url, sources)\n"),
-    (B, '<a href="/residents">Residents</a></p>',
-        '<a href="/residents">Residents</a> · <a href="/family">Family update preview</a></p>'),
-]
 
 
 def blank(expression):
@@ -97,31 +90,61 @@ CASES = [
     cut("another family name", F, "family_name=names[who]", "family_name=sorted(names.values())[0]"),
     cut("family name ignored", Q, "nullif(p.family_name, ''), ", ""),
     cut("preferred name ignored", Q, "nullif(r.preferred_name, ''), ", ""),
-    cut("empty parts padded", F, "if x]\n\n\ndef quotes", "if x is not None]\n\n\ndef quotes"),
+    cut("empty parts padded", F, "if x]\n\n\ndef odd_quote", "if x is not None]\n\n\ndef odd_quote"),
     # what may never reach a family
     cut("no safety check", F, "elif not passes(note, lines, hidden):", "elif False:"),
     cut("no finding words", F, "not FINDING_WORDS.search(x) and ", ""),
-    *[cut(f"finding word dropped: {w}", F, f"{pattern}", "")
-      for w, pattern in [("score", "scores?|"), ("flag", "flags?|"), ("trend", "trends?|"),
-                         ("health", "health\\w*|"), ("memory", "memory|"), ("forgot", "forg[eo]t\\w*|"),
-                         ("decline", "declin\\w*|"), ("pause", "pause\\w*|"), ("confus", "confus\\w*|"),
-                         ("sleep", 'sleep\\w*|'), ("slept", "slept|"), ("pain", "pain\\w*|"),
-                         ("alert", "alerts?|"), ("scam", "scam\\w*|"), ("diagnos", "diagnos\\w*|"),
-                         ("cognit", "cognit\\w*|"), ("dementia", "dementia|"),
-                         ("symptom", "symptom\\w*|"), ("risk", "risk\\w*|"),
-                         ("medication", "|medication\\w*")]],
-    cut("finding word dropped: worried", F, 'r"worried|', 'r"'),
+    cut("banned list unchecked", F, "not family_note.banned_hits(x)", "True"),
+    *[cut(f"finding word dropped: {w}", F, pattern)
+      for w, pattern in [("score", "scor(?:e[ds]?|ing)|"), ("flag", "flag(?:s|ged|ging)?|"),
+                         ("trend", "trend(?:s|ed|ing)?|"), ("health", r"\w*health\w*|"),
+                         ("memory", "memor(?:y|ies)|"), ("forgot", r"forg[eo]t\w*|"),
+                         ("decline", r"declin\w*|"), ("pause", r"paus\w*|"),
+                         ("repeat", r"repeat\w*|repet\w*|"), ("confusion", r"confus\w*|"),
+                         ("sleep", r"\w*sleep\w*|"), ("slept", "slept|"),
+                         ("pain", r"pain(?:s|ed|ful\w*|less\w*|killers?)?|"),
+                         ("alert", r"alert\w*|"), ("scam", r"scam(?:s|med|ming|mer\w*)?|"),
+                         ("diagnos", r"diagnos\w*|"), ("cognit", r"cognit\w*|"),
+                         ("dementia", "dementia|"), ("symptom", r"symptom\w*|"),
+                         ("risk", r"risk\w*|"), ("worried", r"worr\w*|"),
+                         ("fall", r"fall(?:s|en|ing)?|fell|"), ("trip", r"trip(?:s|ped|ping)?|"),
+                         ("medication", r"medic\w*|"), ("doctor", "doctors?|"),
+                         ("hospital", r"hospital\w*|"), ("ill", r"ill|illness\w*|unwell|"),
+                         ("cancer", r"cancer\w*|stroke\w*|"), ("sick", r"sick\w*|"),
+                         ("hurt", r"hurt\w*|"), ("sore", r"sore\w*|"),
+                         ("nurse", r"nurs(?:e[sd]?|ing)|"), ("prescription", r"prescri\w*|"),
+                         ("ache", r"(?:head|back|tooth|stomach|ear)?ach(?:e[ds]?|ing|y)|"),
+                         ("injury", r"injur\w*|"), ("surgery", r"surger\w*|"),
+                         ("dizzy", r"dizz\w*|"), ("depressed", r"depress\w*|"),
+                         ("anxious", r"anxi\w*")]],
     cut("finding words case sensitive", F, ", re.IGNORECASE)", ")"),
     cut("subject unchecked", F, 'for value in [note["subject"], *note', "for value in [*note"),
     cut("sections unchecked", F, ', *note["sections"].values()] for', "] for"),
     cut("only shown parts checked", F, '*note["sections"].values()]',
         '*[note["sections"].get("days_line")]]'),
     cut("quotes unchecked", F, "and quotes_are_hers(x, own)", ""),
-    cut("open quote allowed", F, "return False\n    return all", "pass\n    return all"),
-    cut("curly quotes unseen", F, 'text.replace("“", \'"\').replace("”", \'"\')', "text"),
-    cut("comma not allowed inside", F, 'quote.rstrip(".,")', 'quote.rstrip(".")'),
-    cut("quote ignores case", F, 'any(quote.rstrip(".,") in line', 'any(quote.rstrip(".,").lower() in line.lower()'),
-    cut("first quote only", F, "for quote in pieces[1::2])", "for quote in pieces[1:2])"),
+    cut("odd quotes ignored", F, "if odd_quote(text):", "if False:"),
+    cut("handled quotes widened", F, "HANDLED_QUOTES = frozenset(\"\\\"'“”‘’\")",
+        "HANDLED_QUOTES = frozenset(\"\\\"'“”‘’「」\")"),
+    cut("odd quote marks not refused", F, "c in ODD_QUOTES or ", ""),
+    cut("open double quote allowed", F, "if len(pieces) % 2 == 0:  # a quote mark left open",
+        "if False:"),
+    cut("leftover single quote allowed", F,
+        "if \"'\" in POSSESSIVE_S.sub(\"\", SINGLE_QUOTED.sub(\"\", marked)):", "if False:"),
+    cut("plural possessive refused", F, 'POSSESSIVE_S = re.compile(r"(?<=\\ws)\'(?=\\s+\\w)")',
+        'POSSESSIVE_S = re.compile(r"(?<=\\ws)\'")'),
+    cut("single quotes unchecked", F, "for span in [*pieces[1::2], *single]:",
+        "for span in [*pieces[1::2]]:"),
+    cut("first quote only", F, "for span in [*pieces[1::2], *single]:",
+        "for span in [*pieces[1:2], *single]:"),
+    cut("curly quotes unseen", F, "text.translate(STRAIGHT))", "text)"),
+    cut("comma not allowed inside", F, 'strip().rstrip(".,")', 'strip().rstrip(".")'),
+    ("quote ignores case", [
+        (F, "quote = span.replace(\"’\", \"'\").strip().rstrip(\".,\")",
+         "quote = span.replace(\"’\", \"'\").strip().rstrip(\".,\").lower()"),
+        (F, "re.search(whole, line) for line in said", "re.search(whole, line.lower()) for line in said")]),
+    cut("word boundary around quote dropped", F,
+        r"(?<![\w'-]){re.escape(quote)}(?![\w'-]|[.,]\d)", r"{re.escape(quote)}"),
     cut("any week's words", F, 'if week[0] <= line["day"] <= week[1]]', "]"),
     cut("week one day long at the end", F, "dt.timedelta(days=6)", "dt.timedelta(days=7)"),
     cut("week short", F, "dt.timedelta(days=6)", "dt.timedelta(days=5)"),
@@ -133,13 +156,28 @@ CASES = [
     cut("private words quotable", Q, "t.speaker = %s and not t.private", "t.speaker = %s"),
     cut("hidden unchecked", F, "and not holds_hidden(x, hidden) for", "for"),
     cut("another's secrets count", F, 'for h in hidden if h["resident_id"] == who]', "for h in hidden]"),
-    cut("hidden case sensitive", F, "words = \" \".join(secret.split()).casefold()", "words = \" \".join(secret.split())"),
-    cut("hidden inside words", F, 'rf"(?<!\\w){re.escape(words)}(?!\\w)"', "re.escape(words)"),
+    cut("hidden case sensitive", F, ").casefold().split())", ").split())"),
+    cut("hidden inside words", F, 'rf"(?<!\\w){re.escape(whole)}(?!\\w)"', "re.escape(whole)"),
+    cut("names not counted", F, "or named)", "or False)"),
+    cut("irregular lie dropped", F, '"lying": "lie", "lies": "lie", "lied": "lie",', ""),
     *[cut(f"hidden dropped: {t}.{c}", Q, f'("{t}", "{c}")', '("facts", "text")')
       for t, c in [("episodes", "text"), ("stories", "summary"), ("people", "name"),
-                   ("people", "details"), ("people", "status_notes")]],
+                   ("people", "relationship"), ("people", "details"), ("people", "status_notes")]],
     cut("hidden dropped: facts", Q, 'for table, column in (("facts", "text"), ', "for table, column in ("),
     cut("hidden dropped: private turns", Q, "and t.private\" + memory", "and t.private and false\" + memory"),
+    cut("alerts dropped", Q, 'and t.private" + memory + alerts + flags',
+        'and t.private" + memory + flags'),
+    cut("alert excerpt dropped", Q,
+        '"where a.data_source = any(%(sources)s) and a.resident_id is not null "',
+        '"where false and a.data_source = any(%(sources)s) and a.resident_id is not null "'),
+    cut("alert companion words dropped", Q, '"and a.companion_said is not null"', '"and false"'),
+    cut("flags dropped", Q, 'and t.private" + memory + alerts + flags',
+        'and t.private" + memory + alerts'),
+    cut("flag excerpt dropped", Q,
+        '"where f.data_source = any(%(sources)s) and e->>\'quote\' is not null "',
+        '"where false and f.data_source = any(%(sources)s) and e->>\'quote\' is not null "'),
+    cut("flag summary dropped", Q, '"where f.data_source = any(%(sources)s) and f.summary is not null"',
+        '"where false"'),
     cut("sensitive allowed", Q, "share_level <> '{ShareLevel.SHARE}' ", "share_level = '{ShareLevel.PRIVATE}' "),
     cut("private allowed", Q, "share_level <> '{ShareLevel.SHARE}' ", "share_level = '{ShareLevel.SENSITIVE}' "),
     cut("shareable treated as secret", Q, "share_level <> '{ShareLevel.SHARE}' ", "true "),
@@ -160,15 +198,10 @@ CASES = [
 def make_copy(dst):
     listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    for name in [f for f in listed.split("\0") if f] + [".env"]:
+    for name in [f for f in listed.split("\0") if f]:
         if (ROOT / name).is_file():
             (dst / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, dst / name)
-    for file, old, new in WIRING:
-        text = (dst / file).read_text()
-        if new not in text:
-            assert text.count(old) == 1, ("wiring", file, old)
-            (dst / file).write_text(text.replace(old, new))
 
 
 def run(dst, env):
@@ -179,6 +212,7 @@ def run(dst, env):
 
 
 def main(picks):
+    contract.assert_data_mode()  # first: refuse to run on the wrong database
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env.update(PATH=f"{ROOT}/.venv/bin:{env['PATH']}", SEED="1234", PYTHONHASHSEED="0")
     cases = [c for c in CASES if not picks or any(p in c[0] for p in picks)]

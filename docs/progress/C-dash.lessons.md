@@ -82,3 +82,9 @@ Symptom: family.py FINDING_WORDS misses most of dashboard/banned_words.txt; stem
 Root cause: the fix added only the words the second review named, not the locked banned list C7 already enforces; hidden text still omitted alerts and flags that C7's hidden_of holds.
 Rule: one banned list for the family note and the preview (family_note.banned_hits); hidden_of's tables are the reference for family_hidden, and if a locked test collides, report a TEST-CHANGE instead of dropping the guard.
 Enforced by: family.passes calls family_note.banned_hits; family_hidden adds alerts; tests/dash/test_c4_review.py (105 cases). clinician_flags needs a TEST-CHANGE (seeded flag summary says "story"/"two", colliding with the locked test's planted "Cedar story."/"Cedar joy two.").
+
+## 2026-12-16T22:27:54Z · C-dash · C4 · third-review fix, TEST-CHANGE applied
+Symptom: adding clinician_flags to family_hidden would withhold the locked test's planted Charlie note, because its filler words ("Cedar story.", "Cedar joy two.") share "story" and "two" with the seeded flag summary.
+Root cause: a word-based guard over hidden text collides with any planted filler word that appears in seeded alerts, flags or private rows; the locked plant was written before flags were hidden.
+Rule: before adding a new hidden source, run every planted word through the guard against the seeded hidden text; if a locked plant collides, ask for a TEST-CHANGE to rename the filler (same assertions), never weaken the guard or drop the source.
+Enforced by: the locked C4 test (sections_for filler renamed to tale/second/next/third; flag excerpt and summary cases) and C4_sweep.py breaks for flags and alerts.
