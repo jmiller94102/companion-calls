@@ -498,3 +498,13 @@ Affects: A-voice (A4 recording and check). Contract change: no.
 JM approved on 2026-12-16 ("Raise cap to 40").
 Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts 4 <= brain_requests <= 20, and the other test bounds the replay at 3 times that count. Only the upper number in the first assertion (20 to 40) and its message change, in the same edit as the brain_model line in the entry above. Every other assertion stays.
 Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 request cap applies to Groq only, none for Fireworks
+JM decided on 2026-12-16 ("We only want the cap for the Groq only"), after being told the 20-request cap was set to protect Groq's 100-a-day allowance. Replaces the 20-to-40 raise above.
+Why: Fireworks has no such daily limit on this key. RECORD_LIMIT in voice/testing/file_caller.py is 20 again and applies only when BRAIN_PROVIDER is unset (Groq); a BRAIN_PROVIDER=fireworks run has no limit. The recording's brain_requests is still written, so a Fireworks run is as large as its drafts make it (26 on 2026-12-16).
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · request bound is for Groq only
+JM approved on 2026-12-16 ("We only want the cap for the Groq only").
+Why: in test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests, `assert 4 <= recording["brain_requests"] <= 20` becomes `assert recording["brain_requests"] >= 4`, plus `<= 20` only when recording["brain_model"] is Groq's. This replaces the "4 to 40" entry above; the brain_model line change in the first A4 entry stays. Every other assertion stays.
+Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
