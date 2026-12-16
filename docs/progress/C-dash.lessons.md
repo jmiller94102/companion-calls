@@ -76,3 +76,9 @@ Symptom: C4's second review found private names and short phrases, people.relati
 Root cause: the guard was a hand-kept word list and regex set; C7's family_note.py had already solved names and forms on main, but C4 kept its own weaker copy.
 Rule: when a sibling module on main already passes the cases a guard misses, port that proven logic (telling_words, same_root, IRREGULAR, IRREGULAR die) instead of extending the old list; add the new cases in an unlocked review file first, red then green.
 Enforced by: tests/dash/test_c4_review.py (60 cases, unlocked, red on the old code); needs a TEST-CHANGE to fold into locked tests/dash/test_c4_family.py and C4_sweep.py.
+
+## 2026-12-16T21:42:35Z · C-dash · C4 · review failed (third review)
+Symptom: family.py FINDING_WORDS misses most of dashboard/banned_words.txt; stem lying gives ly while lies gives li; queries.py family_hidden misses alerts and clinician_flags; no feature file.
+Root cause: the fix added only the words the second review named, not the locked banned list C7 already enforces; hidden text still omitted alerts and flags that C7's hidden_of holds.
+Rule: one banned list for the family note and the preview (family_note.banned_hits); hidden_of's tables are the reference for family_hidden, and if a locked test collides, report a TEST-CHANGE instead of dropping the guard.
+Enforced by: family.passes calls family_note.banned_hits; family_hidden adds alerts; tests/dash/test_c4_review.py (105 cases). clinician_flags needs a TEST-CHANGE (seeded flag summary says "story"/"two", colliding with the locked test's planted "Cedar story."/"Cedar joy two.").

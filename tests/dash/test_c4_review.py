@@ -42,9 +42,20 @@ def test_part_of_a_private_name_or_short_phrase_is_withheld(kept, text):
 @pytest.mark.parametrize("kept,text", [
     ("He is dying", "Lily called about the swim team."),
     ("Will Harris owes her money", "The garden is lovely."),
-], ids=["unrelated", "unrelated to a name"])
+    ("He is lying to me", "He told the truth."),
+], ids=["unrelated", "unrelated to a name", "unrelated to lying"])
 def test_unrelated_words_do_not_withhold(kept, text):
     assert passes(text, hidden=[kept])
+
+
+@pytest.mark.parametrize("kept,text", [
+    ("He is lying to me", "He lies."),
+    ("He is lying to me", "He lied."),
+    ("He is lying to me", "The lying stopped."),
+    ("She memorised the recipe", "She memorized it."),
+], ids=["lies", "lied", "lying", "memorised"])
+def test_another_form_of_a_private_phrase_is_withheld(kept, text):
+    assert not passes(text, hidden=[kept])
 
 
 # ---------- more finding words ----------
@@ -52,7 +63,12 @@ def test_unrelated_words_do_not_withhold(kept, text):
 MORE_FINDINGS = ["pausing", "pauses", "paused", "repetition", "repeated", "repeating", "unwell",
                  "cancer", "cancers", "stroke", "strokes", "tripped", "tripping", "trip",
                  "nurse", "nurses", "nursed", "nursing", "prescription", "prescriptions",
-                 "prescribed", "prescribing"]
+                 "prescribed", "prescribing", "mood", "moods", "wellbeing", "tired", "lonely",
+                 "dying", "died", "dead", "death", "hip", "hips", "knee", "knees", "broke",
+                 "broken", "crisis", "abuse", "abused", "suicide", "clinic", "clinics",
+                 "therapy", "heart", "emergency", "emergencies", "ambulance", "clinician",
+                 "wandering", "fraud", "bruise", "bruised", "fracture", "disoriented",
+                 "deteriorating", "stumbled", "memorised", "memorized"]
 MORE_FINE = ["nursery", "tripod", "stroller", "sport", "pastry"]
 
 
@@ -146,3 +162,30 @@ def test_an_ornament_quote_withholds_the_note(base, page, fresh):
     set_note(ALPHA, sections_for("Apple") | {"story": "She said 「the red kettle」."})
     check_family(page, base, SEEDED_MODES, withheld={ALPHA})
     never_in_html(page, ["Apple"])
+
+
+ALERT = dict(id=fid("e901"), resident_id=ALPHA, level="same_day", kind="wrong_memory",
+             source="judge", status="closed",
+             excerpt=[{"turn_no": 1, "speaker": "resident", "text": "Velvet Lantern"}],
+             companion_said="Cobalt Anchor", created_at="2026-12-01T12:00:00+00:00")
+
+
+def test_an_alerts_excerpt_and_companion_words_are_among_the_hidden_text(fresh):
+    add("alerts", **ALERT)
+    with contract.connect(seeded_url()) as c:
+        hidden = [r["text"] for r in queries.family_hidden(c, ["fake"])]
+    assert "Velvet Lantern" in hidden and "Cobalt Anchor" in hidden
+
+
+def test_an_alerts_words_withhold_the_note(base, page, fresh):
+    add("alerts", **ALERT)
+    set_note(ALPHA, sections_for("Apple") | {"people": ["About the velvet lantern."]})
+    check_family(page, base, SEEDED_MODES, withheld={ALPHA})
+    never_in_html(page, ["velvet", "Apple"])
+
+
+def test_the_companions_words_on_an_alert_withhold_the_note(base, page, fresh):
+    add("alerts", **ALERT)
+    set_note(ALPHA, sections_for("Apple") | {"people": ["About the cobalt anchor."]})
+    check_family(page, base, SEEDED_MODES, withheld={ALPHA})
+    never_in_html(page, ["cobalt", "Apple"])

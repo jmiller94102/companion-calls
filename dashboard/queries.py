@@ -215,9 +215,17 @@ def family_hidden(conn, sources):
         for table, column in (("facts", "text"), ("episodes", "text"), ("stories", "summary"),
                               ("people", "name"), ("people", "relationship"),
                               ("people", "details"), ("people", "status_notes")))
+    alerts = (
+        " union all select a.resident_id, e->>'text' as text from alerts a, "
+        "jsonb_array_elements(coalesce(a.excerpt, '[]'::jsonb)) e "
+        "where a.data_source = any(%(sources)s) and a.resident_id is not null "
+        "and e->>'text' is not null "
+        "union all select a.resident_id, a.companion_said from alerts a "
+        "where a.data_source = any(%(sources)s) and a.resident_id is not null "
+        "and a.companion_said is not null")
     return conn.execute(
         "select c.resident_id, t.text from turns t join calls c on c.id = t.call_id "
-        "where c.data_source = any(%(sources)s) and t.private" + memory,
+        "where c.data_source = any(%(sources)s) and t.private" + memory + alerts,
         {"sources": sources}).fetchall()
 
 

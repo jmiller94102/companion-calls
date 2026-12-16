@@ -1,7 +1,28 @@
 # C-dash progress
 
 JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
-Current milestone: C4, fix landed 2026-12-16; check 251 passed, mutant red; waiting for review and a TEST-CHANGE.
+Current milestone: C4, third-review fixes landed 2026-12-16; check 251 passed, mutant red; in review, needs a TEST-CHANGE.
+
+## C4 third-review fix (2026-12-16)
+Reviewer verdict on the second-review fix: FAIL (recorded; review_fails 3, blocked). Findings fixed in 47697ba's follow-up:
+- dashboard/family.py passes() now also calls family_note.banned_hits, so the locked banned_words.txt
+  (mood, wellbeing, tired, lonely, die/dying/dead/death/died, hip, knee, broke, crisis, abuse, suicide,
+  clinic, therapy, heart, emergency, ambulance, clinician, wander, fraud, bruise, fracture,
+  disoriented, deteriorating, stumbled, memor*) withholds a note.
+- IRREGULAR adds lying/lies/lied -> lie; memorised/memorized caught by the banned list's memor*.
+- dashboard/queries.py family_hidden now adds alerts: excerpt texts and companion_said.
+- tests/dash/test_c4_review.py now 105 cases (added banned-list words, lying forms, alert hidden/preview).
+Locked check unchanged: progress.py check C4 PASS, 251 passed, mutant red.
+Still open, needing a TEST-CHANGE on main (cannot be fixed inside C-dash without breaking the locked test):
+- clinician_flags excerpts and summary in family_hidden: the seeded Charlie flag summary says
+  "repeated story over two weeks", whose telling words "story" and "two" collide with the locked
+  test's planted sections "Cedar story." and "Cedar joy two." (test_every_part_of_every_note...,
+  test_the_stricter...). 0-integrator must log the flag guard plus a test fix (e.g. plant sections
+  that do not share a word with the seeded flag, or adjust that case) before C-dash adds flags.
+- tests/dash/test_c4_family.py: fold in tests/dash/test_c4_review.py (add only).
+- tests/dash/mutants/C4_sweep.py (locked): add assert_data_mode(), stop copying .env, fix stale patterns.
+- tests/dash/verify_c4.py (locked): error-crash step expects 500 for a badly shaped note (now withheld 200).
+- No docs/features/J*.md or journey covers /family (0-integrator).
 
 ## C4 second-review fix (2026-12-16)
 Merged main (b6e51e4, includes DECISIONS "C4 family-preview fix starts now"); progress.py start C4.

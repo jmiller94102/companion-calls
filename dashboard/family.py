@@ -8,7 +8,7 @@ import unicodedata
 
 from fastapi import Request
 
-from dashboard import queries
+from dashboard import family_note, queries
 from db import contract
 from db.contract import UpdateMode
 
@@ -37,6 +37,7 @@ whom why will with wo would yes you your new old""".split())
 FUNCTION = frozenset("""a an and as at be but by do for he her his i if in is it me my no of on or
 she so the to us we you your""".split())
 IRREGULAR = {"died": "die", "dying": "die", "dies": "die", "dead": "die", "death": "die",
+             "lying": "lie", "lies": "lie", "lied": "lie",
              "fell": "fall", "fallen": "fall", "slept": "sleep", "took": "take", "taken": "take",
              "paid": "pay", "sold": "sell", "lost": "lose", "stole": "steal", "stolen": "steal",
              "gave": "give", "given": "give", "drove": "drive", "driven": "drive",
@@ -171,8 +172,8 @@ def passes(note, lines, hidden):
     week = (note["week_of"], note["week_of"] + dt.timedelta(days=6))
     own = [line["text"] for line in lines if week[0] <= line["day"] <= week[1]]
     texts = [x for value in [note["subject"], *note["sections"].values()] for x in as_list(value)]
-    return all(not FINDING_WORDS.search(x) and quotes_are_hers(x, own)
-               and not holds_hidden(x, hidden) for x in texts)
+    return all(not FINDING_WORDS.search(x) and not family_note.banned_hits(x)
+               and quotes_are_hers(x, own) and not holds_hidden(x, hidden) for x in texts)
 
 
 def shaped(mode, note):
