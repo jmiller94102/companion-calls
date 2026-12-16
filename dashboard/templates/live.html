@@ -1,0 +1,14 @@
+{% extends "page.html" %}
+{% block content %}
+<div id="feed" data-testid="feed">{% include "live_feed.html" %}</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  setInterval(async () => {
+    try {
+      const r = await fetch('/live/feed', {cache: 'no-store'});
+      if (r.ok) document.getElementById('feed').innerHTML = await r.text();
+    } catch (e) { /* keep what is on screen */ }
+  }, 2000);
+</script>
+{% endblock %}
