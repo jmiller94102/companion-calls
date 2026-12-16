@@ -458,3 +458,8 @@ Affects: C-dash (C4 stays blocked). Contract change: no.
 JM approved on 2026-12-15 ("Yes, change it").
 Why: A-voice's off-by-default Fireworks brain option (BRAIN_PROVIDER=fireworks, key name FIREWORKS_AI_API_KEY) has tests that use a fake model and make no network call, so the forced-network-failure run cannot fail them. One list, FAKE_MODEL_CHECKS, names tests/voice/test_a3_fireworks.py and skips only it in test_no_check_prints_a_key. Every other check still runs under both failures, and voice/pipeline.py keeps its networked check (test_a3_latency.py). The file stays unlocked on main until 0-integrator's next lock. There is no .env.example on main, so no placeholder is added; the key name is read from the environment.
 Affects: A-voice (merge main, commit its Fireworks change). Contract change: no.
+
+## 2026-12-15 · 0-integrator · A4 pass rule narrowed to about 20 Groq requests
+JM approved on 2026-12-15 ("Narrow to about 20").
+Why: A-voice estimates the full recorded-clip run (8 clips) at 40 to 70 gpt-oss-20b requests, which would leave too little of the 100-a-day free limit for JM's live call. A4's live run plays only the 4 sample clips and counts 2 turns per speaker over the whole run; repeats and the mutant replay the recorded replies with 0 Groq and 0 Deepgram. This is agreed before A4's check is written or locked, so no locked test changes.
+Affects: A-voice (A4). Contract change: no.
