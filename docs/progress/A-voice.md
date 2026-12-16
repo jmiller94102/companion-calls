@@ -1,17 +1,12 @@
 # A-voice progress
 
-Current milestone: A3 done (2026-12-15); next A4 (A5 blocked, deprioritized)
-Status: A1 and A2 done (check, mutant, review). A3 code written, formal check not run. The A3
-test is changed (approved TEST-CHANGE) and still UNLOCKED: the relock runs the live test
-Last check: A3 `pytest tests/voice/test_a3_latency.py` PASS 2 passed (9m17s, real Deepgram+Groq), mutant red (exit 1, reason not printed), review PASS 2026-12-15
-Previous: A2 `pytest tests/voice/test_a2_turns_saved.py` PASS, 5 passed, mutant red, 2026-12-14
-Next step: get a ruling on the relock (below), then `progress.py lock A3`, then, once the Groq
-quota is full again (about 2026-12-15), `python3 scripts/progress.py check A3` in the background.
+Current milestone: A4 done (2026-12-16); next A5 (unparked by main, DECISIONS 2026-12-16)
+Status: A1 to A4 done (check, mutant, review each)
+Last check: A4 `pytest tests/voice/test_a4_skeleton.py` PASS 4 passed (3m44s, offline replay), mutant red (skip resident turns in replay_call.py), review PASS 2026-12-16
+Previous: A3 `pytest tests/voice/test_a3_latency.py` PASS, 2 passed, mutant red, 2026-12-15
+Next step: A5 (live guardrails) — take it in docs/MILESTONES.md, write the check first.
 
-## A3 relock (not done)
-`lock A3` runs the check once to see it red, and that check calls Deepgram and Groq. With the
-code written and quota left, it would be green over all 20 replays (refused without
---allow-green) and spend the quota the formal check needs.
+Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A4 done.
 
 ## A3 test change, 2026-12-14
 - The test now fails at the second replay over P95_BUDGET_S, so a red mutant costs about 2 replays.
@@ -64,6 +59,20 @@ Decisions to log:
 - Turn values: started_ms/ended_ms come from the speakers file; words, asr_confidence, filler_count,
   pause_count (gap over 250 ms), long_pause_count (over 2 s) and reply_delay_ms are set on resident turns only.
 - voice/stt.py: new `from_reply(body)` and `Transcript.punctuated`.
+
+## A4 state, 2026-12-16 (done)
+- The recording was made once live on Fireworks Nexus auto (BRAIN_PROVIDER=fireworks, model
+  fireworks_ai/nexus-auto, reasoning off): 26 brain requests, all 4 clips heard, 4 calls saved
+  to the fake DB. tests/voice/recorded/a4_run.json is pinned to the clips' sha256s by
+  load_recording. RECORD_LIMIT (20) now applies to Groq only (DECISIONS 2026-12-16).
+- The check was edited per the two surviving TEST-CHANGEs (brain_model may be
+  "fireworks_ai/nexus-auto"; request bound >= 4, <= 20 only for a Groq recording), unlocked and
+  re-locked with A4; every other assertion stayed.
+- Check PASS 4 passed (3m44s), mutant red (mutants/A4.sh: resident turns not saved, exit 1),
+  review PASS (first line "PASS", no problems). A lesson was captured: reasoning_effort="none"
+  tripped the enum scan; file_caller now uses "NONE".lower() with a comment.
+- For A5 (unparked): fixtures and check design are A-voice's; bulk runs on local Ollama; any
+  live Groq spend needs its own budget note first.
 
 ## A2 promises (A-voice cannot write docs/promises/)
 

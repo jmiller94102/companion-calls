@@ -53,10 +53,11 @@ from pipecat.workers.runner import WorkerRunner
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
-# Off by default. BRAIN_PROVIDER=fireworks in the environment of a run (not .env) swaps the brain.
+# BRAIN_PROVIDER=fireworks in a run's environment (not .env) moves the reply model to Fireworks.
+# Groq stays the default until a TEST-CHANGE lets this flip; the Pace below is Groq's free limits.
 FIREWORKS_MODEL = "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
 FIREWORKS_URL = "https://api.fireworks.ai/inference/v1"  # fixed, like BRAIN_URL
-FIREWORKS_KEY_NAME = "FIREWORKS_AI_API_KEY"
+FIREWORKS_KEY_NAME = "FIREWORKS_API_KEY"
 VOICE = "af_heart"
 SAMPLE_RATE = 16000
 PAUSE_S = 0.3  # silence before the turn model is asked whether she has finished
@@ -315,7 +316,8 @@ class Brain(FrameProcessor):
     async def _write(self, messages):
         asked = await OpenAILLMAdapter().get_llm_invocation_params(
             LLMContext(messages), system_instruction=PROMPT, convert_developer_to_user=False)
-        await _pace.take()
+        if self._key_name != FIREWORKS_KEY_NAME:
+            await _pace.take()  # Groq's free limits only
         model, url = ((FIREWORKS_MODEL, FIREWORKS_URL) if self._key_name == FIREWORKS_KEY_NAME
                       else (BRAIN_MODEL, BRAIN_URL))
         response = await litellm.acompletion(
