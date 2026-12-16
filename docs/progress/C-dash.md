@@ -1,7 +1,26 @@
 # C-dash progress
 
 JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
-Current milestone: C4, third-review fixes landed 2026-12-16; check 251 passed, mutant red; in review, needs a TEST-CHANGE.
+Current milestone: C4, TEST-CHANGE applied 2026-12-16 (re-locked at 359); check 359 passed, mutant red; in review.
+
+## C4 TEST-CHANGE applied (2026-12-16, DECISIONS bf2bd20)
+Merged main (ebf9428, hook make verify 1297 passed), unlocked tests/dash/test_c4_family.py,
+tests/dash/mutants/C4_sweep.py and tests/dash/verify_c4.py with integrity.py unlock.
+- tests/dash/test_c4_family.py: folded tests/dash/test_c4_review.py in (review file deleted), add
+  only; planted filler words renamed (story->tale, two->second/next, three->third; the two
+  hardcoded asserts follow) so they share no telling word with the seeded Charlie flag summary;
+  three new flag cases (excerpt/summary hidden in the query and withhold the note). 359 tests.
+- dashboard/queries.py family_hidden: adds clinician_flags excerpts (quote) and summary.
+- tests/dash/mutants/C4_sweep.py: assert_data_mode() first, no .env copied, WIRING dropped (app
+  already wired), every pattern matches the rewritten family.py; new breaks for banned_hits, the
+  name rule, lie forms, odd/handled/possessive quotes, alerts and flags. 156 cases.
+- tests/dash/verify_c4.py: withheld step (badly shaped note -> 200, 3 withheld, 1 held) and a
+  real crash (renamed column -> 500) replace the old 500 expectation. verify_c4_changed.py stays
+  locked and untouched (now redundant).
+- Re-locked: progress.py lock C4 --allow-green "TEST-CHANGE bf2bd20..." -> 359 tests, 3 files.
+  progress.py check C4 PASS (359 passed, mutant red); integrity.py mutate C4 red.
+  Full C4_sweep.py hand run started in background after make verify (takes hours; result to follow).
+  make verify rerun after the main checkout's slow check finished (see below).
 
 ## C4 third-review fix (2026-12-16)
 Reviewer verdict on the second-review fix: FAIL (recorded; review_fails 3, blocked). Findings fixed in 47697ba's follow-up:
