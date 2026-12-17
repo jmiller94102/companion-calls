@@ -142,6 +142,8 @@ def test_success(world, page, evidence):
     evidence.record("the previewed email holds 0 banned words",
                     family_note.banned_hits(
                         email.inner_text().replace("not medical information", "")) == [])
+    evidence.record("the staff page still shows the mode banner",
+                    page.locator('[data-testid="mode-banner"]').inner_text() == "FAKE DATA")
     evidence.screenshot(page, "family-success")
     evidence.save(10)
     assert evidence.data["checks"] and all(c["ok"] for c in evidence.data["checks"])
