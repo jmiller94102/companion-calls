@@ -32,8 +32,18 @@ def _scrubbed(text):
     return text[:300]
 
 
+def is_error_reply(body):
+    """Deepgram's error body: err_code and err_msg (and request_id), no results."""
+    return isinstance(body, dict) and "results" not in body and (
+        "err_code" in body or "err_msg" in body)
+
+
 def from_reply(body):
-    """The transcript in one Deepgram reply, just received or saved earlier."""
+    """The transcript in one Deepgram reply, just received or saved earlier.
+    An error body raises STTError without the key."""
+    if is_error_reply(body):
+        raise STTError(f"Deepgram: {_scrubbed(str(body.get('err_code', '')))}: "
+                       f"{_scrubbed(str(body.get('err_msg', '')))}")
     best = body["results"]["channels"][0]["alternatives"][0]
     words = []
     for item in best["words"]:

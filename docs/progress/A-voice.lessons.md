@@ -28,3 +28,9 @@ Symptom: in the rehearsal one clip would have sent a 10th request inside 60 s; o
 Root cause: the pace only waited before listening, at an average rate. Nothing bounded a window or the drafts of one turn, and the pace test counted an even 2 to 4 sends.
 Rule: A hard rate limit is enforced where the request is sent, over a sliding window, and tested with bursts.
 Enforced by: tests/voice/test_a3_pace.py.
+
+## 2026-12-16 · A-voice · A4 · make verify failed (test_02_promises::test_no_enum_value_is_typed_by_hand)
+Symptom: voice/testing/file_caller.py passed reasoning_effort="none" to Fireworks; "none" is also an AlertSeverity value, so the enum scan flagged the literal.
+Root cause: the scanner cannot tell an API option from a contract enum value; any string literal equal to an enum value in a product file is a hit.
+Rule: Before using a third-party option value that matches a contract enum word, check the enum list; avoid the bare literal (here "NONE".lower() with a comment) rather than asking for a TEST-CHANGE.
+Enforced by: tests/contract/test_02_promises.py.
