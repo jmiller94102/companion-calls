@@ -166,3 +166,9 @@ Symptom: journey hits app on 8000 started from main, not the tree; in mutate's t
 Root cause: tests/journeys/conftest.py checked doctor against the PORT app (main's, or nothing) instead of starting an app from the tree; J1's own test already did it right, J2-J5 relied on the conftest
 Rule: a journey check must start the app from the tree under test on a free port (like test_j1_call._start_app); a mutant that is red only because doctor failed proves nothing
 Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/conftest.py (start app from tree on free port, stop at exit), relocked; re-run mutate and checks 08, 09; re-review 08 and 09
+
+## 2026-12-17T07:08:38Z · 0-integrator · 04 · check failed
+Symptom: test_make_verify_passes_on_main failed (again while a track verify ran its contract tests on the shared fake DBs) and test_make_prove_red_turns_every_mutant_red failed: "prove-red: 10 did not turn red" (0-integrator.10).
+Root cause: 10 (J4) is locked red on main before its code has landed (C-dash surfaces, B-sim scoring/flags.py, A-voice voice/notifier.py), so its mutant cannot be proven red; and full make verify on main raced a4-finish's own verify on the shared fake DBs.
+Rule: do not run the 04 check while any locked milestone on main is still red; land the track code and pass 10/11 first. Full make verify on main only when no track verify is running (wait-quiet before, and tracks must wait-quiet too).
+Enforced by: re-run 04 after 10 and 11 pass on main, with wait-quiet and no track verify running
