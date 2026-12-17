@@ -49,10 +49,11 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
 
 ## Commits
 - Commit small and often, never once per phase. One per finished milestone, one per fix or guard.
-- Tracks commit when their area check (make verify-voice | verify-sim | verify-dash |
-  verify-contract) and the audit pass, and the key-leak check (scripts/secrets_scan.py) finds
-  nothing; run the full make verify once per finished milestone. Main commits only when full
-  make verify passes. The pre-commit hook runs the scan; never skip a hook.
+- Commit only when make verify passes and the key-leak check (scripts/secrets_scan.py) finds
+  nothing. Tracks run the full make verify once per finished milestone and commit on their
+  area check (make verify-voice | verify-sim | verify-dash | verify-contract) plus the audit;
+  main commits only when full make verify passes. The pre-commit hook runs the scan; never
+  skip a hook.
 - Before asking 0-integrator to merge your branch, run scripts/premerge.sh on it (after
   git merge main): a ~1 minute gate with the audit, sentinel, contract and data-mode checks
   that otherwise fail the 14 minute hook verify on main.

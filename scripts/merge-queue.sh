@@ -30,17 +30,32 @@ PY
 }
 
 for branch in "$@"; do
-  echo "merge-queue: [$branch] waiting for quiet"
-  if ! scripts/wait-quiet.sh 1800; then
-    echo "merge-queue: [$branch] FAILED: never got quiet; stopping" >&2
-    exit 1
-  fi
-  echo "merge-queue: [$branch] merging --no-ff (hook runs make verify)"
-  if ! git merge --no-ff --no-edit "$branch"; then
-    echo "merge-queue: [$branch] FAILED hook verify; aborting merge and stopping" >&2
+  attempt=0
+  while :; do
+    attempt=$((attempt + 1))
+    echo "merge-queue: [$branch] waiting for quiet"
+    if ! scripts/wait-quiet.sh 1800; then
+      echo "merge-queue: [$branch] FAILED: never got quiet; stopping" >&2
+      exit 1
+    fi
+    echo "merge-queue: [$branch] merging --no-ff (hook runs make verify)"
+    out=$(mktemp)
+    if git merge --no-ff --no-edit "$branch" 2>&1 | tee "$out"; then
+      rm -f "$out"
+      break
+    fi
     git merge --abort 2>/dev/null || true
+    # A track dropping its fake DB mid-run fails only the shared-DB checks. Retry once.
+    failed=$(grep '^FAILED ' "$out" | awk '{print $2}')
+    rm -f "$out"
+    if [ "$attempt" -eq 1 ] && [ -n "$failed" ] && \
+       [ -z "$(printf '%s\n' "$failed" | grep -v -E '^tests/contract/(test_fake_dbs\.py::test_all_four_exist_with_the_schema|test_02_entry_points\.py::test_create_all_runs_the_guard_on_each_database)$')" ]; then
+      echo "merge-queue: [$branch] hook failed only on shared-DB race checks; retrying once after abort" >&2
+      continue
+    fi
+    echo "merge-queue: [$branch] FAILED hook verify; aborted, stopping" >&2
     exit 1
-  fi
+  done
   echo "merge-queue: [$branch] merged at $(git rev-parse --short HEAD)"
   if [ "$(unlocked_entries)" -gt 0 ]; then
     echo "merge-queue: [$branch] relocking unlocked entries"
