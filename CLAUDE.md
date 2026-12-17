@@ -54,6 +54,10 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
   area check (make verify-voice | verify-sim | verify-dash | verify-contract) plus the audit;
   main commits only when full make verify passes. The pre-commit hook runs the scan; never
   skip a hook.
+- The pre-merge hook runs scripts/hook-gate.sh (about 2 minutes: both audits, tests/infra,
+  tests/contract, the root tests). Full make verify runs at milestones: progress.py check 04
+  (evening merge), before locking a milestone, and in the track's own verify before it asks
+  for a merge. Re-run scripts/install-hooks.sh after changing the hook.
 - Before asking 0-integrator to merge your branch, run scripts/premerge.sh on it (after
   git merge main): a ~1 minute gate with the audit, sentinel, contract and data-mode checks
   that otherwise fail the 14 minute hook verify on main.
