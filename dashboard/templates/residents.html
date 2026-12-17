@@ -5,9 +5,10 @@
 
 {% for row in rows %}
 {% set r = row.resident %}
-<section data-testid="resident" data-id="{{ r.id }}">
+<section class="card acct-card" data-testid="resident" data-id="{{ r.id }}">
   <h2>{{ r.first_name }} {{ r.last_name or '' }} {{ sim(r) }}</h2>
   <p><span data-testid="answered">{{ row.answered }} of {{ row.due }} calls answered</span></p>
+  <div class="meter" aria-hidden="true"><span style="width: {{ row.answered_pct }}%"></span></div>
   <dl>
     <dt>Last mood (-2 to +2)</dt><dd data-testid="last-mood">{{ '%+d' % row.mood if row.mood is not none else 'none' }}</dd>
     <dt>Last check-in answer</dt><dd data-testid="last-checkin">{{ row.checkin or 'none' }}</dd>
