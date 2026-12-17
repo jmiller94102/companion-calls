@@ -1,0 +1,136 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+{% set r = account.resident %}
+<p class="crumbs"><a href="/residents">← Residents</a></p>
+<div class="acct-head">
+  <p class="sub" data-testid="account-meta">{{ sim(r) }}{% if account.community %}{{ account.community }} · {% endif %}Time zone {{ r.timezone }}</p>
+  <div class="chips" data-testid="account-chips">
+    {% for c in account.consents %}<span class="tag" data-consent="{{ c.kind }}" data-granted="{{ '1' if c.granted else '0' }}">{{ c.label }}: {{ c.state }}</span>{% endfor %}
+    <span class="sub">Family update</span>
+    <span class="tag{{ ' warn' if account.family_mode == UpdateMode.HOLD }}" data-testid="account-family-mode">{{ account.family_mode or 'not set' }}</span>
+  </div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Resident sections">
+  <a href="#warnings" role="tab">Warnings <span class="count">{{ account.warnings | length }}</span></a>
+  <a href="#calls" role="tab">Calls <span class="count">{{ account.calls | length }}</span></a>
+  <a href="#changes" role="tab">Changes in conversation <span class="count">{{ account.flags | length }}</span></a>
+  <a href="#family" role="tab">Family</a>
+  <a href="#trends" role="tab">Trends</a>
+</div>
+
+<section class="panel" id="warnings" data-testid="account-warnings">
+  <h2>Warnings <span class="count">{{ account.warnings | length }}</span></h2>
+  {% if not account.warnings %}<p class="calm" data-testid="account-calm">Nothing needs a person right now.</p>{% endif %}
+  <div class="warn-grid">
+  {% for w in account.warnings %}
+    <div class="warn-card tone-{{ w.tone }}" data-testid="account-warning" data-kind="{{ w.kind }}" data-tone="{{ w.tone }}">
+      <span class="warn-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 2.5 18 17H2L10 2.5zm0 5.2a.9.9 0 0 0-.9.9v3.6a.9.9 0 0 0 1.8 0V8.6a.9.9 0 0 0-.9-.9zm0 7.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></span>
+      <div class="warn-body">
+        <div class="warn-title">{{ w.title }}</div>
+        <div class="warn-detail">{{ w.detail }}</div>
+        {% if w.call_id %}<div><a href="/calls/{{ w.call_id }}">Open the call</a></div>{% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="panel" id="calls" data-testid="account-calls">
+  <h2>Calls <span class="count">{{ account.calls | length }}</span></h2>
+  {% if account.timeline %}
+  <svg class="bubble-viz" viewBox="0 0 {{ account.timeline.width }} {{ account.timeline.height }}" role="img" aria-label="Call rhythm for {{ account.name }}: {{ account.timeline.label }}">
+    <line x1="10" x2="{{ account.timeline.width - 10 }}" y1="{{ account.timeline.height / 2 }}" y2="{{ account.timeline.height / 2 }}" stroke="#e3e3ea" stroke-width="1"/>
+    {% for d in account.timeline.dots %}<circle class="bub {{ d.tone }}" data-testid="bubble" data-call="{{ d.call_id }}" cx="{{ d.cx }}" cy="{{ d.cy }}" r="{{ d.r }}"><title>{{ d.label }}</title></circle>{% endfor %}
+  </svg>
+  <p class="viz-legend">
+    <span><span class="swatch swatch-resident"></span>answered</span>
+    <span><span class="swatch" style="background:#dc2626"></span>missed</span>
+    <span><span class="swatch" style="background:#d97706"></span>dropped or error</span>
+    <span><span class="swatch" style="background:#ffffff;border:1.5px solid #8e8e93"></span>not yet due</span>
+    <span>Bigger dot: longer call. Hover a dot for the date and length.</span>
+  </p>
+  {% endif %}
+  {% if not account.calls %}<p data-testid="empty">No calls yet.</p>{% endif %}
+  {% for c in account.calls %}
+  <div class="call-row" data-testid="account-call" data-id="{{ c.id }}" data-status="{{ c.status }}">
+    <a class="grow" href="/calls/{{ c.id }}">{{ c.at }}</a>
+    <span class="tag{{ ' warn' if c.status == CallStatus.MISSED }}">{{ c.status_words }}</span>
+    {% if c.duration_s is not none %}<span class="sub">{{ c.duration_s // 60 }} min {{ c.duration_s % 60 }} s</span>{% endif %}
+    <span class="sub">mood {{ '%+d' % c.mood if c.mood is not none else '—' }}</span>
+    {{ sim(c) }}
+  </div>
+  {% endfor %}
+</section>
+
+<section class="panel" id="changes" data-testid="account-changes">
+  <h2>Changes in conversation <span class="count">{{ account.flags | length }}</span></h2>
+  {% if not account.consented %}
+  <p data-testid="no-consent">Speech measures are not shown: there is no consent to share speech analysis with a clinician.</p>
+  {% else %}
+  <p class="notice">For a clinician to review. Research prototype, not a diagnosis.</p>
+  {% if not account.flags %}<p class="calm">No changes in conversation have been raised for {{ r.first_name }}.</p>{% endif %}
+  {% for f in account.flags %}
+  <div class="warn-card tone-violet" data-testid="account-flag" data-id="{{ f.id }}" data-status="{{ f.status }}">
+    <span class="warn-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 2.5 18 17H2L10 2.5zm0 5.2a.9.9 0 0 0-.9.9v3.6a.9.9 0 0 0 1.8 0V8.6a.9.9 0 0 0-.9-.9zm0 7.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></span>
+    <div class="warn-body">
+      <div class="warn-title">{{ f.status | replace('_', ' ') }} · raised {{ f.created_at | local(r.timezone) }}{% if f.weeks_sustained %} · over {{ f.weeks_sustained }} weeks{% endif %}</div>
+      {% if f.summary %}<div class="warn-detail">{{ f.summary }}</div>{% endif %}
+      <ul class="metric-list">
+      {% for name, change in f.metrics.items() %}
+        <li>{{ name | replace('_', ' ') }}: {% if change is mapping %}baseline {{ change.baseline }}, now {{ change.now }}{% else %}{{ change }}{% endif %}</li>
+      {% endfor %}
+      </ul>
+      {% for e in f.excerpts %}
+      <blockquote>“{{ e.quote }}” <a href="/calls/{{ e.call_id }}">turn {{ e.turn_no }}</a></blockquote>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+</section>
+
+<section class="panel" id="family" data-testid="account-family">
+  <h2>Family</h2>
+  <p>Family update mode: <span class="tag{{ ' warn' if account.family_mode == UpdateMode.HOLD }}">{{ account.family_mode or 'not set' }}</span></p>
+  {% if account.hold_reason %}<p data-testid="account-hold-reason">{{ account.hold_reason.text }}</p>{% endif %}
+  {% if account.note %}<p data-testid="account-note">Note for the week of {{ account.note.week_of }}: {{ account.note.status | replace('_', ' ') }}.</p>{% endif %}
+  {% if account.family_mode == UpdateMode.HOLD %}<p>On hold. No email goes to the family until a care coordinator has spoken with them.</p>{% endif %}
+  <p><a href="/family">Open the family preview</a></p>
+</section>
+
+<section class="panel" id="trends" data-testid="account-trends">
+  <h2>Trends</h2>
+  {% if not account.consented %}
+  <p>Speech measures are not shown: there is no consent to share speech analysis with a clinician.</p>
+  {% elif not account.trends or not account.trends.metrics %}
+  <p>No speech measures yet.</p>
+  {% else %}
+  <p class="notice">Changes in conversation, for a clinician to review. Research prototype, not a diagnosis. Each line is one measure across calls; the dashed line is that person's own baseline.</p>
+  {% if account.trends.left_out %}<p data-testid="left-out">{{ account.trends.left_out }} call{{ '' if account.trends.left_out == 1 else 's' }} left out: poor line quality.</p>{% endif %}
+  {% for m in account.trends.metrics %}
+  <div data-testid="metric" data-metric="{{ m.column }}">
+    <h3>{{ m.label }}</h3>
+    {% set b = m.baseline %}
+    <p data-testid="baseline">{% if b %}Baseline {{ b.median }}{% if b.spread is not none %} (spread {{ b.spread }}){% endif %}{% if b.n_calls is not none %}, from {{ b.n_calls }} call{{ '' if b.n_calls == 1 else 's' }}{% endif %}{% if b.start and b.end %}, {{ b.start }} to {{ b.end }}{% endif %}.{% else %}No baseline yet.{% endif %}</p>
+    {% if m.chart %}
+    {% set c = m.chart %}
+    <svg class="chart" data-testid="chart" viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-label="{{ m.label }}, values listed below">
+      {% if c.base is not none %}<line data-testid="baseline-line" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ c.base }}" y2="{{ c.base }}" stroke="#8e8e93" stroke-dasharray="4 4"/>{% endif %}
+      <polyline data-testid="trend-line" points="{% for x, y in c.dots %}{{ x }},{{ y }} {% endfor %}" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      {% for x, y in c.dots %}<circle data-testid="dot" cx="{{ x }}" cy="{{ y }}" r="3" fill="#4f46e5"/>{% endfor %}
+    </svg>
+    <ul class="points">
+    {% for p in m.points %}
+      <li data-testid="point" data-call="{{ p.id }}"><a href="/calls/{{ p.id }}">{{ p.at | local(r.timezone) }}</a>: {{ p.value }} {{ sim(p) }}</li>
+    {% endfor %}
+    </ul>
+    {% else %}
+    <p data-testid="no-values">No values yet.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+</section>
+{% endblock %}
