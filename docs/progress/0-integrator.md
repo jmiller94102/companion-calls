@@ -452,3 +452,17 @@ returns 200 (68 KB clip at logs/elevenlabs_voice_check.mp3, eleven_flash_v2_5, s
 stability 0.45 / similarity 0.75, break tag OK). Note: the .env key is now restricted — it
 lacks user_read (GET /v1/user/subscription 401 missing_permissions); TTS works. .env lines
 carry inline # comments; python-dotenv strips them, a raw line parser must not.
+
+## State 2026-12-17 18:05
+
+Main full make verify after A10 merge: 1510 passed, 3 failed.
+1) test_secrets_scan.py::test_this_folder_holds_no_key: .env.tracks DATABASE_URL has the
+   literal word password as its password (8 letters -> usable()), so the scanner flags every
+   "password" in the repo (scripts/secrets_scan.py:26, tests, logs/review/04.md, .claude/
+   worktrees). ENV FIX for JM: give .env.tracks the same no-password DATABASE_URL as main's
+   .env or a non-word password that matches Postgres. Not a code bug.
+2) test_a3_brain_offline.py::test_the_request_is_the_prompt_then_the_turns and
+   test_a9_empathy.py::test_the_brain_sends_prompt_alone_without_context_and_prompt_plus_brief_with_it:
+   main's .env sets SPEAKING_STYLE=natural; those locked tests expect pipeline.PROMPT alone.
+   TEST-CHANGE f4161d1 on main: A-voice adds monkeypatch.delenv isolation to the two tests,
+   relocks A3/A9, checks, premerge, sends sha; then merge and re-run full make verify.
