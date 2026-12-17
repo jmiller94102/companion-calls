@@ -513,3 +513,10 @@ A-voice fork next: ElevenLabs auto failover + A10 follow-ups under 7c8148f; A3 E
 latency measurements for JM; fix its worktree .env DATABASE_URL; lesson for the past merge.
 JM added the ElevenLabs MCP in the desktop app; this session cannot see it (tool list fixed
 at start) — JM restarts the app/session to load it (safe window now, not during B5 recording).
+
+## State 2026-12-17 16:00
+
+Main at db6b505. JM: raise the A3 latency budget for Fireworks. TEST-CHANGE tests/voice/
+budgets.py P95_BUDGET_S 1.5 -> 2.5 (db6b505). A-voice fork: unlock, edit, relock A3, re-run
+live A3 check + mutant, report p95; still measure the ElevenLabs alternative (separate
+decision if it beats 1.5 s); failover + follow-ups under 7c8148f.
