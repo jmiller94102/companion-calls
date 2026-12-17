@@ -3,6 +3,26 @@
 JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
 Current milestone: C4, TEST-CHANGE applied 2026-12-16 (re-locked at 359); check 359 passed, mutant red; in review.
 
+## C4 TEST-CHANGE for the J3 staff surface applied (2026-12-16, main 446e5b5)
+Merged main (b209acf; the pre-merge hook ran make verify with the J3 code and new test temporarily set
+aside, then restored from c569b8e, so the hook's verify was on the merged tree without the 2 known
+locked failures). Unlocked tests/dash/test_c4_family.py with the approved heading; edits as approved,
+add-only/stricter:
+- hold_reason(who) helper: staff when the row is mode hold and set_by staff; else urgent_alert when
+  an urgent alert was created in the last 7 days. expected() appends the reason line and
+  family-reason tag after note-week, and the lift form's two lines (FORM_LINES) and lift-hold tag
+  after the held line.
+- check_shown: no links; form count == int("lift-hold" in tags); family-reason data-reason equals
+  the expected code; the held notice is compared with the held line (want[-3] when the form
+  follows); assert_whole_page now receives the expected form elements (input + button outerHTML)
+  where a lift form is tagged, so the no-hidden-elements rule still holds.
+- dashboard/templates/family.html: the form's label and button each in their own <p> so the two
+  inner-text lines match the approved text.
+- Relocked tests/dash/test_c4_family.py with C4. Targeted run: C4 359 + tests/dash
+  test_family_staff_surface 21 = 380 passed. progress.py check C4: PASS (359 passed, mutant red),
+  run with PATH="$PWD/.venv/bin:$PATH" (two earlier attempts failed at collection under the system
+  pytest 3.12; lessons filled).
+
 ## J3 /family staff surface (2026-12-16, DECISIONS "C-dash adds the /family staff surface J3 needs")
 Merged main (d7fd621, hook make verify passed). Implemented in dashboard/ only:
 - dashboard/queries.py family_holds(conn, sources): each resident's family_update_status row and

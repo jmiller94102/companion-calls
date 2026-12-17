@@ -20,9 +20,9 @@
   {% endif %}
   {% if row.reason %}
   <form data-testid="lift-hold" method="post" action="/family/{{ r.id }}/lift-hold">
-    <label>When did a care coordinator speak with the family? (UTC)
-      <input type="datetime-local" name="family_contacted_at"></label>
-    <button type="submit">Lift hold</button>
+    <p><label>When did a care coordinator speak with the family? (UTC)
+      <input type="datetime-local" name="family_contacted_at"></label></p>
+    <p><button type="submit">Lift hold</button></p>
   </form>
   {% endif %}
   {% if row.refused %}<p data-testid="lift-refused">A hold lifts only once a care coordinator has spoken with the family: record when you spoke with them.</p>{% endif %}
