@@ -48,6 +48,9 @@ def reply(context: dict, turns: list[dict], move: contract.DirectorMove) -> str:
         task = "Wrap up: thank them warmly and say goodbye."
     else:
         task = f"Your next move is '{move.move.value}'."
+    hint = context.get("retry_hint")  # set by sim/day.py ask() only on a retry
+    if hint:
+        task = f"{task} {hint}"
     messages = [{"role": "assistant" if t["speaker"] == contract.Speaker.COMPANION else "user",
                  "content": t["text"]} for t in turns]
     return llm.chat(f"{system} {task}", messages, context["sim_seed"])

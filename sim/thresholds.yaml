@@ -1,0 +1,18 @@
+# Thresholds for `python -m sim.run --assert sim/thresholds.yaml` (milestone B4, and B7's run).
+# The command runs every persona below for every seed, analyses each call as it goes
+# (call_speech_metrics, speech_baselines, clinician_flags), then checks each rule here.
+# It prints `CHECK-RESULT: assertions=N failed=0` only when every assertion passed, and
+# exits non-zero on the first failure. Locked by B4: a change here needs a TEST-CHANGE
+# decision on main.
+seeds: [7, 8, 9]
+baseline_calls: 10          # the baseline is each resident's first 10 good-quality calls
+personas:
+  decline:                  # the planted sustained change, starting after the baseline calls
+    min_flags: 1            # a clinician flag is raised ...
+    flagged_by_day: 21      # ... by day 21
+    max_flags: 1            # once per sustained episode, never one per day
+    min_weeks_sustained: 2  # several metrics moved for two weekly windows in a row
+    min_metrics_moved: 3
+  stable:                   # the same person without the change: the known-bad control
+    min_flags: 0
+    max_flags: 0            # never flagged
