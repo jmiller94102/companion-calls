@@ -357,3 +357,12 @@ Item 5 warm-reply example (a6_context_alpha_c101.json) ON HOLD for JM: natural +
 example = 1624 chars > A3's 1500 cap (3 turns); shorten vs raise cap vs skip. Do not log a
 new heading until JM decides. Delegated TEST-CHANGEs (morning report) add: A10 item 5
 (79f89fd, 7c32c32).
+
+## State 2026-12-17 14:50
+
+Main at 039aab9. A-voice wiring fix a86ff92 on track-a-voice (premerge green, check A10
+14 passed, mutant red, re-review running); the fork session is doing JM's updated item 5
+rework in the same worktree. Merge order decided: A10 merges ONCE after the item 5 rework is
+committed, unlocked under heading 79f89fd, re-checked (mutant red), verify-voice, premerge,
+re-packed, and reviewed on the final state. Do not merge a86ff92 alone. Then merge
+track-a-voice and run full make verify on main.
