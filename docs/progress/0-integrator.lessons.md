@@ -130,3 +130,9 @@ Symptom: check still passes with the code broken
 Root cause: tests/integration/mutants/07.sh appended its replay wrapper after the `if __name__ == "__main__": main()` block of voice/testing/replay_call.py; the CLI ran main() with the original replay before the wrapper was defined, so the mutation never took effect
 Rule: a mutant that wraps a function in a module with a __main__ block must insert the wrapper BEFORE that block (or replace the code in place); after any mutant change re-run integrity.py mutate <ID> and confirm red
 Enforced by: TEST-CHANGE 2026-12-17 (JM delegated 2026-12-16 night), mutant 07 fixed and relocked; mutate 07 red
+
+## 2026-12-17T06:18:49Z · 0-integrator · 08 · check failed
+Symptom: exit 1; journey conftest doctor failed: CHECK-RESULT: assertions=4 failed=2 (app data_mode matches failed)
+Root cause: the 05 live check (scripts/demo.sh in DATA_MODE=live) had left a live-mode dashboard running on port 8000 from an old sha (839de20); journey conftest doctor expects a fresh fake-mode app at HEAD
+Rule: after any live check or demo.sh run, stop the dashboard it started (port 8000 must be free before journey checks); doctor/health on 8000 tells mode and sha
+Enforced by: killed the stale server; re-run progress.py check 08; verify port 8000 free before journey checks
