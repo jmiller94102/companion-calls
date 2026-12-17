@@ -124,3 +124,9 @@ Symptom: a plain lesson commit (530af8e) swallowed the staged J2 draft files of 
 Root cause: ran git add + git commit while merge-queue.sh had a merge waiting in its pre-merge hook (index held the staged merge tree); git merge was killed and main reset --soft to cca203a to repair
 Rule: never run git add/commit on main while merge-queue.sh or a git merge --no-ff is running; wait for the queue to finish or stop it first; commit only when no merge is in progress
 Enforced by: check `ps` / `.git/MERGE_HEAD` or queue output before committing on main; merge-queue is the only writer on main during a queue run
+
+## 2026-12-17T06:16:45Z · 0-integrator · 07 · mutant survived
+Symptom: check still passes with the code broken
+Root cause: TODO
+Rule: TODO
+Enforced by: TODO

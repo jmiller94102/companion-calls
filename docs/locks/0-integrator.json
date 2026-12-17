@@ -314,8 +314,9 @@
       "sha256": "6c794d6fe2ca264514a4577ec3494757f618c4933b668f9369db121d5858e5fd"
     },
     "tests/integration/mutants/07.sh": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/mutants/07.sh \u00b7 J1 mutant was appended after main(), so it could never fail",
       "milestone": "07",
-      "sha256": "7384690fde5da8b8c158bef4b6101f70cff7786877539457bcd1c536317aef2c"
+      "sha256": "c6c4404a20e64ea83e145a4959ec0c42e1649329392ddbcbc815d228f3762ddf"
     },
     "tests/integration/test_04_merge.py": {
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/test_04_merge.py \u00b7 a merge cannot approve its own lock rewrite",
