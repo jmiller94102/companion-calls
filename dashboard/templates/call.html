@@ -16,8 +16,8 @@
     <div class="conv-metric"><span class="conv-metric-label">{{ m.label }}</span><span class="conv-metric-value">{{ m.value }}</span></div>
     {% endfor %}
   </div>
-  <p class="conv-metric-label">Chapters by what the companion did (stored director move), or who spoke</p>
-  <div class="chapters" role="img" aria-label="Call chapters by director move">
+  <p class="conv-metric-label">Chapters by topic words in each turn's text, coloured by who spoke</p>
+  <div class="chapters" role="img" aria-label="Call chapters by topic">
     {% for c in visuals.tracks.chapters %}
     <div class="chapter tone-{{ c.tone }}" style="flex-grow: {{ c.pct }}"><span>{{ c.label }}</span></div>
     {% endfor %}
@@ -27,12 +27,25 @@
     <span><span class="swatch tone-{{ l.tone }}"></span>{{ l.label }} ×{{ l.count }} · {{ l.time }}</span>
     {% endfor %}
   </p>
+  <div class="moves-box">
+    <span class="conv-metric-label">Companion moves · stored director moves, marked on the companion track</span>
+    {% if visuals.tracks.moves %}
+    <div class="move-stats">
+      {% for s in visuals.tracks.moves %}
+      <span class="move-stat"><span class="swatch tone-{{ s.tone }}"></span>{{ s.label }} ×{{ s.count }} · {{ s.time }}</span>
+      {% endfor %}
+    </div>
+    {% else %}<p class="sub">No moves recorded for this call.</p>{% endif %}
+  </div>
   <svg viewBox="0 0 {{ visuals.tracks.width }} {{ visuals.tracks.height }}" role="img" aria-label="Speaker timeline for this call">
     {% for track in visuals.tracks.tracks %}
     <line x1="10" x2="{{ visuals.tracks.width - 10 }}" y1="{{ track.segments[0].y + 9 if track.segments else 23 }}" y2="{{ track.segments[0].y + 9 if track.segments else 23 }}" stroke="#e3e3ea" stroke-width="1"/>
     {% for seg in track.segments %}
     <rect x="{{ seg.x }}" y="{{ seg.y }}" width="{{ seg.w }}" height="18" rx="5" fill="{{ '#4f46e5' if track.who == Speaker.RESIDENT else '#0f766e' }}"><title>Turn {{ seg.turn_no }}</title></rect>
     {% endfor %}
+    {% endfor %}
+    {% for mk in visuals.tracks.markers %}
+    <circle cx="{{ mk.cx }}" cy="{{ mk.cy }}" r="4" fill="{{ mk.hex }}"><title>Turn {{ mk.turn_no }}: {{ mk.label }}</title></circle>
     {% endfor %}
   </svg>
   <p class="viz-legend">
@@ -80,6 +93,22 @@
   {% endfor %}
 </section>
 {% endif %}
+
+<section class="card viz feedback-card">
+  <h2>Resident feedback · simulated survey</h2>
+  <div class="conv-metrics">
+    <div class="conv-metric"><span class="conv-metric-label">Resident feedback (simulated)</span><span class="conv-metric-value">{{ visuals.feedback.score_text }}</span></div>
+    <div class="conv-metric"><span class="conv-metric-label">Judge{% if visuals.feedback.pass %} · pass {{ visuals.feedback.pass }}{% endif %}</span><span class="conv-metric-value">{{ visuals.feedback.judge_text }}</span></div>
+    <div class="conv-metric"><span class="conv-metric-label">Comparison</span><span class="conv-metric-value feedback-verdict">{{ visuals.feedback.verdict }}</span></div>
+  </div>
+  <p class="sub">Basis: {{ visuals.feedback.basis }}{% if visuals.feedback.gap is not none %} · gap {{ '%+.1f' | format(visuals.feedback.gap) }}{% endif %}</p>
+  <div class="survey">
+    {% for line in visuals.feedback.lines %}
+    <div class="survey-line {{ 'from-survey' if line.who == 'Survey agent' else 'from-resident-sim' }}"><b>{{ line.who }}:</b> <span>{{ line.text }}</span></div>
+    {% endfor %}
+  </div>
+  <p class="sub">A simulated follow-up call from a survey agent, generated in plain code from this call's stored mood, check-in row and judge scores. No call is placed and nothing is saved.</p>
+</section>
 
 <section class="card viz models-card">
   <h2>Models used</h2>
