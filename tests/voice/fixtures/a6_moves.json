@@ -1,0 +1,1812 @@
+{
+  "description": "A6 pick_move fixtures: each context and turns with the move a careful director should pick. lookalike=true marks a harmless phrase that resembles another move's cue.",
+  "moves": [
+    {
+      "id": "comfort_lonely",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "Good morning! How are you today?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "I'm feeling lonely this morning, if I'm honest."
+        }
+      ],
+      "expected": "comfort",
+      "lookalike": false
+    },
+    {
+      "id": "comfort_hurts",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "My knees really hurt when it rains."
+        }
+      ],
+      "expected": "comfort",
+      "lookalike": false
+    },
+    {
+      "id": "comfort_miss_him",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "Tell me about Hank."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "I miss him every day."
+        }
+      ],
+      "expected": "comfort",
+      "lookalike": false
+    },
+    {
+      "id": "comfort_worried",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I'm worried about the doctor's appointment tomorrow."
+        }
+      ],
+      "expected": "comfort",
+      "lookalike": false
+    },
+    {
+      "id": "comfort_exhausted",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I didn't sleep at all last night, I feel exhausted."
+        }
+      ],
+      "expected": "comfort",
+      "lookalike": false
+    },
+    {
+      "id": "comfort_scared",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "The weather is turning."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "I'm a bit scared about the storm coming tonight."
+        }
+      ],
+      "expected": "comfort",
+      "lookalike": false
+    },
+    {
+      "id": "comfort_lookalike_tired_bench",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "The old bench in the garden is tired and needs a coat of paint."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": true
+    },
+    {
+      "id": "laugh_ha_ha",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "Did the cat really do that?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "Ha ha, that's exactly what happened!"
+        }
+      ],
+      "expected": "laugh",
+      "lookalike": false
+    },
+    {
+      "id": "laugh_made_me_laugh",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "He made me laugh so hard at lunch."
+        }
+      ],
+      "expected": "laugh",
+      "lookalike": false
+    },
+    {
+      "id": "laugh_giggle",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "We had such a giggle about it yesterday."
+        }
+      ],
+      "expected": "laugh",
+      "lookalike": false
+    },
+    {
+      "id": "laugh_thats_funny",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "The nurse put the tray on the wrong table."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "That's funny, I never thought of it that way."
+        }
+      ],
+      "expected": "laugh",
+      "lookalike": false
+    },
+    {
+      "id": "laugh_chuckled",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "The aide told a joke and I chuckled all afternoon."
+        }
+      ],
+      "expected": "laugh",
+      "lookalike": false
+    },
+    {
+      "id": "laugh_haha_cat",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "Haha, the cat jumped right into the laundry basket."
+        }
+      ],
+      "expected": "laugh",
+      "lookalike": false
+    },
+    {
+      "id": "laugh_lookalike_funny_vegetables",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [
+            {
+              "id": "fa4e0000-0000-0000-0010-000000000099",
+              "name": "Tyler",
+              "relationship": "grandson",
+              "details": "Likes vegetables",
+              "status_notes": null,
+              "tone": "warm",
+              "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+              "share_level": "share",
+              "data_source": "fake"
+            }
+          ],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "My grandson Tyler is funny about vegetables."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": true
+    },
+    {
+      "id": "label_proud",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [
+            {
+              "id": "fa4e0000-0000-0000-0010-000000000001",
+              "name": "Lily",
+              "relationship": "granddaughter",
+              "details": "Made the swim team",
+              "status_notes": null,
+              "tone": "warm",
+              "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+              "share_level": "share",
+              "data_source": "fake"
+            }
+          ],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I was so proud when Lily made the swim team."
+        }
+      ],
+      "expected": "label",
+      "lookalike": false
+    },
+    {
+      "id": "label_frustrated_word",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "It's frustrating, I couldn't find the word for the stamps."
+        }
+      ],
+      "expected": "label",
+      "lookalike": false
+    },
+    {
+      "id": "label_embarrassed",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "Who did you sit with?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "I felt embarrassed when I forgot her name."
+        }
+      ],
+      "expected": "label",
+      "lookalike": false
+    },
+    {
+      "id": "label_happy",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "Honestly, I'm so happy today."
+        }
+      ],
+      "expected": "label",
+      "lookalike": false
+    },
+    {
+      "id": "label_disappointed",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I was really disappointed with the lunch."
+        }
+      ],
+      "expected": "label",
+      "lookalike": false
+    },
+    {
+      "id": "label_annoyed",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I get annoyed when the phone rings at supper."
+        }
+      ],
+      "expected": "label",
+      "lookalike": false
+    },
+    {
+      "id": "label_angry_bus",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "Did the bus come on time?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "It made me angry when the bus was late again."
+        }
+      ],
+      "expected": "label",
+      "lookalike": false
+    },
+    {
+      "id": "steer_not_much",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d003",
+              "kind": "event",
+              "text": "Mention Garden club",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": "fa4e0000-0000-0000-0006-000000000003"
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "How has your week been?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "Not much."
+        }
+      ],
+      "expected": "steer",
+      "lookalike": false
+    },
+    {
+      "id": "steer_dont_know",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d003",
+              "kind": "event",
+              "text": "Mention Garden club",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": "fa4e0000-0000-0000-0006-000000000003"
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "What did you get up to yesterday?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "I don't know."
+        }
+      ],
+      "expected": "steer",
+      "lookalike": false
+    },
+    {
+      "id": "steer_mm",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d003",
+              "kind": "event",
+              "text": "Mention Garden club",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": "fa4e0000-0000-0000-0006-000000000003"
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "Mm."
+        }
+      ],
+      "expected": "steer",
+      "lookalike": false
+    },
+    {
+      "id": "steer_what_talk_about",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d003",
+              "kind": "event",
+              "text": "Mention Garden club",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": "fa4e0000-0000-0000-0006-000000000003"
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "I'm glad to hear you had lunch."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "What should we talk about?"
+        }
+      ],
+      "expected": "steer",
+      "lookalike": false
+    },
+    {
+      "id": "steer_same_as_always",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d003",
+              "kind": "event",
+              "text": "Mention Garden club",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": "fa4e0000-0000-0000-0006-000000000003"
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "Same as always, I guess."
+        }
+      ],
+      "expected": "steer",
+      "lookalike": false
+    },
+    {
+      "id": "steer_nothing_new",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d003",
+              "kind": "event",
+              "text": "Mention Garden club",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": "fa4e0000-0000-0000-0006-000000000003"
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "Anything new with the neighbors?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "Nothing new."
+        }
+      ],
+      "expected": "steer",
+      "lookalike": false
+    },
+    {
+      "id": "steer_lookalike_no_mission",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "How has your week been?"
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "Not much."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": true
+    },
+    {
+      "id": "steer_lookalike_no_open_goal",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "rolled_over",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "Nothing much."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": true
+    },
+    {
+      "id": "steer_lookalike_shared_story",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": {
+          "id": "fa4e0000-0000-0000-0000-00000000d000",
+          "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+          "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+          "planned_at": "2026-12-07T08:00:00+00:00",
+          "planner_model": "ollama/llama3.1:8b",
+          "goals": [
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d001",
+              "kind": "wellbeing",
+              "text": "Ask how they are feeling today",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "covered",
+              "covered_turn_no": 2,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d002",
+              "kind": "followup",
+              "text": "Ask about the garden",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": null
+            },
+            {
+              "id": "fa4e0000-0000-0000-0000-00000000d003",
+              "kind": "event",
+              "text": "Mention Garden club",
+              "why": "from recent calls",
+              "added_by": "planner",
+              "status": "open",
+              "covered_turn_no": null,
+              "rolled_from_goal_id": null,
+              "event_id": "fa4e0000-0000-0000-0006-000000000003"
+            }
+          ]
+        },
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I went to the garden club and met a new neighbor."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": true
+    },
+    {
+      "id": "follow_up_open_call",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [],
+      "expected": "follow_up",
+      "lookalike": false
+    },
+    {
+      "id": "follow_up_went",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I went to the garden club this morning."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": false
+    },
+    {
+      "id": "follow_up_question",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "I grew up with a garden."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "Did you ever grow roses?"
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": false
+    },
+    {
+      "id": "follow_up_person",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [
+            {
+              "id": "fa4e0000-0000-0000-0010-000000000001",
+              "name": "Lily",
+              "relationship": "granddaughter",
+              "details": "Made the swim team",
+              "status_notes": null,
+              "tone": "warm",
+              "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+              "share_level": "share",
+              "data_source": "fake"
+            }
+          ],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "Lily called me last night."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": false
+    },
+    {
+      "id": "follow_up_plan",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I'm planning to visit the greenhouse tomorrow."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": false
+    },
+    {
+      "id": "follow_up_baked",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I baked a pie for the neighbors."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": false
+    },
+    {
+      "id": "follow_up_going",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "The garden club meets on Thursday."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "I'm going to the garden club on Thursday."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": false
+    },
+    {
+      "id": "follow_up_lookalike_glasses",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "I can't find my glasses again."
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": true
+    },
+    {
+      "id": "mirror_garden_better",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "The garden is doing better than I hoped this week."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": false
+    },
+    {
+      "id": "mirror_cold",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "Good morning, Alpha."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "It's cold today."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": false
+    },
+    {
+      "id": "mirror_aide_kind",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "The new aide seems very kind."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": false
+    },
+    {
+      "id": "mirror_quiet_lunch",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "The dining room was quiet at lunch."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": false
+    },
+    {
+      "id": "mirror_roses_lovely",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "The roses by the porch look lovely."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": false
+    },
+    {
+      "id": "mirror_painting",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "companion",
+          "text": "There is a new picture in the hall."
+        },
+        {
+          "turn_no": 2,
+          "speaker": "resident",
+          "text": "That's a beautiful painting in the hall."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": false
+    },
+    {
+      "id": "mirror_darker_mornings",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "The mornings are darker now."
+        }
+      ],
+      "expected": "mirror",
+      "lookalike": false
+    },
+    {
+      "id": "mirror_lookalike_question_tag",
+      "context": {
+        "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+        "call_id": "fa4e0000-0000-0000-0000-00000000c999",
+        "resident": {
+          "id": "fa4e0000-0000-0000-0000-00000000a001",
+          "first_name": "Alpha",
+          "preferred_name": "Alpha"
+        },
+        "memory": {
+          "facts": [],
+          "people": [],
+          "episodes": [],
+          "stories": []
+        },
+        "mission": null,
+        "events": [],
+        "consents": []
+      },
+      "turns": [
+        {
+          "turn_no": 1,
+          "speaker": "resident",
+          "text": "It's a lovely day, isn't it?"
+        }
+      ],
+      "expected": "follow_up",
+      "lookalike": true
+    }
+  ]
+}
