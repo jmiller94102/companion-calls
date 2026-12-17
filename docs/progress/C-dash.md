@@ -1,7 +1,11 @@
 # C-dash progress
 
 JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
-Current milestone: C4, TEST-CHANGE applied 2026-12-16 (re-locked at 359); check 359 passed, mutant red; in review.
+Current milestone: all C milestones (C2, C3, C4, C5, C6, C7) DONE and re-reviewed 2026-12-17.
+- 2026-12-17: after the J3/J4/J5 TEST-CHANGE re-checks, integrity.py pack C2 and C4, milestone-reviewer
+  PASS on both packs (C2: check 62 passed, mutant red, approved TEST-CHANGE applied add-only/stricter;
+  C4: check 359 passed, mutant red, approved J3 TEST-CHANGE applied as described), verdicts recorded
+  with progress.py review -> C2 DONE, C4 DONE. Read-only; no tests or DB touched (main's 04 verify).
 
 ## J4 and J5 dashboard surfaces (2026-12-16 night, DECISIONS "C-dash: dashboard surfaces J4 and J5 need", main cca203a)
 Merged main (2ae379a then 0b95946; hook-gate OK). Implemented in dashboard/ only:
