@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # scripts/wait-quiet.sh [max_seconds=1800]
-# Wait until no other session is running make verify, pytest, a mutant, a lock or a merge
-# that touches the shared databases, then exit 0. Exits 1 after max_seconds.
+# Wait until no other session is running make verify, pytest, a mutant, a lock, a seed or a
+# merge that touches the shared databases, then exit 0. Exits 1 after max_seconds.
 #
 # Use this instead of `until ! pgrep -f 'tests/integration/test_04_merge.py'`, which
 # matches its own command line and never exits. Each pattern below is written so it
@@ -18,6 +18,7 @@ patterns=(
   "[i]ntegrity\.py (mutate|check|lock)"
   "\.venv/bin/[p]ytest"
   "[p]ython3? -m pytest"
+  "[s]eed\.py"
 )
 start=$(date +%s)
 last=""
