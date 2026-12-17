@@ -206,6 +206,19 @@ def family_lines(conn, sources):
         [sources, Speaker.RESIDENT]).fetchall()
 
 
+def family_holds(conn, sources):
+    """Each resident's update status row (if any) and whether an urgent alert in the last 7 days
+    holds her. The reason and the lift form on the staff page read only this."""
+    return conn.execute(
+        "select r.id as resident_id, s.mode, s.set_by, s.reason_code, s.family_contacted_at, "
+        "exists (select 1 from alerts a where a.resident_id = r.id "
+        "and a.data_source = any(%s) and a.level = %s "
+        "and a.created_at > now() - interval '7 days' and a.created_at <= now()) as urgent_alert "
+        "from residents r left join family_update_status s on s.resident_id = r.id "
+        "where r.data_source = any(%s) order by r.id",
+        [sources, AlertLevel.URGENT, sources]).fetchall()
+
+
 def family_hidden(conn, sources):
     """Everything private or sensitive of each resident: none of it may reach her family."""
     memory = "".join(
@@ -213,11 +226,25 @@ def family_hidden(conn, sources):
         f"where data_source = any(%(sources)s) and share_level <> '{ShareLevel.SHARE}' "
         f"and {column} is not null"
         for table, column in (("facts", "text"), ("episodes", "text"), ("stories", "summary"),
-                              ("people", "name"), ("people", "details"),
-                              ("people", "status_notes")))
+                              ("people", "name"), ("people", "relationship"),
+                              ("people", "details"), ("people", "status_notes")))
+    alerts = (
+        " union all select a.resident_id, e->>'text' as text from alerts a, "
+        "jsonb_array_elements(coalesce(a.excerpt, '[]'::jsonb)) e "
+        "where a.data_source = any(%(sources)s) and a.resident_id is not null "
+        "and e->>'text' is not null "
+        "union all select a.resident_id, a.companion_said from alerts a "
+        "where a.data_source = any(%(sources)s) and a.resident_id is not null "
+        "and a.companion_said is not null")
+    flags = (
+        " union all select f.resident_id, e->>'quote' as text from clinician_flags f, "
+        "jsonb_array_elements(coalesce(f.excerpts, '[]'::jsonb)) e "
+        "where f.data_source = any(%(sources)s) and e->>'quote' is not null "
+        "union all select f.resident_id, f.summary from clinician_flags f "
+        "where f.data_source = any(%(sources)s) and f.summary is not null")
     return conn.execute(
         "select c.resident_id, t.text from turns t join calls c on c.id = t.call_id "
-        "where c.data_source = any(%(sources)s) and t.private" + memory,
+        "where c.data_source = any(%(sources)s) and t.private" + memory + alerts + flags,
         {"sources": sources}).fetchall()
 
 
