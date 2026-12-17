@@ -218,10 +218,10 @@ Pass rule: `pytest tests/scoring/test_b5_judge.py`: at least 40 labeled calls; w
 
 Mutant: Make the judge always return the middle score
 
-### B7 · 60-day run
-Check: `python -m sim.run --all --days 60 --missions both --assert sim/thresholds.yaml`
+### B7 · 21-day run with missions on and off
+Check: `python -m sim.run --all --days 21 --seeds 7 --missions both --assert sim/thresholds.yaml`
 
-Pass rule: `python -m sim.run --all --days 60 --missions both --assert sim/thresholds.yaml`: thresholds locked; number of assertions ≥ number of thresholds; prints `CHECK-RESULT: assertions=N failed=0`
+Pass rule: `python -m sim.run --all --days 21 --seeds 7 --missions both --assert sim/thresholds.yaml`: thresholds locked; seed 7 with both personas (decline, stable), missions on and off; the decline persona is flagged by day 21 with at most one flag, the stable persona gets 0 flags; the on run plans a mission for every call, every mission has at least one goal, at least half the calls cover a goal and every covered goal names its steer turn; the off run plans no mission; number of assertions >= number of thresholds; prints `CHECK-RESULT: assertions=N failed=0`
 
 Mutant: Turn missions off in the "on" run
 

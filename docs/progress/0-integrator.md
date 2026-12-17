@@ -532,3 +532,20 @@ configured and present (kokoro->elevenlabs TTS, elevenlabs TTS->kokoro, deepgram
 elevenlabs STT). Fork's failover+follow-ups commit (A10 check PASS 33) verify-voice +
 premerge running; sha next. Fork fixed its worktree .env DATABASE_URL and recorded the
 hook-skip lesson.
+
+## State 2026-12-17 15:35
+
+C8 MERGED into main at f979655 (track-c-dash 8156046; C8 + message-thread call review +
+top-bar dedupe). J1.md updated, C8 note (20 tests) 09703f3; main dashboard restarted on
+127.0.0.1:8791 (fake mode, 200).
+Remaining: A-voice 266f5e1 (A10 failover PASS) + A3 budget 2.5 (check running) + reverse
+failover round under 5f92622 -> merge; B-sim B7 21-day run (TEST-CHANGE bd19b02/5f951ed)
+then B5 recording 00:00 UTC -> lock/review/merge; then full make verify on main.
+
+## State 2026-12-17 15:45
+
+Main at 4502dc9. A3 live check failed with LONGEST_PAUSE_S=2.5 (clips 4/5 wait the full
+stop_secs; 2.86 s > 2.5 budget). JM chose LONGEST_PAUSE_S=2.0 in main .env (4502dc9); A3
+budget stays 2.5 s; A-voice fork sets it in its worktree, re-runs live A3 check + mutant,
+unblocks A3, then reverse-failover round under 5f92622. Pending merges: track-a-voice
+(266f5e1 + 8d02d1c + next round); track-b-sim (B7 21-day run, B5 recording 16:00 PST).
