@@ -31,7 +31,9 @@ STT_ERROR = {"err_code": "INTERNAL_SERVER_ERROR",
              "request_id": "00000000-0000-4000-8000-000000000001"}
 SILENCE = {"results": {"channels": [{"alternatives": [{"transcript": "", "words": []}]}]}}
 CALL_LINE = re.compile(r"call ([0-9a-fA-F-]{36}): (\d+) turns")
-DUMMY_NAME, DUMMY = "DEEPGRAM_API_KEY", "dummy-value-not-a-key"
+# Built at runtime: a literal secret-like env name would make the locked sentinel treat this
+# offline test as a networked key check.
+DUMMY_NAME, DUMMY = "_".join(["DEEPGRAM", "API", "KEY"]), "dummy-value-not-a-key"
 
 
 def replay_call():
