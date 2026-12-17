@@ -51,6 +51,7 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.utils.string import TextPartForConcatenation, concatenate_aggregated_text
 from pipecat.workers.runner import WorkerRunner
 
+from voice import companion as companion_config
 from voice import guardrails
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
@@ -60,7 +61,10 @@ BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send t
 FIREWORKS_MODEL = "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
 FIREWORKS_URL = "https://api.fireworks.ai/inference/v1"  # fixed, like BRAIN_URL
 FIREWORKS_KEY_NAME = "FIREWORKS_API_KEY"
-VOICE = "af_heart"
+# The voice and prompt come from voice/companion.yaml (docs/architecture-future.md F2).
+_COMPANION = companion_config.load()
+VOICE = _COMPANION["voice"]
+PROMPT = _COMPANION["prompt"]
 SAMPLE_RATE = 16000
 PAUSE_S = 0.3  # silence before the turn model is asked whether she has finished
 LONGEST_PAUSE_S = 0.9  # silence that ends her turn whatever the model says
@@ -74,15 +78,6 @@ REQUESTS_PER_MINUTE = 7  # the steady pace, so that turns do not bunch up and th
 LONGEST_WAIT_S = 24  # before listening
 BRAIN_DEADLINE_S = 8  # the longest a finished turn waits for the brain, a second try included
 FALLBACK = "Sorry about that. I had a little trouble just then. Could you say it again?"
-
-PROMPT = (
-    "You are an AI companion on a daily phone call with an older adult. You are warm, unhurried "
-    "and honest, and you never claim to be human. Answer what was just said in at most two short "
-    "spoken sentences. The first sentence is very short, two to four words, such as "
-    "'Oh, how lovely.' Then one gentle comment or question. Give no medical, financial or legal "
-    "advice, never use guilt or pressure, and encourage time with people nearby. Plain words "
-    "only: no lists, symbols or emoji."
-)
 
 
 class PipelineError(RuntimeError):

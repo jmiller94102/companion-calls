@@ -40,3 +40,9 @@ Symptom: test_the_real_pipeline_answers_a_crisis_turn_... failed with the offlin
 Root cause: the new test called file_caller.hear directly but forgot to swap pipeline.Deepgram for file_caller.replaying_ears(stream), which play_clips does.
 Rule: a test that runs the real pipeline offline must install the recorded speech-to-text stand-in itself; run the whole new test file green in a scratch copy before locking.
 Enforced by: not yet (only the lock; test is blocked waiting for a TEST-CHANGE).
+
+## 2026-12-17T05:57:32Z · A-voice · A6 · mutant invalid
+Symptom: mutant exit 1, changed 0 non-test files; it must change the code under test
+Root cause: the locked mutant tests/voice/mutants/A6.sh replaces the line `move, reason, goal = _choose(context, turns)`, but voice/director.py named the variable `goal_id`, so the mutant's own assert failed and it changed nothing.
+Rule: after the lock the mutant is frozen like the test: fix the code to match it, never edit the mutant. Run the mutant script in a scratch copy before locking, and keep the line it targets stable.
+Enforced by: progress.py check runs the mutant before review; tests/voice/mutants/A6.sh is locked with the check.
