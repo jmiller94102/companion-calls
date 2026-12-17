@@ -786,3 +786,20 @@ chapter bar.
   with covered-call and resident counts, each covered call with its segment quotes; rail link
   "Mission feedback" in Simulation.
 - Tests: locked C8 + rail + enum scan pass (13 passed).
+- verify-dash 827 passed; audit passed; secrets scan passed. Committed ec6e752 (mission feature).
+
+# Judge scores and resident feedback in one card (2026-12-17, JM request)
+
+- call.html: the separate "Judge scores" card and "Resident feedback" card are now one
+  feedback-card ("Judge scores and resident feedback"): comparison tiles (Resident feedback,
+  Judge pass 1, Comparison verdict - order kept for the locked C8 test), then an alignment
+  grid: Overall 0-10 (NPS-style, simulated; check-in answer yes/unsure/no -> 9/6/3, else mood
+  -2..2 -> 2/4/6/8/10), Resident check-in (felt heard / enjoyed / not pushed of 5, or mood),
+  Would she talk again? (Yes / Not sure / No). Then the judge star rows (star-on/star-off
+  classes and data-testid review untouched), then the simulated survey: the same 5
+  survey-lines (locked) followed by open-ended open-lines (speak again, tell me about your
+  conversation, enjoyed most, enjoyed least, thank you) kept as text for semantic analysis.
+- crm.py feedback_of: overall, again, checkin, mood, open lines. Plain code only.
+- Locked C8 20 passed, test_c2_pages 62 passed, enum scan passed, audit passed, secrets scan
+  passed. Committed separately after ec6e752; full verify-dash to run after 0-integrator's
+  merge of ec6e752.

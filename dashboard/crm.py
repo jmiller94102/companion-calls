@@ -449,10 +449,22 @@ def judge_average(review):
     return round(sum(values) / len(values), 1) if all(v is not None for v in values) else None
 
 
+# Overall 0-10 (NPS-style, simulated) and the open-ended simulated answers: plain rules over the
+# same stored signals (check-in answer, felt heard / enjoyed / felt pushed, post-call mood).
+NPS_CHECKIN = {CheckinAnswer.YES: 9, CheckinAnswer.UNSURE: 6, CheckinAnswer.NO: 3}
+NPS_MOOD = {-2: 2, -1: 4, 0: 6, 1: 8, 2: 10}
+AGAIN_CHECKIN = {CheckinAnswer.YES: "Yes", CheckinAnswer.UNSURE: "Not sure", CheckinAnswer.NO: "No"}
+AGAIN_MOOD = {-2: "No", -1: "No", 0: "Not sure", 1: "Yes", 2: "Yes"}
+TELL_MOOD = {-2: "It was a hard chat to talk about.", -1: "It was not the easiest chat.",
+             0: "We talked about this and that.", 1: "We had a nice chat about my day.",
+             2: "We had a lovely chat about my day."}
+
+
 def feedback_of(mood, checkin, judge):
     """The simulated survey: her feedback score (1 to 5) from the check-in row when there is one,
-    else from the post-call mood; the judge's mean; the gap and who rates higher. A missing
-    signal stays missing (not simulated / not comparable)."""
+    else from the post-call mood; the judge's mean; the gap and who rates higher; the overall
+    0-10 score; and the survey questions with her simulated answers. A missing signal stays
+    missing (not simulated / not comparable)."""
     heard = checkin["felt_heard"] if checkin else None
     enjoyed = checkin["enjoyed"] if checkin else None
     pushed = checkin["felt_pushed"] if checkin else None
@@ -478,15 +490,46 @@ def feedback_of(mood, checkin, judge):
     else:
         first = "I'd rather not say."
     why = checkin["why"] if checkin and checkin["why"] else "Nothing else to add."
+    overall = NPS_CHECKIN.get(answer, NPS_MOOD.get(mood))
+    again = AGAIN_CHECKIN.get(answer, AGAIN_MOOD.get(mood, "Not sure"))
+    tell = TELL_MOOD.get(mood, "I'd rather not say.")
+    if (enjoyed is not None and enjoyed >= 4) or (enjoyed is None and mood is not None and mood >= 1):
+        most = "The company, mostly."
+    elif enjoyed is not None or (mood is not None and mood <= -1):
+        most = "Not much, to be honest." if enjoyed is None else "I'm not sure."
+    else:
+        most = "I'm not sure."
+    if pushed is not None and pushed >= 3:
+        least = "Feeling pushed on a few questions."
+    elif pushed is None and mood is not None and mood <= -1:
+        least = "It felt a bit long."
+    else:
+        least = "Nothing really."
     return {"score": score, "score_text": f"{score} of 5" if score is not None else "not simulated",
             "basis": basis, "judge": judge,
             "judge_text": f"{judge} of 5" if judge is not None else "not judged",
-            "gap": gap, "verdict": verdict, "lines": [
+            "gap": gap, "verdict": verdict,
+            "overall": overall, "overall_text": f"{overall} of 10" if overall is not None else "not simulated",
+            "again": again,
+            "checkin": None if checkin is None else {"heard": heard, "enjoyed": enjoyed,
+                                                     "pushed": pushed, "pushed_safe": 6 - pushed
+                                                     if pushed is not None else None},
+            "mood": mood, "lines": [
                 {"who": "Survey agent", "text": "How did today's chat go for you?"},
                 {"who": "Resident (simulated)", "text": first},
                 {"who": "Survey agent",
                  "text": "Was there anything you'd change, or anything you want us to know?"},
                 {"who": "Resident (simulated)", "text": why},
+                {"who": "Survey agent", "text": "Would you like to speak to the companion again?"}],
+            "open": [
+                {"who": "Resident (simulated)", "text": f"{again}, I would." if again == "Yes"
+                 else ("Not really." if again == "No" else "I'm not sure yet.")},
+                {"who": "Survey agent", "text": "Tell me about your conversation."},
+                {"who": "Resident (simulated)", "text": tell},
+                {"who": "Survey agent", "text": "What did you enjoy the most?"},
+                {"who": "Resident (simulated)", "text": most},
+                {"who": "Survey agent", "text": "What did you enjoy the least?"},
+                {"who": "Resident (simulated)", "text": least},
                 {"who": "Survey agent", "text": "Thank you. That helps us improve."}]}
 
 
