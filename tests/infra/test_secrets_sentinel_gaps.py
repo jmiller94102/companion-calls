@@ -1,0 +1,120 @@
+"""The gaps a read-only review found in tests/infra/test_secrets_sentinel.py (locked by 13).
+
+That file is locked, so it is not edited here. These checks state the wider rules and run the
+Fireworks branch under the sentinel; the report asks for the TEST-CHANGE to the locked file."""
+import ast
+import importlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SENTINEL = importlib.import_module("tests.infra.test_secrets_sentinel")
+FOLDERS = ["scripts", "db", "dashboard", "voice", "sim", "scoring", "board"]
+SECRET_ENV = re.compile(
+    r"\b[A-Z][A-Z0-9_]*(?:_API_KEY|_TOKEN|_SECRET|_PASSWORD|_PASSWD|_CREDENTIALS?)\b")
+KEY_NAME_WIDE = re.compile(r"\b[A-Z][A-Z0-9_]*_API_KEY\b")
+VALUE_WORDS = {"secret", "secrets", "token", "password", "passwd", "credential", "credentials",
+               "bearer", "apikey"}
+# Key names that run under the sentinel in a scenario below rather than in a test_*.py check
+# the locked sentinel picks up.
+EXERCISED_HERE = {"FIREWORKS_AI_API_KEY"}
+
+
+def key_like_params(source):
+    """Parameter names that carry a key by value; names ending _name and token counts are fine."""
+    found = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            args = node.args.posonlyargs + node.args.args + node.args.kwonlyargs
+            for arg in args:
+                name = arg.arg.lower()
+                words = set(re.split(r"[^a-z0-9]+", name)) - {""}
+                if name.endswith(("_name", "_names")) or name.startswith(("max_", "min_")):
+                    continue
+                if words & VALUE_WORDS or any(p in name for p in (
+                        "api_key", "apikey", "private_key", "access_key", "secret_key")):
+                    found.append(arg.arg)
+    return found
+
+
+def env_names_in(source):
+    """Secret env names a file actually names, as string constants (not its own identifiers)."""
+    names = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            names.update(SECRET_ENV.findall(node.value))
+    return names
+
+
+def present_covered():
+    return {f for f in SENTINEL.COVERED if (ROOT / f).exists()}
+
+
+def test_key_users_are_found_by_any_secret_name_not_only_literal_api_key():
+    users = {str(p.relative_to(ROOT))
+             for folder in FOLDERS
+             for p in (ROOT / folder).rglob("*.py") if env_names_in(p.read_text())}
+    assert users == present_covered()
+
+
+def test_underscored_key_names_are_found_by_the_wider_regex():
+    names = set(KEY_NAME_WIDE.findall((ROOT / "voice/pipeline.py").read_text()))
+    assert {"DEEPGRAM_API_KEY", "GROQ_API_KEY", "FIREWORKS_AI_API_KEY"} <= names
+    assert env_names_in((ROOT / "tests/voice/test_a3_fireworks.py").read_text()) >= {
+        "GROQ_API_KEY", "FIREWORKS_AI_API_KEY"}
+
+
+def test_every_key_name_a_covered_file_reads_runs_under_the_sentinel():
+    checks = set(SENTINEL.key_checks())
+    networked = [p for p in checks if str(p.relative_to(ROOT)) not in SENTINEL.FAKE_MODEL_CHECKS]
+    text = " ".join(p.read_text() for p in networked)
+    for product in sorted(present_covered()):
+        names = env_names_in((ROOT / product).read_text())
+        missing = sorted(n for n in names if n not in text and n not in EXERCISED_HERE)
+        assert missing == [], f"{product} key names never run under the sentinel: {missing}"
+
+
+def test_the_fireworks_branch_runs_under_the_sentinel_and_never_prints_its_key():
+    sentinels = {"GROQ_API_KEY": "SENTINEL-0-not-a-real-key-echo",
+                 "FIREWORKS_AI_API_KEY": "SENTINEL-1-not-a-real-key-echo"}
+    script = (
+        "import asyncio, json, sys\n"
+        "sys.path.insert(0, '.')\n"
+        "import tests.infra.secrets_plugin  # noqa: forced network failure, keys echoed\n"
+        "from voice import pipeline\n"
+        "async def main():\n"
+        "    brain = pipeline.Brain(None, pipeline.FIREWORKS_KEY_NAME)\n"
+        "    text, why = await brain._ask([{'role': 'user', 'content': 'Hi.'}], tries=1)\n"
+        "    print('RESULT', json.dumps({'text': text, 'why': why}))\n"
+        "asyncio.run(main())\n")
+    env = dict(os.environ, SECRETS_FAIL="echo", **sentinels)
+    r = subprocess.run([sys.executable, "-c", script], cwd=ROOT, env=env,
+                       capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out[-2000:]
+    result = json.loads(out.split("RESULT ", 1)[1].splitlines()[0])
+    assert result["text"] is None
+    assert "api.fireworks.ai" in result["why"] or "forced network failure" in result["why"]
+    leaked = [n for n, value in sentinels.items() if value in out]
+    assert leaked == [], f"the Fireworks branch printed the value of {leaked}"
+
+
+def test_compound_key_parameter_names_are_caught():
+    snippet = ("def a(access_token): pass\n"
+               "def b(api_secret): pass\n"
+               "def c(db_password): pass\n"
+               "def d(key_name, stt_key_name, max_tokens, tokens): pass\n")
+    assert set(key_like_params(snippet)) == {"access_token", "api_secret", "db_password"}
+
+
+def test_no_function_takes_a_key_by_value_under_the_wider_rule():
+    taking = []
+    for folder in FOLDERS + ["tests"]:
+        for path in (ROOT / folder).rglob("*.py"):
+            taking += [f"{path.relative_to(ROOT)}: {name}"
+                       for name in key_like_params(path.read_text())]
+    assert taking == []

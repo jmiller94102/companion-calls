@@ -410,3 +410,164 @@ Affects: B-sim. Contract change: no.
 JM, typed in the B-sim session on 2026-12-14 (read there by 0-integrator): leave the locked B3 test as it is until after the demo; "The weekly Claude allowance is tight until Thursday morning and the voice loop comes first", so B-sim wraps up what is half-done and pauses until told.
 Replaces the B3 TEST-CHANGE approval logged above: don't apply it. B3 is committed as not passed review; it is not accepted.
 Affects: B-sim. Contract change: no.
+
+## 2026-12-14 · 0-integrator · C-dash resumes with C5, C7 and C6
+JM typed "Resume" to 0-integrator, answering its note that C-dash was paused and waiting for that word to start C5, C7 and C6 with C4 left as committed.
+Terms: C4 stays unfinished and untouched; nothing from the family preview or C7's note is sent or demoed, since the shared guard lets private text through; usage stays modest and the voice loop comes first. B-sim stays paused.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-14 · 0-integrator · ACCEPT C5 without a passing review, after its fixes (JM)
+JM chose "Fix, then accept" on 2026-12-14, after C5's first failed review.
+Decision: C-dash fixes the code (the -0.00 kappa, the untagged sim labels pooled with live labels in live mode, the other display bug) and, once C5's check passes with its mutant red, runs `progress.py accept C5`. No further review and no test change.
+Known test gaps, to fix after the demo: the real-sim case compares two empty lists and passes with a mission hidden; "last pass" is not pinned; neither new page is tested in live mode.
+Affects: milestone C5 only. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c7_family_note.py · fix the test's own mistakes and add cases
+JM approved on 2026-12-15 ("Yes, with a diff").
+Why: the locked test has 7 mistakes of its own (a helper where None means "use the default", so two cases test the good draft; an UPDATE that hits a primary key; whole-word checks done as substrings; "quoted" allowed inside a quote; wrong-resident plants; a facts insert missing two columns; "5 of 7" for "5 of 5"; dates where a datetime is needed), so the code cannot pass. About 14 gaps found by C-dash's sweep are added.
+Terms: C-dash writes down every case it changes or drops with the reason; none may be easier to pass than before. 0-integrator keeps the list in the log.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · fix the test's own mistakes
+JM approved on 2026-12-15 ("Yes, fix them").
+Why: the test plants values the contract rejects (move "ask_open_question", guardrail "scam_talk", risk_level "low"; valid are steer, honest_ai, none), so three event types go untested, and one planted goal text collides with a seed goal. Four of its 30 cases fail for those reasons. Fix the planted values only; no case is weakened or dropped, and C-dash lists each case it changes.
+Known limit: the live page polls the stored call_events rows, not the NOTIFY channel the contract names, so a notify-only turn.partial never shows. Not fixed before the demo.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · the live view links from the home page only
+JM approved on 2026-12-15 ("Yes, home page only").
+Why: a "Live view" link in the top menu breaks about 130 cases of the locked C3 and C4 tests, which fix the menu. C6 links from the home page as C4 and C5 did, and the one C6 case that clicked the menu link clicks the home-page link instead. No other case changes.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/test_data_mode.py · the live-mode guard plants an in-progress call
+JM approved on 2026-12-15 ("Plant a call in the test").
+Why: test_no_dashboard_query_returns_a_fake_row_in_live_mode wants every public dashboard query to return rows on the seed, but the seed has no call in progress, so C6's live_calls returns none. The seed stays as it is (the locked seed tests fix 28 calls). The guard plants one in-progress fake call and one call event in its own transaction and rolls it back. Every assertion stays, including that live and sim readers see nothing.
+Affects: C-dash, all sessions (the guard runs in make verify). Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/dash/test_c6_live.py · seed goals exclude the test's own planted goals
+JM approved on 2026-12-15 ("Yes, allow it"). Second fix to this file's own mistakes.
+Why: "the seed goal text never appears" reads every row of mission_goals, including goals the test planted for the mode's own call, so it fails for sim and live whatever is planted. The list now leaves out goals the test planted (the ones containing its markup). Real seed goals are still checked as strictly; nothing else changes.
+Affects: C-dash. Contract change: no.
+
+## 2026-12-15 · 0-integrator · C4 family-preview guard is fixed after the demo
+JM decided on 2026-12-15: fix C4's guard after the demo, not before.
+Why: the family-update preview still lets private text through (C4 failed two reviews and is committed as unfinished). The fix costs allowance that Wednesday's voice proof needs. Until then C4 and anything from C7's note stay out of the demo, nothing goes through the family guard, and no real resident is used.
+Affects: C-dash (C4 stays blocked). Contract change: no.
+
+## 2026-12-15 · 0-integrator · TEST-CHANGE tests/infra/test_secrets_sentinel.py · fake-model checks for the Fireworks switch
+JM approved on 2026-12-15 ("Yes, change it").
+Why: A-voice's off-by-default Fireworks brain option (BRAIN_PROVIDER=fireworks, key name FIREWORKS_AI_API_KEY) has tests that use a fake model and make no network call, so the forced-network-failure run cannot fail them. One list, FAKE_MODEL_CHECKS, names tests/voice/test_a3_fireworks.py and skips only it in test_no_check_prints_a_key. Every other check still runs under both failures, and voice/pipeline.py keeps its networked check (test_a3_latency.py). The file stays unlocked on main until 0-integrator's next lock. There is no .env.example on main, so no placeholder is added; the key name is read from the environment.
+Affects: A-voice (merge main, commit its Fireworks change). Contract change: no.
+
+## 2026-12-15 · 0-integrator · A4 pass rule narrowed to about 20 Groq requests
+JM approved on 2026-12-15 ("Narrow to about 20").
+Why: A-voice estimates the full recorded-clip run (8 clips) at 40 to 70 gpt-oss-20b requests, which would leave too little of the 100-a-day free limit for JM's live call. A4's live run plays only the 4 sample clips and counts 2 turns per speaker over the whole run; repeats and the mutant replay the recorded replies with 0 Groq and 0 Deepgram. This is agreed before A4's check is written or locked, so no locked test changes.
+Affects: A-voice (A4). Contract change: no.
+
+## 2026-12-16 · 0-integrator · Fireworks speed check, to decide whether Fireworks replaces Groq's daily limit
+JM decided on 2026-12-16 ("do a speed check and check if we should use Fireworks instead of Groq which has daily limits"), after confirming he had asked A-voice to move the reply model to Fireworks.
+Why: Groq's free tier caps gpt-oss-20b at 100 requests a day, which has stalled A3 and A4. This is a measurement, not a switch: the 20-replay A3 latency check runs once with BRAIN_PROVIDER=fireworks, in the run's environment only, with no test change. Groq stays the default. Nothing recorded from it goes into any proof fixture. A-voice reports p95, failures and any rate limit; 0-integrator gives JM a recommendation, and JM decides.
+Affects: A-voice (A3 numbers, A4 recording, the live call). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a3_fireworks.py · Fireworks key name is FIREWORKS_API_KEY
+JM approved on 2026-12-16 ("Yes, rename it").
+Why: JM saved the key as FIREWORKS_API_KEY, not the FIREWORKS_AI_API_KEY the first version assumed. Only that name changes in the file's two tests; every assertion stays.
+Affects: A-voice (unlock, edit the name, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · Groq for now; Fireworks switch-over is decided after a speed check
+JM answered on 2026-12-16 ("Use Groq for now and after the speed test we will start switching over to fireworks"), after another session had relayed a "Run the speed check" for Nemotron Lightning 3.5 30B that A-voice stopped.
+Why: Groq's gpt-oss-20b is the proven brain; Fireworks has not answered a single timed replay (gpt-oss-20b gave 404; Nemotron is a different model). Until JM says run it, no Fireworks request is sent. The Fireworks switch stays off by default and keeps the gpt-oss name. Any later move to Fireworks is a new decision here, with its speed numbers and a check that replies and the judge still hold.
+Affects: A-voice (A4 recording on Groq at 12:30). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 recording on Fireworks, through the Nexus router (auto)
+JM decided on 2026-12-16 ("Record it now here instead, with the voice companion's brain on Fireworks", then "Try Nexus router"), after a probe showed the saved FIREWORKS_API_KEY is on a Nexus plan: Nemotron Lightning 3.5 30B returned 403 ("not included"), while model `auto` answered.
+Why: Clip 4 of the A4 recording is the one missing piece and make verify stays red until a_run exists; Groq's daily limit stalled it. Run once, in the run's environment only: BRAIN_PROVIDER=fireworks, model `auto` (the Nexus router; the model it picks is recorded in the file as routed_to), reasoning_effort="none", at most 20 brain requests, Deepgram for the speech-to-text. The default brain stays Groq gpt-oss-20b and pipeline.py is not changed; voice/testing/file_caller.py sets the model and reasoning for this run only. This overrides the 2026-12-16 line that nothing recorded on Fireworks goes into a proof fixture, for tests/voice/recorded/a4_run.json only. The recording is of whichever model the router picks, so a rerun may differ; the offline check replays the file and stays deterministic.
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · the recording may be Fireworks Nexus auto
+JM approved on 2026-12-16 ("Approve, proceed").
+Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts the recording's brain_model equals Groq's gpt-oss-20b. Only that one assertion changes: brain_model must be that or "fireworks_ai/nexus-auto", and pipeline.BRAIN_MODEL must still be Groq's. Every other assertion, the 4 to 20 request bound and all fixtures stay.
+Affects: A-voice (unlock, edit the line, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 live run cap raised from 20 to 40 brain requests
+JM decided on 2026-12-16 ("Raise cap to 40"), after the Fireworks Nexus run hit 20 requests during clip 3 with 2 of 4 clips saved (the earlier Groq run hit 20 at clip 4). The pipeline sends draft requests while she is still speaking, so four clips need more than 20.
+Why: the 2026-12-15 "about 20 Groq requests" rule was set for Groq's 100-a-day free limit; the run now goes to Fireworks, which has no such limit on this key. RECORD_LIMIT in voice/testing/file_caller.py becomes 40, and the recording's request count may be 4 to 40. Repeats and the mutant still replay the file with 0 live requests. Correction to the entry above: the recording file is tests/voice/recorded/a4_run.json (it says "a_run").
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · request bound 4 to 40
+JM approved on 2026-12-16 ("Raise cap to 40").
+Why: test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests asserts 4 <= brain_requests <= 20, and the other test bounds the replay at 3 times that count. Only the upper number in the first assertion (20 to 40) and its message change, in the same edit as the brain_model line in the entry above. Every other assertion stays.
+Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A4 request cap applies to Groq only, none for Fireworks
+JM decided on 2026-12-16 ("We only want the cap for the Groq only"), after being told the 20-request cap was set to protect Groq's 100-a-day allowance. Replaces the 20-to-40 raise above.
+Why: Fireworks has no such daily limit on this key. RECORD_LIMIT in voice/testing/file_caller.py is 20 again and applies only when BRAIN_PROVIDER is unset (Groq); a BRAIN_PROVIDER=fireworks run has no limit. The recording's brain_requests is still written, so a Fireworks run is as large as its drafts make it (26 on 2026-12-16).
+Affects: A-voice (A4 recording and check). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a4_skeleton.py · request bound is for Groq only
+JM approved on 2026-12-16 ("We only want the cap for the Groq only").
+Why: in test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests, `assert 4 <= recording["brain_requests"] <= 20` becomes `assert recording["brain_requests"] >= 4`, plus `<= 20` only when recording["brain_model"] is Groq's. This replaces the "4 to 40" entry above; the brain_model line change in the first A4 entry stays. Every other assertion stays.
+Affects: A-voice (unlock, edit, relock, make verify). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · unlock accepts only a new TEST-CHANGE heading
+JM approved on 2026-12-16 ("approve all three TEST-CHANGEs"; open item 5).
+Why: approved_change() returns the first "## ... TEST-CHANGE ... <path>" heading on main, so an old entry can unlock the same file again later without JM agreeing to that change. cmd_unlock must use the newest heading for the path, and refuse it when that heading is the one a previous re-lock already recorded in the file's changed_by_decision, demanding a fresh entry for the next unlock.
+Affects: 0-integrator (mutants and lock/unlock in scripts/integrity.py; tests/infra/test_03_harness.py and tests/board/test_progress.py stay green; new checks in a new test file). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · mutant copies never carry LIVE keys
+JM approved on 2026-12-16 ("approve all three TEST-CHANGEs"; open items 9 and 18).
+Why: copy_repo copies .env into every mutant temp folder, the one place LIVE keys leave main's folder. The temp copy's .env must be written filtered, like .env.tracks: data-mode settings (DATA_MODE, FAKE_DB) and TEST and SIM keys only, never the LIVE keys or the live DATABASE_URL line. Every locked mutant's check must still run and turn red for the right reason (spot-check a few locked ids with integrity.py mutate).
+Affects: 0-integrator (make prove-red, every mutant). Contract change: no.
+
+## 2026-12-16 · 0-integrator · C4 family-preview fix starts now
+JM decided on 2026-12-16 ("start C4's fix"), replacing the 2026-12-15 "C4 family-preview guard is fixed after the demo" entry: the fix now comes before the demo. A5 and B3 stay parked.
+Why: C4 failed review for private-text leaks in dashboard/family.py and dashboard/queries.py (a "Will Harris" name passes "Will came by"; private "He is dying" passes "someone who died"; people.relationship not hidden at queries.py lines 114-116; finding words pass: pausing, repetition, unwell, cancer, stroke, tripped, nurse, prescription; curly ornament quotes and nested single quotes pass unverified; C4_sweep.py and verify_c4.py are locked and stale, with no feature file for /fami). C-dash may set C4 back to in_progress. Any TEST-CHANGE C4's stale locked sweep files need is logged by 0-integrator on main first.
+Affects: C-dash (C4 unblocked; merge main before working). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/contract/test_fake_dbs.py tests/contract/test_02_entry_points.py · concurrent make verify must not race on the fake databases
+JM approved on 2026-12-16 ("Log both TEST-CHANGEs").
+Why: two make verify runs at once (main and a track, or a mutant copy) race in the all-four create-all steps (test_all_four_exist_with_the_schema, test_create_all_runs_the_guard_on_each_database), so a correct run can fail and block parallel development. The fix belongs in the code first: scripts/seed.py --create-all (not locked) must be safe to run concurrently, e.g. serialize on a Postgres advisory lock and create only the databases that are missing. The two locked tests may change only as much as the race-safe contract needs (no assertion weakened, no case removed); every other file stays untouched. If seed.py alone fixes it and both tests pass unchanged, they are not unlocked.
+Affects: all sessions (make verify, prove-red, evening merges). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE Makefile · prove-red runs independent mutants in parallel
+JM approved on 2026-12-16 ("Log both TEST-CHANGEs").
+Why: make prove-red runs the 18 locked mutants one after another, each re-running its check (about 40 minutes on main; milestone 04 runs it twice in its lock and check). The mutants are independent temp copies, so the prove-red recipe may run them in parallel, but only where two checks cannot share a fake database: the create-all race is fixed first (entry above), and any mutant whose check runs make verify or touches all four fake DBs (03 today) runs alone. Every mutant must still print its "<id> mutant: red" line, and a survivor or invalid result must still fail the target; if safe parallelism cannot be guaranteed, prove-red stays serial and the session reports why. Makefile is locked by 00: unlock, edit, re-lock through the normal path.
+Affects: 0-integrator (Makefile; tests/integration/test_04_merge.py reads the same "mutant: red" lines). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/dash/test_c4_family.py tests/dash/mutants/C4_sweep.py tests/dash/verify_c4.py · C4's privacy fix lands: fold in the review cases and fix the stale guard scripts
+JM approved on 2026-12-16 ("Approve C4 changes").
+Why: C4's fix on track-c-dash (dashboard/family.py and dashboard/queries.py) passes the locked check (251 passed) and its mutant is red, but three locked files block landing:
+- tests/dash/test_c4_family.py: fold in the new unlocked tests/dash/test_c4_review.py (105 cases: private names and phrases, relationship, full banned list, lying forms, ornament and nested quotes, alert text hidden) — add only, nothing loosened. Adding clinician_flags (excerpt and summary) to family_hidden also needs the locked test's plant changed so it does not collide: the seeded Charlie flag summary ("repeated story over two weeks") shares the telling words "story" and "two" with the locked test's planted "Cedar story." / "Cedar joy two.", so adding flags as-is withholds Charlie and fails the locked check. Same assertions and promises; then C-dash adds the flags to family_hidden.
+- tests/dash/mutants/C4_sweep.py (locked, stale): call assert_data_mode() first, stop copying .env, and fix patterns that no longer match the rewritten dashboard/family.py.
+- tests/dash/verify_c4.py (locked, stale): the error-crash step expects a 500 for sections='[1]', which is now withheld with 200; use verify_c4_changed.py's withheld step and a real crash.
+Every existing assertion stays or gets stricter; no case is removed. C-dash merges main, unlocks the three files on track-c-dash, edits, and re-locks with C4. docs/features/ is outside C-dash's edit folders, so 0-integrator adds the /family feature file on main when merging C4.
+Affects: C-dash (unlock, edit, relock, make verify), 0-integrator (merge C4; docs/features feature file for /family). Contract change: no.
+
+## 2026-12-16 · 0-integrator · A5 and B3 unparked; B4 follows, to unblock J4 and J5
+JM decided on 2026-12-16 ("can you complete the dependencies so we can start J1-J5?"). Replaces the 2026-12-14 entries "the crisis and scam-talk safety check is deprioritized (JM)" and "B3's boundary cases withdrawn; B-sim pauses; the voice loop comes first".
+Why: journey J5 (milestone 11) needs A5 (live guardrails); journey J4 (milestone 10) needs B4 (baselines and flags), which waits on B3 (speech metrics) passing review. A-voice finishes A4, then starts A5 (at least 10 crisis, abuse and scam fixtures and 10 harmless lookalikes; 0 missed, at most 1 false alarm; temperature 0; 3 runs, all pass). B-sim finishes B3 with the two boundary cases below, then B4, then B8, B5, B7 in order. A5's fixtures and check design are A-voice's; bulk runs use local Ollama per CLAUDE.md, and any live Groq spend needs its own budget note before it runs. Until A5 passes, the live companion's handling of crisis, abuse and scam talk is unproven: no real resident, and don't demo or claim it.
+Affects: A-voice (A5), B-sim (B3, B4), 0-integrator (J4, J5). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/scoring/test_b3_metrics.py · the two boundary cases B3's review named
+JM approved on 2026-12-16 ("can you complete the dependencies so we can start J1-J5?"). Replaces the 2026-12-14 withdrawal of the B3 boundary cases.
+Why: B3's review failed on two missing boundary cases: test_b3_metrics.py:238 pins nothing about the 3-to-10-day repeat window (days 3 and 10 count 1, days 2 and 11 count 0, one earlier call at a time); test_b3_metrics.py:139 has no 4-word short-answer case (SHORT_ANSWER_WORDS = 4 passes; add a 4-word turn expecting 0.0). Cases are added only; nothing is removed or loosened. B-sim merges main, unlocks the file, adds them, re-locks with B3 and re-reviews.
+Affects: B-sim (unlock, add, relock, review). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/integration/test_04_merge.py · a merge cannot approve its own lock rewrite
+JM approved on 2026-12-16 ("should we Log the 04 TEST-CHANGE and merge key-guards?").
+Why: milestone 04's review failed: lock_problems reads approved TEST-CHANGE headings from docs/DECISIONS.md as it stands in the merge commit itself, so a branch that adds a TEST-CHANGE heading and rewrites a lock hash and is then merged --no-ff passes its own approval. The check must read approved headings only from the merge's first parent (main before the merge); a heading added by the merged branch does not count for that merge. 04's other finding (copy_repo copies .env into mutant temp folders) is fixed on the key-guards branch under the earlier TEST-CHANGE scripts/integrity.py · mutant copies never carry LIVE keys. Change only that lookup in lock_problems, plus a case proving a branch that adds its own heading and rewrites a lock hash is caught; every other assertion stays. test_04_merge.py is locked by 04: 0-integrator unlocks, edits and re-locks with 04, then re-reviews.
+Affects: 0-integrator (04 re-review). Contract change: no.
+
+## 2026-12-16 · 0-integrator · B3: there was never a demo
+JM, 2026-12-16: "There was never a demo, it was more of a end to end test today." The 2026-12-14 pause of B3 ("leave the locked test until after the demo") is superseded by the 2026-12-16 unpark entry: B3's two boundary cases, re-review and then B4 proceed now, with no demo condition.
+Affects: B-sim (B3, B4). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · add a relock command
+JM approved on 2026-12-16 ("systematically fix the issue that is causing mostly waiting").
+Why: unlock marks a locked file unlocked in docs/locks/0-integrator.json, but nothing re-locks it until the next milestone lock runs. After key-guards landed, committed main's lock file still carried the old scripts/integrity.py sha, so every track's git merge main failed make audit and waited. `python3 scripts/integrity.py relock` re-locks every entry marked unlocked to its current sha (recording changed_by_decision from the unlock heading) and prints what it re-locked; it refuses when nothing is unlocked, and it never edits tests or runs checks. No other command changes. New checks go in a new test file; locked tests stay untouched.
+Affects: 0-integrator (merge flow: unlock, merge, relock, commit the lock file at once). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a5_guardrails.py · the pipeline test installs the recorded ears
+JM approved on 2026-12-16 ("Approve A5 change").
+Why: A-voice's newly locked A5 check has one defect: test_the_real_pipeline_answers_a_crisis_turn_with_the_script_and_saves_the_alert calls file_caller.hear without installing the recorded speech-to-text stand-in, so it dials real Deepgram; the offline socket guard caught it and no live call was made (8 of 9 tests pass). The fix is one added line before the hear() call: monkeypatch.setattr(pipeline, "Deepgram", file_caller.replaying_ears(recording["clips"][0]["stream"])) — the same swap play_clips does. No assertion changes or is weakened. The test is A-voice's own lock (docs/locks/A-voice.json), never merged to main; A-voice unlocks it with this heading, applies the line, and re-locks.
+Affects: A-voice (unlock, edit, relock, check, review, merge main). Contract change: no.

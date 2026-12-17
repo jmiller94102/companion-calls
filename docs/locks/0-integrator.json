@@ -3,7 +3,8 @@
     "Makefile": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile \u00b7 SHELL := /bin/bash, so every target uses .venv",
       "milestone": "00",
-      "sha256": "2dd4742539375c96d503b5af4ff88987851d4e7a86e02a4b5694bc9b7f7e9cec"
+      "sha256": "2dd4742539375c96d503b5af4ff88987851d4e7a86e02a4b5694bc9b7f7e9cec",
+      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile \u00b7 prove-red runs independent mutants in parallel"
     },
     "docs/MILESTONES.md": {
       "milestone": "00",
@@ -101,7 +102,8 @@
     },
     "scripts/integrity.py": {
       "milestone": "00",
-      "sha256": "012fb9c274d647dddaf8e9eaf0c26cfea41369ec1d053e7ac4936c6cb2efdc29"
+      "sha256": "012fb9c274d647dddaf8e9eaf0c26cfea41369ec1d053e7ac4936c6cb2efdc29",
+      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 unlock accepts only a new TEST-CHANGE heading"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
@@ -279,18 +281,38 @@
     },
     "tests/infra/test_secrets_sentinel.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py",
-      "milestone": "13",
-      "sha256": "7c4e33bbae3b94c2f318598fbfdee719e5e2b40b89f3d3efd4f35b9ce03e42e0",
-      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py"
+      "milestone": "04",
+      "sha256": "c88a1ad6c20d1a29c0e82ad25be664d53a469ca013e5f974c3fcff300f3af786"
+    },
+    "tests/integration/mutants/04.sh": {
+      "milestone": "04",
+      "sha256": "6c794d6fe2ca264514a4577ec3494757f618c4933b668f9369db121d5858e5fd"
+    },
+    "tests/integration/test_04_merge.py": {
+      "milestone": "04",
+      "sha256": "5a28433fcd2a241cc5116f34f2364b165dd3905b6ae22f1d0a871f0aefcbb817",
+      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/test_04_merge.py \u00b7 a merge cannot approve its own lock rewrite"
     },
     "tests/journeys/conftest.py": {
       "milestone": "00",
       "sha256": "1882142e8c2c6d1af0c4d53d6b39cf9b5d7f4eab3a578c76551da54b7327c9c7"
     },
+    "tests/journeys/test_j6_live_view.py": {
+      "milestone": "04",
+      "sha256": "6e095877e5cfe2801475fdc1a23d4a159758fabe43967d97d4bec14f54496d46"
+    },
     "tests/test_data_mode.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/test_data_mode.py \u00b7 02 review: guard counts Test Resident names and fa4e ids",
-      "milestone": "02",
-      "sha256": "caed5263dcbb9a5c405d82a3a8b6d22ef8a7f04df415378850008641f1838be4"
+      "milestone": "04",
+      "sha256": "7cf3b6d156d365ab5b16f7cb2d2e0ef4755cc31fece6cd0ea3b686b813d7f938"
+    },
+    "tests/voice/test_a3_fireworks.py": {
+      "milestone": "04",
+      "sha256": "29575fe53e7ffbdeee6af6e84dfd6870541990a7aef0fd2cc5b6d3b832838f23"
+    },
+    "tests/voice/test_a3_pace.py": {
+      "milestone": "04",
+      "sha256": "51081284fb67800bbc28c4789183d68ea6d711efd289f28f1f47922d1336c6be"
     }
   },
   "milestones": {
@@ -321,6 +343,13 @@
       "min_passed": 12,
       "mutant": "tests/infra/mutants/03.sh",
       "red_first": "skipped: TEST-CHANGE re-lock: the code already exists; the mutant proves the check can fail"
+    },
+    "04": {
+      "check": "pytest tests/integration/test_04_merge.py",
+      "head": "7db0a6df51acf9262a3a8eeee3c726fa51966d27",
+      "min_passed": 4,
+      "mutant": "tests/integration/mutants/04.sh",
+      "red_first": "skipped: the evening merge is already on main; tests/integration/mutants/04.sh proves the check can fail"
     },
     "12": {
       "check": "pytest tests/dash/test_12_shell.py",

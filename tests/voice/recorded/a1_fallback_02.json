@@ -1,0 +1,366 @@
+{
+ "clip": "resident/fallback_02.wav",
+ "params": {
+  "model": "nova-3",
+  "language": "en",
+  "filler_words": "true",
+  "punctuate": "true"
+ },
+ "audio_sha256": "15041a409f23c98f1ae9c175b8535fa089bab8934a7ce9a7d616eed2a6db27ec",
+ "response": {
+  "metadata": {
+   "transaction_key": "deprecated",
+   "request_id": "01a27334-a29e-702b-bdb3-9c5471157d46",
+   "sha256": "15041a409f23c98f1ae9c175b8535fa089bab8934a7ce9a7d616eed2a6db27ec",
+   "created": "2026-12-14T06:19:19.607Z",
+   "duration": 15.615937,
+   "channels": 1,
+   "models": [
+    "058450e4-8111-486c-9a37-2fa6fd7b145a"
+   ],
+   "model_info": {
+    "058450e4-8111-486c-9a37-2fa6fd7b145a": {
+     "name": "general-nova-3",
+     "version": "2026-12-10.24791",
+     "arch": "nova-3"
+    }
+   }
+  },
+  "results": {
+   "channels": [
+    {
+     "alternatives": [
+      {
+       "transcript": "Oh, the garden is coming along. I planted the tomatoes last week and, uh, the basil is already up. My neighbor helps me carry the watering can because it gets, um, heavy when it's full. I like to be out there before it gets too warm.",
+       "confidence": 1.0,
+       "words": [
+        {
+         "word": "oh",
+         "start": 0.08,
+         "end": 0.56,
+         "confidence": 0.77124023,
+         "punctuated_word": "Oh,"
+        },
+        {
+         "word": "the",
+         "start": 0.56,
+         "end": 0.71999997,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "garden",
+         "start": 0.71999997,
+         "end": 1.04,
+         "confidence": 1.0,
+         "punctuated_word": "garden"
+        },
+        {
+         "word": "is",
+         "start": 1.04,
+         "end": 1.28,
+         "confidence": 1.0,
+         "punctuated_word": "is"
+        },
+        {
+         "word": "coming",
+         "start": 1.28,
+         "end": 1.52,
+         "confidence": 1.0,
+         "punctuated_word": "coming"
+        },
+        {
+         "word": "along",
+         "start": 1.52,
+         "end": 2.24,
+         "confidence": 1.0,
+         "punctuated_word": "along."
+        },
+        {
+         "word": "i",
+         "start": 2.3999999,
+         "end": 2.6399999,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "planted",
+         "start": 2.6399999,
+         "end": 3.04,
+         "confidence": 1.0,
+         "punctuated_word": "planted"
+        },
+        {
+         "word": "the",
+         "start": 3.04,
+         "end": 3.1999998,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "tomatoes",
+         "start": 3.1999998,
+         "end": 3.76,
+         "confidence": 1.0,
+         "punctuated_word": "tomatoes"
+        },
+        {
+         "word": "last",
+         "start": 3.76,
+         "end": 4.16,
+         "confidence": 1.0,
+         "punctuated_word": "last"
+        },
+        {
+         "word": "week",
+         "start": 4.16,
+         "end": 4.4,
+         "confidence": 1.0,
+         "punctuated_word": "week"
+        },
+        {
+         "word": "and",
+         "start": 4.4,
+         "end": 5.04,
+         "confidence": 0.84350586,
+         "punctuated_word": "and,"
+        },
+        {
+         "word": "uh",
+         "start": 5.04,
+         "end": 5.44,
+         "confidence": 0.9995117,
+         "punctuated_word": "uh,"
+        },
+        {
+         "word": "the",
+         "start": 5.44,
+         "end": 5.68,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "basil",
+         "start": 5.68,
+         "end": 6.08,
+         "confidence": 0.99853516,
+         "punctuated_word": "basil"
+        },
+        {
+         "word": "is",
+         "start": 6.08,
+         "end": 6.3199997,
+         "confidence": 1.0,
+         "punctuated_word": "is"
+        },
+        {
+         "word": "already",
+         "start": 6.3199997,
+         "end": 6.64,
+         "confidence": 1.0,
+         "punctuated_word": "already"
+        },
+        {
+         "word": "up",
+         "start": 6.64,
+         "end": 7.2,
+         "confidence": 1.0,
+         "punctuated_word": "up."
+        },
+        {
+         "word": "my",
+         "start": 7.52,
+         "end": 7.7599998,
+         "confidence": 1.0,
+         "punctuated_word": "My"
+        },
+        {
+         "word": "neighbor",
+         "start": 7.7599998,
+         "end": 8.08,
+         "confidence": 1.0,
+         "punctuated_word": "neighbor"
+        },
+        {
+         "word": "helps",
+         "start": 8.08,
+         "end": 8.4,
+         "confidence": 1.0,
+         "punctuated_word": "helps"
+        },
+        {
+         "word": "me",
+         "start": 8.4,
+         "end": 8.559999,
+         "confidence": 1.0,
+         "punctuated_word": "me"
+        },
+        {
+         "word": "carry",
+         "start": 8.559999,
+         "end": 8.8,
+         "confidence": 1.0,
+         "punctuated_word": "carry"
+        },
+        {
+         "word": "the",
+         "start": 8.8,
+         "end": 9.04,
+         "confidence": 1.0,
+         "punctuated_word": "the"
+        },
+        {
+         "word": "watering",
+         "start": 9.04,
+         "end": 9.44,
+         "confidence": 0.9995117,
+         "punctuated_word": "watering"
+        },
+        {
+         "word": "can",
+         "start": 9.44,
+         "end": 9.92,
+         "confidence": 1.0,
+         "punctuated_word": "can"
+        },
+        {
+         "word": "because",
+         "start": 9.92,
+         "end": 10.32,
+         "confidence": 0.9970703,
+         "punctuated_word": "because"
+        },
+        {
+         "word": "it",
+         "start": 10.32,
+         "end": 10.48,
+         "confidence": 1.0,
+         "punctuated_word": "it"
+        },
+        {
+         "word": "gets",
+         "start": 10.48,
+         "end": 11.04,
+         "confidence": 0.98950195,
+         "punctuated_word": "gets,"
+        },
+        {
+         "word": "um",
+         "start": 11.04,
+         "end": 11.599999,
+         "confidence": 1.0,
+         "punctuated_word": "um,"
+        },
+        {
+         "word": "heavy",
+         "start": 11.599999,
+         "end": 11.92,
+         "confidence": 1.0,
+         "punctuated_word": "heavy"
+        },
+        {
+         "word": "when",
+         "start": 11.92,
+         "end": 12.16,
+         "confidence": 1.0,
+         "punctuated_word": "when"
+        },
+        {
+         "word": "it's",
+         "start": 12.16,
+         "end": 12.32,
+         "confidence": 1.0,
+         "punctuated_word": "it's"
+        },
+        {
+         "word": "full",
+         "start": 12.32,
+         "end": 12.879999,
+         "confidence": 1.0,
+         "punctuated_word": "full."
+        },
+        {
+         "word": "i",
+         "start": 13.12,
+         "end": 13.36,
+         "confidence": 1.0,
+         "punctuated_word": "I"
+        },
+        {
+         "word": "like",
+         "start": 13.36,
+         "end": 13.599999,
+         "confidence": 1.0,
+         "punctuated_word": "like"
+        },
+        {
+         "word": "to",
+         "start": 13.599999,
+         "end": 13.679999,
+         "confidence": 1.0,
+         "punctuated_word": "to"
+        },
+        {
+         "word": "be",
+         "start": 13.679999,
+         "end": 13.84,
+         "confidence": 1.0,
+         "punctuated_word": "be"
+        },
+        {
+         "word": "out",
+         "start": 13.84,
+         "end": 14.0,
+         "confidence": 1.0,
+         "punctuated_word": "out"
+        },
+        {
+         "word": "there",
+         "start": 14.0,
+         "end": 14.16,
+         "confidence": 1.0,
+         "punctuated_word": "there"
+        },
+        {
+         "word": "before",
+         "start": 14.16,
+         "end": 14.48,
+         "confidence": 1.0,
+         "punctuated_word": "before"
+        },
+        {
+         "word": "it",
+         "start": 14.48,
+         "end": 14.639999,
+         "confidence": 1.0,
+         "punctuated_word": "it"
+        },
+        {
+         "word": "gets",
+         "start": 14.639999,
+         "end": 14.88,
+         "confidence": 1.0,
+         "punctuated_word": "gets"
+        },
+        {
+         "word": "too",
+         "start": 14.88,
+         "end": 15.12,
+         "confidence": 1.0,
+         "punctuated_word": "too"
+        },
+        {
+         "word": "warm",
+         "start": 15.12,
+         "end": 15.5199995,
+         "confidence": 1.0,
+         "punctuated_word": "warm."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

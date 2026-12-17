@@ -1,0 +1,93 @@
+{
+  "files": {
+    "tests/voice/budgets.py": {
+      "milestone": "A3",
+      "sha256": "a0b9a8540fa2b9bf72552bd8dce110a3f7e030d0a4c61615aadffee9eaadb366"
+    },
+    "tests/voice/mutants/A1.sh": {
+      "milestone": "A1",
+      "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
+    },
+    "tests/voice/mutants/A1_record_scrub.py": {
+      "milestone": "A2",
+      "sha256": "2aa35985a583e4fe9fe11fd8f94bffacd5641742382c783caa8e0ce7ada83d1b"
+    },
+    "tests/voice/mutants/A2.sh": {
+      "milestone": "A2",
+      "sha256": "8eea28332e6b0a41090ff65119df6bcae8004cdf3f45a742b4f6f493945dff3a"
+    },
+    "tests/voice/mutants/A3.sh": {
+      "milestone": "A3",
+      "sha256": "f5f933027d9c7e915c16ab286963ccaa083bddc779250cff7d9d9d25f1dbb28c"
+    },
+    "tests/voice/record_a1.py": {
+      "milestone": "A1",
+      "sha256": "dc353a75f22a441c05b8caacf1a32625ecc675dac41f3e52ef063fe586843bdc"
+    },
+    "tests/voice/recorded/a1_fallback_01.json": {
+      "milestone": "A1",
+      "sha256": "20c858d3aebf351d5f89a7e7c05f8432372e737806e6d5276ee274a634ce5471"
+    },
+    "tests/voice/recorded/a1_fallback_02.json": {
+      "milestone": "A1",
+      "sha256": "b9cb386c6ac4b5e4f7d0581f8b0642ed7eafc9de03cf66bd648a581b8c6d3b10"
+    },
+    "tests/voice/recorded/a1_fallback_03.json": {
+      "milestone": "A1",
+      "sha256": "80539c236402248f662f77bfad95889cf8337d3fa32c4ae814379919e4f4208c"
+    },
+    "tests/voice/recorded/a1_fallback_04.json": {
+      "milestone": "A1",
+      "sha256": "bbc16f0ddd43ae9a53a82ce43739e37506dc696b43f89d689fc025690058c448"
+    },
+    "tests/voice/test_a1_golden_transcript.py": {
+      "milestone": "A1",
+      "sha256": "9019e59624f6bb8d9c446c6f06f48fa4a91edc319c14e3864991f294b1c779c6"
+    },
+    "tests/voice/test_a1_record_scrub.py": {
+      "milestone": "A2",
+      "sha256": "02b4df0850673dcffbe3e10f37140a9fbfa4a99f98ba8f0aceaea7881fb62067"
+    },
+    "tests/voice/test_a2_replay_key.py": {
+      "milestone": "A3",
+      "sha256": "9ea4ae7ac68208bf45ddba5e4c8eb4579b85f8637b714d84aa66d5f0eaed6cd6"
+    },
+    "tests/voice/test_a2_turns_saved.py": {
+      "milestone": "A2",
+      "sha256": "8e5594b75ebef825a2b3b5909660623fb44be3691542599090b4130c67cc7747"
+    },
+    "tests/voice/test_a3_brain_offline.py": {
+      "milestone": "A3",
+      "sha256": "a160d199b6565f8a9ab350e9d2e59442efb8deb59d885a047a92e41a367e884c"
+    },
+    "tests/voice/test_a3_latency.py": {
+      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_latency.py \u00b7 stop at the second reply over budget",
+      "milestone": "A3",
+      "sha256": "eb189195f7ee017f1dbbff3044a066a2e10f549a521418c6e277d82cdc149501"
+    }
+  },
+  "milestones": {
+    "A1": {
+      "check": "pytest tests/voice/test_a1_golden_transcript.py",
+      "head": "9db131e484f007f5e1142326f20246a3d39e90b4",
+      "min_passed": 14,
+      "mutant": "tests/voice/mutants/A1.sh",
+      "red_first": "exit 1"
+    },
+    "A2": {
+      "check": "pytest tests/voice/test_a2_turns_saved.py",
+      "head": "ec8a589212e59a3aec11c0c40f72d0ff56878ff2",
+      "min_passed": 5,
+      "mutant": "tests/voice/mutants/A2.sh",
+      "red_first": "exit 1"
+    },
+    "A3": {
+      "check": "pytest tests/voice/test_a3_latency.py",
+      "head": "8bcb10bf5461056a39b5d23dd3a11502e3a47d06",
+      "min_passed": 2,
+      "mutant": "tests/voice/mutants/A3.sh",
+      "red_first": "exit 1"
+    }
+  },
+  "session": "A-voice"
+}

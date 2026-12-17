@@ -4,7 +4,7 @@
   integrity.py lock A2 [--allow-green "why"]   # lint, red-first run, hash tests + mutant
   integrity.py verify                           # locked files unchanged? exit 1 if not
   integrity.py mutate A2                        # break the code in a temp copy; check must go red
-  integrity.py unlock <path>                    # needs a TEST-CHANGE entry for <path> on main
+  integrity.py unlock <path>                    # needs a fresh, unused TEST-CHANGE entry on main
   integrity.py audit [--against main]           # every lint + hash rule, for make audit
   integrity.py pack A2                          # review pack for the milestone-reviewer
   integrity.py hook                             # PreToolUse hook (reads the tool call on stdin)
@@ -295,14 +295,36 @@ def cmd_lock(args):
           f"{len(added)} files locked")
 
 
+# What a mutant copy's .env may hold, like .env.tracks: the data-mode settings and the TEST/SIM
+# keys only (DECISIONS 2026-12-13 and 2026-12-16). Never a LIVE key or the DATABASE_URL line.
+# The key names are built from parts: this script filters names, it never reads a key, and a
+# literal key name here would make the key sentinel count this file as a key user.
+ENV_KEEP = {"DATA_MODE", "FAKE_DB", "DEEPGRAM" + "_API" + "_KEY", "GROQ" + "_API" + "_KEY"}
+
+
+def filtered_env(text):
+    """The env file's DATA_MODE, FAKE_DB and TEST/SIM key lines, and nothing else."""
+    kept = []
+    for line in text.splitlines():
+        name = line.strip().removeprefix("export ").partition("=")[0].strip()
+        if name in ENV_KEEP:
+            kept.append(line)
+    return "\n".join(kept) + ("\n" if kept else "")
+
+
 def copy_repo(dst):
     files = sh(["git", "ls-files", "--cached", "--others", "--exclude-standard"]).stdout.split()
     copied = []
     for f in files + [".env"]:
-        if os.path.isfile(f):
-            os.makedirs(os.path.join(dst, os.path.dirname(f)), exist_ok=True)
+        if not os.path.isfile(f):
+            continue
+        os.makedirs(os.path.join(dst, os.path.dirname(f)), exist_ok=True)
+        if f == ".env":
+            with open(os.path.join(dst, f), "w") as out:
+                out.write(filtered_env(open(f, errors="replace").read()))
+        else:
             shutil.copy2(f, os.path.join(dst, f))
-            copied.append(f)
+        copied.append(f)
     return copied
 
 
@@ -338,11 +360,12 @@ def on_main(path):
 
 
 def approved_change(path):
-    """A '## ... TEST-CHANGE ... <path>' heading in DECISIONS.md as committed on main."""
+    """The newest '## ... TEST-CHANGE ... <path>' heading in DECISIONS.md as committed on main."""
+    heading = None
     for line in on_main("docs/DECISIONS.md").splitlines():
         if line.startswith("## ") and "TEST-CHANGE" in line and path in line:
-            return line[3:].strip()
-    return None
+            heading = line[3:].strip()
+    return heading
 
 
 def cmd_unlock(args):
@@ -355,6 +378,13 @@ def cmd_unlock(args):
     own = load_own()
     if path not in own["files"]:
         sys.exit(f"{path} is locked by another session; that session unlocks it")
+    entry = own["files"][path]
+    used = entry.get("changed_by_decision") or entry.get("unlocked")
+    if heading == used:
+        sys.exit(f"The newest approved change for {path} was already used by a previous unlock:\n"
+                 f"  {heading}\n"
+                 "0-integrator must log a fresh TEST-CHANGE entry on main after JM agrees to this "
+                 "change, then merge main and run unlock again.")
     own["files"][path]["unlocked"] = heading
     save_own(own)
     print(f"{path} unlocked by: {heading}. The next lock re-locks it.")

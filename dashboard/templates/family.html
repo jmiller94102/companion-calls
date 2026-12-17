@@ -1,0 +1,36 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+<p data-testid="family-notice">A preview of each weekly family email. Nothing is sent from this page.</p>
+{% if not rows %}<p data-testid="empty">No residents yet.</p>{% endif %}
+
+{% for row in rows %}
+{% set r = row.resident %}
+<section data-testid="resident" data-id="{{ r.id }}" data-mode="{{ row.mode }}">
+  <h2>{{ r.first_name }} {{ r.last_name or '' }} {{ sim(r) }}</h2>
+  <p data-testid="family-mode">Family update mode: <span class="tag{% if row.held %} warn{% endif %}">{{ row.mode }}</span></p>
+  {% if row.note %}<p data-testid="note-week">Note for the week of {{ row.note.week_of }}: {{ row.note.status.replace('_', ' ') }}.</p>{% endif %}
+  {% if row.why == 'held' %}<p data-testid="held">On hold. No email goes to the family until a care coordinator has spoken with them.</p>
+  {% elif row.why == 'no-consent' %}<p data-testid="no-consent">No email: there is no consent to send a family update.</p>
+  {% elif row.why == 'no-note' %}<p data-testid="no-note">No family note yet.</p>
+  {% elif row.why == 'not-written' %}<p data-testid="not-written">No email was written for this week.</p>
+  {% elif row.why == 'no-recipient' %}<p data-testid="no-recipient">No email: no family member is set to receive it.</p>
+  {% elif row.why == 'withheld' %}<p data-testid="withheld">No email: the note failed a safety check and needs a person to look at it.</p>
+  {% endif %}
+  {% if row.email %}
+  <div data-testid="email">
+    <p data-testid="email-to">To: {{ row.email.to | join(', ') }}</p>
+    <p data-testid="email-subject">Subject: {{ row.email.subject }}</p>
+    {% for part in row.email.parts %}
+    <div data-testid="{{ part.testid }}">
+      {% if part.heading %}<h3>{{ part.heading }}</h3>{% endif %}
+      {% if part.bullets %}<ul>{% for said in part.said %}<li>{{ said }}</li>{% endfor %}</ul>
+      {% else %}{% for said in part.said %}<p>{{ said }}</p>{% endfor %}{% endif %}
+    </div>
+    {% endfor %}
+    <p data-testid="email-signoff">These notes come from {{ row.family_name }}'s daily chats with the companion. They share moments, not medical information.</p>
+  </div>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}
