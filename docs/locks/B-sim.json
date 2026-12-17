@@ -70,6 +70,10 @@
       "milestone": "B1",
       "sha256": "8efa4033d0881857ae949343e06989014c00e7224de5f9ae2627abb047f5f731"
     },
+    "tests/sim/mutants/B7.sh": {
+      "milestone": "B7",
+      "sha256": "9855479098c4d3cf0a3b587705cbcec9dfd7ea7c2be13a33239a2d121a0e27cd"
+    },
     "tests/sim/mutants/B8.sh": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/mutants/B8.sh tests/sim/test_b8_planner.py \u00b7 B8's mutant never matches and three test-side fixture bugs",
       "milestone": "B8",
@@ -99,6 +103,10 @@
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/test_b1_one_day.py \u00b7 count only chats; the unload comes first",
       "milestone": "B1",
       "sha256": "1596dc8058410eacec949e6a0f5c572343aa3566cff3632fe09dc7ceee0f0f1b"
+    },
+    "tests/sim/test_b7_steering.py": {
+      "milestone": "B7",
+      "sha256": "339efeb66c8beb57ff1186a4bf90b871f144f6b5de14700359f3229fad860ab5"
     },
     "tests/sim/test_b8_planner.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/mutants/B8.sh tests/sim/test_b8_planner.py \u00b7 B8's mutant never matches and three test-side fixture bugs",
@@ -133,6 +141,13 @@
       "head": "9d9bcad675e77b8efde6709f96b1d7018ea74dec",
       "min_passed": 1,
       "mutant": "tests/scoring/mutants/B4.sh",
+      "red_first": "exit 2"
+    },
+    "B7": {
+      "check": "python -m sim.run --all --days 60 --missions both --assert sim/thresholds.yaml",
+      "head": "f60cb79f50ce5c0d57bdbdf967b89d12df78c60e",
+      "min_passed": 1,
+      "mutant": "tests/sim/mutants/B7.sh",
       "red_first": "exit 2"
     },
     "B8": {
