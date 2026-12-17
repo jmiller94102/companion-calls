@@ -39,8 +39,8 @@ def local(at, timezone):
 templates.env.filters["local"] = local
 # Templates compare against the contract's enums, never against a retyped string.
 templates.env.globals.update({e.__name__: e for e in (
-    contract.AlertLevel, contract.AlertStatus, contract.CallStatus, contract.DataSource,
-    contract.Speaker)})
+    contract.AlertLevel, contract.AlertStatus, contract.CallStatus, contract.CloseReason,
+    contract.DataSource, contract.FlagStatus, contract.Speaker)})
 
 
 def resident_rows(conn, sources):
@@ -128,6 +128,31 @@ def create_app() -> FastAPI:
             raise HTTPException(403)
         with contract.connect(url) as conn:
             if not actions.acknowledge(conn, sources(), alert_id):
+                raise HTTPException(404)
+        return RedirectResponse("/needs-a-person", status_code=303)
+
+    @app.post("/flags/{flag_id}/dismiss")
+    def dismiss_flag(request: Request, flag_id: uuid.UUID):
+        origin = request.headers.get("origin")  # a form on someone else's page sends theirs
+        if origin and urllib.parse.urlsplit(origin).netloc != request.headers.get("host"):
+            raise HTTPException(403)
+        with contract.connect(url) as conn:
+            if not actions.dismiss_flag(conn, sources(), flag_id):
+                raise HTTPException(404)
+        return RedirectResponse("/needs-a-person", status_code=303)
+
+    @app.post("/alerts/{alert_id}/close")
+    async def close_alert(request: Request, alert_id: uuid.UUID):
+        origin = request.headers.get("origin")  # a form on someone else's page sends theirs
+        if origin and urllib.parse.urlsplit(origin).netloc != request.headers.get("host"):
+            raise HTTPException(403)
+        body = (await request.body()).decode("utf-8", "replace")
+        reason = urllib.parse.parse_qs(body, keep_blank_values=True).get(
+            "close_reason", [""])[0]
+        if reason not in {str(r) for r in contract.CloseReason}:
+            raise HTTPException(400)
+        with contract.connect(url) as conn:
+            if not actions.close_alert(conn, sources(), alert_id, reason):
                 raise HTTPException(404)
         return RedirectResponse("/needs-a-person", status_code=303)
 

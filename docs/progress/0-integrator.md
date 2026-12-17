@@ -164,3 +164,35 @@ pgrep -f loop matches its own command line); CLAUDE.md: run wait-quiet before ma
 after merging a change to a locked file run integrity.py relock and commit the lock file at once.
 Hook quirk: any Bash command with a redirect (>, 2>&1) or `python -c` that names a locked path is
 denied; write the path via pathlib or use Read/Edit.
+
+## State 2026-12-17 23:10 (unattended night run, after 04 re-check FAIL)
+
+Main at 80a6ca8. 04 re-check (3rd attempt) FAILED: (1) test_make_verify_passes_on_main failed again
+(a4-finish was running its own verify on the shared fake DBs); (2) make prove-red failed:
+"10 did not turn red" because milestone 10 (J4) is locked red on main before its code lands, so its
+mutant cannot be proven red. Lesson filled. Do NOT re-run 04 until 10 and 11 PASS on main and no
+track verify is running.
+Order now:
+1. Merge track-c-dash when C-dash reports: C2 TEST-CHANGE approved and committed (80a6ca8, JM
+   delegated 2026-12-16 night); C-dash unlocks the C2 pages check in its worktree, applies the
+   add-only/stricter change, relocks with C2, commits, merges main.
+2. Merge track-a-voice when a4-finish reports A6 (it has A6 files untracked, running merge main +
+   premerge + wait-quiet; its worktree has J5 files staged - check before merge). Then A-voice does
+   voice/notifier.py.
+3. Merge track-b-sim when b3-b4 commits B4 + scoring/flags.py (uncommitted since 17:30; it resumed
+   at 23:03 and is running the 21-day x 3-seed check now; my nudge queued).
+4. Once dashboard surfaces + scoring/flags.py + voice/notifier.py are on main: run progress.py check
+   10, mutate 10, pack 10, reviewer; then check 11; then re-run check 04 with no other verify running.
+Delegated TEST-CHANGEs tonight (morning report list): 07 mutant (4b91b08), 08 Charlie->Delta
+(1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
+app-from-tree (a6ace94), C2 pages J4/J5 surfaces (80a6ca8).
+
+## State 2026-12-17 23:35
+
+Merged to main: track-a-voice (A6) at f3f1bb6, A6 interface decision logged at 7286b00;
+track-c-dash (J4/J5 surfaces + C2 TEST-CHANGE applied, 62 passed, mutant red) at c1ce39d.
+Still waiting on: B-sim scoring/flags.py (b3-b4: B4 work uncommitted, running its 21-day check);
+A-voice voice/notifier.py + record_flag call (a4-finish: just started, told A6 merged).
+Next: merge track-b-sim and track-a-voice when they report, then progress.py check 10 (J4:
+needs scoring/flags.py + C-dash surfaces - surfaces now on main), check 11 (J5: needs
+voice/notifier.py), then re-run check 04 with no track verify running.

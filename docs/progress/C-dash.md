@@ -3,6 +3,81 @@
 JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
 Current milestone: C4, TEST-CHANGE applied 2026-12-16 (re-locked at 359); check 359 passed, mutant red; in review.
 
+## J4 and J5 dashboard surfaces (2026-12-16 night, DECISIONS "C-dash: dashboard surfaces J4 and J5 need", main cca203a)
+Merged main (2ae379a then 0b95946; hook-gate OK). Implemented in dashboard/ only:
+- dashboard/templates/needs.html: each new clinician-flag card keeps its "changes in conversation"
+  / "not a diagnosis" text, baseline/now metrics and "turn N" quotes, and gains
+  form(method post, action /flags/{id}/dismiss) with button[data-testid='dismiss']; each
+  acknowledged alert gains form[data-testid='close-alert'] (method post, action /alerts/{id}/close)
+  with label + select[name='close_reason'] whose non-blank options are exactly contract.CloseReason
+  values (labels with underscores as spaces) and one button[type='submit']; open alerts keep
+  Acknowledge and no close form; closed alerts stay unlisted.
+- dashboard/app.py: POST /flags/{flag_id}/dismiss and POST /alerts/{alert_id}/close, both with the
+  acknowledge Origin check (403), 303 back to /needs-a-person; close answers 400 for a missing or
+  unknown close_reason and 404 for an unknown or other-source alert; CloseReason added to the
+  template globals (templates never retype enum values).
+- dashboard/actions.py: close_alert (status closed, close_reason, closed_by dashboard, closed_at,
+  keeps acknowledged_by/at; only an acknowledged alert changes), dismiss_flag (status dismissed,
+  reviewed_by dashboard, reviewed_at, row kept; refreshes the family status), system_reason (mode
+  rule: urgent_alert for a hold from an urgent alert in the last 7 days, clinician_flag for a new
+  flag, same_day_alert / trend for open alerts, null otherwise), write_system_status (upsert with
+  set_by system, staff-set rows left alone), refresh_system_status (contract.family_update_mode,
+  set_by system, reason_code null).
+- dashboard/family_note.py run_week: with write=True, after storing the note, upserts
+  family_update_status for each resident it processes via actions (mode from
+  contract.family_update_mode(conn, rid, now), reason from actions.system_reason); write=False
+  writes nothing. The SQL stays in actions.py, so the locked C7 check
+  test_no_model_is_called_and_no_mode_is_chosen_by_the_module ("family_update_status" not in
+  family_note.py source) still passes unchanged.
+- New unlocked tests/dash/test_j4_j5_surfaces.py: 27 passed (flag card words + Dismiss form,
+  consent-hidden card, dismiss sets dismissed/reviewed_by/reviewed_at and keeps row, contract-rule
+  mode with quiet and normal cases, other flags/rows untouched, origin 403, unknown/other-source
+  404, second dismiss no-op, staff row left alone, run_week upsert for hold/urgent_alert,
+  quiet/same_day_alert, quiet/clinician_flag, quiet/trend and normal/null, staff row left alone,
+  write=False writes nothing, creates a missing row, system_reason; close form only on
+  acknowledged, options exactly CloseReason, close records closed_by/closed_at and keeps ack,
+  each reason works, origin 403, missing/blank/unknown reason 400, unknown/other-source 404, open
+  and closed alerts unchanged, banner kept).
+- Locked tests run against the change: C7 188 passed; C2 review passed; C3, C2 banner, 12 shell
+  and promises 69 passed (with .venv/bin first on PATH); C2 pages 60 passed, 2 FAILED:
+  test_needs_a_person_cards_say_exactly_their_own_row and
+  test_a_card_with_parts_missing_leaves_them_out. The locked C2 whole-page check pins the
+  /needs-a-person inventory and card lines without the Dismiss button and the close-alert form
+  that J4/J5 require; no code satisfies both. No locked file edited. secrets_scan clean.
+
+### TEST-CHANGE applied (2026-12-16 night, main 80a6ca8, JM delegated 2026-12-16 night)
+Merged main (5daba01, includes the DECISIONS heading; hook-gate OK on retry after a shared-DB
+schema race with A-voice's premerge). Unlocked tests/dash/test_c2_pages.py, applied exactly the
+proposed add-only/stricter change (inventory adds dismiss + close-alert; the acknowledged alert's
+lines gain the close-form lines and its select options are asserted against contract.CloseReason;
+the bare flag card's lines gain "Dismiss"). Relocked with C2. Targeted run: tests/dash/
+test_c2_pages.py 62 + tests/dash/test_j4_j5_surfaces.py 27 = 89 passed. progress.py check C2:
+PASS (62 passed, mutant red). No other locked test edited.
+
+Original proposal (applied as written):
+tests/dash/test_c2_pages.py only, add-only/stricter. Proposed DECISIONS entry:
+
+    ## 2026-12-16 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · /needs-a-person gains the J4 Dismiss button and the J5 close-alert form
+    JM approved on 2026-12-16 ("...").
+    Why: DECISIONS 2026-12-16 "C-dash: dashboard surfaces J4 and J5 need" adds
+    [data-testid='dismiss'] inside each new clinician-flag card and
+    form[data-testid='close-alert'] (label, select of CloseReason values, submit button) inside each
+    acknowledged alert. The locked C2 whole-page check pins the page without them, so two cases
+    fail on correct code: test_needs_a_person_cards_say_exactly_their_own_row and
+    test_a_card_with_parts_missing_leaves_them_out. Change in tests/dash/test_c2_pages.py only:
+    - test_needs_a_person_cards_say_exactly_their_own_row: inventory becomes
+      {"alert": 2, "clinician-flag": 1, "acknowledge": 1, "dismiss": 1, "close-alert": 1}; the
+      alert's expected lines add, for an acknowledged alert, ["Close with a reason",
+      "Choose a reason", *[str(r).replace('_', ' ') for r in contract.CloseReason], "Close alert"]
+      where the open-only ["Acknowledge"] sits; and assert the close form's select option values
+      equal [str(r) for r in contract.CloseReason].
+    - test_a_card_with_parts_missing_leaves_them_out: the flag card's expected lines gain
+      "Dismiss" as the last line.
+    No assertion is removed or weakened: every line and test id is still compared, and the close
+    reasons are now asserted against the contract.
+    Affects: C-dash (merge, unlock tests/dash/test_c2_pages.py, apply, relock with C2), 0-integrator
+    (J4, J5 journeys). Contract change: no.
+
 ## C4 TEST-CHANGE for the J3 staff surface applied (2026-12-16, main 446e5b5)
 Merged main (b209acf; the pre-merge hook ran make verify with the J3 code and new test temporarily set
 aside, then restored from c569b8e, so the hook's verify was on the merged tree without the 2 known
