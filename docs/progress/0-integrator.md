@@ -76,6 +76,23 @@ Uncommitted: tests/integration/test_04_merge.py, tests/integration/mutants/04.sh
 docs/promises/04.md, docs/locks/0-integrator.json (04 locked), lessons entry.
 Another session committed 1033a61..b1cc5a2 on main while this session was running.
 
+## Unattended run (2026-12-16 night, JM asleep)
+
+Finish when: `04 is done AND 07, 08, 09 are locked with checks run, AND track-a-voice/track-b-sim
+are merged or reported, AND no background task of this session is still running.`
+Do NOT self-approve any TEST-CHANGE or contract change: stop and write the question in this file
+and in the final message. JM's approved decisions today: B4 and C4 TEST-CHANGEs (446e5b5).
+Order of work:
+1. Wait for 04 re-check (bg task) -> mutant 04 (already red) -> pack 04 -> milestone-reviewer ->
+   record review -> 04 done.
+2. Merge draft branches via scripts/merge-queue.sh: claude/j2-journey-dac5e1 (lock 08),
+   claude/j3-journey-633453 (lock 09; C-dash staff surface is on main), claude/j1-journey-225514
+   (lock 07; A5 + replay interface on main). For each: merge, progress.py lock <ID>, check <ID>
+   (may need fixes by track sessions), mutate, pack, milestone-reviewer, record.
+3. Message a4-finish: start A6 on track-a-voice. Message c-dash-j3: next C milestone not done
+   (C5 switch to sim run). b3-b4: B4 then merge. Merge track branches when they report.
+4. Never skip hooks, never push, never edit locked tests; new TEST-CHANGE -> stop, ask JM.
+
 ## State 2026-12-16 evening (parallel work; handoff for compaction)
 
 Main (last commits): 501fe97 merge key-guards relock, 6ce55d8 DECISIONS; earlier today key-guards
