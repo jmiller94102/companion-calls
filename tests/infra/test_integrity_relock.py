@@ -1,4 +1,4 @@
-"""integrity.py relock: an unlocked file is re-locked at its new sha, once, without running checks."""
+"""integrity.py relock: unlocked files re-lock at their new sha once; gone ones are dropped."""
 import hashlib
 import json
 import sys
@@ -58,6 +58,47 @@ def test_relock_sets_the_new_sha_and_the_decision_once(repo_with_lock):
 def test_relock_refuses_when_nothing_is_unlocked(repo_with_lock):
     r = integrity(repo_with_lock, "relock", ok=False)
     assert "Nothing to relock" in r.stderr
+
+
+def test_relock_drops_an_unlocked_entry_whose_file_is_gone(repo_with_lock):
+    repo = repo_with_lock
+    add_decision(repo, FIRST)
+    integrity(repo, "unlock", TEST_PATH, ok=True)
+    (repo / TEST_PATH).write_text((repo / TEST_PATH).read_text() + "# approved change\n")
+    gone = "tests/contract/test_01_strict.py"
+    deleted_heading = ("2026-12-13 · 0-integrator · TEST-CHANGE tests/contract/test_01_strict.py · "
+                       "folded into the locked 01/02 tests, then deleted")
+    own = own_lock(repo)
+    own["files"][gone] = {"sha256": "0" * 64, "milestone": "01", "unlocked": deleted_heading}
+    (repo / "docs/locks/A-voice.json").write_text(json.dumps(own))
+
+    r = integrity(repo, "relock", ok=True)
+    assert gone in r.stdout and "dropped" in r.stdout
+    assert TEST_PATH in r.stdout and "relocked" in r.stdout
+    after = own_lock(repo)["files"]
+    assert gone not in after
+    assert after[TEST_PATH]["changed_by_decision"] == FIRST[3:]
+    assert after[TEST_PATH]["sha256"] == hashlib.sha256(
+        (repo / TEST_PATH).read_bytes()).hexdigest()
+
+    again = integrity(repo, "relock", ok=False)
+    assert "Nothing to relock" in again.stderr
+
+
+def test_relock_drops_all_missing_entries_and_then_has_nothing_left(repo_with_lock):
+    repo = repo_with_lock
+    gone = "tests/contract/test_02_strict.py"
+    own = own_lock(repo)
+    own["files"][gone] = {"sha256": "0" * 64, "milestone": "02",
+                          "unlocked": "2026-12-13 · 0-integrator · TEST-CHANGE "
+                                      "tests/contract/test_02_strict.py · deleted"}
+    (repo / "docs/locks/A-voice.json").write_text(json.dumps(own))
+
+    r = integrity(repo, "relock", ok=True)
+    assert gone in r.stdout and "dropped" in r.stdout
+    assert gone not in own_lock(repo)["files"]
+    again = integrity(repo, "relock", ok=False)
+    assert "Nothing to relock" in again.stderr
 
 
 def test_the_unlock_rules_still_hold_across_a_relock(repo_with_lock):

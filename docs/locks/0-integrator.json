@@ -1,10 +1,9 @@
 {
   "files": {
     "Makefile": {
-      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile \u00b7 SHELL := /bin/bash, so every target uses .venv",
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile \u00b7 prove-red runs independent mutants in parallel",
       "milestone": "00",
-      "sha256": "2dd4742539375c96d503b5af4ff88987851d4e7a86e02a4b5694bc9b7f7e9cec",
-      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile \u00b7 prove-red runs independent mutants in parallel"
+      "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
     },
     "docs/MILESTONES.md": {
       "milestone": "00",
@@ -101,9 +100,9 @@
       "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
     },
     "scripts/integrity.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 unlock accepts only a new TEST-CHANGE heading",
       "milestone": "00",
-      "sha256": "012fb9c274d647dddaf8e9eaf0c26cfea41369ec1d053e7ac4936c6cb2efdc29",
-      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 unlock accepts only a new TEST-CHANGE heading"
+      "sha256": "e131b105764f26e9e34fea67a20265c7dca8b2260cb2dac61422285cc5966a85"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
@@ -168,11 +167,6 @@
       "milestone": "00",
       "sha256": "a2fefdb526a20dd5098b44a962a8424c6dc64aa3b0a1e32c8b3977a9f5fc7f13"
     },
-    "tests/contract/test_01_strict.py": {
-      "milestone": "03",
-      "sha256": "c5619ee19ecc1c7dc5acc378db002a4d4c916c4953b568f7582f48fed68b8fc6",
-      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_01_strict.py \u00b7 folded into the locked 01 tests, then deleted"
-    },
     "tests/contract/test_02_entry_points.py": {
       "milestone": "00",
       "sha256": "7a2dbfccad5d090387f00f08845bdc43114ebe7e16d1b74c93fd8b68fb988aff"
@@ -181,10 +175,9 @@
       "milestone": "00",
       "sha256": "76fa05ae5366c7d45b3c6ba8d48ed5827bb8dac88cb889929b64d005d3ef828e"
     },
-    "tests/contract/test_02_strict.py": {
-      "milestone": "12",
-      "sha256": "274064df4ab19eab9a5ff4784b04eeb5454398967740b1746c3ffd9977ecf765",
-      "unlocked": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_02_strict.py \u00b7 folded into the locked 02 tests, then deleted"
+    "tests/contract/test_create_all_race.py": {
+      "milestone": "05",
+      "sha256": "14af499fa9263152490d9c5e39ed62127887d1b1f033f3ff6a0b96c28b8847af"
     },
     "tests/contract/test_events.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/contract/test_events.py \u00b7 01 review: nested fields kept, every payload and envelope field required",
@@ -224,6 +217,10 @@
       "milestone": "02",
       "sha256": "430bd0f3ff59d45d58af090e85f55e2f38143b0d39f8a11ab670a16d8de78a73"
     },
+    "tests/dash/test_family_staff_surface.py": {
+      "milestone": "05",
+      "sha256": "e78c4462f6c5b28591814f4ba92436eefc0d377f98db05cd73a067e165399dc0"
+    },
     "tests/golden/mutants/13.sh": {
       "milestone": "13",
       "sha256": "971aea27e2d776e64a6f6f43b2757d08af9247817b703ee0de4f9290fe6b4e27"
@@ -244,6 +241,10 @@
     "tests/infra/mutants/03.sh": {
       "milestone": "03",
       "sha256": "c4f3ff3ffc52b60e855fecca05b66f37eb47857cae4c8080d30781d823782ee3"
+    },
+    "tests/infra/mutants/05.sh": {
+      "milestone": "05",
+      "sha256": "7731ba1eff155d5f90a3fcb8febdf2b23500c17d347c8b769850ea6dce8924f1"
     },
     "tests/infra/secrets_plugin.py": {
       "milestone": "00",
@@ -271,6 +272,22 @@
       "milestone": "02",
       "sha256": "b0a52cf113893b421b750e9f210b8b8d22062de36dfdec9a7d003f7066f89e7c"
     },
+    "tests/infra/test_board_server_gaps.py": {
+      "milestone": "05",
+      "sha256": "8522195d248ed82e68ca5a160d0d77369e834b861b3df4ae46b6a8868e20661f"
+    },
+    "tests/infra/test_integrity_relock.py": {
+      "milestone": "05",
+      "sha256": "281082a39775dde5fcb8c268b8f502e6a89eef1c9fa04be0c47fd585741b8acf"
+    },
+    "tests/infra/test_integrity_unlock.py": {
+      "milestone": "05",
+      "sha256": "11000c51cb9204c8e24e8a895839a887ae712928e423971ab4d04498342d6ab6"
+    },
+    "tests/infra/test_prove_red.py": {
+      "milestone": "05",
+      "sha256": "7277fcc6b8124a90377e0122df2dd1e26b2d8aaaf7050c8d99da87c742a713a3"
+    },
     "tests/infra/test_secrets_rules.py": {
       "milestone": "00",
       "sha256": "bbef84604dc20e8e4219921023b0aa53e0b3cd7cb315a6bae3d3dacffa0995fb"
@@ -279,19 +296,27 @@
       "milestone": "00",
       "sha256": "0fa1de0a7eb4740866d341835f77e0d8b88bc069352b4216217d43e286ae77b5"
     },
+    "tests/infra/test_secrets_scan_gaps.py": {
+      "milestone": "05",
+      "sha256": "1d4ef0d963a2f24ac3619cb3f654a30ee4e36f7f2945d77c4519604aabb77c30"
+    },
     "tests/infra/test_secrets_sentinel.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py",
       "milestone": "04",
       "sha256": "c88a1ad6c20d1a29c0e82ad25be664d53a469ca013e5f974c3fcff300f3af786"
+    },
+    "tests/infra/test_secrets_sentinel_gaps.py": {
+      "milestone": "05",
+      "sha256": "bdfac358d926f6d30be35490dc318544bf16422c62cc6f935e8f017a396c9a9f"
     },
     "tests/integration/mutants/04.sh": {
       "milestone": "04",
       "sha256": "6c794d6fe2ca264514a4577ec3494757f618c4933b668f9369db121d5858e5fd"
     },
     "tests/integration/test_04_merge.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/test_04_merge.py \u00b7 a merge cannot approve its own lock rewrite",
       "milestone": "04",
-      "sha256": "5a28433fcd2a241cc5116f34f2364b165dd3905b6ae22f1d0a871f0aefcbb817",
-      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/test_04_merge.py \u00b7 a merge cannot approve its own lock rewrite"
+      "sha256": "4e8b6dfd2275fbe1228ba021d450c548e1074b05f814e5658896a8ea7881861d"
     },
     "tests/journeys/conftest.py": {
       "milestone": "00",
@@ -305,6 +330,14 @@
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/test_data_mode.py \u00b7 02 review: guard counts Test Resident names and fa4e ids",
       "milestone": "04",
       "sha256": "7cf3b6d156d365ab5b16f7cb2d2e0ef4755cc31fece6cd0ea3b686b813d7f938"
+    },
+    "tests/test_validate_gate.py": {
+      "milestone": "05",
+      "sha256": "f38a309e0b07da087e50e8b99292eaa5490fa47d4f43b3e628ebbdc016fb2ca7"
+    },
+    "tests/voice/test_a2_replay_outcomes.py": {
+      "milestone": "05",
+      "sha256": "d9c575d1794eb41fdf46954d6368554069ed6b279b6144b22e95ac0f10e3006e"
     },
     "tests/voice/test_a3_fireworks.py": {
       "milestone": "04",
@@ -350,6 +383,13 @@
       "min_passed": 4,
       "mutant": "tests/integration/mutants/04.sh",
       "red_first": "skipped: the evening merge is already on main; tests/integration/mutants/04.sh proves the check can fail"
+    },
+    "05": {
+      "check": "pytest tests/test_validate_gate.py",
+      "head": "839de20e570c0925d92376cccd5114e34764502c",
+      "min_passed": 9,
+      "mutant": "tests/infra/mutants/05.sh",
+      "red_first": "skipped: m05 draft branch merged with its check and code together; the mutant proves it"
     },
     "12": {
       "check": "pytest tests/dash/test_12_shell.py",

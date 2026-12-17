@@ -21,7 +21,7 @@ VALUE_WORDS = {"secret", "secrets", "token", "password", "passwd", "credential",
                "bearer", "apikey"}
 # Key names that run under the sentinel in a scenario below rather than in a test_*.py check
 # the locked sentinel picks up.
-EXERCISED_HERE = {"FIREWORKS_AI_API_KEY"}
+EXERCISED_HERE = {"FIREWORKS_API_KEY"}
 
 
 def key_like_params(source):
@@ -63,9 +63,9 @@ def test_key_users_are_found_by_any_secret_name_not_only_literal_api_key():
 
 def test_underscored_key_names_are_found_by_the_wider_regex():
     names = set(KEY_NAME_WIDE.findall((ROOT / "voice/pipeline.py").read_text()))
-    assert {"DEEPGRAM_API_KEY", "GROQ_API_KEY", "FIREWORKS_AI_API_KEY"} <= names
+    assert {"DEEPGRAM_API_KEY", "GROQ_API_KEY", "FIREWORKS_API_KEY"} <= names
     assert env_names_in((ROOT / "tests/voice/test_a3_fireworks.py").read_text()) >= {
-        "GROQ_API_KEY", "FIREWORKS_AI_API_KEY"}
+        "GROQ_API_KEY", "FIREWORKS_API_KEY"}
 
 
 def test_every_key_name_a_covered_file_reads_runs_under_the_sentinel():
@@ -80,7 +80,7 @@ def test_every_key_name_a_covered_file_reads_runs_under_the_sentinel():
 
 def test_the_fireworks_branch_runs_under_the_sentinel_and_never_prints_its_key():
     sentinels = {"GROQ_API_KEY": "SENTINEL-0-not-a-real-key-echo",
-                 "FIREWORKS_AI_API_KEY": "SENTINEL-1-not-a-real-key-echo"}
+                 "FIREWORKS_API_KEY": "SENTINEL-1-not-a-real-key-echo"}
     script = (
         "import asyncio, json, sys\n"
         "sys.path.insert(0, '.')\n"
