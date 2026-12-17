@@ -105,7 +105,7 @@ def test_success(seeded, page, evidence):
     card(page, "alert", fid("e003")).get_by_role("link", name="open the call").click()
     page.wait_for_url(f"**/calls/{fid('c405')}")
     evidence.record("an alert's call link opens that call's page",
-                    "Call detail" in page.title() and "Charlie," in page.inner_text("main"))
+                    "Call detail" in page.title() and "Delta," in page.inner_text("main"))
     evidence.save(13)
     assert evidence.data["checks"] and all(c["ok"] for c in evidence.data["checks"])
 
