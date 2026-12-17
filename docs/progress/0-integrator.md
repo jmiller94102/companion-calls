@@ -286,3 +286,16 @@ verify) fixed and re-checked; full make verify running in background; then repac
 Open sessions: dash-ux-review implementing redesign on track-c-dash (verify-dash running);
 companion-empathy reading voice/ for empathy/brain diagnosis (no edits yet); B-sim fixing B8.
 Dashboard on 127.0.0.1:8791 (fake, main code).
+
+## State 2026-12-17 12:40
+
+Main at 819ecb5. 04 DONE (review PASS), 06 DONE (review PASS after one FAIL fixed: live mode
+moved into an autouse monkeypatch fixture; make verify 1459 passed; live call 3e3954f1-... in
+companion, 50 turns, 1 Deepgram request, 0 Groq; promises 12/13, newest_call not run).
+B8 DONE on track-b-sim (review PASS; B-sim running verify-sim + commit, then B5). B8 interface
+decision logged (7193d85). A9 (empathy/good-sample tuning) added to MILESTONES (819ecb5) at
+JM's request; TEST-CHANGE 26341b4 lets A-voice refresh the A6 prompt fixture; A-voice to lock
+A9, check, review, verify-voice, premerge, commit. Delegated TEST-CHANGEs so far tonight
+(morning report): 07, 08, 09 x2, conftest, C2 pages, J5 x3, B4 mutant, voice fixtures FAKE_DB,
+integrity .env.tracks, B8 mutant + test, 06 import-time DATA_MODE, A6 prompt fixture + MILESTONES.
+Contract v1.5 committed 8921c33 (A8 replay marker in calls.summary).
