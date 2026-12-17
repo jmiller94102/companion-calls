@@ -94,3 +94,15 @@ Symptom: adding clinician_flags to family_hidden would withhold the locked test'
 Root cause: a word-based guard over hidden text collides with any planted filler word that appears in seeded alerts, flags or private rows; the locked plant was written before flags were hidden.
 Rule: before adding a new hidden source, run every planted word through the guard against the seeded hidden text; if a locked plant collides, ask for a TEST-CHANGE to rename the filler (same assertions), never weaken the guard or drop the source.
 Enforced by: the locked C4 test (sections_for filler renamed to tale/second/next/third; flag excerpt and summary cases) and C4_sweep.py breaks for flags and alerts.
+
+## 2026-12-17T01:38:49Z · C-dash · C4 · check failed
+Symptom: exit 1; ImportError while importing test module '/Users/joromini/python-projects/voice-companion/companion-dash/tests/dash/test_c4_family.py' (No module named 'psycopg').
+Root cause: progress.py check was run with the system python3 (3.12, no project packages) instead of the locked venv; the check itself never ran, and the second attempt was refused only because this lesson stub was still open.
+Rule: run progress.py and the check with the project venv (.venv/bin/python scripts/progress.py check <ID>, or PATH as make verify sets it); never conclude anything from a check that failed at collection.
+Enforced by: the check gate refuses an open lesson stub before running; rerun with .venv/bin/python.
+
+## 2026-12-17T01:39:25Z · C-dash · C4 · check failed
+Symptom: exit 1; ImportError while importing test module '/Users/joromini/python-projects/voice-companion/companion-dash/tests/dash/test_c4_family.py' again, run as .venv/bin/python scripts/progress.py check C4.
+Root cause: progress.py runs the milestone's check command (`pytest ...`) by name on PATH; the venv python did not put .venv/bin first, so the system pytest 3.12 ran without psycopg. The Makefile's PATH export is what selects the locked venv.
+Rule: run progress.py check with PATH="$PWD/.venv/bin:$PATH" (or through make), never bare python3/.venv/bin/python without the venv bin first on PATH.
+Enforced by: rerun with PATH="$PWD/.venv/bin:$PATH" python3 scripts/progress.py check C4.

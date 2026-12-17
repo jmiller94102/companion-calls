@@ -38,6 +38,10 @@ NO_RECIPIENT = "No email: no family member is set to receive it."
 WITHHELD = "No email: the note failed a safety check and needs a person to look at it."
 SIGN_OFF = ("These notes come from {}'s daily chats with the companion. They share moments, "
             "not medical information.")
+# The J3 staff surface (TEST-CHANGE 2026-12-16): a held resident's reason and lift form.
+FORM_LINES = ["When did a care coordinator speak with the family? (UTC)", "Lift hold"]
+STAFF_REASON = ("staff", "Held by staff.")
+URGENT_REASON = ("urgent_alert", "Held: an urgent alert was raised in the last 7 days.")
 
 # section key, the preview's heading, shown in a quiet week
 PARTS = [("week_sentence", "The week in a sentence", False),
@@ -89,6 +93,17 @@ def items(value):
     return [x for x in (value if isinstance(value, list) else [value]) if x]
 
 
+def hold_reason(who):
+    """The J3 reason on a held resident's section: (data-reason, line) or None.
+    Staff set the hold, or an urgent alert raised in the last 7 days holds her."""
+    status = rows("select mode, set_by from family_update_status where resident_id = %s", who)
+    if status and status[0]["mode"] == "hold" and status[0]["set_by"] == "staff":
+        return STAFF_REASON
+    recent = rows("select 1 from alerts where resident_id = %s and level = 'urgent' "
+                  "and created_at > now() - interval '7 days' and created_at <= now()", who)
+    return URGENT_REASON if recent else None
+
+
 def expected(who, mode, sources, withheld):
     """(lines, test ids) of one resident's section, in the mode the test says she is in."""
     r = resident(who)
@@ -103,6 +118,10 @@ def expected(who, mode, sources, withheld):
         status = note["status"].replace("_", " ")
         out.append(f"Note for the week of {note['week_of']}: {status}.")
         tag["note-week"] = 1
+    reason = hold_reason(who) if mode == "hold" else None
+    if reason:
+        out.append(reason[1])
+        tag["family-reason"] = 1
     why = None
     if mode == "hold":
         why = ("held", HELD)
@@ -118,7 +137,11 @@ def expected(who, mode, sources, withheld):
         why = ("withheld", WITHHELD)
     if why:
         tag[why[0]] = 1
-        return [*out, why[1]], tag
+        out.append(why[1])
+        if reason:
+            out += FORM_LINES
+            tag["lift-hold"] = 1
+        return out, tag
     tag.update({"email": 1, "email-to": 1, "email-subject": 1, "email-signoff": 1})
     subject = "Your week" if mode == "quiet" else note["subject"]
     out += [f"To: {', '.join(recipients(who))}", f"Subject: {squash(subject or 'Your week')}"]
@@ -146,21 +169,28 @@ def check_shown(page, modes, withheld=(), sources=("fake",)):
         list(sources))]
     found = {e.get_attribute("data-id"): e for e in seen(page, "resident")}
     assert list(found) == who_all
-    total, body = {"family-notice": 1}, []
+    total, body, labels = {"family-notice": 1}, [], []
     for who, section in found.items():
         want, tags = expected(who, modes[who], sources, withheld)
         assert lines(section) == want, who
         for key, n in tags.items():
             total[key] = total.get(key, 0) + n
+        if "lift-hold" in tags:
+            labels += ['<input type="datetime-local" name="family_contacted_at">',
+                       '<button type="submit">Lift hold</button>']
         body += want
         assert section.get_attribute("data-mode") == modes[who], who
         warn = section.get_by_test_id("family-mode").locator(".tag.warn").count()
         assert warn == int(modes[who] == "hold"), who
-        assert section.locator("a, form").count() == 0, who
+        assert section.locator("a").count() == 0, who
+        assert section.locator("form").count() == int("lift-hold" in tags), who
+        if "family-reason" in tags:
+            assert only(section, "family-reason").get_attribute("data-reason") == hold_reason(who)[0]
         held = [k for k in tags if k in ("held", "no-consent", "no-note", "not-written",
                                          "no-recipient", "withheld")]
+        held_line = want[-3] if "lift-hold" in tags else want[-1]  # the form's two lines follow it
         for reason in held:
-            assert only(section, reason).inner_text() == want[-1], who
+            assert only(section, reason).inner_text() == held_line, who
         for testid in [t for t in tags if t.startswith("email")]:
             only(section, testid)
     if not who_all:
@@ -168,7 +198,7 @@ def check_shown(page, modes, withheld=(), sources=("fake",)):
         body = ["No residents yet."]
     assert inventory(page) == total
     assert page.title() == "Family update preview · Companion calls"
-    assert_whole_page(page, ["Family update preview", NOTICE, *body])
+    assert_whole_page(page, ["Family update preview", NOTICE, *body], labels)
     return total
 
 
