@@ -5,6 +5,7 @@
   integrity.py verify                           # locked files unchanged? exit 1 if not
   integrity.py mutate A2                        # break the code in a temp copy; check must go red
   integrity.py unlock <path>                    # needs a fresh, unused TEST-CHANGE entry on main
+  integrity.py relock                           # re-lock every unlocked file in this session's lock
   integrity.py audit [--against main]           # every lint + hash rule, for make audit
   integrity.py pack A2                          # review pack for the milestone-reviewer
   integrity.py hook                             # PreToolUse hook (reads the tool call on stdin)
@@ -388,6 +389,25 @@ def cmd_unlock(args):
     own["files"][path]["unlocked"] = heading
     save_own(own)
     print(f"{path} unlocked by: {heading}. The next lock re-locks it.")
+
+
+def cmd_relock(args):
+    """Re-lock every file this session unlocked to its current sha; edits nothing, runs nothing.
+    An unlocked entry whose file is gone was deleted under its approved heading: drop it."""
+    own = load_own()
+    unlocked = [(p, e) for p, e in sorted(own["files"].items()) if e.get("unlocked")]
+    if not unlocked:
+        sys.exit(f"Nothing to relock: no file in {lock_path()} is marked unlocked.")
+    for p, e in unlocked:
+        if not os.path.exists(p):
+            del own["files"][p]
+            print(f"dropped {p} (milestone {e['milestone']}): file is gone, deleted under its "
+                  f"approved heading: {e['unlocked']}")
+            continue
+        own["files"][p] = {"sha256": sha(p), "milestone": e["milestone"],
+                           "changed_by_decision": e["unlocked"]}
+        print(f"relocked {p} (milestone {e['milestone']}) by: {e['unlocked']}")
+    save_own(own)
 
 
 def against(ref="main"):
