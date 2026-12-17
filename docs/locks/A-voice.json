@@ -94,8 +94,9 @@
       "sha256": "cfd02a6f44c0d3759d7e84b9102f1d6608e7a46958ac91fd6c2983aa78e27458"
     },
     "tests/voice/test_a10_settings.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py \u00b7 A10 review fix: add wiring assertions for LONGEST_PAUSE_S and providers.make_stt/make_tts",
       "milestone": "A10",
-      "sha256": "8104aaa842279f1e7b3ffbee4a9b96d9cf8f2a0fef230bd47fa3eb46a9a0674e"
+      "sha256": "b575af67bfc8afc2bd90dbf53cf2f04143c4e18d7553c7b065106ee3787ed8f4"
     },
     "tests/voice/test_a10_style.py": {
       "milestone": "A10",

@@ -22,8 +22,9 @@ ELEVENLABS_KEY = "ELEVENLABS_API_KEY"
 
 def clean_env(monkeypatch):
     for name in ("BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL", "FIREWORKS_REASONING_EFFORT",
-                 "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER", "ELEVENLABS_STT_MODEL",
-                 "ELEVENLABS_TTS_MODEL", "ELEVENLABS_VOICE_ID", ELEVENLABS_KEY):
+                 "LONGEST_PAUSE_S", "SPEAKING_STYLE", "STT_PROVIDER", "TTS_PROVIDER",
+                 "ELEVENLABS_STT_MODEL", "ELEVENLABS_TTS_MODEL", "ELEVENLABS_VOICE_ID",
+                 ELEVENLABS_KEY):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -159,3 +160,55 @@ def test_provider_names_live_only_in_the_adapter_module():
     assert "ELEVENLABS" not in source
     providers_source = (ROOT / "voice/providers.py").read_text()
     assert "elevenlabs" in providers_source.lower()
+
+
+def build_with_recorders(monkeypatch):
+    """Call the real pipeline._build offline and report what it wired in (A10 review fix)."""
+    from pipecat.processors.frame_processor import FrameProcessor
+    from voice import pipeline
+    calls = {}
+    stt, tts = FrameProcessor(name="stt"), FrameProcessor(name="tts")
+
+    def make_stt(**kwargs):
+        calls["stt"] = kwargs
+        return stt
+
+    def make_tts(**kwargs):
+        calls["tts"] = kwargs
+        return tts
+
+    seen = {}
+
+    class Turn:
+        def __init__(self, params=None):
+            seen["params"] = params
+
+    class Brain(FrameProcessor):
+        def __init__(self, *args, **kwargs):
+            super().__init__(name="brain")
+
+    monkeypatch.setattr(pipeline.providers, "make_stt", make_stt)
+    monkeypatch.setattr(pipeline.providers, "make_tts", make_tts)
+    monkeypatch.setattr(pipeline, "LocalSmartTurnAnalyzerV3", Turn)
+    monkeypatch.setattr(pipeline, "Brain", Brain)
+    built, ears, brain, mouth = pipeline._build(None, "DEEPGRAM_API_KEY", "GROQ_API_KEY")
+    return seen, calls, built, stt, tts
+
+
+def test_build_wires_the_longest_pause_setting_into_the_turn_analyzer(monkeypatch):
+    clean_env(monkeypatch)
+    seen, calls, built, stt, tts = build_with_recorders(monkeypatch)
+    assert seen["params"].stop_secs == 0.9
+    monkeypatch.setenv("LONGEST_PAUSE_S", "2.5")
+    seen, calls, built, stt, tts = build_with_recorders(monkeypatch)
+    assert seen["params"].stop_secs == 2.5
+
+
+def test_build_gets_its_stt_and_tts_from_the_provider_adapter(monkeypatch):
+    from voice import pipeline
+    clean_env(monkeypatch)
+    seen, calls, built, stt, tts = build_with_recorders(monkeypatch)
+    assert "stt" in calls and "tts" in calls
+    assert calls["tts"]["voice"] == pipeline.VOICE
+    processors = list(built._processors)
+    assert stt in processors and tts in processors
