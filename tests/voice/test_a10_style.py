@@ -70,11 +70,11 @@ def test_natural_adds_one_short_speaking_style_line(monkeypatch):
     assert "short spoken sentences" in line
     assert "contraction" in line
     assert "[pause]" in line and "where a person would pause" in line
-    assert "[long pause]" in line and "something heavy" in line
-    assert "at most two pauses per reply" in line
+    assert "[long pause]" in line and "after something heavy" in line
+    assert "at most two pauses" in line
     assert '"mm"' in line and '"oh"' in line
-    assert "never more than one per reply" in line
-    assert len(style.NATURAL) <= 218  # fits the request cap headroom
+    assert 'one "mm" or "oh"' in line
+    assert len(style.NATURAL) <= 160  # fits the request cap headroom with the example
 
 
 def test_natural_goes_before_the_memory_brief(monkeypatch):

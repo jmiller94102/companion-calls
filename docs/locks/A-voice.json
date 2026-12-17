@@ -9,9 +9,9 @@
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
     "tests/voice/fixtures/a6_context_alpha_c101.json": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json \u00b7 A10 item 5: one warm-reply example in the prompt; refresh the frozen A6 prompt fixture",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",
       "milestone": "A6",
-      "sha256": "2d08db4f2eb33c95e53bdcba12164ce04bf3ee2f3893928a79772baedc978480"
+      "sha256": "2e3839633bff1c96ec6eadbd0248675f76a8d7f55f751452811d2c91776e9ed1"
     },
     "tests/voice/fixtures/a6_moves.json": {
       "milestone": "A6",
@@ -99,9 +99,9 @@
       "sha256": "ce0d4a31f407592e8e6d81fc6ae3f2df04ae0cbb78ce30597f4be7202a0587bb"
     },
     "tests/voice/test_a10_style.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_style.py tests/voice/test_a10_settings.py docs/MILESTONES.md \u00b7 A10 updated item 5: pause markers, speech-prep step, ElevenLabs voice settings",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",
       "milestone": "A10",
-      "sha256": "c7bb3afb2fc5dbd296374b613072cc1db464e2a0c790e29e0b5a4fefee3cb3ea"
+      "sha256": "7aef8d687882b19e1b2cdf7125a27c8d8ffdcea999d4dbdbe7fc45d626d81ff5"
     },
     "tests/voice/test_a1_golden_transcript.py": {
       "milestone": "A1",
