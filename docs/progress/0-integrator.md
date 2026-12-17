@@ -388,3 +388,13 @@ B-sim: third B5 recording approved for tomorrow (bb172ce); B-sim tells 0-integra
 start and regenerates the 10-label note for JM's check.
 Dashboard: dash-ux-review started a copy on 127.0.0.1:8000 (fake_c) from its worktree; main's
 dashboard stays on 8791.
+
+## State 2026-12-17 15:45
+
+Main at fe629e8. A-voice added the STT pass-through assertion (11 passed, relocked under
+3bcb34b) and sent the item 6 strings: example 50 chars `For example: "That sounds like a
+slow, tired day."`, natural line 151 chars; bodies 1453 (A3 3-turn) and 1491 (natural-on).
+TEST-CHANGE heading for the A6 prompt fixture and tests/voice/test_a10_style.py logged
+fe629e8. Fork merges main, unlocks, edits, relocks (A6 fixture under A6, style test under
+A10), check A10, verify-voice, premerge, pack, reviewer once, sends sha + verdict. A10 does
+not merge until that review passes.
