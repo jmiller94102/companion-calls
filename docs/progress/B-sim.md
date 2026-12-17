@@ -166,6 +166,21 @@ in the "on" run (`if missions:` -> `if False:` in sim/day.py).
   run's "mission planned for every call" assertion fails (red).
 - Runtime: 720 simulated calls (3 seeds x 2 personas x 2 modes x 60 days), local Ollama
   llama3.1:8b; estimated from the 2-day test, reported to 0-integrator.
+- Status 2026-12-17 23:15 UTC: B7 code committed f60cb79, check + mutant locked 8eb30bd
+  (red first: exit 2, the --missions flag not yet in place), main merged f5b2480, lesson
+  4f2fa10 (first check attempt failed at the tamper gate because main had moved; merge main
+  before check). progress.py check B7 started 23:14 UTC in the background: 2-day timing was
+  4 calls in 127 s = ~32 s/call, so the check (720 calls) is ~6.5 h and the mutant (120 calls
+  before it fails) ~1 h: ~7.5 h, finishing about 06:45 UTC (22:45 PST) if Ollama stays free.
+  Hold: nothing may run make verify-sim, seed.py --reset or anything resetting
+  companion_fake_b until the check ends (test_b1_one_day.py resets it).
+- 23:16 UTC: JM/0-integrator: the 60-day runtime is not needed. Killed the 60-day check,
+  reset companion_fake_b (seed.py --reset --shift-to-today). Proposed the smaller B7 (awaiting
+  the TEST-CHANGE on main): Check `python -m sim.run --all --days 21 --seeds 7 --missions
+  both --assert sim/thresholds.yaml` — one seed, both personas, missions on and off, 21 days
+  (the locked thresholds file is untouched); 84 calls ~45 min, mutant (on run first) 21 calls
+  ~11 min, ~55-60 min in all. Code tweak after the relock: with --assert, --seeds may name
+  any subset of the locked seeds; "both" runs on then off.
 
 ## B4 promise audit (docs/promises/ is 0-integrator's; the list lives here)
 Promise -> the check that fails if it breaks (all offline ones are tests/scoring/test_b4_flags.py):
