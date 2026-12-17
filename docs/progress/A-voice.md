@@ -1,9 +1,10 @@
 # A-voice progress
 
-Current milestone: A10 final state committed d3afb82 (items 1-6: Fireworks model/effort, LONGEST_PAUSE_S, provider adapters, ElevenLabs voice settings, [pause]/[long pause] speech-prep, shortened warm-reply example + trimmed natural line), check PASS 24 mutant red, verify-voice 138 passed, premerge OK; review pack built, milestone-reviewer to run (2026-12-17)
-Status: A1 to A9 done (A9 committed ce06f9b, review PASS). A10: every change behind a setting, defaults unchanged (Groq, 0.9 s, deepgram, kokoro, SPEAKING_STYLE off). TEST-CHANGEs applied: c377c57 (A4 Fireworks model), 3bcb34b (STT pass-through assertion), 79f89fd (item 4/5 rework tests), fe629e8 (item 6 A6 fixture + style test). Item 6 example 50 chars in voice/companion.yaml (prompt 1143), natural line 151 chars: A3 body 1453, natural-on body 1491, both under 1500.
+Current milestone: A10 DONE — milestone-reviewer PASS on 3292856 (logs/review/A10.md), recorded with progress.py review (2026-12-17)
+Status: A1 to A10 done (A9 committed ce06f9b, review PASS). A10 final state 3292856: items 1-6 (Fireworks model/effort, LONGEST_PAUSE_S, provider adapters, ElevenLabs voice settings, [pause]/[long pause] speech-prep, shortened warm-reply example + trimmed natural line), every change behind a setting, defaults unchanged (Groq, 0.9 s, deepgram, kokoro, SPEAKING_STYLE off). TEST-CHANGEs applied: c377c57 (A4 Fireworks model), 3bcb34b (STT pass-through assertion), 79f89fd (item 4/5 rework tests), fe629e8 (item 6 A6 fixture + style test). Item 6 example 50 chars in voice/companion.yaml (prompt 1143), natural line 151 chars: A3 body 1453, natural-on body 1491, both under 1500.
 Last check: pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py 24 passed, mutant red (progress.py check A10); make verify-voice 138 passed; scripts/premerge.sh OK (284 passed).
-Next step: milestone-reviewer once on logs/review/A10.md, record verdict, send 0-integrator the final sha + verdict; 0-integrator merges and runs full make verify on main.
+Reviewer non-blocking notes for a later round: J7.md feature doc still names Groq/Fireworks + Kokoro only (docs/ is 0-integrator's); LONGEST_PAUSE_S non-numeric float() error leaks the value and does not name the setting; providers._number accepts nan/inf; duplicate STT_PROVIDER setenv line in test_a10_settings.py.
+Next step: 0-integrator merges track-a-voice and runs full make verify on main.
 
 Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
 
