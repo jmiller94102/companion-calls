@@ -466,3 +466,10 @@ Main full make verify after A10 merge: 1510 passed, 3 failed.
    main's .env sets SPEAKING_STYLE=natural; those locked tests expect pipeline.PROMPT alone.
    TEST-CHANGE f4161d1 on main: A-voice adds monkeypatch.delenv isolation to the two tests,
    relocks A3/A9, checks, premerge, sends sha; then merge and re-run full make verify.
+
+## State 2026-12-17 18:20
+
+.env.tracks DATABASE_URL fixed by 0-integrator at JM's ok: set to postgresql://localhost:5432
+(the password-less default main uses; db_url only reads scheme/netloc/query). Secrets scan
+passes; tests/infra secrets_scan tests 25 passed. Remaining from the post-A10 make verify:
+the A3/A9 env isolation TEST-CHANGE f4161d1 (A-voice working); then merge and full verify.
