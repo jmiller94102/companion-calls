@@ -41,14 +41,14 @@ The `data_source` column sits on `communities`, `residents`, `calls`, `events`, 
 
 ## Who writes and who reads
 
-Each column has one writing session. Where two sessions write the same table, they write different rows (live versus sim), or C-dash writes only the review and status columns named below.
+Each column has one writing session, except where a row below names an exception (`calls.summary` on A-voice's replayed calls). Where two sessions write the same table, they write different rows (live versus sim), or C-dash writes only the review and status columns named below.
 
 | Table | Written by | Read by |
 | --- | --- | --- |
 | `communities`, `events` | 0-integrator (seed) | A-voice, B-sim, C-dash |
 | `residents`, `consents`, `family_prefs`, `family_recipients` | 0-integrator (seed); B-sim adds simulated residents | all |
 | `sim_runs` | B-sim | C-dash |
-| `calls` | A-voice (live), B-sim (sim), 0-integrator (fake seed); B-sim fills `summary` and `mood` after every call | all |
+| `calls` | A-voice (live; and replayed calls: on a replayed call A-voice sets `summary` to the replay marker, and only there), B-sim (sim), 0-integrator (fake seed); B-sim fills `summary` and `mood` after every live or sim call | all |
 | `missions`, `mission_goals` | B-sim (planner before each call, status after); A-voice changes goal status during live calls | A-voice, C-dash, family job |
 | `turns` | A-voice (live), B-sim (sim) | B-sim, C-dash, family job (her lines only) |
 | `director_moves` | Whoever runs the call (A-voice live, B-sim sim), using the same director code | B-sim judge, C-dash |
@@ -220,7 +220,7 @@ create table calls (
   status       text not null check (status in ('scheduled','in_progress','completed','missed','dropped','error')),
   end_reason   text check (end_reason in ('goodbye','hangup','line_drop','error','no_answer')),
   duration_s   int,
-  summary      text,                     -- 2 or 3 sentences, post-call
+  summary      text,                     -- 2 or 3 sentences, post-call; or the replay marker on a replayed call (A8)
   mood         smallint check (mood between -2 and 2),
   audio_path   text,                     -- live calls only
   created_at   timestamptz not null default now()
@@ -750,3 +750,4 @@ These run in `make verify` before every merge, so the contract checks itself.
 - v1.2, 2026-12-13: the fake-database isolation test uses two throwaway databases. No schema change, so schema\_meta stays at version 1.
 - v1.3, 2026-12-13: the companion's model is openai/gpt-oss-20b on Groq (llama-3.1-8b-instant was retired). Only the example row changed, so schema_meta stays at version 1.
 - v1.4, 2026-12-13: the judge is qwen/qwen3.8-27b on Groq, a different model family from the companion's. No schema change, so schema_meta stays at version 1.
+- v1.5, 2026-12-17: A8 replay marker. On a replayed call (A-voice's demo replay) A-voice sets `calls.summary` to the replay marker; B-sim fills `summary` and `mood` after every live or sim call. Text and column comment only, no schema change, so schema_meta stays at version 1.
