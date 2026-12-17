@@ -11,8 +11,8 @@ import zoneinfo
 
 from dashboard import family, panels, queries
 from db import contract
-from db.contract import (AlertLevel, CallStatus, CheckinAnswer, Move, RatingSource, Speaker, Tone,
-                         UpdateMode)
+from db.contract import (AlertLevel, CallStatus, CheckinAnswer, GoalKind, GoalStatus, Move,
+                         RatingSource, Speaker, Tone, UpdateMode)
 
 # What a call bubble looks like: its tone and words, from the call's own status.
 TONE = {CallStatus.COMPLETED: "good", CallStatus.MISSED: "bad", CallStatus.DROPPED: "warn",
@@ -449,10 +449,22 @@ def judge_average(review):
     return round(sum(values) / len(values), 1) if all(v is not None for v in values) else None
 
 
+# Overall 0-10 (NPS-style, simulated) and the open-ended simulated answers: plain rules over the
+# same stored signals (check-in answer, felt heard / enjoyed / felt pushed, post-call mood).
+NPS_CHECKIN = {CheckinAnswer.YES: 9, CheckinAnswer.UNSURE: 6, CheckinAnswer.NO: 3}
+NPS_MOOD = {-2: 2, -1: 4, 0: 6, 1: 8, 2: 10}
+AGAIN_CHECKIN = {CheckinAnswer.YES: "Yes", CheckinAnswer.UNSURE: "Not sure", CheckinAnswer.NO: "No"}
+AGAIN_MOOD = {-2: "No", -1: "No", 0: "Not sure", 1: "Yes", 2: "Yes"}
+TELL_MOOD = {-2: "It was a hard chat to talk about.", -1: "It was not the easiest chat.",
+             0: "We talked about this and that.", 1: "We had a nice chat about my day.",
+             2: "We had a lovely chat about my day."}
+
+
 def feedback_of(mood, checkin, judge):
     """The simulated survey: her feedback score (1 to 5) from the check-in row when there is one,
-    else from the post-call mood; the judge's mean; the gap and who rates higher. A missing
-    signal stays missing (not simulated / not comparable)."""
+    else from the post-call mood; the judge's mean; the gap and who rates higher; the overall
+    0-10 score; and the survey questions with her simulated answers. A missing signal stays
+    missing (not simulated / not comparable)."""
     heard = checkin["felt_heard"] if checkin else None
     enjoyed = checkin["enjoyed"] if checkin else None
     pushed = checkin["felt_pushed"] if checkin else None
@@ -478,15 +490,46 @@ def feedback_of(mood, checkin, judge):
     else:
         first = "I'd rather not say."
     why = checkin["why"] if checkin and checkin["why"] else "Nothing else to add."
+    overall = NPS_CHECKIN.get(answer, NPS_MOOD.get(mood))
+    again = AGAIN_CHECKIN.get(answer, AGAIN_MOOD.get(mood, "Not sure"))
+    tell = TELL_MOOD.get(mood, "I'd rather not say.")
+    if (enjoyed is not None and enjoyed >= 4) or (enjoyed is None and mood is not None and mood >= 1):
+        most = "The company, mostly."
+    elif enjoyed is not None or (mood is not None and mood <= -1):
+        most = "Not much, to be honest." if enjoyed is None else "I'm not sure."
+    else:
+        most = "I'm not sure."
+    if pushed is not None and pushed >= 3:
+        least = "Feeling pushed on a few questions."
+    elif pushed is None and mood is not None and mood <= -1:
+        least = "It felt a bit long."
+    else:
+        least = "Nothing really."
     return {"score": score, "score_text": f"{score} of 5" if score is not None else "not simulated",
             "basis": basis, "judge": judge,
             "judge_text": f"{judge} of 5" if judge is not None else "not judged",
-            "gap": gap, "verdict": verdict, "lines": [
+            "gap": gap, "verdict": verdict,
+            "overall": overall, "overall_text": f"{overall} of 10" if overall is not None else "not simulated",
+            "again": again,
+            "checkin": None if checkin is None else {"heard": heard, "enjoyed": enjoyed,
+                                                     "pushed": pushed, "pushed_safe": 6 - pushed
+                                                     if pushed is not None else None},
+            "mood": mood, "lines": [
                 {"who": "Survey agent", "text": "How did today's chat go for you?"},
                 {"who": "Resident (simulated)", "text": first},
                 {"who": "Survey agent",
                  "text": "Was there anything you'd change, or anything you want us to know?"},
                 {"who": "Resident (simulated)", "text": why},
+                {"who": "Survey agent", "text": "Would you like to speak to the companion again?"}],
+            "open": [
+                {"who": "Resident (simulated)", "text": f"{again}, I would." if again == "Yes"
+                 else ("Not really." if again == "No" else "I'm not sure yet.")},
+                {"who": "Survey agent", "text": "Tell me about your conversation."},
+                {"who": "Resident (simulated)", "text": tell},
+                {"who": "Survey agent", "text": "What did you enjoy the most?"},
+                {"who": "Resident (simulated)", "text": most},
+                {"who": "Survey agent", "text": "What did you enjoy the least?"},
+                {"who": "Resident (simulated)", "text": least},
                 {"who": "Survey agent", "text": "Thank you. That helps us improve."}]}
 
 
@@ -496,6 +539,99 @@ def feedback_line(found):
         return ""
     return (f"Resident feedback (simulated) {found['score_text']} · "
             f"Judge {found['judge_text']} · {found['verdict']}")
+
+
+# Missions: the goals stored for a call's mission, whether each was covered, and the labeled
+# transcript segment (turns from the steering move, or the turn before, up to the covered turn).
+GOAL_LABELS = {GoalKind.WELLBEING: "Wellbeing", GoalKind.FOLLOWUP: "Follow up",
+               GoalKind.EVENT: "Event", GoalKind.SOCIAL: "Social", GoalKind.HEALTH: "Health",
+               GoalKind.SAFETY: "Safety"}
+GOAL_TONES = {GoalStatus.COVERED: "good", GoalStatus.ROLLED_OVER: "warn",
+              GoalStatus.DROPPED: "idle", GoalStatus.OPEN: "idle"}
+
+
+def goal_segment(goal, steer_turn, turns):
+    """The turns labeled with one goal: from the steering turn (when it is on or before the
+    covered turn) or the turn before the covered turn, up to the covered turn."""
+    covered = goal["covered_turn_no"]
+    if covered is None:
+        return []
+    start = steer_turn if steer_turn and steer_turn <= covered else max(1, covered - 1)
+    return [{"turn_no": t["turn_no"],
+             "who": "Companion" if t["speaker"] == Speaker.COMPANION else "Resident",
+             "text": t["text"], "private": bool(t["private"])}
+            for t in turns if start <= t["turn_no"] <= covered]
+
+
+def call_mission(conn, sources, call_id):
+    """The mission that came into this call: its goals, how many were covered, and each
+    covered goal's labeled segment from the call's own turns. Reads only."""
+    goals = conn.execute(
+        "select g.id, g.kind, g.text, g.why, g.status, g.covered_turn_no "
+        "from mission_goals g join missions m on m.id = g.mission_id "
+        "join calls c on c.id = m.call_id where c.data_source = any(%s) and c.id = %s "
+        "order by g.covered_turn_no nulls last, g.text, g.id", [sources, call_id]).fetchall()
+    if not goals:
+        return {"present": False, "goals": [],
+                "counts": {"total": 0, "covered": 0, "not_covered": 0}}
+    turns = conn.execute("select turn_no, speaker, text, private from turns "
+                         "where call_id = %s order by turn_no", [call_id]).fetchall()
+    steers = {row["mission_goal_id"]: row["turn_no"] for row in conn.execute(
+        "select mission_goal_id, min(turn_no) as turn_no from director_moves "
+        "where call_id = %s and mission_goal_id is not null group by mission_goal_id",
+        [call_id]).fetchall()}
+    out = []
+    for g in goals:
+        out.append({"id": g["id"], "kind_label": GOAL_LABELS.get(g["kind"], words(g["kind"])),
+                    "text": g["text"], "why": g["why"], "status_words": words(g["status"]),
+                    "status_tone": GOAL_TONES.get(g["status"], "idle"),
+                    "covered": g["status"] == GoalStatus.COVERED,
+                    "covered_turn_no": g["covered_turn_no"],
+                    "segment": goal_segment(g, steers.get(g["id"]), turns)})
+    covered = sum(1 for g in out if g["covered"])
+    return {"present": True, "goals": out,
+            "counts": {"total": len(out), "covered": covered, "not_covered": len(out) - covered}}
+
+
+def mission_feedback(conn, sources):
+    """Every covered mission goal across this mode's residents, grouped by the goal's words,
+    each entry carrying its labeled segment. Plain rows only."""
+    goals = conn.execute(
+        "select g.id, g.kind, g.text, g.status, g.covered_turn_no, c.id as call_id, "
+        "c.scheduled_at, r.first_name, r.timezone, (select min(d.turn_no) from director_moves d "
+        "where d.call_id = c.id and d.mission_goal_id = g.id) as steer_turn_no "
+        "from mission_goals g join missions m on m.id = g.mission_id "
+        "join calls c on c.id = m.call_id join residents r on r.id = c.resident_id "
+        "where c.data_source = any(%s) and g.status = %s "
+        "order by g.text, c.scheduled_at desc, c.id", [sources, GoalStatus.COVERED]).fetchall()
+    if not goals:
+        return {"groups": [], "counts": {"covered": 0, "residents": 0, "goals": 0}}
+    call_ids = sorted({g["call_id"] for g in goals}, key=str)
+    turns = {}
+    for t in conn.execute("select call_id, turn_no, speaker, text, private from turns "
+                          "where call_id = any(%s) order by call_id, turn_no",
+                          [call_ids]).fetchall():
+        turns.setdefault(t["call_id"], []).append(t)
+    groups, by_text = [], {}
+    for g in goals:
+        group = by_text.get(g["text"])
+        if group is None:
+            group = {"kind_label": GOAL_LABELS.get(g["kind"], words(g["kind"])), "text": g["text"],
+                     "entries": [], "residents": set()}
+            by_text[g["text"]] = group
+            groups.append(group)
+        group["entries"].append({
+            "call_id": g["call_id"], "resident": g["first_name"],
+            "at": when(g["scheduled_at"], g["timezone"]), "status_words": words(g["status"]),
+            "status_tone": GOAL_TONES.get(g["status"], "idle"),
+            "covered_turn_no": g["covered_turn_no"],
+            "segment": goal_segment(g, g["steer_turn_no"], turns.get(g["call_id"], []))})
+        group["residents"].add(g["call_id"])
+    for group in groups:
+        group["residents"] = len({e["resident"] for e in group["entries"]})
+    return {"groups": groups,
+            "counts": {"covered": len(goals), "residents": len({g["first_name"] for g in goals}),
+                       "goals": len(groups)}}
 
 
 MODEL_ROLES = ("Planner", "Director", "Judge", "Sim run", "Speech features version")
@@ -559,6 +695,6 @@ def call_visuals(conn, sources, call_id, reviews):
     feedback["pass"] = reviews[0]["pass"] if reviews else None
     return {"tracks": call_tracks(turns, call["duration_s"] if call else None),
             "scores": score_rows(reviews), "sentiment": sentiment_of(reviews),
-            "feedback": feedback,
+            "feedback": feedback, "mission": call_mission(conn, sources, call_id),
             "models": call_models(conn, sources, call_id)}
 

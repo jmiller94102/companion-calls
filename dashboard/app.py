@@ -103,6 +103,12 @@ def create_app() -> FastAPI:
             found = crm.overview(conn, sources())
         return page(request, "Companion calls", "home.html", shell="app", **found)
 
+    @app.get("/mission-feedback")
+    def mission_feedback(request: Request):
+        with contract.connect(url) as conn:
+            found = crm.mission_feedback(conn, sources())
+        return page(request, "Mission feedback", "mission_feedback.html", shell="app", **found)
+
     @app.get("/needs-a-person")
     def needs_a_person(request: Request):
         with contract.connect(url) as conn:
