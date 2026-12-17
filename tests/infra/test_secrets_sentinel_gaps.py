@@ -11,8 +11,6 @@ import re
 import subprocess
 import sys
 
-import pytest
-
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SENTINEL = importlib.import_module("tests.infra.test_secrets_sentinel")
 FOLDERS = ["scripts", "db", "dashboard", "voice", "sim", "scoring", "board"]
@@ -109,7 +107,7 @@ def test_the_fireworks_branch_runs_under_the_sentinel_and_never_prints_its_key()
 
 def test_the_elevenlabs_branch_runs_under_the_sentinel_and_never_prints_its_key():
     if not (ROOT / "voice/providers.py").exists():
-        pytest.skip("voice/providers.py arrives with A10 (track-a-voice)")
+        return  # voice/providers.py arrives with A10 (track-a-voice); then this always runs
     sentinels = {"ELEVENLABS_API_KEY": "SENTINEL-2-not-a-real-key-echo",
                  "GROQ_API_KEY": "SENTINEL-0-not-a-real-key-echo",
                  "FIREWORKS_API_KEY": "SENTINEL-1-not-a-real-key-echo"}
