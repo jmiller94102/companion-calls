@@ -621,3 +621,7 @@ JM delegated 2026-12-16 night (DECISIONS 6ecc1e9). Two defects in the J3 draft t
 - test_hold records 7 checks then calls evidence.save(8), so it can never pass. Add-only fix keeping the locked 8: record the mode banner the page must always show, `page.locator('[data-testid="mode-banner"]').inner_text() == "FAKE DATA"` (product rule: the dashboard always shows the mode banner; same assertion as locked C4 line 619).
 0-integrator unlocks, edits, relocks with 09, re-runs the check. No assertion is removed or loosened.
 Affects: 0-integrator (09). Contract change: no.
+
+## 2026-12-17 · 0-integrator · TEST-CHANGE tests/journeys/test_j3_family_update.py · test_success's 10th check is the mode banner
+JM delegated 2026-12-16 night (DECISIONS 6ecc1e9). Same draft defect as test_hold: test_success records 9 checks then calls evidence.save(10), so it can never pass. Add-only fix keeping the locked 10: after the previewed-email check, record the mode banner the page must always show, `page.locator('[data-testid="mode-banner"]').inner_text() == "FAKE DATA"` (product rule: the dashboard always shows the mode banner; same assertion as locked C4 line 619 and the hold path's 8th check). 0-integrator unlocks, edits, relocks with 09, re-runs the check. No assertion is removed or loosened.
+Affects: 0-integrator (09). Contract change: no.
