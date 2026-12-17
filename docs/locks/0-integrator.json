@@ -307,9 +307,9 @@
       "sha256": "1d4ef0d963a2f24ac3619cb3f654a30ee4e36f7f2945d77c4519604aabb77c30"
     },
     "tests/infra/test_secrets_sentinel.py": {
-      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 cover scripts/split_speakers.py",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 test_a9_empathy.py is an offline fake-model check",
       "milestone": "04",
-      "sha256": "c88a1ad6c20d1a29c0e82ad25be664d53a469ca013e5f974c3fcff300f3af786"
+      "sha256": "ba7a325e2776a999a74a02667ad54d0302e2e2ee9a0f81ba4d87a5698dc2ac25"
     },
     "tests/infra/test_secrets_sentinel_gaps.py": {
       "milestone": "05",
