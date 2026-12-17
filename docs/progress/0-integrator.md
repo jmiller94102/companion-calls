@@ -234,3 +234,19 @@ Main at b8d113b. 11 (J5) DONE; track-b-sim (B4 + check_resident) merged b8d113b;
 PASS 4/4 mutant red, review PASS recorded, DONE. B4: check 84/0 mutant red, B-sim's reviewer
 running (B-sim records its own verdict; told not to run verify or merge while 04 runs).
 Starting 04 re-check on quiet main (full verify + prove-red; prove-red includes B4 mutant ~8 min).
+
+## State 2026-12-17 09:40
+
+Main at 627b47e. 05, 08 DONE (re-recorded after a running 04 check clobbered the state; lesson).
+04: prove-red PASSED (all mutants red incl. B4); make verify failed 1439 passed, 8 errors - NOT a
+race. The 8 errors are setup failures in A-voice's three voice test files (a5 guardrails, a5
+notifier, a6 director): conn fixtures hardcode the A-voice fake DB name while main's make verify
+runs with companion_fake_0. TEST-CHANGE logged (627b47e, JM delegated 2026-12-16 night): assert
+against os.environ['FAKE_DB']. A-voice has 'go' to merge main, apply, relock A5/A6, finish A7
+(check offline, pack, reviewer, verify-voice, premerge), commit, report.
+B-sim on hold; after track-a-voice merges, B-sim gets 'go' for check B4 (~1 h, second review),
+then track-b-sim merges, then 04 runs on final main (~40 min).
+Delegated TEST-CHANGEs (morning report): 07 mutant 4b91b08; 08 Charlie->Delta 1720bf2; 09 signoff
+strip + hold banner 28709ad; 09 success banner ad61e4a; conftest app-from-tree a6ace94; C2 pages
+J4/J5 surfaces 80a6ca8; J5 test x3 9b9ec19+5ae9780; B4 mutant 07caf2c; voice fixtures FAKE_DB
+627b47e.
