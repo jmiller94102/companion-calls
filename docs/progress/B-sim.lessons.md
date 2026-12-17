@@ -106,3 +106,9 @@ Symptom: tests/infra/test_secrets_sentinel_gaps.py: differs from main with no TE
 Root cause: ran progress.py check B7 on track-b-sim without merging main first; main had moved ahead (track-a-voice and track-c-dash merged), so integrity.against("main") saw main's newer locks and locked files as tampered
 Rule: git merge main --no-ff before locking, checking or premerge, every time main has moved
 Enforced by: the tamper gate in progress.py check (integrity.against("main")) and scripts/premerge.sh after git merge main
+
+## 2026-12-17T23:22:20Z · B-sim · B7 · check command changed or weakened
+Symptom: differs from the locked command
+Root cause: the progress state json still held the old 60-day B7 check text from before the TEST-CHANGE on main; the lock had the new 21-day command, so progress.py check saw a mismatch
+Rule: after merging a MILESTONES TEST-CHANGE, run progress.py init to reload the check text before progress.py check
+Enforced by: the check-command gate in progress.py check (state check text must equal the locked command)
