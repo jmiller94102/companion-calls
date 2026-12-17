@@ -18,9 +18,17 @@ Provider names live only in this module; voice/pipeline.py reads no provider nam
 make_stt() / make_tts() / warm_up(). The defaults are today's behavior, so nothing changes
 unless a setting is flipped. Keys are read from the environment by name here and never printed
 (ELEVENLABS_API_KEY is the only key this file names; the pipeline passes the Deepgram key name
-and class in, so its existing tests and monkeypatches keep working)."""
+and class in, so its existing tests and monkeypatches keep working).
+
+Failover at call start (JM 2026-12-17): if the configured speech provider fails to build or
+warm up a call and the ElevenLabs settings are present (ELEVENLABS_API_KEY, and for the voice
+ELEVENLABS_VOICE_ID), the call uses ElevenLabs instead and one line is logged naming the two
+providers (never a key). When the primary works nothing changes. Mid-call failover is out of
+scope."""
+import math
 import os
 
+from loguru import logger
 from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
 
@@ -47,14 +55,18 @@ def _key(name):
 
 
 def _number(name):
-    """A number from a setting, or None when unset or blank; a bad value names the setting."""
+    """A finite number from a setting, or None when unset or blank; a bad value names the
+    setting only (never the value)."""
     raw = os.environ.get(name, "").strip()
     if not raw:
         return None
     try:
-        return float(raw)
+        value = float(raw)
     except ValueError:
         raise ValueError(f"{name} must be a number") from None
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be a finite number")
+    return value
 
 
 def _break_seconds(name, default):
@@ -110,46 +122,96 @@ def tts_provider():
     return _setting("TTS_PROVIDER", "kokoro").lower()
 
 
+def _elevenlabs_ready(*, tts):
+    """Whether the ElevenLabs settings a failover needs are present (names only, no values)."""
+    if not os.environ.get(ELEVENLABS_KEY_NAME, "").strip():
+        return False
+    return bool(_setting("ELEVENLABS_VOICE_ID")) if tts else True
+
+
+def _log_failover(kind, primary, error):
+    """One line naming the two providers; the error's type only, never its message or a key."""
+    logger.warning(f"{kind} provider {primary} failed at call start; "
+                   f"falling back to elevenlabs ({type(error).__name__})")
+
+
+def _elevenlabs_stt(sample_rate):
+    return ElevenLabsRealtimeSTTService(
+        api_key=_key(ELEVENLABS_KEY_NAME), sample_rate=sample_rate,
+        settings=ElevenLabsRealtimeSTTService.Settings(
+            model=_setting("ELEVENLABS_STT_MODEL", ELEVENLABS_STT_MODEL)))
+
+
+def _elevenlabs_tts(sample_rate):
+    voice_id = _setting("ELEVENLABS_VOICE_ID")
+    if not voice_id:
+        raise ValueError("ELEVENLABS_VOICE_ID is not set in .env")
+    service = ElevenLabsTTSService(
+        api_key=_key(ELEVENLABS_KEY_NAME), sample_rate=sample_rate,
+        settings=ElevenLabsTTSService.Settings(
+            model=_setting("ELEVENLABS_TTS_MODEL", ELEVENLABS_TTS_MODEL), voice=voice_id,
+            speed=_number("ELEVENLABS_SPEED"), stability=_number("ELEVENLABS_STABILITY"),
+            similarity_boost=_number("ELEVENLABS_SIMILARITY")))
+    return _attach_speech_prep(service)
+
+
+# Set when the configured voice failed to warm up for this process: the call uses ElevenLabs.
+_fallback = {"stt": False, "tts": False}
+
+
 def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_rate=16000):
     """The speech-to-text service for STT_PROVIDER. `default_cls` and `settings_cls` are the
-    pipeline's Deepgram class and its Settings, passed in so its monkeypatches still apply."""
+    pipeline's Deepgram class and its Settings, passed in so its monkeypatches still apply.
+    If the configured provider fails to build and the ElevenLabs settings are present, the
+    call falls back to ElevenLabs with one log line; otherwise the error is raised."""
     name = stt_provider()
-    if name == "deepgram":
-        return default_cls(api_key=os.environ.get(key_name, "").strip(), sample_rate=sample_rate,
-                           settings=settings_cls(model="nova-3-general"))
-    if name == "elevenlabs":
-        return ElevenLabsRealtimeSTTService(
-            api_key=_key(ELEVENLABS_KEY_NAME), sample_rate=sample_rate,
-            settings=ElevenLabsRealtimeSTTService.Settings(
-                model=_setting("ELEVENLABS_STT_MODEL", ELEVENLABS_STT_MODEL)))
-    raise ValueError(f"unknown STT_PROVIDER {name!r}: use deepgram or elevenlabs")
+    try:
+        if name == "deepgram":
+            return default_cls(api_key=os.environ.get(key_name, "").strip(),
+                               sample_rate=sample_rate,
+                               settings=settings_cls(model="nova-3-general"))
+        if name == "elevenlabs":
+            return _elevenlabs_stt(sample_rate)
+        raise ValueError(f"unknown STT_PROVIDER {name!r}: use deepgram or elevenlabs")
+    except Exception as error:
+        if name == "elevenlabs" or not _elevenlabs_ready(tts=False):
+            raise
+        _log_failover("STT", name, error)
+        return _elevenlabs_stt(sample_rate)
 
 
 def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE):
     """The text-to-speech service for TTS_PROVIDER. `default_cls` is the pipeline's Kokoro
-    class and `voice` the Kokoro voice id from voice/companion.yaml."""
+    class and `voice` the Kokoro voice id from voice/companion.yaml. If the configured voice
+    failed to warm up or fails to build and the ElevenLabs settings are present, the call uses
+    ElevenLabs with one log line; otherwise the error is raised."""
     name = tts_provider()
-    if name == "kokoro":
-        return _attach_speech_prep(default_cls(settings=default_cls.Settings(voice=voice)))
-    if name == "elevenlabs":
-        voice_id = _setting("ELEVENLABS_VOICE_ID")
-        if not voice_id:
-            raise ValueError("ELEVENLABS_VOICE_ID is not set in .env")
-        service = ElevenLabsTTSService(
-            api_key=_key(ELEVENLABS_KEY_NAME), sample_rate=sample_rate,
-            settings=ElevenLabsTTSService.Settings(
-                model=_setting("ELEVENLABS_TTS_MODEL", ELEVENLABS_TTS_MODEL), voice=voice_id,
-                speed=_number("ELEVENLABS_SPEED"), stability=_number("ELEVENLABS_STABILITY"),
-                similarity_boost=_number("ELEVENLABS_SIMILARITY")))
-        return _attach_speech_prep(service)
-    raise ValueError(f"unknown TTS_PROVIDER {name!r}: use kokoro or elevenlabs")
+    try:
+        if name == "kokoro" and not _fallback["tts"]:
+            return _attach_speech_prep(default_cls(settings=default_cls.Settings(voice=voice)))
+        if name == "elevenlabs" or (name == "kokoro" and _fallback["tts"]):
+            return _elevenlabs_tts(sample_rate)
+        raise ValueError(f"unknown TTS_PROVIDER {name!r}: use kokoro or elevenlabs")
+    except Exception as error:
+        if name == "elevenlabs" or not _elevenlabs_ready(tts=True):
+            raise
+        _log_failover("TTS", name, error)
+        return _elevenlabs_tts(sample_rate)
 
 
 async def warm_up(default_cls, voice):
     """Kokoro's first words come over half a second late: say some to nobody before listening.
-    ElevenLabs needs no warm-up (returns at once)."""
+    ElevenLabs needs no warm-up (returns at once). If Kokoro fails to warm up and the
+    ElevenLabs settings are present, this call's voice is ElevenLabs and one line is logged."""
     if tts_provider() != "kokoro":
         return
-    service = default_cls(settings=default_cls.Settings(voice=voice))
-    async for _ in service._kokoro.create_stream("Hello.", voice=voice, lang="en-us", speed=1.0):
-        pass
+    try:
+        service = default_cls(settings=default_cls.Settings(voice=voice))
+        async for _ in service._kokoro.create_stream("Hello.", voice=voice, lang="en-us",
+                                                     speed=1.0):
+            pass
+    except Exception as error:
+        if not _elevenlabs_ready(tts=True):
+            raise
+        _log_failover("TTS", "kokoro", error)
+        _fallback["tts"] = True
