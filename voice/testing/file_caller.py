@@ -169,9 +169,10 @@ def her_words(clip, heard_s):
     return {"results": {"channels": [{"alternatives": [{"transcript": text, "words": words}]}]}}
 
 
-async def hear(clip, stt_key_name, brain_key_name):
+async def hear(clip, stt_key_name, brain_key_name, **respond_kwargs):
     """Plays one clip at real speed, then silence, until the companion has answered.
-    Returns (reply, seconds of her audio played, seconds to her first audio, seconds of it)."""
+    Returns (reply, seconds of her audio played, seconds to her first audio, seconds of it).
+    `respond_kwargs` go on to pipeline.respond (for example on_flag for the live guardrails)."""
     audio = clip_audio(clip)
     loop = asyncio.get_running_loop()
     began, played, spoke = [], [0], []
@@ -188,7 +189,7 @@ async def hear(clip, stt_key_name, brain_key_name):
         spoke.append((loop.time() - began[0], len(pcm) / 2 / sample_rate))
 
     kwargs = {k: v for k, v in (("stt_key_name", stt_key_name), ("brain_key_name", brain_key_name)) if v}
-    reply = await pipeline.respond(microphone(), speaker, **kwargs)
+    reply = await pipeline.respond(microphone(), speaker, **kwargs, **respond_kwargs)
     return (reply, min(played[0], len(audio)) / RATE, spoke[0][0] if spoke else 0.0,
             sum(s for _, s in spoke))
 

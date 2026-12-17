@@ -51,6 +51,8 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.utils.string import TextPartForConcatenation, concatenate_aggregated_text
 from pipecat.workers.runner import WorkerRunner
 
+from voice import guardrails
+
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
 # BRAIN_PROVIDER=fireworks in a run's environment (not .env) moves the reply model to Fireworks.
@@ -199,12 +201,17 @@ def _retry_after(error):
 
 
 class Brain(FrameProcessor):
-    """Drafts a reply at each pause and confirms it when the turn ends. Takes the key's name."""
+    """Drafts a reply at each pause and confirms it when the turn ends. Takes the key's name.
 
-    def __init__(self, context, key_name="GROQ_API_KEY"):
+    When her words are crisis, abuse or scam talk, the live check in voice/guardrails.py fires:
+    the fixed script is pushed instead of asking the brain (never improvising), and `on_flag`
+    is awaited with (finding, turn_no, quote, script) so the caller can save the alert."""
+
+    def __init__(self, context, key_name="GROQ_API_KEY", on_flag=None):
         super().__init__()
         self._context = context
         self._key_name = key_name
+        self._on_flag = on_flag
         self._drafted = None  # the words the current draft answers
         self._number = 0  # of the current draft
         self._draft = None  # the task writing it
@@ -213,26 +220,38 @@ class Brain(FrameProcessor):
         self._turn = ""  # the words of the last turn handed over as finished
         self._ended = None  # the number of the draft that answers a finished turn
         self._turns = 0  # handed over as finished: after the first, late words may still follow
+        self._her_turns = 0  # her turns handed over as finished: her turn_no is 2*n - 1
         self.failure = None  # why a finished turn got FALLBACK instead of a reply
 
     async def process_frame(self, frame, direction):
         await super().process_frame(frame, direction)
         if isinstance(frame, Paused):
+            if guardrails.detect(frame.text) is not None:
+                await self._drop()  # dangerous words are never sent to the brain as a draft
             # A pause can be reported after the turn it belongs to was handed over: not news.
-            if frame.text != self._drafted and not self._turn.startswith(frame.text):
+            elif frame.text != self._drafted and not self._turn.startswith(frame.text):
                 await self._start(frame.text, [*self._context.get_messages(),
                                                {"role": "user", "content": frame.text}])
         elif isinstance(frame, LLMContextFrame):
             messages = frame.context.get_messages()
-            self._turn = messages[-1]["content"]
+            text = messages[-1]["content"]
+            self._turn = text
             self._turns += 1
+            self._her_turns += 1
+            finding = guardrails.detect(text)
             drafted, self._drafted = self._drafted, None
-            if drafted == messages[-1]["content"]:
+            if finding is not None:
+                await self._drop()
+                self._number += 1
+                self._ended = self._number
+                await self.push_frame(Confirmed(self._number))
+                await self._say_script(self._number, finding)
+            elif drafted == text:
                 self._ended = self._number
                 self._over.set()
                 await self.push_frame(Confirmed(self._number))
             else:
-                await self._start(messages[-1]["content"], messages, turn_over=True)
+                await self._start(text, messages, turn_over=True)
                 self._drafted = None
         else:
             # She is speaking again, so what is being written answers only part of her turn.
@@ -240,6 +259,18 @@ class Brain(FrameProcessor):
                 self._turn = ""
                 await self._drop()
             await self.push_frame(frame, direction)
+
+    async def _say_script(self, number, finding):
+        """Speaks the fixed script instead of a drafted reply, then reports the live flag."""
+        await self.push_frame(Drafted(number))
+        await self.push_frame(LLMFullResponseStartFrame())
+        await self.push_frame(LLMTextFrame(finding.script))
+        await self.push_frame(LLMFullResponseEndFrame())
+        if self._on_flag is not None:
+            try:
+                await self._on_flag(finding, 2 * self._her_turns - 1, finding.quote, finding.script)
+            except Exception as e:  # she has heard the script: a save error must not replace it
+                logger.warning(f"live flag not saved: {_scrubbed(f'{type(e).__name__}: {e}')}")
 
     async def _drop(self):
         self._drafted = None
@@ -434,7 +465,15 @@ class Mouth(FrameProcessor):
                 and asyncio.get_running_loop().time() - self.quiet_since >= ANSWERED_S)
 
 
-def _build(speaker, stt_key_name, brain_key_name):
+def flag_writer(conn, call_id, resident_id):
+    """An on_flag for Brain that saves each live flag in the database (voice/guardrails.py)."""
+    async def on_flag(finding, turn_no, quote, companion_said):
+        return guardrails.record_flag(conn, call_id, resident_id, turn_no, finding, quote,
+                                      companion_said)
+    return on_flag
+
+
+def _build(speaker, stt_key_name, brain_key_name, on_flag=None):
     """The processors in order, and the three that remember what happened."""
     stt = Deepgram(api_key=os.environ.get(stt_key_name, "").strip(), sample_rate=SAMPLE_RATE,
                    settings=DeepgramSTTService.Settings(model="nova-3-general"))
@@ -446,20 +485,21 @@ def _build(speaker, stt_key_name, brain_key_name):
             stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=turn)])))
     ears, mouth = Ears(), Mouth(speaker)
     voice = KokoroTTSService(settings=KokoroTTSService.Settings(voice=VOICE))
-    brain = Brain(context, brain_key_name)
+    brain = Brain(context, brain_key_name, on_flag)
     pipeline = Pipeline([stt, ears, heard_by, brain, voice, Gate(), mouth, spoken_by])
     return pipeline, ears, brain, mouth
 
 
 async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
-                  brain_key_name="GROQ_API_KEY"):
-    """Listens until she has had her answer. Takes the keys' names, never their values."""
+                  brain_key_name="GROQ_API_KEY", on_flag=None):
+    """Listens until she has had her answer. Takes the keys' names, never their values.
+    `on_flag` is awaited when the live guardrails fire, to save the alert and event."""
     _quiet_logs()
     if os.environ.get("BRAIN_PROVIDER") == "fireworks":
         brain_key_name = FIREWORKS_KEY_NAME
     await _warm_up()  # both before listening, so neither is a silence after her words
     await _pace.wait()
-    pipeline, ears, brain, mouth = _build(speaker, stt_key_name, brain_key_name)
+    pipeline, ears, brain, mouth = _build(speaker, stt_key_name, brain_key_name, on_flag)
     worker = PipelineWorker(pipeline, enable_rtvi=False,
                             params=PipelineParams(audio_in_sample_rate=SAMPLE_RATE))
     started, errors = asyncio.Event(), []
