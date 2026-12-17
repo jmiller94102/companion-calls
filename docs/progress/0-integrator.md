@@ -588,3 +588,15 @@ PASS) merging now. Then full make verify on main. A10 reviewer non-blocking foll
 done (note for later): prepare_speech picks pause form from TTS_PROVIDER not the built
 service (ElevenLabs->kokoro fallback would get break tags when markers present); clean_env
 does not delete DEEPGRAM_API_KEY; log assertions do not check error type; A10 lock min_passed 6.
+
+## State 2026-12-17 15:47 PST
+
+track-a-voice content is on main at 8f6c53f (A3 budget 2.5 + LONGEST_PAUSE_S 2.0; A10
+reverse failover, typo refusal, warm_up test). History note: my handoff commit raced with
+the merge-queue's staged merge and swallowed the track-a-voice changes as a regular commit;
+the merge-queue's merge commit then failed on update_ref and aborted. The tree at 8f6c53f
+has all of 437401a + track-a-voice (diff on voice paths vs track-a-voice empty) and the
+hook-gate passed on it. git reset --hard to redo the --no-ff was denied; left as is.
+Main dashboard restarted on 8791 (200). Full make verify on main running (background).
+Next: B5 recording 00:00 UTC; B7 done ~00:36 UTC; B5 verify-sim + commit; merge track-b-sim;
+final make verify.
