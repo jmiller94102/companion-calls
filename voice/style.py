@@ -16,11 +16,11 @@ import re
 
 SETTING = "SPEAKING_STYLE"
 
-# Keep under the request cap headroom (about 218 characters with one short resident turn).
+# Trimmed with the shortened warm-reply example so the whole request stays under the
+# 1500-character cap with SPEAKING_STYLE=natural on (JM chose "shorten it", 2026-12-17).
 NATURAL = (
-    'Short spoken sentences with contractions. Write [pause] where a person would pause, '
-    '[long pause] after something heavy; at most two pauses per reply. Occasional soft '
-    '"mm" or "oh", never more than one per reply.'
+    'Short spoken sentences with contractions. [pause] where a person would pause, '
+    '[long pause] after something heavy; at most two pauses, one "mm" or "oh".'
 )
 
 OFF = ("", "off", "plain", "default")
