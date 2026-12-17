@@ -46,3 +46,9 @@ Symptom: mutant exit 1, changed 0 non-test files; it must change the code under 
 Root cause: the locked mutant tests/voice/mutants/A6.sh replaces the line `move, reason, goal = _choose(context, turns)`, but voice/director.py named the variable `goal_id`, so the mutant's own assert failed and it changed nothing.
 Rule: after the lock the mutant is frozen like the test: fix the code to match it, never edit the mutant. Run the mutant script in a scratch copy before locking, and keep the line it targets stable.
 Enforced by: progress.py check runs the mutant before review; tests/voice/mutants/A6.sh is locked with the check.
+
+## 2026-12-17T16:15:28Z · A-voice · A7 · locked test changed
+Symptom: sim/thresholds.yaml: locked on main but the lock is gone here; tests/scoring/mutants/B4.sh: locked on main but the lock is gone here; tests/scoring/test_b4_flags.py: locked on main but the lock is gone here
+Root cause: main had moved ahead (B-sim's B4 merged) and progress.py check compares our locks against main before running anything; I ran it while holding the merge for a timing constraint, so the check failed as tampered although the A7 check and code were fine (4 passed, mutant red when run directly).
+Rule: merge main before running progress.py check; if a timing constraint forbids the merge, run the check and mutant directly and wait for the merge before the formal check.
+Enforced by: nothing yet (integrity.against runs first in progress.py check).

@@ -16,6 +16,10 @@
       "milestone": "A6",
       "sha256": "ba9afe6d19ce4f11b228c01c4f23c453e140d5493f5b93a7e1432422629a409a"
     },
+    "tests/voice/fixtures/a7_nudges.json": {
+      "milestone": "A7",
+      "sha256": "5554689ff0db2db9951f9e25025460bbc92e9da67c9909f37cf6b1447f39f169"
+    },
     "tests/voice/mutants/A1.sh": {
       "milestone": "A1",
       "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
@@ -43,6 +47,10 @@
     "tests/voice/mutants/A6.sh": {
       "milestone": "A6",
       "sha256": "d641570651b3b6ce935767b0b99796f16027e0f9fe1d3be590fbdbbe181e44b8"
+    },
+    "tests/voice/mutants/A7.sh": {
+      "milestone": "A7",
+      "sha256": "64fc7f4e7f27d96ee135ae2a5217fb148779896bccedebd322fd626c1d9c1676"
     },
     "tests/voice/record_a1.py": {
       "milestone": "A1",
@@ -112,13 +120,23 @@
       "sha256": "5d72a429adb07c976de5e5568f937b7ab169de0217a383d61b87d72588e614e8"
     },
     "tests/voice/test_a5_guardrails.py": {
-      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py \u00b7 the pipeline test installs the recorded ears",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py tests/voice/test_a5_notifier.py tests/voice/test_a6_director.py \u00b7 conn fixtures hardcode companion_fake_a instead of this session's FAKE_DB",
       "milestone": "A5",
-      "sha256": "a56b97ef848ebbf27d55f27f723859f14a0fdaf0f1009d911f5eb2af8733854e"
+      "sha256": "9f5235a780e1ca9602856fb17b6bbb2e307ec18787cfc92b3b5591bd72f73b7b"
+    },
+    "tests/voice/test_a5_notifier.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py tests/voice/test_a5_notifier.py tests/voice/test_a6_director.py \u00b7 conn fixtures hardcode companion_fake_a instead of this session's FAKE_DB",
+      "milestone": "A7",
+      "sha256": "b84cdc7d49511cc238020b9eb2704d23f166bb7a4cf13d8e0fd9c742b566867a"
     },
     "tests/voice/test_a6_director.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py tests/voice/test_a5_notifier.py tests/voice/test_a6_director.py \u00b7 conn fixtures hardcode companion_fake_a instead of this session's FAKE_DB",
       "milestone": "A6",
-      "sha256": "15ae01f7014d6d5ddcb45603b167bf63a68679132075d43a7692c481adde2653"
+      "sha256": "1a6a70a98f6ddedcd3d8c7e529f66c9f06880a3fff4e0f353a0019a7d1e61d38"
+    },
+    "tests/voice/test_a7_missions.py": {
+      "milestone": "A7",
+      "sha256": "d5f201d83c126ebf0af1d4bae229dbe1f8c30af40847930c7bfb55fe686c4582"
     }
   },
   "milestones": {
@@ -162,6 +180,13 @@
       "head": "1bc02743b8d7f4d8eea55924b26aee733516ced8",
       "min_passed": 6,
       "mutant": "tests/voice/mutants/A6.sh",
+      "red_first": "exit 1"
+    },
+    "A7": {
+      "check": "pytest tests/voice/test_a7_missions.py",
+      "head": "b3a658fed154297e84f41ace0fb3e3d95a049391",
+      "min_passed": 4,
+      "mutant": "tests/voice/mutants/A7.sh",
       "red_first": "exit 1"
     }
   },
