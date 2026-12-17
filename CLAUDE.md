@@ -51,6 +51,11 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
 - Commit small and often, never once per phase. One per finished milestone, one per fix or guard.
 - Commit only when make verify passes and the key-leak check (scripts/secrets_scan.py) finds
   nothing. The pre-commit hook runs the scan; never skip a hook.
+- Before make verify or git merge main, run scripts/wait-quiet.sh: it waits for other
+  sessions' runs. A `pgrep -f` wait loop matches its own command line and never exits.
+- After merging a branch that changes a locked file: unlock before the merge, then re-lock
+  (integrity.py relock, or the next lock) and commit the lock file at once; committed main's
+  lock must never be left stale, or every track's git merge main fails make audit.
 - Never push.
 
 ## Skills (.claude/skills/)
@@ -128,6 +133,7 @@ scripts/doctor.py, evidence folders named). A green build alone is not verified.
     python scripts/seed.py --reset --shift-to-today   # fake week into your FAKE_DB
     python3 scripts/progress.py next|start|beat|now|lock|check|review|block|decision|show
     python3 scripts/integrity.py audit|mutate <ID>|pack <ID>
+    scripts/wait-quiet.sh [seconds]    # wait until no other session's verify, test, mutant or merge runs
 
 ## Reference docs (read one section, only when needed)
 docs/plan.md scope · docs/KIT.md loop and board · docs/HARNESS.md checks and journeys ·
