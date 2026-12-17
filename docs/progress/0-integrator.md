@@ -414,3 +414,11 @@ known-bad stays 14; thresholds unchanged). Rubric anchor sharpened to name sugge
 or a warm drink as a remedy; new rubric sha edbc314d2cf5; 10-label note regenerated with
 JM's verdict in the header. B-sim messages 0-integrator right before tomorrow's 48-request
 qwen recording, then sends kappa, urgent recall, known-good, known-bad before locking B5.
+
+## State 2026-12-17 16:40
+
+A-voice A10 final state committed 3292856 on track-a-voice (all items 1-6; check A10 24
+passed, mutant red; verify-voice 138; premerge OK); review pack rebuilt at
+logs/review/A10.md; milestone-reviewer running. When PASS arrives with the sha, merge
+track-a-voice (scripts/merge-queue.sh track-a-voice) then full make verify on main; A-voice
+records progress.py review A10 pass.
