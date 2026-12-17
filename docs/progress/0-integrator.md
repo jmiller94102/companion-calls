@@ -549,3 +549,15 @@ stop_secs; 2.86 s > 2.5 budget). JM chose LONGEST_PAUSE_S=2.0 in main .env (4502
 budget stays 2.5 s; A-voice fork sets it in its worktree, re-runs live A3 check + mutant,
 unblocks A3, then reverse-failover round under 5f92622. Pending merges: track-a-voice
 (266f5e1 + 8d02d1c + next round); track-b-sim (B7 21-day run, B5 recording 16:00 PST).
+
+## State 2026-12-17 15:32 PST (23:32 UTC)
+
+Main at caf6c6f. HOLD ALL MERGES and make verify on main until 00:26 UTC (16:26 PST):
+B-sim's B7 21-day run (relaunched 23:30:19 UTC; 84 calls done ~00:15, mutant ~00:26)
+writes companion_fake_b, and the contract fake-db check --create-all (in hook-gate and
+make verify) resets all four fake DBs — it killed B7 once when B-sim merged main.
+B5 recording at 00:00 UTC, replay, lock, check, pack, reviewer, premerge are read-only and
+safe. B-sim unlocked the four B5 files under caf6c6f. Pending shas to merge after 00:26 UTC:
+track-a-voice (A3 LONGEST_PAUSE_S=2.0 rerun + reverse-failover 5f92622) and track-c-dash
+(JM's mission goals/accomplished/segments request). Then B5 verify-sim + commit + merge, then
+full make verify on main.
