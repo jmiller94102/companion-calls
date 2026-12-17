@@ -271,5 +271,10 @@ def test_build_gets_its_stt_and_tts_from_the_provider_adapter(monkeypatch):
     seen, calls, built, stt, tts = build_with_recorders(monkeypatch)
     assert "stt" in calls and "tts" in calls
     assert calls["tts"]["voice"] == pipeline.VOICE
+    # _build hands the Deepgram key name and classes through to the adapter, so the
+    # pipeline's Deepgram subclass and its monkeypatched Settings still apply.
+    assert calls["stt"]["key_name"] == "DEEPGRAM_API_KEY"
+    assert calls["stt"]["default_cls"] is pipeline.Deepgram
+    assert calls["stt"]["settings_cls"] is pipeline.DeepgramSTTService.Settings
     processors = list(built._processors)
     assert stt in processors and tts in processors

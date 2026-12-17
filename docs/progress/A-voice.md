@@ -1,9 +1,9 @@
 # A-voice progress
 
-Current milestone: A10 review PASS on a86ff92 (not recorded as done: 0-integrator says merge only after fork's item 5/6 rework lands on track-a-voice; final review from the final state) (2026-12-17)
-Status: A1 to A9 done (A9 committed ce06f9b, review PASS). A10: items 1-4 + item 6 built behind settings, defaults unchanged; tests/voice/test_a10_settings.py (6) and tests/voice/test_a10_style.py (6) pass; locked offline voice checks pass (a3_brain_offline, a3_fireworks, a7, a9 x2); DB-backed a4_skeleton/a5_guardrails/a6_director 19 passed on default providers. Fireworks settings assertion added to test_a3_fireworks.py under TEST-CHANGE (c377c57) and relocked. Sentinel (tests/infra/test_secrets_sentinel.py) fails 3 until 0-integrator applies their two lines (COVERED voice/providers.py, FAKE_MODEL_CHECKS test_a10_settings.py): their lock, outside A-voice's edit area.
-Last check: pytest tests/voice/test_a10_style.py 6 passed; pytest tests/voice/test_a3_fireworks.py tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py 25 passed (before style.py)
-Next step: 0-integrator sentinel edit, then make verify-voice, scripts/premerge.sh, commit A10. Item 5 (warm-reply example) needs a TEST-CHANGE for the A6 fixture companion.prompt; one example (~125 chars) fits the 1500 cap (body ~1413).
+Current milestone: A10 rework committed 8abe570 (items 4-5: ElevenLabs voice settings, [pause]/[long pause] speech-prep, clean transcript), check PASS 24, verify-voice 138 passed, premerge OK; STT pass-through assertion added after TEST-CHANGE 3bcb34b (11 passed in test_a10_settings.py). Item 6 (JM chose shorten): example E (50 chars) and trimmed natural line L (151 chars) sent to 0-integrator for a fresh TEST-CHANGE heading for the A6 fixture + test_a10_style.py (2026-12-17)
+Status: A1 to A9 done (A9 committed ce06f9b, review PASS). A10: items 1-4 + item 6 built behind settings, defaults unchanged. Item 6 pending: after the fresh heading, apply E to voice/companion.yaml, refresh tests/voice/fixtures/a6_context_alpha_c101.json (companion.prompt only), update the natural-line assertions in test_a10_style.py, relock, check A10, verify-voice, premerge, pack logs/review/A10.md, milestone-reviewer once, send 0-integrator the final sha + verdict.
+Last check: pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py 24 passed, mutant red (progress.py check A10); make verify-voice 138 passed; scripts/premerge.sh OK.
+Next step: fresh TEST-CHANGE heading for a6_context_alpha_c101.json + test_a10_style.py, then item 6 edits and the final A10 check/review.
 
 Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
 
