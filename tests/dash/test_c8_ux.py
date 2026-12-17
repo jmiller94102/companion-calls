@@ -10,6 +10,7 @@ Every number on the new pages is compared with its own database rows. Nothing lo
 the app. Tests that change the database reseed it afterwards."""
 import re
 
+from dashboard import crm
 from db import contract
 from tests.contract.docspec import ROOT
 from tests.contract.seeded import fid, rows, seeded_url
@@ -300,3 +301,214 @@ def test_account_call_rows_name_the_models_of_each_call(page):
                 assert line.count() == 1 and line.inner_text().strip() == want, call
             else:
                 assert line.count() == 0, call
+
+
+def clock_s(seconds):
+    seconds = int(round(seconds))
+    return f"{seconds} s" if seconds < 60 else f"{seconds // 60} min {seconds % 60} s"
+
+
+def test_conversation_metrics_match_the_call_and_its_turns(page):
+    client = app()
+    checked = 0
+    for c in rows("select id, duration_s from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        turns = rows("select speaker, started_ms, ended_ms from turns where call_id = %s", c["id"])
+        if not turns:
+            assert page.locator(".chapters").count() == 0
+            continue
+        checked += 1
+        spoke = {contract.Speaker.RESIDENT: 0, contract.Speaker.COMPANION: 0}
+        for t in turns:
+            spoke[t["speaker"]] += max(0, t["ended_ms"] - t["started_ms"])
+        total = c["duration_s"] or round(max(t["ended_ms"] for t in turns) / 1000)
+        want = [("Total call time", clock_s(total)),
+                ("Resident speaking time", clock_s(spoke[contract.Speaker.RESIDENT] / 1000)),
+                ("Companion speaking time", clock_s(spoke[contract.Speaker.COMPANION] / 1000))]
+        got = [(m.locator(".conv-metric-label").inner_text().strip(),
+                m.locator(".conv-metric-value").inner_text().strip())
+               for m in page.locator(".viz").first.locator(".conv-metric").all()]
+        assert got == want, c["id"]
+    assert checked >= 20
+
+
+def topic_label(text):
+    low = " " + re.sub(r"[^a-z0-9]+", " ", text.lower()) + " "
+    for label, words in crm.TOPICS:
+        if any(word + " " in low for word in words):
+            return label
+    return crm.SMALL_TALK
+
+
+def test_topic_words_pick_a_short_topic():
+    assert crm.topic_of("A man said my grandson is in jail and needs gift cards.") == "Phone call"
+    assert crm.topic_of("Well, um, I was out by the tomatoes most of the morning.") == "Garden"
+    assert crm.topic_of("Lunch was good today, they had the soup I like.") == "Food"
+    assert crm.topic_of("I didn't sleep well again last night.") == "Sleep"
+    assert crm.topic_of("It sounds a little lonely.") == "Feelings"
+    assert crm.topic_of("Grace is coming Sunday with the little one.") == "Family"
+    assert crm.topic_of("It was, um, one of those days.") == "Small talk"
+    labels = [label for label, _ in crm.TOPICS] + [crm.SMALL_TALK]
+    assert len(labels) == len(set(labels))
+    for label in labels:
+        assert 1 <= len(label.split()) <= 3, label
+    for _, words in crm.TOPICS:
+        assert words and all(w.startswith(" ") and w == w.lower() for w in words)
+
+
+def test_chapters_cover_the_timeline_labelled_by_topic_and_speaker(page):
+    client = app()
+    checked = 0
+    for c in rows("select id from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        turns = rows("select turn_no, speaker, text, started_ms, ended_ms from turns "
+                     "where call_id = %s order by turn_no", c["id"])
+        if not turns:
+            assert page.locator(".chapters").count() == 0
+            continue
+        checked += 1
+        want = [topic_label(t["text"]) for t in turns]
+        chapters = page.locator(".chapters .chapter").all()
+        assert [ch.locator("span").inner_text().strip() for ch in chapters] == want, c["id"]
+        for t, ch in zip(turns, chapters):
+            tone = "tone-indigo" if t["speaker"] == contract.Speaker.RESIDENT else "tone-teal"
+            assert tone in ch.get_attribute("class"), c["id"]
+        pcts = [float(ch.evaluate("e => e.style.flexGrow")) for ch in chapters]
+        assert abs(sum(pcts) - 100) < 0.5, (c["id"], sum(pcts))
+        legend = [s.inner_text().strip() for s in page.locator(".chapters + .viz-legend > span").all()]
+        assert len(legend) == len({t["speaker"] for t in turns}), c["id"]
+        for line in legend:
+            assert line.split(" ×")[0] in ("Resident", "Companion"), (c["id"], line)
+    assert checked >= 20
+
+
+def test_companion_move_stats_and_markers_match_the_rows(page):
+    client = app()
+    labels = {"mirror": "Mirror", "label": "Label", "follow_up": "Follow up", "steer": "Steer",
+              "laugh": "Laugh", "comfort": "Comfort"}
+    checked = 0
+    for c in rows("select id from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        turns = sql_one("select count(*) as n from turns where call_id = %s", c["id"])["n"]
+        if not turns:
+            continue
+        checked += 1
+        moves = rows("select d.move, count(*) as n, sum(t.ended_ms - t.started_ms) as ms, "
+                     "min(d.turn_no) as first from director_moves d join turns t "
+                     "on t.call_id = d.call_id and t.turn_no = d.turn_no "
+                     "where d.call_id = %s and t.speaker = 'companion' "
+                     "group by d.move order by first", c["id"])
+        chips = [s.inner_text().strip() for s in page.locator(".moves-box .move-stat").all()]
+        assert chips == [f"{labels[m['move']]} ×{m['n']} · {clock_s(m['ms'] / 1000)}"
+                         for m in moves], c["id"]
+        markers = page.locator("main svg circle").all()
+        assert len(markers) == sum(m["n"] for m in moves), c["id"]
+        titles = sorted(int(m.locator("title").text_content().split()[1].rstrip(":"))
+                        for m in markers)
+        want_turns = sorted(r["turn_no"] for r in rows(
+            "select d.turn_no from director_moves d join turns t on t.call_id = d.call_id "
+            "and t.turn_no = d.turn_no where d.call_id = %s and t.speaker = 'companion'",
+            c["id"]))
+        assert titles == want_turns, c["id"]
+        if not moves:
+            assert "No moves recorded" in page.locator(".moves-box").inner_text()
+    assert checked >= 20
+
+
+def test_judge_sentiment_bar_shows_the_stored_start_and_end(page):
+    client = app()
+    labels = {-2: "very negative", -1: "negative", 0: "neutral", 1: "positive", 2: "very positive"}
+    checked = 0
+    for c in rows("select id from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        if not page.locator(".chapters").count():
+            continue
+        reviews = rows("select * from judge_reviews where call_id = %s order by pass", c["id"])
+        first = reviews[0] if reviews else None
+        start = first["sentiment_start"] if first else None
+        end = first["sentiment_end"] if first else None
+        row = page.locator(".sentiment-row")
+        assert row.count() == 1, c["id"]
+        if start is not None and end is not None:
+            checked += 1
+            assert row.locator(".sentiment-bar").count() == 1, c["id"]
+            assert f"pass {first['pass']}" in row.inner_text()
+            text = row.locator(".sentiment-labels").inner_text()
+            assert f"Start: {labels[start]} ({start})" in text, c["id"]
+            assert f"End: {labels[end]} ({end})" in text, c["id"]
+        else:
+            assert row.locator(".sentiment-bar").count() == 0, c["id"]
+            assert "Not recorded" in row.inner_text(), c["id"]
+    assert checked >= 20
+
+
+def expected_feedback(call):
+    """The simulated resident-feedback numbers, worked out from the call's own stored rows."""
+    c = sql_one("select mood from calls where id = %s", call)
+    checkin = rows("select * from resident_ratings where call_id = %s and source = 'checkin'", call)
+    checkin = checkin[0] if checkin else None
+    judge = None
+    reviews = rows("select * from judge_reviews where call_id = %s order by pass", call)
+    if reviews:
+        vals = [reviews[0][k] for k in ("empathy", "listening", "question_quality", "move_fit",
+                                        "mission_progress")]
+        if all(v is not None for v in vals):
+            judge = round(sum(vals) / 5, 1)
+    if checkin and None not in (checkin["felt_heard"], checkin["enjoyed"], checkin["felt_pushed"]):
+        score = round((checkin["felt_heard"] + checkin["enjoyed"]
+                       + (6 - checkin["felt_pushed"])) / 3, 1)
+    elif c["mood"] is not None:
+        score = float(c["mood"] + 3)
+    else:
+        score = None
+    if score is not None and judge is not None:
+        gap = round(score - judge, 1)
+        verdict = ("agree" if abs(gap) <= 0.5
+                   else ("resident rates higher" if gap > 0 else "resident rates lower"))
+    else:
+        verdict = "not comparable"
+    return score, judge, verdict, checkin
+
+
+def test_feedback_survey_matches_the_stored_mood_checkin_and_judge(page):
+    client = app()
+    seen_checkin = seen_mood = seen_none = 0
+    for c in rows("select id from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        score, judge, verdict, checkin = expected_feedback(c["id"])
+        card = page.locator(".feedback-card")
+        assert card.count() == 1, c["id"]
+        values = [v.inner_text().strip() for v in card.locator(".conv-metric-value").all()]
+        assert values == [f"{score} of 5" if score is not None else "not simulated",
+                          f"{judge} of 5" if judge is not None else "not judged", verdict], c["id"]
+        lines = [l.inner_text().strip() for l in card.locator(".survey-line").all()]
+        assert len(lines) == 5 and lines[0].startswith("Survey agent:"), c["id"]
+        assert lines[1].startswith("Resident (simulated):"), c["id"]
+        if checkin and checkin["why"]:
+            assert checkin["why"] in lines[3], c["id"]
+            seen_checkin += 1
+        elif score is not None:
+            assert "Nothing else to add." in lines[3], c["id"]
+        if checkin is None and score is not None:
+            seen_mood += 1
+        if score is None:
+            seen_none += 1
+        assert "simulated" in card.inner_text().lower()
+    assert seen_checkin >= 3 and seen_mood >= 10
+
+
+def test_account_call_rows_show_the_simulated_feedback_line(page):
+    client = app()
+    for r in rows("select id from residents where data_source = 'fake' order by first_name, id"):
+        get(page, client, f"/residents/{r['id']}")
+        for row in seen(page, "account-call"):
+            call = row.get_attribute("data-id")
+            score, judge, verdict, _ = expected_feedback(call)
+            line = row.get_by_test_id("call-feedback")
+            if score is None:
+                assert line.count() == 0, call
+            else:
+                assert line.count() == 1, call
+                assert line.inner_text().strip() == (
+                    f"Resident feedback (simulated) {score} of 5 · "
+                    f"Judge {f'{judge} of 5' if judge is not None else 'not judged'} · {verdict}"), call
