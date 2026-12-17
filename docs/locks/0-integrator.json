@@ -6,9 +6,9 @@
       "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
     },
     "docs/MILESTONES.md": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_style.py tests/voice/test_a10_settings.py docs/MILESTONES.md \u00b7 A10 updated item 5: pause markers, speech-prep step, ElevenLabs voice settings",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE docs/MILESTONES.md \u00b7 add milestone C8 (CRM-style dashboard UX)",
       "milestone": "00",
-      "sha256": "d5e38883856c899438be44640ca6bade583b22d866381655b615cd08949df06e"
+      "sha256": "6eb4b25f0798a37c225a9fd057b205094d37a02dc4fc07bee5f18d451c9460ca"
     },
     "fixtures/dash/planted_cases.json": {
       "milestone": "02",
