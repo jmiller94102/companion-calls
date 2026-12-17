@@ -175,11 +175,19 @@
   .warn-title { display: block; font-weight: 600; font-size: 15px; }
   .warn-detail { display: block; color: var(--label-2); font-size: 13px; margin-top: 2px; }
 
-  /* the call review */
-  .turn { padding: 10px 12px; border-top: 1px solid var(--sep); margin: 8px 0; border-radius: 10px; }
-  .turn:first-of-type { border-top: 0; }
-  .turn.from-resident { background: var(--accent-tint); border: 1px solid var(--accent-line); }
-  .turn.from-companion { background: var(--bg); border: 1px solid var(--sep); }
+  /* the call review: turns as a phone-message thread, resident left, companion right */
+  .turn { display: flex; margin: 8px 0; }
+  .turn.from-resident { justify-content: flex-start; }
+  .turn.from-companion { justify-content: flex-end; }
+  .msg { max-width: min(78%, 640px); padding: 9px 14px 10px; border-radius: 20px; }
+  .turn.from-resident .msg { background: var(--tag-bg); color: var(--label); border-bottom-left-radius: 6px; }
+  .turn.from-companion .msg { background: #2563eb; color: #ffffff; border-bottom-right-radius: 6px; }
+  .msg-meta b { display: block; font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+  .turn.from-resident .msg-meta b { color: var(--label-2); }
+  .turn.from-companion .msg-meta b { color: rgba(255, 255, 255, 0.82); }
+  .msg-body .said { font-size: 15px; line-height: 1.4; }
+  .turn.from-companion .move { color: rgba(255, 255, 255, 0.85); }
+  .msg .warn, .msg .tag { margin-top: 6px; }
   .move-chip { display: inline-block; margin-top: 4px; }
   .viz svg { display: block; width: 100%; height: auto; max-width: 760px; }
   .viz-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--label-2);
