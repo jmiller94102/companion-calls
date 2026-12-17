@@ -312,8 +312,9 @@
       "sha256": "11a34356d712a6d3b45fea37324f2343bafc82f26cd3603620797f7164ecc611"
     },
     "tests/infra/test_secrets_sentinel_gaps.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel_gaps.py \u00b7 follow-up to the entry above: no pytest.skip (the audit forbids skip)",
       "milestone": "05",
-      "sha256": "bdfac358d926f6d30be35490dc318544bf16422c62cc6f935e8f017a396c9a9f"
+      "sha256": "27aec50aa66b4f17405b20c8e6185bbc0718266581911b7225219ccaf61b194d"
     },
     "tests/integration/mutants/04.sh": {
       "milestone": "04",

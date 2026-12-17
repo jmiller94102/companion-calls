@@ -223,9 +223,11 @@ def account(conn, sources, resident_id):
         if window_end else []
     trend_row = next((row for row in panels.resident_trends(conn, sources)
                       if row["resident"]["id"] == resident_id), None)
+    by_call = models_for(conn, sources, resident_id=resident_id)
     shown_calls = [{"id": c["id"], "at": when(c["scheduled_at"], tz), "status": c["status"],
                     "status_words": words(c["status"]), "duration_s": c["duration_s"],
-                    "mood": c["mood"], "summary": c["summary"], "data_source": c["data_source"]}
+                    "mood": c["mood"], "summary": c["summary"], "data_source": c["data_source"],
+                    "models_line": models_line(by_call.get(c["id"], {}))}
                    for c in calls]
     return {"account": {
         "resident": r, "name": " ".join(filter(None, [r["first_name"], r["last_name"]])),
@@ -280,13 +282,56 @@ def score_rows(reviews):
     return out
 
 
+MODEL_ROLES = ("Planner", "Director", "Judge", "Sim run", "Speech features version")
+MODEL_QUERIES = (
+    ("Planner", "select m.call_id, m.planner_model as model from missions m "
+     "join calls c on c.id = m.call_id where c.data_source = any(%s) and {by} order by 1"),
+    ("Director", "select distinct d.call_id, d.model as model from director_moves d "
+     "join calls c on c.id = d.call_id where c.data_source = any(%s) and {by} order by 1"),
+    ("Judge", "select distinct j.call_id, j.model as model from judge_reviews j "
+     "join calls c on c.id = j.call_id where c.data_source = any(%s) and {by} order by 1"),
+    ("Sim run", "select distinct c.id as call_id, s.model as model from calls c "
+     "join sim_runs s on s.id = c.sim_run_id where c.data_source = any(%s) and {by} order by 1"),
+    ("Speech features version", "select distinct m.call_id, m.features_version as model "
+     "from call_speech_metrics m join calls c on c.id = m.call_id "
+     "where c.data_source = any(%s) and {by} order by 1"),
+)
+
+
+def models_for(conn, sources, call_id=None, resident_id=None):
+    """call_id -> {role: sorted models} from the rows stored for that call. Read only: the
+    planner, director, judge and sim run name their own models, and the speech metrics row
+    names the features version."""
+    by, key = ("c.id = %s", call_id) if call_id is not None else ("c.resident_id = %s", resident_id)
+    found = {}
+    for role, query in MODEL_QUERIES:
+        for row in conn.execute(query.format(by=by), [sources, key]).fetchall():
+            if row["model"]:
+                found.setdefault(row["call_id"], {}).setdefault(role, set()).add(row["model"])
+    return {cid: {role: sorted(models) for role, models in roles.items()}
+            for cid, roles in found.items()}
+
+
+def call_models(conn, sources, call_id):
+    """Every role the call page lists, with the models stored for it (empty when not recorded)."""
+    found = models_for(conn, sources, call_id=call_id).get(call_id, {})
+    return [{"role": role, "models": found.get(role, [])} for role in MODEL_ROLES]
+
+
+def models_line(roles):
+    """One compact line for a call row: role and models, separated by middots."""
+    parts = [f"{role}: {', '.join(models)}" for role, models in roles.items()]
+    return " · ".join(parts)
+
+
 def call_visuals(conn, sources, call_id, reviews):
-    """The call review's visuals: speaker tracks and judge stars. Reads only."""
+    """The call review's visuals: speaker tracks, judge stars and the models used. Reads only."""
     turns = conn.execute(
         "select t.turn_no, t.speaker, t.started_ms, t.ended_ms, t.private, d.move "
         "from turns t join calls c on c.id = t.call_id "
         "left join director_moves d on d.call_id = t.call_id and d.turn_no = t.turn_no "
         "and t.speaker = %s where c.data_source = any(%s) and t.call_id = %s order by t.turn_no",
         [Speaker.COMPANION, sources, call_id]).fetchall()
-    return {"tracks": call_tracks(turns), "scores": score_rows(reviews)}
+    return {"tracks": call_tracks(turns), "scores": score_rows(reviews),
+            "models": call_models(conn, sources, call_id)}
 

@@ -681,3 +681,21 @@ Two commits on track-c-dash before merging main (a1d1298, 6a88583), then merge m
 - Verified: make verify-dash 818 passed (before merge); make audit 153 locked files, 72 test
   files linted; secrets scan passed. Read-only preview screenshots checked for home, account,
   call, needs-a-person, trends, residents, family, missions, agreement, live.
+
+# Per-call models list (2026-12-17, JM request)
+
+JM asked: for each call, list which model was used, for observability over time; no need to
+redo past data unless trivial.
+- dashboard/crm.py: MODEL_ROLES / MODEL_QUERIES / models_for / call_models / models_line.
+  Read-only, source-filtered, joins calls to the rows that already store a model per call:
+  missions.planner_model (Planner), director_moves.model (Director), judge_reviews.model
+  (Judge), sim_runs.model via calls.sim_run_id (Sim run), call_speech_metrics.features_version
+  (Speech features version). No schema change; no past data rewritten. Voice / STT / TTS
+  models are not stored per call, so the card says so.
+- call.html: "Models used" card (dl.model-row, code.model-name, "not recorded" when a row is
+  missing; no data-testid so the locked call-page inventory is unchanged).
+- account.html: each recent call row gets data-testid="call-models" one-line summary
+  "Planner: ... · Director: ... · Judge: ..." (empty when none stored).
+- tests/dash/test_c8_ux.py: 2 new tests (13 total) compare the call card rows and account
+  lines against SQL for c304 and c101. C8 mutant unchanged.
+- Merged main (c377c57) into track-c-dash before verify-dash; branch held for 0-integrator.

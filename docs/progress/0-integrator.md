@@ -317,3 +317,22 @@ Main at 3a0a3c6. 04, 06, A9, B8, track-c-dash redesign all DONE and merged:
 - Open for JM: B5 10-label check; provider choice (OpenRouter+ElevenLabs vs ElevenAgents);
   few-shot examples (needs A3 1500-char cap TEST-CHANGE); stricter never-steer rule; pause cap
   fix / Deepgram Flux; demo-call launcher.
+
+## State 2026-12-17 13:50
+
+Main at 2e5d977. A10 (provider and pause settings) is committed on track-a-voice (42a60fb)
+and waiting for its gaps TEST-CHANGE to reach it: main now has EXERCISED_HERE +
+test_the_elevenlabs branch under the sentinel and a fireworks scenario env that drops
+BRAIN_PROVIDER/FIREWORKS_BRAIN_MODEL/FIREWORKS_REASONING_EFFORT (DECISIONS e642bf2, a83ad12,
+396853f, 2e5d977; main premerge green 284 passed, audit 175 files). Told A-voice to merge
+main, re-run premerge, send the A10 sha; then merge track-a-voice (merge-queue) and A-voice
+runs its reviewer on logs/review/A10.md.
+Still open for JM: A10 item 5 Edit approval (voice/companion.yaml warm-reply example; heading
+a2ef5b2 already on main); ELEVENLABS_VOICE_ID in .env; ElevenLabs test TTS clip (in the
+companion-empathy-and-br session); B5 10-label check on the regenerated note; B5 third
+recording tomorrow (48 qwen requests, B-sim tells 0-integrator before start); demo-call
+launcher; few-shot beyond one; stricter never-steer; Deepgram Flux.
+Delegated TEST-CHANGEs tonight (morning report) add: sentinel FAKE_MODEL_CHECKS A9
+(4ce8578/6d7f330), A3 fireworks assertion + sentinel providers.py (c377c57), sentinel A10
+coverage (03a57ec), A6 prompt fixture A10 item 5 (a2ef5b2), MILESTONES A10 (50c26d3/862db7d),
+sentinel gaps A10 (e642bf2/a83ad12).
