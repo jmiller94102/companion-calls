@@ -158,6 +158,10 @@ def test_brief_is_short_with_her_memory_and_at_most_one_intention():
 
 def test_the_brain_sends_prompt_alone_without_context_and_prompt_plus_brief_with_it(monkeypatch):
     from voice import pipeline
+    # Independent of the developer's .env: the A10 settings are off for this check.
+    for name in ("SPEAKING_STYLE", "BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL",
+                 "FIREWORKS_REASONING_EFFORT", "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
     seen = []
 
     async def fake(**kwargs):
