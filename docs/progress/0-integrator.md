@@ -444,3 +444,11 @@ speed 0.8 / stability 0.45 / similarity 0.75, break tag OK, 62 KB clip at
 companion-voice/elevenlabs_test_clip.mp3 (untracked, do not commit). JM to set a premade
 voice id in .env or upgrade the plan. Never print the key (it appeared in a session message
 summary as a value-free id only).
+
+## State 2026-12-17 17:40
+
+JM upgraded ElevenLabs to a paid plan; configured library voice GuflK5NRKwVLKwEeBYTy now
+returns 200 (68 KB clip at logs/elevenlabs_voice_check.mp3, eleven_flash_v2_5, speed 0.8 /
+stability 0.45 / similarity 0.75, break tag OK). Note: the .env key is now restricted — it
+lacks user_read (GET /v1/user/subscription 401 missing_permissions); TTS works. .env lines
+carry inline # comments; python-dotenv strips them, a raw line parser must not.
