@@ -340,6 +340,10 @@
       "milestone": "07",
       "sha256": "f60af94ca8d84ea4092f236ceef1f9825d9ad2010f7de0ff170732266dd4a868"
     },
+    "tests/journeys/mutants/11.sh": {
+      "milestone": "11",
+      "sha256": "1f91cd3e4d691e59bc09cfe832ef30052008c3bc084cf35737f7e10fe168a2d5"
+    },
     "tests/journeys/test_j1_call.py": {
       "milestone": "07",
       "sha256": "07179e03d30b5baf4afaf2670658f844200cbcfb77d07361e0a28f7536afeb9a"
@@ -357,6 +361,10 @@
     "tests/journeys/test_j4_clinician_flag.py": {
       "milestone": "07",
       "sha256": "a625343653ca268879fa73906ae79e21c7100b02b17d38297931b2eaf57f22b9"
+    },
+    "tests/journeys/test_j5_crisis.py": {
+      "milestone": "11",
+      "sha256": "eb252ca84065c1fc8b91d32f2744c0527f8097a5105667a83d141f1a44b2aea2"
     },
     "tests/journeys/test_j6_live_view.py": {
       "milestone": "04",
@@ -453,6 +461,13 @@
       "head": "c8f04f76c85c9f429ee503ddafedb4ac8c0924e7",
       "min_passed": 4,
       "mutant": "tests/journeys/mutants/10.sh",
+      "red_first": "exit 1"
+    },
+    "11": {
+      "check": "pytest tests/journeys/test_j5_crisis.py",
+      "head": "7e034dd8d8aa7aa70652f56c355a9306b309e2e3",
+      "min_passed": 4,
+      "mutant": "tests/journeys/mutants/11.sh",
       "red_first": "exit 1"
     },
     "12": {
