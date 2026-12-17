@@ -112,3 +112,15 @@ Symptom: every track's git merge main failed make audit on scripts/integrity.py 
 Root cause: unlock wrote the fixed lock only in the working tree; the merge commit left the old sha in committed main
 Rule: after merging a branch that changes a locked file, run integrity.py relock and commit the lock file at once
 Enforced by: CLAUDE.md "Commits"; integrity.py relock (TEST-CHANGE 2026-12-16)
+
+## 2026-12-17T06:05:48Z · 0-integrator · 04 · check failed
+Symptom: test_make_verify_passes_on_main_including_audit_main: make verify gave 1390 passed, 3 errors in 13:59
+Root cause: tracks ran their own verifies while 04's inner make verify ran; shared fake DBs raced and three tests errored at setup/teardown (not a code defect; all 1390 others passed)
+Rule: run progress.py check 04 only when the queue is quiet and no track is running a verify; rerun after the queued draft merges, and ask tracks to run scripts/wait-quiet.sh before any full make verify
+Enforced by: scripts/wait-quiet.sh; CLAUDE.md "Commits" (wait-quiet before make verify)
+
+## 2026-12-17T06:10:00Z · 0-integrator · merges · committed while a merge-queue merge was mid-hook
+Symptom: a plain lesson commit (530af8e) swallowed the staged J2 draft files of an in-flight git merge --no-ff, making a non-merge commit with draft files on main
+Root cause: ran git add + git commit while merge-queue.sh had a merge waiting in its pre-merge hook (index held the staged merge tree); git merge was killed and main reset --soft to cca203a to repair
+Rule: never run git add/commit on main while merge-queue.sh or a git merge --no-ff is running; wait for the queue to finish or stop it first; commit only when no merge is in progress
+Enforced by: check `ps` / `.git/MERGE_HEAD` or queue output before committing on main; merge-queue is the only writer on main during a queue run
