@@ -58,6 +58,16 @@
 </section>
 {% endif %}
 
+<section class="card viz models-card">
+  <h2>Models used</h2>
+  <dl class="models-list">
+  {% for m in visuals.models %}
+    <div class="model-row"><dt>{{ m.role }}</dt><dd>{% if m.models %}{% for name in m.models %}<code class="model-name">{{ name }}</code>{% endfor %}{% else %}<span class="sub">not recorded</span>{% endif %}</dd></div>
+  {% endfor %}
+  </dl>
+  <p class="sub">From the models stored on this call's rows. Voice and speech-to-text models are not stored per call.</p>
+</section>
+
 {% for review in reviews %}
 <section class="card" data-testid="review">
   <p>Judge {{ review.model }} · risk: {{ review.risk_level }}{% if review.needs_human %} · needs a person{% endif %}</p>
