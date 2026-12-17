@@ -1,4 +1,10 @@
 
+## 2026-12-16T23:50:00Z · C-dash · J3 staff surface · locked test blocks the new surface
+Symptom: locked tests/dash/test_c4_family.py fails 2 of 359 after adding the J3 hold reason and lift form: test_the_contract_rule_applies_to_her_and_only_her[urgent alert just now--hold] and [urgent alert closed, six days old--hold]. Its check_shown compares each /family section whole (lines, every test id) and asserts no form.
+Root cause: C4 locked the whole staff page before J3 existed; the J3 contract (docs/features/J3.md, DECISIONS 2026-12-16) adds [data-testid='family-reason'] and form[data-testid='lift-hold'] to a held section, so a resident held by a recent urgent alert must show both.
+Rule: a new surface on a page with a whole-page locked check needs its TEST-CHANGE requested before (or with) the code; render it only under the contract's exact conditions (the two ReasonCodes J3 names) so unrelated locked cases such as the seeded system hold stay green, and never weaken the surface to dodge the locked test.
+Enforced by: TEST-CHANGE requested for tests/dash/test_c4_family.py (expected() adds the reason line, form lines and tags; check_shown allows exactly the lift-hold form where tagged). New behaviour is covered by unlocked tests/dash/test_family_staff_surface.py (21 cases).
+
 ## 2026-12-14T06:15:16Z · C-dash · C2 · locked test changed
 Symptom: fixtures/golden/resident/fallback_01.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_02.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_03.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_04.wav: locked on main but the lock is gone here; fixtures/golden/scripts/fallback.json: locked on main but the lock is gone here
 Root cause: not a changed test. main gained commit 6d17150 (five locked golden fixtures) after this branch's last merge, and `audit --against main` reads every lock main has that the branch lacks as "lock is gone".
@@ -70,3 +76,33 @@ Symptom: docs/features has no J file for the live view (/live, /live/feed, home-
 Root cause: C-dash can't write docs/, and every new page of C2 to C7 was built and checked without its feature file or journey; nobody asked 0-integrator for one when the milestone started, so the review found it at the end.
 Rule: when a milestone adds a page a person will notice, ask 0-integrator for its feature file (docs/features/J*.md) and journey at the start of the milestone, not at review.
 Enforced by: review check 7 (feature map) caught it; J6.md and tests/journeys/test_j6_live_view.py now exist on main. C2 to C5 and C7 still have none, logged for after the demo.
+
+## 2026-12-16T21:38:21Z · C-dash · C4 · review failed (second review) · fix landed
+Symptom: C4's second review found private names and short phrases, people.relationship, eight finding words, ornament and nested quotes passing dashboard/family.py.
+Root cause: the guard was a hand-kept word list and regex set; C7's family_note.py had already solved names and forms on main, but C4 kept its own weaker copy.
+Rule: when a sibling module on main already passes the cases a guard misses, port that proven logic (telling_words, same_root, IRREGULAR, IRREGULAR die) instead of extending the old list; add the new cases in an unlocked review file first, red then green.
+Enforced by: tests/dash/test_c4_review.py (60 cases, unlocked, red on the old code); needs a TEST-CHANGE to fold into locked tests/dash/test_c4_family.py and C4_sweep.py.
+
+## 2026-12-16T21:42:35Z · C-dash · C4 · review failed (third review)
+Symptom: family.py FINDING_WORDS misses most of dashboard/banned_words.txt; stem lying gives ly while lies gives li; queries.py family_hidden misses alerts and clinician_flags; no feature file.
+Root cause: the fix added only the words the second review named, not the locked banned list C7 already enforces; hidden text still omitted alerts and flags that C7's hidden_of holds.
+Rule: one banned list for the family note and the preview (family_note.banned_hits); hidden_of's tables are the reference for family_hidden, and if a locked test collides, report a TEST-CHANGE instead of dropping the guard.
+Enforced by: family.passes calls family_note.banned_hits; family_hidden adds alerts; tests/dash/test_c4_review.py (105 cases). clinician_flags needs a TEST-CHANGE (seeded flag summary says "story"/"two", colliding with the locked test's planted "Cedar story."/"Cedar joy two.").
+
+## 2026-12-16T22:27:54Z · C-dash · C4 · third-review fix, TEST-CHANGE applied
+Symptom: adding clinician_flags to family_hidden would withhold the locked test's planted Charlie note, because its filler words ("Cedar story.", "Cedar joy two.") share "story" and "two" with the seeded flag summary.
+Root cause: a word-based guard over hidden text collides with any planted filler word that appears in seeded alerts, flags or private rows; the locked plant was written before flags were hidden.
+Rule: before adding a new hidden source, run every planted word through the guard against the seeded hidden text; if a locked plant collides, ask for a TEST-CHANGE to rename the filler (same assertions), never weaken the guard or drop the source.
+Enforced by: the locked C4 test (sections_for filler renamed to tale/second/next/third; flag excerpt and summary cases) and C4_sweep.py breaks for flags and alerts.
+
+## 2026-12-17T01:38:49Z · C-dash · C4 · check failed
+Symptom: exit 1; ImportError while importing test module '/Users/joromini/python-projects/voice-companion/companion-dash/tests/dash/test_c4_family.py' (No module named 'psycopg').
+Root cause: progress.py check was run with the system python3 (3.12, no project packages) instead of the locked venv; the check itself never ran, and the second attempt was refused only because this lesson stub was still open.
+Rule: run progress.py and the check with the project venv (.venv/bin/python scripts/progress.py check <ID>, or PATH as make verify sets it); never conclude anything from a check that failed at collection.
+Enforced by: the check gate refuses an open lesson stub before running; rerun with .venv/bin/python.
+
+## 2026-12-17T01:39:25Z · C-dash · C4 · check failed
+Symptom: exit 1; ImportError while importing test module '/Users/joromini/python-projects/voice-companion/companion-dash/tests/dash/test_c4_family.py' again, run as .venv/bin/python scripts/progress.py check C4.
+Root cause: progress.py runs the milestone's check command (`pytest ...`) by name on PATH; the venv python did not put .venv/bin first, so the system pytest 3.12 ran without psycopg. The Makefile's PATH export is what selects the locked venv.
+Rule: run progress.py check with PATH="$PWD/.venv/bin:$PATH" (or through make), never bare python3/.venv/bin/python without the venv bin first on PATH.
+Enforced by: rerun with PATH="$PWD/.venv/bin:$PATH" python3 scripts/progress.py check C4.
