@@ -81,4 +81,4 @@ Enforced by: not yet (contract tests read every session's fake database)
 Symptom: test_b3_metrics.py:238 the 3-to-10-day window is not pinned: range(2,10) or range(4,12) still passes; assert days 3 and 10 count 1, days 2 and 11 count 0, one earlier call at a time. test_b3_metrics.py:139 the at-most-3-words short-answer limit has no 4-word case; SHORT_ANSWER_WORDS = 4 passes; add a 4-word turn expecting 0.0.
 Root cause: my B3 cases tested values inside each limit, never just past it on both sides.
 Rule: for every threshold or range, write a case on each edge and one step outside it, before locking.
-Enforced by: not yet
+Enforced by: tests/scoring/test_b3_metrics.py (days 2/3/10/11 one call at a time; a 4-word turn), added by TEST-CHANGE 2026-12-16

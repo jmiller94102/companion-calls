@@ -40,9 +40,9 @@
       "sha256": "4f83d3733c878b1893727b2512f32930c2cc1da1e964093008eba0c0dc88f1ca"
     },
     "tests/scoring/test_b3_metrics.py": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b3_metrics.py \u00b7 two mistakes in the test itself",
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b3_metrics.py \u00b7 the two boundary cases B3's review named",
       "milestone": "B3",
-      "sha256": "f24c09f9c85deea4443ddb04734fefa31cef098432378d7bc9e9e2a79e99b28a"
+      "sha256": "f08d5a6563d0da636155611db4a20edcb0b85222735bafc9ca93293534d78386"
     },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
@@ -91,10 +91,10 @@
     },
     "B3": {
       "check": "pytest tests/scoring/test_b3_metrics.py",
-      "head": "38c5a5ab76056a27a99ddefe7ce03a4a0905e155",
-      "min_passed": 22,
+      "head": "b3b09f4fd29478a59d1aa9011af44df55b1edf64",
+      "min_passed": 23,
       "mutant": "tests/scoring/mutants/B3.sh",
-      "red_first": "skipped: relock after TEST-CHANGE on main a5283bd; the code already exists and the mutant proves the check"
+      "red_first": "skipped: relock after TEST-CHANGE on main b1cc5a2 (the two boundary cases); the code already exists and the mutant proves the check"
     }
   },
   "session": "B-sim"
