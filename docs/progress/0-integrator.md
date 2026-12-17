@@ -209,3 +209,28 @@ to TEST-CHANGE test_b4_flags.py (would weaken the locked B4 rule): implement sco
 check_resident(conn, resident_id, now, write=True) per J4/cca203a (calendar weeks Mon-Sun ended
 before now, >=2 metrics, speech_baselines thresholds, idempotent, write=False writes nothing)
 beside B4's decision(), new test file, then run the locked J4 journey.
+
+## State 2026-12-17 00:56
+
+Main at 07caf2c. 11 (J5) DONE. track-a-voice (A6 + notifier) and track-c-dash (J4/J5 surfaces)
+merged. B4 check PASSED (84 assertions, 0 failed, six 21-day runs, ~49 min) but its mutant was
+INVALID: B4.sh's sed 's/^MIN_METRICS_MOVED = 3$/' no longer matches (line has a trailing comment),
+changed 0 files. TEST-CHANGE logged on main at 07caf2c (JM delegated 2026-12-16 night): match the
+constant with a trailing-comment-tolerant pattern and grep the result.
+BLOCKER: b3-b4 session is in needs_input since 00:31 on a permission prompt for a read-only
+sim_runs query (python heredoc); queued messages (commit now, fix mutant) sit behind it. JM must
+approve it in that session or tell 0-integrator how to proceed. Once unblocked: merge main, commit
+B4 + check_resident (scoring/flags.py, sim/*.py, sim/thresholds.yaml, tests/scoring/test_b4_flags.py,
+test_b4_weekly.py, mutants/B4.sh, notes, lock), unlock/fix/relock B4.sh, run locked J4 journey,
+re-run progress.py check B4 (~49 min check + ~8 min mutant), report; then 0-integrator merges
+track-b-sim, runs check 10 + mutate + review, then check 04.
+Delegated TEST-CHANGEs tonight (morning report): 07 mutant (4b91b08), 08 Charlie->Delta (1720bf2),
+09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest app-from-tree
+(a6ace94), C2 pages J4/J5 surfaces (80a6ca8), J5 test x3 (9b9ec19, 5ae9780), B4 mutant (07caf2c).
+
+## State 2026-12-17 08:10
+
+Main at b8d113b. 11 (J5) DONE; track-b-sim (B4 + check_resident) merged b8d113b; 10 (J4) check
+PASS 4/4 mutant red, review PASS recorded, DONE. B4: check 84/0 mutant red, B-sim's reviewer
+running (B-sim records its own verdict; told not to run verify or merge while 04 runs).
+Starting 04 re-check on quiet main (full verify + prove-red; prove-red includes B4 mutant ~8 min).
