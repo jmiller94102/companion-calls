@@ -561,3 +561,13 @@ Affects: 0-integrator (04 re-review). Contract change: no.
 ## 2026-12-16 · 0-integrator · B3: there was never a demo
 JM, 2026-12-16: "There was never a demo, it was more of a end to end test today." The 2026-12-14 pause of B3 ("leave the locked test until after the demo") is superseded by the 2026-12-16 unpark entry: B3's two boundary cases, re-review and then B4 proceed now, with no demo condition.
 Affects: B-sim (B3, B4). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE scripts/integrity.py · add a relock command
+JM approved on 2026-12-16 ("systematically fix the issue that is causing mostly waiting").
+Why: unlock marks a locked file unlocked in docs/locks/0-integrator.json, but nothing re-locks it until the next milestone lock runs. After key-guards landed, committed main's lock file still carried the old scripts/integrity.py sha, so every track's git merge main failed make audit and waited. `python3 scripts/integrity.py relock` re-locks every entry marked unlocked to its current sha (recording changed_by_decision from the unlock heading) and prints what it re-locked; it refuses when nothing is unlocked, and it never edits tests or runs checks. No other command changes. New checks go in a new test file; locked tests stay untouched.
+Affects: 0-integrator (merge flow: unlock, merge, relock, commit the lock file at once). Contract change: no.
+
+## 2026-12-16 · 0-integrator · TEST-CHANGE tests/voice/test_a5_guardrails.py · the pipeline test installs the recorded ears
+JM approved on 2026-12-16 ("Approve A5 change").
+Why: A-voice's newly locked A5 check has one defect: test_the_real_pipeline_answers_a_crisis_turn_with_the_script_and_saves_the_alert calls file_caller.hear without installing the recorded speech-to-text stand-in, so it dials real Deepgram; the offline socket guard caught it and no live call was made (8 of 9 tests pass). The fix is one added line before the hear() call: monkeypatch.setattr(pipeline, "Deepgram", file_caller.replaying_ears(recording["clips"][0]["stream"])) — the same swap play_clips does. No assertion changes or is weakened. The test is A-voice's own lock (docs/locks/A-voice.json), never merged to main; A-voice unlocks it with this heading, applies the line, and re-locks.
+Affects: A-voice (unlock, edit, relock, check, review, merge main). Contract change: no.

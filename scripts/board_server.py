@@ -29,7 +29,15 @@ class BoardOnly(http.server.SimpleHTTPRequestHandler):
         if os.path.realpath(wanted) != wanted:  # a symlink could point at anything
             self.send_error(403, "Refused")
             return None
+        if not os.path.isfile(wanted):  # never a directory listing, even when index.html is gone
+            self.send_error(404, "Not served")
+            return None
+        self.path = "/" + relative  # serve exactly the allowed file, never a directory
         return super().send_head()
+
+    def list_directory(self, path):
+        self.send_error(403, "Refused")
+        return None
 
 
 def main():
