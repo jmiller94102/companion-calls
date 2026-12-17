@@ -100,3 +100,9 @@ Symptom: scoring/flags.py:289,386 the consent gate (_clinician_consent) is only 
 Root cause: the consent gate was tested only as a predicate, never at the DB call sites that write; write=False was never run
 Rule: test every safety gate where it is used (delete it and the test must go red), not only its helper; run every promised branch
 Enforced by: tests/scoring/test_b4_gates.py: no/family-only/withdrawn consent writes no clinician_flags row at raise_flag_if_new or check_resident; write=False returns the flag and writes nothing
+
+## 2026-12-17T23:11:26Z · B-sim · B7 · locked test changed
+Symptom: tests/infra/test_secrets_sentinel_gaps.py: differs from main with no TEST-CHANGE decision on main; tests/voice/fixtures/a6_context_alpha_c101.json: differs from main with no TEST-CHANGE decision on main; tests/voice/mutants/A10.sh: locked on main but the lock is gone here; tests/voice/mutants/A9.sh: locked on main but the lock is gone here; tests/voice/test_a10_settings.py: locked on main but the lock is gone here; tests/voice/test_a10_style.py: locked on main but the lock is gone here; tests/voice/test_a3_brain_offline.py: differs from main with no TEST-CHANGE decision on main; tests/voice/test_a9_empathy.py: locked on main but the lock is gone here; tests/voice/test_a9_guardrail_alignment.py: locked on main but the lock is gone here
+Root cause: ran progress.py check B7 on track-b-sim without merging main first; main had moved ahead (track-a-voice and track-c-dash merged), so integrity.against("main") saw main's newer locks and locked files as tampered
+Rule: git merge main --no-ff before locking, checking or premerge, every time main has moved
+Enforced by: the tamper gate in progress.py check (integrity.against("main")) and scripts/premerge.sh after git merge main
