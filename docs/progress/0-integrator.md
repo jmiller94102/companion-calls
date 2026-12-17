@@ -92,6 +92,8 @@ Order of work:
 3. Message a4-finish: start A6 on track-a-voice. Message c-dash-j3: next C milestone not done
    (C5 switch to sim run). b3-b4: B4 then merge. Merge track branches when they report.
 4. Never skip hooks, never push, never edit locked tests; new TEST-CHANGE -> stop, ask JM.
+JM, before sleep: a blocker must not stop the remaining work; the default answer is make the
+project better, and that is usually NOT by making a test easier to pass. Fix the code first.
 
 ## State 2026-12-16 evening (parallel work; handoff for compaction)
 
