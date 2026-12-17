@@ -19,6 +19,7 @@ import ast
 import collections
 import copy
 import json
+import os
 import socket
 
 import pytest
@@ -76,7 +77,7 @@ def conn(monkeypatch):
     url = seeded_url()
     with contract.connect(url, autocommit=True) as c:
         line = contract.assert_data_mode(conn=c)
-        assert line.startswith("DATA_MODE=fake db=companion_fake_a rows: "), line
+        assert line.startswith(f"DATA_MODE=fake db={os.environ['FAKE_DB']} rows: "), line
         monkeypatch.setenv("DATABASE_URL", url)
         yield c
 
