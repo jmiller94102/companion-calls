@@ -357,3 +357,34 @@ Item 5 warm-reply example (a6_context_alpha_c101.json) ON HOLD for JM: natural +
 example = 1624 chars > A3's 1500 cap (3 turns); shorten vs raise cap vs skip. Do not log a
 new heading until JM decides. Delegated TEST-CHANGEs (morning report) add: A10 item 5
 (79f89fd, 7c32c32).
+
+## State 2026-12-17 14:50
+
+Main at 039aab9. A-voice wiring fix a86ff92 on track-a-voice (premerge green, check A10
+14 passed, mutant red, re-review running); the fork session is doing JM's updated item 5
+rework in the same worktree. Merge order decided: A10 merges ONCE after the item 5 rework is
+committed, unlocked under heading 79f89fd, re-checked (mutant red), verify-voice, premerge,
+re-packed, and reviewed on the final state. Do not merge a86ff92 alone. Then merge
+track-a-voice and run full make verify on main.
+
+## State 2026-12-17 15:05
+
+Main at 3bcb34b. Fork's item 4/5 rework coded on track-a-voice: checks pass 24, verify-voice
+running; both A10 test files relocked under 79f89fd. Fresh TEST-CHANGE heading for
+tests/voice/test_a10_settings.py logged 3bcb34b (reviewer note: assert _build's STT
+pass-through kwargs); fork merges main, adds it, relocks, re-checks, premerges, packs,
+reviewer once, sends sha + verdict. Reviewer PASS on a86ff92 is superseded, not recorded.
+
+## State 2026-12-17 15:25
+
+Main at 92ab9ee. JM chose SHORTEN for the A10 warm-reply example (A3 cap stays 1500; logged
+92ab9ee). Constraint: E <= 97 chars (A3 3-turn body 1400 + 2 + E <= 1499) and L + E <= 216
+(natural-on body 1279 + 2 + L + 2 + E <= 1499), so the natural line (210) must be trimmed too.
+Fork drafts the exact shortened example + trimmed natural line, measures both bodies, sends
+strings; 0-integrator logs fresh TEST-CHANGE headings (a6_context_alpha_c101.json + any A10
+test naming the line); fork applies, relocks A10, checks, verify-voice, premerge, packs,
+reviewer once, sends sha + verdict. A10 does not merge until item 6 is in.
+B-sim: third B5 recording approved for tomorrow (bb172ce); B-sim tells 0-integrator before
+start and regenerates the 10-label note for JM's check.
+Dashboard: dash-ux-review started a copy on 127.0.0.1:8000 (fake_c) from its worktree; main's
+dashboard stays on 8791.
