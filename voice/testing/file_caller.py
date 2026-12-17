@@ -40,7 +40,7 @@ RECORDING = contract.ROOT / "tests/voice/recorded/a4_run.json"
 RATE = pipeline.SAMPLE_RATE
 CHUNK = RATE // 50  # 20 ms
 RECORD_LIMIT = 20  # Groq only, to protect its daily allowance; a Fireworks run has no limit (DECISIONS 2026-12-16)
-REPLAY_STT, REPLAY_BRAIN = "A4_REPLAY_STT_TOKEN", "A4_REPLAY_BRAIN_TOKEN"  # names; values are fake
+REPLAY_STT, REPLAY_BRAIN = "A4_REPLAY_STT_VAR", "A4_REPLAY_BRAIN_VAR"  # names; values are fake
 
 
 def sha256(path):
