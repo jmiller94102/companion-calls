@@ -449,3 +449,207 @@ Code: nav link removed from page.html (home-page link stays); dashboard/live.py 
 One line in tests/dash/test_c6_live.py, in test_the_page_names_each_call_by_source_and_never_borrows: seed_text now skips mission_goals rows whose text contains MARKUP (the goals the test's own `world` fixture planted for the mode's own call). Reason: the old list included those, so the "no seed goal text on the page" check failed for sim and live whatever the code did. No assertion removed or loosened.
 Proof it still bites: in a throwaway edit of dashboard/live.py (restored after) the "goal not listed" text was set to the real seed goal "Ask about the ball game"; the sim and live cases went red, fake stayed green.
 Result before re-lock: 30 passed. An earlier verify overlapped my own pytest run on companion_fake_c, so its counts from that window are not trusted.
+
+---
+
+# UX review and CRM redesign plan (2026-12-17, during main's 04 verify hold; no tests or DB touched)
+
+The worktree hook allows only `docs/progress/C-dash.*`, so this review lives here; 0-integrator can
+copy it to `docs/progress/dash-ux-review.md` on main. Inputs: JM's feedback, the seven Gong.io
+screenshots, the two skill repos cloned to `/tmp/dash-ux-skills/` (outside the repo), the
+dashboard code, and the locked checks plus the shell check.
+
+JM, verbatim: 'Lacks any UX experience. I feel like there is a apple-design skill and other skills
+to create and utilize'; 'I think the experience should be similar to a CRM where each resident is a
+"Customer" or "Sales team" depending on the usage'; 'The side bar, tabs, and interactive and
+visual elements can be leveraged from the screenshots from Gong.io'.
+
+## 1. What is weak now
+
+Correct, readable pages: one sticky bar (banner, db name, five links), one `<main>` of stacked
+grey boxes, no hierarchy, no overview, no per-resident view. Rating: Needs work (Craft,
+Interaction). Every number is right; nothing invites a person to look.
+
+| # | Finding | Rule | Severity |
+|---|---------|------|----------|
+| 1 | No home: `/` is a line of links, not "who needs me today". | Apple Purpose; Gong 4/6 lead with caseload + warnings | High |
+| 2 | No per-resident view: calls, alerts, flags, family, trends live on five pages. | Gong account panel (4); Apple Simplicity | High |
+| 3 | Flat hierarchy: every section the same 1 px box; no spacing scale or status system. | Apple layout/color; Emil "nothing is random" | High |
+| 4 | No press/hover feedback or motion. | Emil: `:active` scale(0.97) 100–160 ms | Medium |
+| 5 | Warnings do not read as warnings: urgent and same-day look alike but a small tag. | Gong warning cards; Apple Feedback: not colour alone | Medium |
+| 6 | Call page is a log, not a review: no speaker timeline, scores are plain text. | Gong 7, 10 | Medium |
+| 7 | No call-rhythm view (reached her? how long?). | Gong activity bubbles | Medium |
+| 8 | Token debt: no system, no dark mode, no reduced-motion answer, no tabular numbers. | Apple tokens | Low |
+| 9 | White on SIMULATED amber `#b26a00` is 4.24:1, below the skill's 4.5 floor but above Apple's bold 3:1 floor; locked exact colour, not changed. | Apple accessibility Vision | Low (locked) |
+| 10 | `/trends`, `/alerts`, `/family`, error pages are compared whole, so no rail text there (see §5). | Locked tests | Constraint |
+
+Must survive: the mode banner (exact colours, always visible), plain-code numbers, "changes in
+conversation", "not a diagnosis", "shares moments, not medical information", `/family` privacy,
+127.0.0.1 only, refusal pages.
+
+## 2. Design bar from the two skills
+
+apple-design-skill: semantic tokens light/dark (grouped `#f2f2f7`, cell `#ffffff`, label `#1c1c1e`,
+secondary `#5b5b66` 6.7:1 on white / 6.0:1 on grouped, accent `#4f46e5` white-on 6.3:1, accent text
+`#4338ca` 7.9:1 / 7.1:1, tint `#eef2ff`, rail `#1e1b3a` white 16.5:1 / muted `#c7c5dd` 9.8:1);
+radii 10/14/22; spacing 4/8/12/16/20/24/32; system font stack only; scale 13/15/17/22 px,
+negative tracking on titles, tabular numbers; every text pair ≥ 4.5:1; status never colour alone;
+focus ring; reduced motion/transparency/contrast answered; no blur behind body text.
+
+emilkowalski/skills: press `transform: scale(0.97)` 120 ms `cubic-bezier(0.23,1,0.32,1)`; hover
+lift 160 ms; tab underline 180 ms; no `transition: all`; animate transform/background/box-shadow;
+never from `scale(0)`; no animation on keyboard actions; reduced motion = cross-fade only.
+
+Test constraints that shape motion: the whole-page checks reject computed opacity < 1 (or < 0.6)
+on any text, `filter`/`clip-path` on a text ancestor, font-size < 12 px, white text inside
+`<main>` except `.sim-tag`, and any `::before/::after` with content anywhere in `<body>` on the
+whole-page routes. So content never fades in (transform-only motion, ends at opacity 1) and no
+pseudo-elements on the plain shell.
+
+## 3. CRM mapping (Gong -> Companion Calls)
+
+| Gong.io | Companion Calls | Source |
+|---|---|---|
+| Deals table (4) | Caseload table, one row per resident | residents, calls, alerts, clinician_flags, family_update_status |
+| Warning count badge | Attention count: open alerts + new consented flags + missed calls in last 7 days + family hold | crm.py counts |
+| Activity bubble timeline | Call rhythm strip: one bubble per call, radius from duration_s, colour from status | calls |
+| Right warning cards | Warnings panel: open alert; changes in conversation (new flag); family on hold; missed/dropped call; no answered call in last 3 due | alerts, flags, status, calls |
+| Account header + WARNINGS(n)/ACTIVITY tabs (4) | Resident account `/residents/{id}`: header + anchor tabs Warnings, Calls, Changes in conversation, Family, Trends | same |
+| Last 15 calls (8) | Recent calls list with status, duration, mood, link | calls |
+| Call review tracks, topic colours, scored transcript (7, 10) | Call review `/calls/{id}`: two speaker tracks from turns.started_ms/ended_ms, director-move colours, judge stars, chat bubbles | turns, director_moves, judge_reviews |
+| Score stars (7) | Judge 1–5 as stars beside the exact text rows | judge_reviews |
+| Forecast progress bars (6) | Answered bar per resident | calls |
+| Stats & benchmarks (9) | Overview stat tiles; Trends charts restyled, same geometry | panels.resident_trends |
+| Account health | Family mode chip (normal/quiet/hold) + hold reason | family_update_status, family.hold_reason |
+| Top tabs | Top bar tabs Home, Needs a person, Residents, Trends, Alerts (the locked `<nav>`, same five links) | page.html |
+| Left icon rail (5, 6) | Left rail on workspace pages: Overview, Needs a person, Residents · Trends, Alerts, Family preview, Live calls · Sim missions, Judge agreement | page.html |
+
+A resident is an account, never a "customer" in visible copy. Warnings restate existing rows only
+(no model, no score, no diagnosis); flags keep the exact disclaimer words; the account page shows
+family mode/week/status only and links to `/family`, never copies the email.
+
+## 4. Tokens
+
+--bg #f2f2f7; --cell #ffffff; --label #1c1c1e (17.0:1 / 15.3:1); --label-2 #5b5b66 (6.7 / 6.0);
+--accent #4f46e5 (white 6.3); --accent-text #4338ca (7.9 / 7.1); --accent-tint #eef2ff (#4338ca
+on it 7.1); --rail #1e1b3a (white 16.5, muted #c7c5dd 9.8); --sep #e3e3ea; --tag bg #e9e9ee text
+#3c3c43 (9.0); --warn-tag bg #fdecea text #b3261e (5.7, r-g = 19 >= 8); ok #dcfce7/#14532d (8.3);
+amber #fef3c7/#92400e (6.4); danger #fee2e2/#991b1b (6.8). Banners stay exactly #c62828 / #b26a00 /
+#2e7d32 with white bold text (5.6 / 4.24 / 5.1), and no other element uses those exact colours
+(the live test counts green backgrounds; the PAINTED checks reject white text in main). `.tag.warn`
+is the only red-tinted tag and appears only where it does today.
+
+Type 13/15/17/22 (34 px stat numbers), tracking -0.01em on titles, tabular-nums. Spacing
+4..32; radii 10/14/22. Motion: --ease-out cubic-bezier(0.23,1,0.32,1); press 120 ms; hover 160 ms;
+tab underline 180 ms; prefers-reduced-motion drops transforms.
+
+## 5. Shell and information architecture
+
+Plain shell (locked whole-page routes: `/trends`, `/alerts`, `/family`, error/refusal pages):
+DOM stays `<div class="bar" data-testid="mode-bar">` + `<main>`, same text. CSS only: fixed white
+top bar (inline SVG mark with no text, nav as tabs with indigo underline on `aria-current`, db
+name mono chip, banner pill on the right via CSS order), grouped background, white cards. No extra
+text nodes, no pseudo-elements, no aria-label/title, no script, no new controls.
+
+App shell (workspace pages: `/`, `/residents`, `/residents/{id}`, `/calls/{id}`,
+`/needs-a-person`, `/missions`, `/agreement`, `/live`): same top bar inside a workspace column
+plus a fixed left rail `<aside class="rail">` (not a `<nav>`, so the locked `nav` link clicks stay
+unambiguous). Rail groups: Overview, Needs a person, Residents · Trends, Alerts, Family preview,
+Live calls · Sim missions, Judge agreement. Rail labels deliberately differ from the exact link
+names locked tests click from home (Missions, Ratings agreement, Family update preview, Live view)
+so `get_by_role(..., exact=True)` matches once. Under 900 px the rail becomes a horizontal scroll
+strip; layout adapts by width.
+
+Why no rail on `/trends`, `/alerts`, `/family`: the locked whole-page checks require `<body>` to
+hold only the mode bar and `<main>`. No TEST-CHANGE requested. If JM wants the rail there too, the
+exact change is: in the C3 whole-page helper, replace the body text equality with
+`top + sidebar + main` and allow the rail's SVG, same in the C4 family check — a TEST-CHANGE for
+0-integrator, not needed for this redesign.
+
+New route: `GET /residents/{resident_id}` (unlocked). Existing routes keep paths, headings,
+titles, test ids and text.
+
+## 6. Wireframes (text)
+
+`/` Overview (h1 "Companion calls", app shell): stat tiles (Residents, Calls answered, Open alerts,
+New flags) -> "Needs attention" warning cards (one per resident with a warning: open alert,
+changes in conversation, family hold, missed/dropped call, no answered call in last 3 due) ->
+Caseload table: Resident (link to account), Answered bar + n/m, Mood, Flags, Alerts, Family mode,
+Activity bubbles (one circle per call, radius by duration_s, colour by status) -> "More views"
+with the exact links Missions, Ratings agreement, Family update preview, Live view. Empty DB
+shows "No residents yet." and zero tiles. Data from `dashboard/crm.py` `overview(conn, sources)`.
+
+`/residents/{id}` Account (app shell, new): back link; name + SIM tag; community and timezone;
+consent chips (calls, speech analysis, family update) and family mode; anchor tabs Warnings(n),
+Calls(n), Changes in conversation(n), Family, Trends; Warnings cards; Call rhythm wide bubble SVG
++ legend + recent calls rows linking to `/calls/{id}`; Changes in conversation: disclaimer line,
+flags for her (all statuses) only when speech-analysis consent allows, else the no-consent line;
+Family: mode, note week/status, link to family preview; Trends: her five charts reused from
+panels.trend, consent-gated exactly as `/trends`. Unknown id or other-source resident -> 404 page
+with banner. Source-filtered queries in `dashboard/crm.py`.
+
+`/calls/{id}` Call review (app shell): header card with exact `call-head` text + back link to
+account; new "Conversation" two-track speaker timeline SVG from turns.started_ms/ended_ms (no test
+ids); judge star card beside the exact `review` section; marks restyled as warning cards; turns as
+chat bubbles keyed on `data-speaker`, `<b>`/turn-text/director-move/private unchanged; move
+colours mirror indigo, label violet, follow_up teal, steer amber, laugh pink, comfort green-blue.
+New visuals carry no data-testid and add no text inside locked elements.
+
+`/needs-a-person` (app shell): Gong-style warning cards, left accent from data-level / test id,
+inline SVG icon with no text, token buttons with press scale and focus ring. No new text, tags,
+test ids, links or forms; `.tag.warn` count stays 1 for urgent.
+
+`/residents` (app shell): two-column card grid; h2 title; answered with empty decorative bar; dl
+as stat grid; family note row; call chips (.tag, .tag.warn only for missed). Lines exact.
+
+`/trends`, `/alerts` (plain shell): CSS only. Trends: resident panels, metric cards in a grid
+(min 320 px so the 600x100 viewBox renders >= 300 px wide, the locked floor); line and dots
+#4f46e5, baseline #8e8e93 dashed 4 4, attributes kept (locked checks read computed stroke/dash
+and painted pixels); point lists compact with tabular numbers. Alerts: warning cards, no buttons;
+first `.tag` neutral grey for non-urgent, `.tag.warn` red for urgent.
+
+`/family` (plain shell): CSS only; letter cards; lift-hold controls styled by selector only, no
+new attributes (locked labels expect exact outerHTML of input and button).
+
+`/missions`, `/agreement`, `/live` (app shell): CSS only inside main; mission checklist cards;
+agreement cards with an empty decorative meter div; live timeline with empty colour dots and no
+exact live-green background. No new text in main.
+
+## 7. Components (inline in page.html + small partials)
+
+Top bar; left rail; title block; stat tile; card/panel; warning card; tag/chip; activity bubbles
+SVG; speaker timeline SVG; score stars SVG; call row; anchor tabs; buttons (primary indigo fill
+white text, secondary tinted, dismiss tinted, :active scale, focus ring); form controls; empty
+state; error card. All CSS inline in one `<style>` block in page.html; no external files, CDNs,
+fonts, images or scripts; the only script stays the `/live` poller; SVG icons inline. No literal
+enum words in Python or templates (locked enum scan); no single quotes around enum words in
+template CSS.
+
+## 8. Locked tests each change touches
+
+| Change | Checks that read it | Impact |
+|---|---|---|
+| page.html bar CSS + SVG mark + aria-current | C3 whole-page helper (bar text, nav link texts, body text, UNSEEN_TEXT), C4 family whole-page, shell look() | None if no text nodes, no pseudo content on plain shell, banner colours/position kept |
+| Plain shell CSS (trends/alerts/family/error) | C3 chart drawing and painted checks, whole-page; C4 labels outerHTML, .tag.warn count, no links/forms added | None if svg attrs kept and lift form controls untouched |
+| App shell rail on workspace pages | C2 inventory of main test ids and card lines; C5/C6 main lines and PAINTED; C3 nav clicks from /, /residents, /needs-a-person; shell ROUTES h1/banner | None if rail is outside main, not a nav, no duplicate exact link names, no white text or <12px in main, no test ids added in main, no banner colours reused |
+| Home rebuilt | C5 links Missions, Ratings agreement; C4 link Family update preview; C6 main link Live view; shell h1 | Keep the four exact links in main, unique globally, h1 exact |
+| Call page new visuals | C2 call inventory and lines, C2 review | None if no test ids and no text inside locked elements |
+| Needs-a-person CSS | C2 lines, inventory, .tag.warn count, select options, one link per alert | None if DOM unchanged apart from text-free decorative elements |
+| New /residents/{id} | none | New unlocked test |
+| New dashboard/crm.py | C2 review enum scan; test_data_mode sweeps only dashboard.queries public functions | Use contract enums; new helpers in crm.py take (conn, sources, ...) and filter sources |
+
+No locked test needs changing. No TEST-CHANGE requested.
+
+## 9. Implementation steps (after the hold lifts; each committed on verify-dash + audit)
+
+1. C: dashboard design system and shell (page.html tokens, top bar, rail, cards, tags, buttons,
+   focus, reduced motion, dark mode; `shell` variable in app.py; CSS-only restyle of every
+   existing template).
+2. C: CRM overview and resident account (dashboard/crm.py, home rebuilt, account.html, route,
+   call page speaker timeline and score stars).
+3. C: unlocked check tests/dash/test_c8_ux.py (home counts equal SQL; bubble count equals call
+   count; account warnings equal the rows that raise them; 404 unknown/other-source resident;
+   banner on new pages; no external asset URLs in dashboard templates; shell rule; nav link
+   uniqueness on home) + mutant tests/dash/mutants/C8.sh, lock C8 after reviewer pass.
+4. C: verify evidence (fresh app per doctor, screenshots of home, account, call review,
+   needs-a-person, trends, family in fake mode), progress notes.
