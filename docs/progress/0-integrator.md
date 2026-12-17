@@ -578,3 +578,13 @@ Correction: main's hook-gate and make verify reset only main's FAKE_DB (companio
 verify-sim and merges inside companion-sim must wait for B7 (~00:35 UTC). Plan: merge
 track-a-voice + track-c-dash, full make verify; B5 recording 00:00 UTC + lock/check/review;
 after B7: B5 verify-sim + commit, merge track-b-sim, final full make verify (~16:50 PST).
+
+## State 2026-12-17 15:45 PST
+
+track-c-dash MERGED at 437401a (ec6e752 mission card + /mission-feedback; 4705fb5 combined
+Judge+resident feedback card). track-a-voice (340fde3: A3 P95 2.5 budget + LONGEST_PAUSE_S
+2.0, p95 2.364 s measured; A10 reverse failover, typo refusal, warm_up test; both reviews
+PASS) merging now. Then full make verify on main. A10 reviewer non-blocking follow-ups NOT
+done (note for later): prepare_speech picks pause form from TTS_PROVIDER not the built
+service (ElevenLabs->kokoro fallback would get break tags when markers present); clean_env
+does not delete DEEPGRAM_API_KEY; log assertions do not check error type; A10 lock min_passed 6.
