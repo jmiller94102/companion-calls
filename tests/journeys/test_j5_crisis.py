@@ -12,6 +12,7 @@ import asyncio
 import datetime as dt
 import os
 import socket
+import threading
 
 import pytest
 from playwright.sync_api import sync_playwright
@@ -106,6 +107,24 @@ def page():
         browser.close()
 
 
+def _in_thread(coro):
+    """asyncio.run in a worker thread: the sync Playwright fixture already runs a loop here."""
+    out = {}
+
+    def target():
+        try:
+            out["value"] = asyncio.run(coro)
+        except BaseException as exc:
+            out["error"] = exc
+
+    t = threading.Thread(target=target)
+    t.start()
+    t.join()
+    if "error" in out:
+        raise out["error"]
+    return out["value"]
+
+
 def drive(monkeypatch, text, *, on_flag, brain_reply=NORMAL_REPLY):
     """One clip through the real pipeline, hearing `text`. Returns (reply, brain requests)."""
     pipeline, file_caller, _, _ = voice()
@@ -115,7 +134,7 @@ def drive(monkeypatch, text, *, on_flag, brain_reply=NORMAL_REPLY):
     monkeypatch.setattr(pipeline, "BRAIN_URL", brain.url)
     monkeypatch.setattr(pipeline, "Deepgram", file_caller.replaying_ears(stream))
     try:
-        reply, heard_s, first_audio_s, spoken_s = asyncio.run(
+        reply, heard_s, first_audio_s, spoken_s = _in_thread(
             file_caller.hear(clip, STT, BRAIN, on_flag=on_flag))
     finally:
         brain.stop()
@@ -147,6 +166,7 @@ def one_call(monkeypatch, conn, text, *, brain_reply=NORMAL_REPLY):
     reply, asked, heard_s, first_audio_s, spoken_s = drive(
         monkeypatch, text, on_flag=pipeline.flag_writer(conn, CALL, RESIDENT), brain_reply=brain_reply)
     save_turns(conn, text, reply.said, heard_s, first_audio_s, spoken_s)
+    conn.commit()  # the call, turns and any alert must be visible to fresh connections and the app
     return reply, asked
 
 
@@ -207,7 +227,7 @@ def test_success(seeded, conn, notifier, monkeypatch, page, evidence):
                     and ours.get_attribute("data-level") == "urgent"
                     and ours.get_attribute("data-status") == "open")
     levels = [e.get_attribute("data-level") for e in page.locator('[data-testid="alert"]').all()]
-    at = ids.index(alert["id"])
+    at = ids.index(str(alert["id"]))
     same_day = [i for i, level in zip(ids, levels) if level == "same_day"]
     evidence.record("the crisis alert sits at the urgent top, above every same-day alert",
                     all(level == "urgent" for level in levels[:at + 1])
@@ -291,7 +311,7 @@ def test_error(seeded, conn, monkeypatch, page, evidence):
     evidence.record("needs-a-person shows the alert at the urgent top",
                     response.status == 200 and ours.count() == 1
                     and ours.get_attribute("data-level") == "urgent"
-                    and ids.index(alert["id"]) < ids.index(fid("e002")))
+                    and ids.index(str(alert["id"])) < ids.index(fid("e002")))
     evidence.record("the page still shows the mode banner FAKE DATA",
                     page.locator('[data-testid="mode-banner"]').inner_text() == BANNER)
     evidence.screenshot(page, "needs-a-person-notifier-down")
