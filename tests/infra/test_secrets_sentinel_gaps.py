@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 
+import pytest
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SENTINEL = importlib.import_module("tests.infra.test_secrets_sentinel")
 FOLDERS = ["scripts", "db", "dashboard", "voice", "sim", "scoring", "board"]
@@ -21,7 +23,7 @@ VALUE_WORDS = {"secret", "secrets", "token", "password", "passwd", "credential",
                "bearer", "apikey"}
 # Key names that run under the sentinel in a scenario below rather than in a test_*.py check
 # the locked sentinel picks up.
-EXERCISED_HERE = {"FIREWORKS_API_KEY"}
+EXERCISED_HERE = {"FIREWORKS_API_KEY", "ELEVENLABS_API_KEY"}
 
 
 def key_like_params(source):
@@ -91,7 +93,9 @@ def test_the_fireworks_branch_runs_under_the_sentinel_and_never_prints_its_key()
         "    text, why = await brain._ask([{'role': 'user', 'content': 'Hi.'}], tries=1)\n"
         "    print('RESULT', json.dumps({'text': text, 'why': why}))\n"
         "asyncio.run(main())\n")
-    env = dict(os.environ, SECRETS_FAIL="echo", **sentinels)
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL", "FIREWORKS_REASONING_EFFORT")}
+    env.update(SECRETS_FAIL="echo", **sentinels)
     r = subprocess.run([sys.executable, "-c", script], cwd=ROOT, env=env,
                        capture_output=True, text=True, timeout=120)
     out = r.stdout + r.stderr
@@ -101,6 +105,47 @@ def test_the_fireworks_branch_runs_under_the_sentinel_and_never_prints_its_key()
     assert "api.fireworks.ai" in result["why"] or "forced network failure" in result["why"]
     leaked = [n for n, value in sentinels.items() if value in out]
     assert leaked == [], f"the Fireworks branch printed the value of {leaked}"
+
+
+def test_the_elevenlabs_branch_runs_under_the_sentinel_and_never_prints_its_key():
+    if not (ROOT / "voice/providers.py").exists():
+        pytest.skip("voice/providers.py arrives with A10 (track-a-voice)")
+    sentinels = {"ELEVENLABS_API_KEY": "SENTINEL-2-not-a-real-key-echo",
+                 "GROQ_API_KEY": "SENTINEL-0-not-a-real-key-echo",
+                 "FIREWORKS_API_KEY": "SENTINEL-1-not-a-real-key-echo"}
+    script = (
+        "import asyncio, json, sys\n"
+        "sys.path.insert(0, '.')\n"
+        "import tests.infra.secrets_plugin  # noqa: forced network failure, keys echoed\n"
+        "from voice import pipeline, providers\n"
+        "async def main():\n"
+        "    stt = providers.make_stt(default_cls=object, settings_cls=object)\n"
+        "    tts = providers.make_tts(default_cls=object, voice='af_heart')\n"
+        "    why = ''\n"
+        "    try:\n"
+        "        import httpx\n"
+        "        httpx.get('https://api.elevenlabs.io/v1/models', timeout=5,\n"
+        "                  headers={'xi-api-key': __import__('os').environ['ELEVENLABS_API_KEY']})\n"
+        "    except Exception as e:\n"
+        "        why = pipeline._scrubbed(f'{type(e).__name__}: {e}')\n"
+        "    print('RESULT', json.dumps({'stt': type(stt).__name__, 'tts': type(tts).__name__,\n"
+        "                                'why': why}))\n"
+        "asyncio.run(main())\n")
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("STT_PROVIDER", "TTS_PROVIDER", "ELEVENLABS_VOICE_ID",
+                        "ELEVENLABS_STT_MODEL", "ELEVENLABS_TTS_MODEL")}
+    env.update(SECRETS_FAIL="echo", STT_PROVIDER="elevenlabs", TTS_PROVIDER="elevenlabs",
+               ELEVENLABS_VOICE_ID="voice-test", **sentinels)
+    r = subprocess.run([sys.executable, "-c", script], cwd=ROOT, env=env,
+                       capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out[-2000:]
+    result = json.loads(out.split("RESULT ", 1)[1].splitlines()[0])
+    assert result["stt"] == "ElevenLabsRealtimeSTTService"
+    assert result["tts"] == "ElevenLabsTTSService"
+    assert "api.elevenlabs.io" in result["why"] or "forced network failure" in result["why"]
+    leaked = [n for n, value in sentinels.items() if value in out]
+    assert leaked == [], f"the ElevenLabs branch printed the value of {leaked}"
 
 
 def test_compound_key_parameter_names_are_caught():
