@@ -85,7 +85,11 @@ def reply_to_her(made):
     asyncio.run(made._reply(1, [{"role": "user", "content": HEARD}]))
 
 
-def test_the_request_is_the_prompt_then_the_turns(brain):
+def test_the_request_is_the_prompt_then_the_turns(brain, monkeypatch):
+    # Independent of the developer's .env: the A10 settings are off for this check.
+    for name in ("SPEAKING_STYLE", "BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL",
+                 "FIREWORKS_REASONING_EFFORT", "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
     turns = [{"role": "user", "content": "Hello there."},
              {"role": "assistant", "content": "Hello."},
              {"role": "user", "content": HEARD}]
