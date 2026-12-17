@@ -91,7 +91,10 @@ Order of work:
    (may need fixes by track sessions), mutate, pack, milestone-reviewer, record.
 3. Message a4-finish: start A6 on track-a-voice. Message c-dash-j3: next C milestone not done
    (C5 switch to sim run). b3-b4: B4 then merge. Merge track branches when they report.
-4. Never skip hooks, never push, never edit locked tests; new TEST-CHANGE -> stop, ask JM.
+4. Never skip hooks, never push, never edit locked tests. JM delegated TEST-CHANGE approval for
+tonight (DECISIONS 6ecc1e9): only for a genuinely wrong test (contradicts contract/locked
+rule/milestone pass rule, or a JM-approved rename), add-only or stricter, never weakening,
+never dropping counts; say "JM delegated 2026-12-16 night" in Why and list each in the morning.
 JM, before sleep: a blocker must not stop the remaining work; the default answer is make the
 project better, and that is usually NOT by making a test easier to pass. Fix the code first.
 
