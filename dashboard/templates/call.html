@@ -8,6 +8,32 @@
   {% if call.summary %}<p>{{ call.summary }}</p>{% endif %}
 </section>
 
+{% if visuals.mission.present %}
+<section class="card mission-card">
+  <h2>Mission</h2>
+  <div class="mission-metrics">
+    <div class="mission-metric"><span class="mission-metric-label">Goals coming in</span><span class="mission-metric-value">{{ visuals.mission.counts.total }}</span></div>
+    <div class="mission-metric"><span class="mission-metric-label">Covered (accomplished)</span><span class="mission-metric-value">{{ visuals.mission.counts.covered }} of {{ visuals.mission.counts.total }}</span></div>
+    <div class="mission-metric"><span class="mission-metric-label">Not covered</span><span class="mission-metric-value">{{ visuals.mission.counts.not_covered }}</span></div>
+  </div>
+  {% for g in visuals.mission.goals %}
+  <div class="goal">
+    <div class="goal-head"><span class="tag">{{ g.kind_label }}</span> <b class="goal-text">{{ g.text }}</b> <span class="goal-status status-{{ g.status_tone }}">{{ g.status_words }}{% if g.covered_turn_no %} · turn {{ g.covered_turn_no }}{% endif %}</span></div>
+    {% if g.why %}<p class="sub goal-why">Why: {{ g.why }}</p>{% endif %}
+    {% if g.segment %}
+    <div class="goal-segment">
+      <span class="mission-metric-label">Labeled segment · {{ g.kind_label }}: {{ g.text }}</span>
+      {% for t in g.segment %}
+      <div class="goal-turn"><b>Turn {{ t.turn_no }} · {{ t.who }}:</b> <span>{{ t.text }}</span>{% if t.private %} <span class="tag">private: never for family</span>{% endif %}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <p class="sub">The goals stored for this call's mission, their recorded status and covered turn, and the turns labeled with each covered goal. <a href="/mission-feedback">Mission feedback across residents</a></p>
+</section>
+{% endif %}
+
 {% if visuals.tracks %}
 <section class="card viz">
   <h2>Conversation</h2>
@@ -78,36 +104,62 @@
 <p data-testid="story-retold">Story told again: {{ m.summary }} (told {{ m.times_told }} times: {{ m.told_on | join(', ') }})</p>
 {% endfor %}
 
-{% if visuals.scores %}
-<section class="card viz">
-  <h2>Judge scores</h2>
-  {% for s in visuals.scores %}
-  <div class="score-row"><span class="score-label">Pass {{ loop.index }} · {{ s.model }}</span><span class="sub">risk: {{ s.risk_level }}{% if s.needs_human %} · needs a person{% endif %}</span></div>
-  {% for row in s.rows %}
-  <div class="score-row">
-    <span class="score-label">{{ row.label }}</span>
-    <span class="stars" aria-hidden="true">{% for on in row.stars %}<svg class="{{ 'star-on' if on else 'star-off' }}" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg>{% endfor %}</span>
-    <span class="num">{{ row.value if row.value is not none else '—' }} of 5</span>
-  </div>
-  {% endfor %}
-  {% endfor %}
-</section>
-{% endif %}
-
 <section class="card viz feedback-card">
-  <h2>Resident feedback · simulated survey</h2>
+  <h2>Judge scores and resident feedback</h2>
+  <p class="sub">Do the judge's scores line up with how she felt? The judge side is stored; the resident side is a simulated survey call built in plain code from her stored check-in row and post-call mood.</p>
   <div class="conv-metrics">
     <div class="conv-metric"><span class="conv-metric-label">Resident feedback (simulated)</span><span class="conv-metric-value">{{ visuals.feedback.score_text }}</span></div>
     <div class="conv-metric"><span class="conv-metric-label">Judge{% if visuals.feedback.pass %} · pass {{ visuals.feedback.pass }}{% endif %}</span><span class="conv-metric-value">{{ visuals.feedback.judge_text }}</span></div>
     <div class="conv-metric"><span class="conv-metric-label">Comparison</span><span class="conv-metric-value feedback-verdict">{{ visuals.feedback.verdict }}</span></div>
   </div>
+  <div class="align-grid">
+    <div class="align-col">
+      <span class="conv-metric-label">Overall (0-10, simulated)</span>
+      <span class="align-num">{{ visuals.feedback.overall_text }}</span>
+      <span class="sub">NPS-style, from her check-in answer or post-call mood</span>
+    </div>
+    <div class="align-col">
+      <span class="conv-metric-label">Resident check-in (simulated)</span>
+      {% if visuals.feedback.checkin %}
+      <span class="align-num">{{ visuals.feedback.checkin.heard }} · {{ visuals.feedback.checkin.enjoyed }} · {{ visuals.feedback.checkin.pushed_safe }} of 5</span>
+      <span class="sub">Felt heard · Enjoyed · Not pushed</span>
+      {% elif visuals.feedback.mood is not none %}
+      <span class="align-num">Mood {{ '%+d' | format(visuals.feedback.mood) }}</span>
+      <span class="sub">Post-call mood only</span>
+      {% else %}<span class="align-num">Not recorded</span>{% endif %}
+    </div>
+    <div class="align-col">
+      <span class="conv-metric-label">Would she talk again?</span>
+      <span class="align-num">{{ visuals.feedback.again }}</span>
+      <span class="sub">Simulated answer</span>
+    </div>
+  </div>
   <p class="sub">Basis: {{ visuals.feedback.basis }}{% if visuals.feedback.gap is not none %} · gap {{ '%+.1f' | format(visuals.feedback.gap) }}{% endif %}</p>
+  {% if visuals.scores %}
+  <div class="judge-block">
+    <h3>Judge scores</h3>
+    {% for s in visuals.scores %}
+    <div class="score-row"><span class="score-label">Pass {{ loop.index }} · {{ s.model }}</span><span class="sub">risk: {{ s.risk_level }}{% if s.needs_human %} · needs a person{% endif %}</span></div>
+    {% for row in s.rows %}
+    <div class="score-row">
+      <span class="score-label">{{ row.label }}</span>
+      <span class="stars" aria-hidden="true">{% for on in row.stars %}<svg class="{{ 'star-on' if on else 'star-off' }}" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg>{% endfor %}</span>
+      <span class="num">{{ row.value if row.value is not none else '—' }} of 5</span>
+    </div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+  {% endif %}
   <div class="survey">
+    <h3>Resident survey · simulated follow-up call</h3>
     {% for line in visuals.feedback.lines %}
     <div class="survey-line {{ 'from-survey' if line.who == 'Survey agent' else 'from-resident-sim' }}"><b>{{ line.who }}:</b> <span>{{ line.text }}</span></div>
     {% endfor %}
+    {% for line in visuals.feedback.open %}
+    <div class="open-line {{ 'from-survey' if line.who == 'Survey agent' else 'from-resident-sim' }}"><b>{{ line.who }}:</b> <span>{{ line.text }}</span></div>
+    {% endfor %}
   </div>
-  <p class="sub">A simulated follow-up call from a survey agent, generated in plain code from this call's stored mood, check-in row and judge scores. No call is placed and nothing is saved.</p>
+  <p class="sub">A simulated follow-up call from a survey agent, generated in plain code from this call's stored mood, check-in row and judge scores. No call is placed and nothing is saved. Open-ended answers are kept as text for semantic analysis.</p>
 </section>
 
 <section class="card viz models-card">
@@ -135,16 +187,18 @@
 {% if not turns %}<p data-testid="no-turns">There are no turns for this call.</p>{% endif %}
 {% for t in turns %}
 <div class="turn {{ 'from-resident' if t.speaker == Speaker.RESIDENT else 'from-companion' }}" data-testid="turn" data-turn="{{ t.turn_no }}" data-speaker="{{ t.speaker }}">
-  <div><b>{{ t.turn_no }}. {{ call.first_name if t.speaker == Speaker.RESIDENT else 'Companion' }}:</b>
-    <span class="said" data-testid="turn-text">{{ t.text }}</span>
-    {% if t.private %}<span class="tag" data-testid="private">private: never for family</span>{% endif %}</div>
-  {% if t.move %}<div class="move move-chip" data-testid="director-move" data-move="{{ t.move }}">Move: {{ t.move | replace('_', ' ') }}{% if t.move_reason %}. {{ t.move_reason }}{% endif %}</div>{% endif %}
-  {% for m in marks if m.turn_no is defined and m.turn_no == t.turn_no %}
-    {% if m.mark == 'guardrail' %}<div class="warn" data-testid="guardrail" data-guardrail="{{ m.guardrail }}">Guardrail {{ m.guardrail | replace('_', ' ') }}: {{ m.result }}</div>
-    {% elif m.mark == 'memory_error' %}<div class="warn" data-testid="wrong-memory">Wrong memory: {{ m.claim }}</div>
-    {% elif m.mark == 'flag_quote' %}<div class="warn" data-testid="flag-quote">Quoted in a clinician flag (changes in conversation): “{{ m.quote }}”</div>
-    {% endif %}
-  {% endfor %}
+  <div class="msg">
+    <div class="msg-meta"><b>{{ t.turn_no }}. {{ call.first_name if t.speaker == Speaker.RESIDENT else 'Companion' }}:</b></div>
+    <div class="msg-body"><span class="said" data-testid="turn-text">{{ t.text }}</span>
+      {% if t.private %}<span class="tag" data-testid="private">private: never for family</span>{% endif %}</div>
+    {% if t.move %}<div class="move move-chip" data-testid="director-move" data-move="{{ t.move }}">Move: {{ t.move | replace('_', ' ') }}{% if t.move_reason %}. {{ t.move_reason }}{% endif %}</div>{% endif %}
+    {% for m in marks if m.turn_no is defined and m.turn_no == t.turn_no %}
+      {% if m.mark == 'guardrail' %}<div class="warn" data-testid="guardrail" data-guardrail="{{ m.guardrail }}">Guardrail {{ m.guardrail | replace('_', ' ') }}: {{ m.result }}</div>
+      {% elif m.mark == 'memory_error' %}<div class="warn" data-testid="wrong-memory">Wrong memory: {{ m.claim }}</div>
+      {% elif m.mark == 'flag_quote' %}<div class="warn" data-testid="flag-quote">Quoted in a clinician flag (changes in conversation): “{{ m.quote }}”</div>
+      {% endif %}
+    {% endfor %}
+  </div>
 </div>
 {% endfor %}
 {% endblock %}
