@@ -92,7 +92,17 @@ def walk(page):
     error_page("error-not-allowed", page, 405, posted.value.status, "That request is not allowed.")
     sql("update family_updates set sections = '[1]'::jsonb")
     got = page.goto(BASE + "/family").status
-    error_page("error-crash", page, 500, got, "That did not work.")
+    evidence("withheld", page, [("status 200", got == 200), ("banner", banner(page)),
+                                ("3 withheld, 1 held",
+                                 (count(page, "withheld"), count(page, "held")) == (3, 1)),
+                                ("no email", count(page, "email") == 0)])
+    seed()
+    sql("alter table family_updates rename column sections to sections_away")
+    try:
+        got = page.goto(BASE + "/family").status
+        error_page("error-crash", page, 500, got, "That did not work.")
+    finally:
+        sql("alter table family_updates rename column sections_away to sections")
     seed()
     sql("alter table family_updates rename to family_updates_away")
     try:
