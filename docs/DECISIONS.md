@@ -614,3 +614,10 @@ Affects: 0-integrator (07). Contract change: no.
 ## 2026-12-17 · 0-integrator · TEST-CHANGE tests/journeys/test_j2_dashboard.py · the alert's call belongs to Delta, not Charlie
 JM delegated 2026-12-16 night (DECISIONS 6ecc1e9). Why: in test_success the last check clicks alert e003's "open the call" link to /calls/c405 and asserts "Charlie," in the call page's main text. The seed gives call c405 and alert e003 to resident a004, whose first name is Delta (a003 is Charlie; the seeded DB and /calls/c405 both show "Delta"). The assertion contradicts the seed and the contract. Change one word in tests/journeys/test_j2_dashboard.py line 108: "Charlie," -> "Delta,"; every other assertion stays. 0-integrator unlocks, edits, relocks with 08, re-runs the check.
 Affects: 0-integrator (08). Contract change: no.
+
+## 2026-12-17 · 0-integrator · TEST-CHANGE tests/journeys/test_j3_family_update.py · the locked signoff phrase, and test_hold's 8th check
+JM delegated 2026-12-16 night (DECISIONS 6ecc1e9). Two defects in the J3 draft test:
+- test_success checks family_note.banned_hits(email.inner_text()) == [] on the whole preview, but the preview's locked signoff (tests/dash/test_c4_family.py SIGN_OFF) says "not medical information." and the locked C4 check strips that phrase before its own banned-word check (test_c4_family.py line 690). The draft contradicts the locked C4 rule. Fix: compute the previewed text with `.replace("not medical information", "")` before banned_hits, exactly as locked C4 does; no other change.
+- test_hold records 7 checks then calls evidence.save(8), so it can never pass. Add-only fix keeping the locked 8: record the mode banner the page must always show, `page.locator('[data-testid="mode-banner"]').inner_text() == "FAKE DATA"` (product rule: the dashboard always shows the mode banner; same assertion as locked C4 line 619).
+0-integrator unlocks, edits, relocks with 09, re-runs the check. No assertion is removed or loosened.
+Affects: 0-integrator (09). Contract change: no.
