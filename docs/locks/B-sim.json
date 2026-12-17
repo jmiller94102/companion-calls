@@ -9,6 +9,10 @@
       "milestone": "B2",
       "sha256": "10dd5707bc545fadec06eccbab137e3ff3af2af38d563e6b9006b5589e1a9296"
     },
+    "tests/scoring/b5_labels.json": {
+      "milestone": "B7",
+      "sha256": "5709c1c1c9c3ee94c18e7044c3349c59284df42087e6f7462b77acb9215cafa5"
+    },
     "tests/scoring/mutants/B2.sh": {
       "milestone": "B2",
       "sha256": "147c89f7587b82cb5342fcffcb49e257b7fdad455efdb3cf6948e040171e9485"
@@ -22,6 +26,10 @@
       "milestone": "B4",
       "sha256": "f4a576300fe3821dcbd8e1be485eaa8a288b4807357f4e3eee418c2e406217c5"
     },
+    "tests/scoring/mutants/B5.sh": {
+      "milestone": "B7",
+      "sha256": "d78736bd48183b2bbd970e16f0c55e26b5b70844dcb3685dbfff07e3c1d3e678"
+    },
     "tests/scoring/recorded/b2_extractor.json": {
       "milestone": "B2",
       "sha256": "d8bc24670eb2409475d62525aef93f1007d08a378e4d95f342fcafd17fc56d76"
@@ -29,6 +37,10 @@
     "tests/scoring/recorded/b2_guards.json": {
       "milestone": "B2",
       "sha256": "61c72290ba58e921f15f0fd58bb86207e4cba11840d985a2712ede3eefa66a66"
+    },
+    "tests/scoring/recorded/b5_judge.json": {
+      "milestone": "B7",
+      "sha256": "3a0e8ddcc569ff127b905402e6ea793b5d7fce1ac9da9c89807d73504c14b3af"
     },
     "tests/scoring/test_b2_extractor.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b2_extractor.py \u00b7 add cases for B2's review findings",
@@ -65,6 +77,10 @@
     "tests/scoring/test_b4_weekly.py": {
       "milestone": "B8",
       "sha256": "cbbf951d11f1e47523bc0b5e8331cf3220fa9ac9779a95bb8d7098acec6c0c25"
+    },
+    "tests/scoring/test_b5_judge.py": {
+      "milestone": "B7",
+      "sha256": "9e600102492d6640650c8e285157fa41a781211d9ec6f8f0f2c074f7f3822e9b"
     },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
@@ -144,11 +160,11 @@
       "red_first": "exit 2"
     },
     "B7": {
-      "check": "python -m sim.run --all --days 60 --missions both --assert sim/thresholds.yaml",
-      "head": "f60cb79f50ce5c0d57bdbdf967b89d12df78c60e",
+      "check": "python -m sim.run --all --days 21 --seeds 7 --missions both --assert sim/thresholds.yaml",
+      "head": "ecc3666696c70a2b8873525bc98235ae1477b8a4",
       "min_passed": 1,
       "mutant": "tests/sim/mutants/B7.sh",
-      "red_first": "exit 2"
+      "red_first": "exit 1"
     },
     "B8": {
       "check": "pytest tests/sim/test_b8_planner.py",

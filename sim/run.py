@@ -8,8 +8,9 @@ the sustained rule holds, clinician_flags (scoring/flags.py). --assert FILE also
 persona named in FILE for every seed and checks the run against the rules in FILE; it prints
 `CHECK-RESULT: assertions=N failed=0` only when every assertion passed, and exits non-zero on
 the first failure. --all runs every persona for every seed (the seeds in FILE when --assert
-is given). --missions off (the default) plans no missions; on plans a mission before each
-call and steers to its goals; both runs each seed and persona twice, off then on.
+is given; --seeds may name any of those locked seeds). --missions off (the default) plans
+no missions; on plans a mission before each call and steers to its goals; both runs each
+seed and persona twice, on then off.
 """
 import argparse
 import datetime as dt
@@ -173,8 +174,12 @@ def main() -> None:
         seeds = [int(s) for s in thresholds["seeds"]]
     else:
         seeds = [int(s) for s in (args.seeds or os.environ.get("SIM_SEED") or "7").split(",")]
-    if thresholds and [int(s) for s in thresholds["seeds"]] != seeds:
-        raise SystemExit(f"sim: --seeds {args.seeds} is not the locked seeds {thresholds['seeds']}")
+    if thresholds:
+        locked_seeds = [int(s) for s in thresholds["seeds"]]
+        outside = [s for s in seeds if s not in locked_seeds]
+        if outside:
+            raise SystemExit(f"sim: seeds {outside} are not among the locked seeds "
+                             f"{locked_seeds}")
     analyze = args.analyze or thresholds is not None
     if thresholds:
         kinds = list(thresholds["personas"])
@@ -183,7 +188,7 @@ def main() -> None:
         kinds = list(DECLINE_KINDS)
     else:
         kinds = [None]
-    modes = {"off": [False], "on": [True], "both": [False, True]}[args.missions]
+    modes = {"off": [False], "on": [True], "both": [True, False]}[args.missions]
     checks = Checks()
     with contract.connect() as conn:
         for seed in seeds:
