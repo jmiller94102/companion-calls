@@ -100,10 +100,9 @@
       "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
     },
     "scripts/integrity.py": {
-      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 unlock accepts only a new TEST-CHANGE heading",
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 add a relock command",
       "milestone": "00",
-      "sha256": "e131b105764f26e9e34fea67a20265c7dca8b2260cb2dac61422285cc5966a85",
-      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 add a relock command"
+      "sha256": "1c01d62776cc98b89601896ebd8c31202497e35b4ff5f48313170ef1d94e09de"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
@@ -282,8 +281,9 @@
       "sha256": "281082a39775dde5fcb8c268b8f502e6a89eef1c9fa04be0c47fd585741b8acf"
     },
     "tests/infra/test_integrity_unlock.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py tests/infra/test_integrity_unlock.py \u00b7 mutant copies take the TEST keys from .env.tracks, never main's .env",
       "milestone": "05",
-      "sha256": "11000c51cb9204c8e24e8a895839a887ae712928e423971ab4d04498342d6ab6"
+      "sha256": "3361dd685fe0b927c464b4e648bd386c8efe0f9b45daef657c5f248744075600"
     },
     "tests/infra/test_prove_red.py": {
       "milestone": "05",
