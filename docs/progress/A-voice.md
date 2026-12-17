@@ -1,9 +1,9 @@
 # A-voice progress
 
-Current milestone: A10 rework committed 8abe570 (items 4-5: ElevenLabs voice settings, [pause]/[long pause] speech-prep, clean transcript), check PASS 24, verify-voice 138 passed, premerge OK; STT pass-through assertion added after TEST-CHANGE 3bcb34b (11 passed in test_a10_settings.py). Item 6 (JM chose shorten): example E (50 chars) and trimmed natural line L (151 chars) sent to 0-integrator for a fresh TEST-CHANGE heading for the A6 fixture + test_a10_style.py (2026-12-17)
-Status: A1 to A9 done (A9 committed ce06f9b, review PASS). A10: items 1-4 + item 6 built behind settings, defaults unchanged. Item 6 pending: after the fresh heading, apply E to voice/companion.yaml, refresh tests/voice/fixtures/a6_context_alpha_c101.json (companion.prompt only), update the natural-line assertions in test_a10_style.py, relock, check A10, verify-voice, premerge, pack logs/review/A10.md, milestone-reviewer once, send 0-integrator the final sha + verdict.
-Last check: pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py 24 passed, mutant red (progress.py check A10); make verify-voice 138 passed; scripts/premerge.sh OK.
-Next step: fresh TEST-CHANGE heading for a6_context_alpha_c101.json + test_a10_style.py, then item 6 edits and the final A10 check/review.
+Current milestone: A10 final state committed d3afb82 (items 1-6: Fireworks model/effort, LONGEST_PAUSE_S, provider adapters, ElevenLabs voice settings, [pause]/[long pause] speech-prep, shortened warm-reply example + trimmed natural line), check PASS 24 mutant red, verify-voice 138 passed, premerge OK; review pack built, milestone-reviewer to run (2026-12-17)
+Status: A1 to A9 done (A9 committed ce06f9b, review PASS). A10: every change behind a setting, defaults unchanged (Groq, 0.9 s, deepgram, kokoro, SPEAKING_STYLE off). TEST-CHANGEs applied: c377c57 (A4 Fireworks model), 3bcb34b (STT pass-through assertion), 79f89fd (item 4/5 rework tests), fe629e8 (item 6 A6 fixture + style test). Item 6 example 50 chars in voice/companion.yaml (prompt 1143), natural line 151 chars: A3 body 1453, natural-on body 1491, both under 1500.
+Last check: pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py 24 passed, mutant red (progress.py check A10); make verify-voice 138 passed; scripts/premerge.sh OK (284 passed).
+Next step: milestone-reviewer once on logs/review/A10.md, record verdict, send 0-integrator the final sha + verdict; 0-integrator merges and runs full make verify on main.
 
 Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
 
