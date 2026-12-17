@@ -127,6 +127,6 @@ Enforced by: check `ps` / `.git/MERGE_HEAD` or queue output before committing on
 
 ## 2026-12-17T06:16:45Z · 0-integrator · 07 · mutant survived
 Symptom: check still passes with the code broken
-Root cause: TODO
-Rule: TODO
-Enforced by: TODO
+Root cause: tests/integration/mutants/07.sh appended its replay wrapper after the `if __name__ == "__main__": main()` block of voice/testing/replay_call.py; the CLI ran main() with the original replay before the wrapper was defined, so the mutation never took effect
+Rule: a mutant that wraps a function in a module with a __main__ block must insert the wrapper BEFORE that block (or replace the code in place); after any mutant change re-run integrity.py mutate <ID> and confirm red
+Enforced by: TEST-CHANGE 2026-12-17 (JM delegated 2026-12-16 night), mutant 07 fixed and relocked; mutate 07 red
