@@ -653,3 +653,31 @@ No locked test needs changing. No TEST-CHANGE requested.
    uniqueness on home) + mutant tests/dash/mutants/C8.sh, lock C8 after reviewer pass.
 4. C: verify evidence (fresh app per doctor, screenshots of home, account, call review,
    needs-a-person, trends, family in fake mode), progress notes.
+
+---
+
+# Gong-style CRM redesign implemented (2026-12-17, after 0-integrator GO)
+
+Two commits on track-c-dash before merging main (a1d1298, 6a88583), then merge main (6314e6e):
+- dashboard/templates/page.html + _bar.html + _rail.html: Apple-style tokens (light/dark, reduced
+  motion/contrast), fixed top bar with tabs, db chip and the exact locked banner pill; plain shell
+  (bar + main only) on /trends, /alerts, /family and error pages; app shell with a left rail
+  (aside, not nav; labels avoid the four exact home link names) on workspace pages. No external
+  assets, fonts, CDNs or new scripts; no pseudo-element content anywhere.
+- dashboard/crm.py (new, read only, source-filtered, contract enums only): overview, account,
+  bubbles, warnings_of (alert, changes in conversation, family hold, missed call, no recent
+  activity), call_tracks, score_rows. Plain code only; warnings restate stored rows.
+- Home (home.html) is the caseload: stat tiles, warning cards, caseload table with answered bar
+  and per-call bubble strip, and the four exact links Missions, Ratings agreement, Family update
+  preview, Live view in main. New GET /residents/{resident_id} (account.html): consent and family
+  chips, anchor tabs, warning cards, bubble timeline with legend, recent calls, consent-gated
+  flags ("changes in conversation", "not a diagnosis") and trends; 404 for unknown or
+  other-source residents. Call review: speaker timeline SVG from turns.started_ms/ended_ms,
+  judge star rows, chat bubbles by speaker (no new test ids). Existing templates restyled by
+  class only; locked text, ids, .tag.warn counts, lift-form outerHTML and chart attributes kept.
+- tests/dash/test_c8_ux.py (unlocked, 11 passed) + tests/dash/mutants/C8.sh: mutant drops the
+  newest bubble and turns 2 tests red (home tiles/caseload, account bubbles). Not locked; ask
+  0-integrator before locking C8.
+- Verified: make verify-dash 818 passed (before merge); make audit 153 locked files, 72 test
+  files linted; secrets scan passed. Read-only preview screenshots checked for home, account,
+  call, needs-a-person, trends, residents, family, missions, agreement, live.
