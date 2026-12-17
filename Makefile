@@ -45,11 +45,47 @@ audit-main:
 	python3 scripts/integrity.py audit --against main
 
 # Evening, on main: every locked milestone's mutant must still turn its check red.
+# Independent mutants run in parallel, one lane per session, each on its own FAKE_DB
+# (DECISIONS 2026-12-16). A mutant whose check runs make verify or touches all four fake
+# databases (a check naming test_03_harness.py, test_04_merge.py, test_fake_dbs.py,
+# test_schema.py or test_02_entry_points.py) runs alone, one at a time with nothing else
+# running, on companion_fake_0. Any mutant that is not red fails the target.
 prove-red:
-	@for f in docs/locks/*.json; do \
-	  for id in $$(python3 -c "import json,sys;print(' '.join(json.load(open('$$f'))['milestones']))"); do \
-	    SESSION=$$(basename $$f .json) python3 scripts/integrity.py mutate $$id | tee /dev/stderr | grep -q ": red " || exit 1; \
-	  done; done
+	@set -u; \
+	tmp=$$(mktemp -d); \
+	trap 'rm -rf "$$tmp"' EXIT; \
+	fakedb() { case "$$1" in \
+	  0-integrator) echo companion_fake_0;; \
+	  A-voice) echo companion_fake_a;; \
+	  B-sim) echo companion_fake_b;; \
+	  C-dash) echo companion_fake_c;; \
+	  *) echo "prove-red: unknown session $$1" >&2; return 1;; esac; }; \
+	alone() { case "$$1" in \
+	  *test_03_harness.py*|*test_04_merge.py*|*test_fake_dbs.py*|*test_schema.py*|*test_02_entry_points.py*|*"make verify"*) return 0;; \
+	  *) return 1;; esac; }; \
+	check_of() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["milestones"][sys.argv[2]]["check"])' "$$1" "$$2"; }; \
+	ids_of() { python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["milestones"]))' "$$1"; }; \
+	run() { SESSION=$$1 FAKE_DB=$$2 python3 scripts/integrity.py mutate $$3 2>&1 | tee "$$tmp/$$1.$$3.log"; \
+	  if grep -qE "^$$3 mutant: red " "$$tmp/$$1.$$3.log"; then :; \
+	  else echo "prove-red: $$3 did not turn red" >&2; : > "$$tmp/failed.$$1.$$3"; fi; }; \
+	for f in docs/locks/*.json; do \
+	  s=$$(basename "$$f" .json); db=$$(fakedb "$$s") || exit 1; \
+	  for id in $$(ids_of "$$f"); do \
+	    if alone "$$(check_of "$$f" "$$id")"; then run "$$s" "$$db" "$$id"; fi; \
+	  done; \
+	done; \
+	for f in docs/locks/*.json; do \
+	  s=$$(basename "$$f" .json); db=$$(fakedb "$$s") || exit 1; \
+	  ( trap - EXIT; \
+	    for id in $$(ids_of "$$f"); do \
+	      if ! alone "$$(check_of "$$f" "$$id")"; then run "$$s" "$$db" "$$id"; fi; \
+	    done ) & \
+	done; \
+	wait; \
+	if ls "$$tmp"/failed.* >/dev/null 2>&1; then \
+	  echo "prove-red: FAILED ($$(ls "$$tmp"/failed.* | sed 's|.*/failed\.||' | tr '\n' ' '))" >&2; exit 1; \
+	fi; \
+	echo "prove-red: every mutant red"
 
 .PHONY: serve-restart verify-journeys verify-journeys-live
 serve-restart:
