@@ -136,3 +136,9 @@ Symptom: exit 1; journey conftest doctor failed: CHECK-RESULT: assertions=4 fail
 Root cause: the 05 live check (scripts/demo.sh in DATA_MODE=live) had left a live-mode dashboard running on port 8000 from an old sha (839de20); journey conftest doctor expects a fresh fake-mode app at HEAD
 Rule: after any live check or demo.sh run, stop the dashboard it started (port 8000 must be free before journey checks); doctor/health on 8000 tells mode and sha
 Enforced by: killed the stale server; re-run progress.py check 08; verify port 8000 free before journey checks
+
+## 2026-12-17T06:19:29Z · 0-integrator · 08 · check failed
+Symptom: exit 1; journey conftest doctor failed: CHECK-RESULT: assertions=4 failed=3 (no app answering on port 8000)
+Root cause: journey checks expect a fresh fake-mode app started from main HEAD; after killing the stale live server nothing was listening on 8000 (make verify-journeys runs serve-restart first, progress.py check does not)
+Rule: before progress.py check for a journey milestone, run `scripts/serve.sh --restart` on main and confirm /health shows HEAD + fake
+Enforced by: ran serve.sh --restart; /health ok at ef7a3f7 fake; re-run check 08
