@@ -154,3 +154,9 @@ Symptom: test_success "the previewed email holds 0 banned words" failed; test_ho
 Root cause: the J3 draft checked banned words over the whole preview including the locked signoff "not medical information." (locked C4 strips that phrase first), and test_hold called save(8) while recording only 7 checks
 Rule: a draft journey test must follow the locked rules it overlaps (mirror C4's signoff strip); save(N) must equal the record count; fix wrong drafts by TEST-CHANGE add-only/stricter, never by dropping the locked count
 Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/test_j3_family_update.py (strip signoff phrase; add mode-banner check as 8th), relocked; re-run check 09
+
+## 2026-12-17T06:23:36Z · 0-integrator · 09 · check failed
+Symptom: test_success: 9 checks recorded, fewer than the locked 10
+Root cause: same draft defect in test_success: it records 9 checks then calls save(10); the draft's save counts were one higher than its record calls on both success and hold
+Rule: when fixing a draft's save(N) mismatch, count every record call first and add a meaningful assertion to reach N; never lower N
+Enforced by: TEST-CHANGE 2026-12-17 (mode-banner check added as test_success's 10th), relocked; re-run check 09
