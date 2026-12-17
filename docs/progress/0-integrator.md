@@ -505,3 +505,11 @@ deepgram+elevenlabs TTS, elevenlabs STT+TTS with Fireworks brain; numbers to JM 
 budget change. A-voice isolation commit 523b132 (A9 PASS 8; A3 env isolation applied).
 Note: fork completed a merge past a failed hook-gate (their worktree .env DATABASE_URL
 password word) — told them not to; fix worktree .env DATABASE_URL to postgresql://localhost:5432.
+
+## State 2026-12-17 15:50
+
+track-a-voice (f6dfb5f, A3/A9 .env isolation) MERGED into main at 9fdcb79 (hook-gate OK).
+A-voice fork next: ElevenLabs auto failover + A10 follow-ups under 7c8148f; A3 ElevenLabs
+latency measurements for JM; fix its worktree .env DATABASE_URL; lesson for the past merge.
+JM added the ElevenLabs MCP in the desktop app; this session cannot see it (tool list fixed
+at start) — JM restarts the app/session to load it (safe window now, not during B5 recording).
