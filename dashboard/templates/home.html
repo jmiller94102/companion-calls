@@ -1,0 +1,88 @@
+{% extends "page.html" %}
+{% from "macros.html" import sim %}
+{% block content %}
+<p class="sub" data-testid="overview-intro">Who needs a person today, and how the calls are going. Every number is counted from the rows in this database.</p>
+
+<div class="tiles" data-testid="tiles">
+  <div class="tile" data-testid="tile" data-tile="residents" data-value="{{ totals.residents }}">
+    <div class="tile-label">Residents</div>
+    <div class="tile-num">{{ totals.residents }}</div>
+  </div>
+  <div class="tile" data-testid="tile" data-tile="answered" data-value="{{ totals.answered }}" data-of="{{ totals.due }}">
+    <div class="tile-label">Calls answered</div>
+    <div class="tile-num">{{ totals.answered }}<span class="tile-of"> of {{ totals.due }}</span></div>
+  </div>
+  <div class="tile" data-testid="tile" data-tile="alerts" data-value="{{ totals.open_alerts }}">
+    <div class="tile-label">Open alerts</div>
+    <div class="tile-num">{{ totals.open_alerts }}</div>
+  </div>
+  <div class="tile" data-testid="tile" data-tile="flags" data-value="{{ totals.new_flags }}">
+    <div class="tile-label">New clinician flags</div>
+    <div class="tile-num">{{ totals.new_flags }}</div>
+  </div>
+</div>
+
+<h2 class="section-title">Needs attention <span class="count" data-testid="warning-count">{{ totals.warnings }}</span></h2>
+{% if not rows %}
+<p data-testid="empty">No residents yet.</p>
+{% elif not totals.warnings %}
+<p class="calm" data-testid="nothing-waiting">Nothing needs a person right now.</p>
+{% else %}
+<div class="warn-grid" data-testid="warnings">
+  {% for row in rows %}{% for w in row.warnings %}
+  <a class="warn-card tone-{{ w.tone }}" href="{{ w.href }}" data-testid="warning" data-kind="{{ w.kind }}" data-resident="{{ row.resident.id }}" data-tone="{{ w.tone }}">
+    <span class="warn-ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 2.5 18 17H2L10 2.5zm0 5.2a.9.9 0 0 0-.9.9v3.6a.9.9 0 0 0 1.8 0V8.6a.9.9 0 0 0-.9-.9zm0 7.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></span>
+    <span class="warn-body">
+      <span class="warn-title">{{ row.name }} {{ sim(row.resident) }} · {{ w.title }}</span>
+      <span class="warn-detail">{{ w.detail }}</span>
+    </span>
+  </a>
+  {% endfor %}{% endfor %}
+</div>
+{% endif %}
+
+{% if rows %}
+<h2 class="section-title">Caseload</h2>
+<div class="table-wrap">
+<table class="caseload" data-testid="caseload">
+  <thead>
+    <tr><th>Resident</th><th>Answered</th><th>Mood</th><th>Flags</th><th>Alerts</th><th>Family</th><th>Activity</th></tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr data-testid="caseload-row" data-resident="{{ row.resident.id }}">
+      <td>
+        <a class="who" href="/residents/{{ row.resident.id }}">{{ row.name }}</a> {{ sim(row.resident) }}
+        {% if row.warnings %}<span class="count" data-testid="row-warnings" title="Warnings">{{ row.warnings | length }}</span>{% endif %}
+        <div class="sub">{{ row.community or '' }}</div>
+      </td>
+      <td>
+        <span class="meter" aria-hidden="true"><span style="width: {{ row.answered_pct }}%"></span></span>
+        <span class="num" data-testid="answered">{{ row.answered }} of {{ row.due }}</span>
+      </td>
+      <td class="num">{{ '%+d' % row.mood if row.mood is not none else '—' }}</td>
+      <td class="num">{{ row.new_flags }}</td>
+      <td class="num">{{ row.open_alerts }}</td>
+      <td>{% if row.family_mode %}<span class="tag{{ ' warn' if row.family_mode == UpdateMode.HOLD }}">{{ row.family_mode }}</span>{% else %}<span class="sub">not set</span>{% endif %}</td>
+      <td>
+        {% if row.timeline %}
+        <svg class="bubbles" viewBox="0 0 {{ row.timeline.width }} {{ row.timeline.height }}" role="img" aria-label="{{ row.name }}: {{ row.timeline.label }}">
+          {% for d in row.timeline.dots %}<circle class="bub {{ d.tone }}" data-testid="bubble" data-call="{{ d.call_id }}" cx="{{ d.cx }}" cy="{{ d.cy }}" r="{{ d.r }}"><title>{{ d.label }}</title></circle>{% endfor %}
+        </svg>
+        {% else %}<span class="sub">No calls yet.</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+<h2 class="section-title">More views</h2>
+<div class="links-grid" data-testid="more-views">
+  <a class="link-card" href="/missions">Missions</a>
+  <a class="link-card" href="/agreement">Ratings agreement</a>
+  <a class="link-card" href="/family">Family update preview</a>
+  <a class="link-card" href="/live">Live view</a>
+</div>
+{% endblock %}
