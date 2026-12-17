@@ -473,3 +473,20 @@ Main full make verify after A10 merge: 1510 passed, 3 failed.
 (the password-less default main uses; db_url only reads scheme/netloc/query). Secrets scan
 passes; tests/infra secrets_scan tests 25 passed. Remaining from the post-A10 make verify:
 the A3/A9 env isolation TEST-CHANGE f4161d1 (A-voice working); then merge and full verify.
+
+## State 2026-12-17 15:00 — finish-everything-today push (JM)
+
+Main at a4ea5ab. JM asked to finish all development and open bugs today with a full test.
+- TEST-CHANGE 08a6c25: A10 settings test follow-ups (_setting_seconds error names setting not
+  value; _number refuses nan/inf; duplicate setenv removed; add-only tests).
+- TEST-CHANGE 08a6c25 + a4ea5ab: C8 added to milestones (CRM-style dashboard UX; check
+  pytest tests/dash/test_c8_ux.py; mutant "Break the conversation card (swap resident and
+  companion speaking time)"); relocked, audit 179 files.
+- A-voice fork: finishing A3/A9 env isolation (f4161d1) + A10 follow-ups (08a6c25) in one go.
+- C-dash (dash-ux-review): C8 mutant, lock C8, check, pack, reviewer, premerge, sha.
+- B-sim: check qwen quota; Groq resets 16:00 PST (midnight UTC); run the 48-request recording
+  as soon as budget allows, replay, lock B5, review, merge; then B7 60-day run in parallel.
+- Open for JM: flip STT_PROVIDER/TTS_PROVIDER to elevenlabs in main .env for the demo?;
+  demo-call launcher; few-shot beyond one (A3 cap); stricter never-steer; Deepgram Flux;
+  test_seed.py judge-family check excluding gpt-oss (needs JM OK); 555-01xx fake phone rule
+  (JM never approved dropping).
