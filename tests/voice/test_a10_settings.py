@@ -1,0 +1,161 @@
+"""A10 (draft check): provider and pause settings, all offline, no database.
+
+JM 2026-12-17 decisions: every change sits behind a setting and today's behavior stays the
+default:
+  - brain: BRAIN_PROVIDER=fireworks with the model from FIREWORKS_BRAIN_MODEL (e.g. openai/auto,
+    the Nexus router) and FIREWORKS_REASONING_EFFORT; unset = today's Groq model and "low".
+  - LONGEST_PAUSE_S: a positive number of seconds; unset = 0.9 (today's value).
+  - STT_PROVIDER / TTS_PROVIDER: deepgram and kokoro are the defaults (today's exact services);
+    elevenlabs builds Scribe realtime and Flash from .env (key and voice id from the environment,
+    never from code). Provider names live only in voice/providers.py.
+Offline: services are constructed but never started; the brain call is a fake litellm."""
+import asyncio
+import os
+
+import pytest
+
+from tests.contract.docspec import ROOT
+
+# The key name the sentinel scans for: this test uses a made-up value and no network.
+ELEVENLABS_KEY = "ELEVENLABS_API_KEY"
+
+
+def clean_env(monkeypatch):
+    for name in ("BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL", "FIREWORKS_REASONING_EFFORT",
+                 "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER", "ELEVENLABS_STT_MODEL",
+                 "ELEVENLABS_TTS_MODEL", "ELEVENLABS_VOICE_ID", ELEVENLABS_KEY):
+        monkeypatch.delenv(name, raising=False)
+
+
+def asked(monkeypatch, key_name):
+    from voice import pipeline
+    seen = {}
+
+    async def fake(**kwargs):
+        seen.update(kwargs)
+        message = type("M", (), {"content": "Hello."})
+        return type("R", (), {"choices": [type("C", (), {"message": message})]})
+
+    monkeypatch.setattr(pipeline.litellm, "acompletion", fake)
+    monkeypatch.setattr(pipeline, "_pace", pipeline.Pace())
+    monkeypatch.setenv(key_name, "not-a-real-key")
+    brain = pipeline.Brain(None, key_name)
+    asyncio.run(brain._write([{"role": "user", "content": "Hi."}]))
+    return seen
+
+
+def test_fireworks_model_and_effort_come_from_settings_and_defaults_are_unchanged(monkeypatch):
+    from voice import pipeline
+    clean_env(monkeypatch)
+    seen = asked(monkeypatch, pipeline.FIREWORKS_KEY_NAME)
+    assert seen["model"] == pipeline.FIREWORKS_MODEL
+    assert seen["reasoning_effort"] == "low"
+    assert seen["api_base"] == pipeline.FIREWORKS_URL
+    monkeypatch.setenv("FIREWORKS_BRAIN_MODEL", "openai/auto")
+    monkeypatch.setenv("FIREWORKS_REASONING_EFFORT", "none")
+    seen = asked(monkeypatch, pipeline.FIREWORKS_KEY_NAME)
+    assert seen["model"] == "openai/auto" and seen["reasoning_effort"] == "none"
+    assert seen["api_base"] == pipeline.FIREWORKS_URL
+    # The Groq default is untouched by the Fireworks settings.
+    seen = asked(monkeypatch, "GROQ_API_KEY")
+    assert seen["model"] == pipeline.BRAIN_MODEL and seen["reasoning_effort"] == "low"
+    assert seen["api_base"] == pipeline.BRAIN_URL
+
+
+def test_longest_pause_is_a_setting_with_todays_value_as_default(monkeypatch):
+    from voice import pipeline
+    clean_env(monkeypatch)
+    assert pipeline._setting_seconds("LONGEST_PAUSE_S_UNSET", pipeline.LONGEST_PAUSE_S) == 0.9
+    assert pipeline._setting_seconds("LONGEST_PAUSE_S", pipeline.LONGEST_PAUSE_S) == 0.9
+    monkeypatch.setenv("LONGEST_PAUSE_S", "2.5")
+    assert pipeline._setting_seconds("LONGEST_PAUSE_S", pipeline.LONGEST_PAUSE_S) == 2.5
+    monkeypatch.setenv("LONGEST_PAUSE_S", "0")
+    with pytest.raises(ValueError):
+        pipeline._setting_seconds("LONGEST_PAUSE_S", pipeline.LONGEST_PAUSE_S)
+
+
+class FakeSettings:
+    def __init__(self, **kwargs):
+        self.kwargs = kwargs
+
+
+class FakeDeepgram:
+    Settings = FakeSettings
+
+    def __init__(self, **kwargs):
+        self.kwargs = kwargs
+
+
+class FakeKokoro:
+    Settings = FakeSettings
+
+    def __init__(self, **kwargs):
+        self.kwargs = kwargs
+
+
+def test_defaults_are_todays_deepgram_and_kokoro(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    assert providers.stt_provider() == "deepgram" and providers.tts_provider() == "kokoro"
+    stt = providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    assert isinstance(stt, FakeDeepgram)
+    assert stt.kwargs["settings"].kwargs == {"model": "nova-3-general"}
+    assert stt.kwargs["sample_rate"] == 16000
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert isinstance(tts, FakeKokoro)
+    assert tts.kwargs["settings"].kwargs == {"voice": "af_heart"}
+
+
+def test_elevenlabs_starts_up_for_both_switches_from_the_environment(monkeypatch):
+    from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
+    from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("STT_PROVIDER", "elevenlabs")
+    monkeypatch.setenv("TTS_PROVIDER", "elevenlabs")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fakevoiceid123")
+    stt = providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    assert isinstance(stt, ElevenLabsRealtimeSTTService)
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert isinstance(tts, ElevenLabsTTSService)
+    # Model names can be switched from .env without a code edit.
+    assert stt._settings.model == "scribe_v2_realtime"
+    assert tts._settings.model == "eleven_flash_v2_5"
+    assert tts._settings.voice == "fakevoiceid123"
+    monkeypatch.setenv("ELEVENLABS_STT_MODEL", "scribe_v3_live")
+    monkeypatch.setenv("ELEVENLABS_TTS_MODEL", "eleven_flash_v2")
+    stt = providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    assert stt._settings.model == "scribe_v3_live"
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert tts._settings.model == "eleven_flash_v2"
+    # Missing settings fail with the setting's name, never a value.
+    monkeypatch.delenv(ELEVENLABS_KEY)
+    with pytest.raises(ValueError, match="ELEVENLABS_API_KEY is not set"):
+        providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.delenv("ELEVENLABS_VOICE_ID")
+    with pytest.raises(ValueError, match="ELEVENLABS_VOICE_ID is not set"):
+        providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+
+
+def test_unknown_provider_names_are_refused(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("STT_PROVIDER", "nope")
+    monkeypatch.setenv("STT_PROVIDER", "nope")
+    with pytest.raises(ValueError, match="unknown STT_PROVIDER"):
+        providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    monkeypatch.setenv("TTS_PROVIDER", "nope")
+    with pytest.raises(ValueError, match="unknown TTS_PROVIDER"):
+        providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+
+
+def test_provider_names_live_only_in_the_adapter_module():
+    from voice import pipeline
+    source = (ROOT / "voice/pipeline.py").read_text()
+    assert "elevenlabs" not in source.lower()
+    assert "STT_PROVIDER" not in source and "TTS_PROVIDER" not in source
+    assert "ELEVENLABS" not in source
+    providers_source = (ROOT / "voice/providers.py").read_text()
+    assert "elevenlabs" in providers_source.lower()
