@@ -1,0 +1,223 @@
+{
+ "recorded": "2026-12-16T19:01:14+00:00",
+ "brain_model": "fireworks_ai/nexus-auto",
+ "routed_to": [
+  "deepseek-v4p1-flash-1214-ultrafast"
+ ],
+ "brain_requests": 26,
+ "calls_saved": 4,
+ "clips": [
+  {
+   "file": "sample_01.wav",
+   "audio_sha256": "62473e0bb18e221959c9bd380fdeafaf955963a691fe878188760ae2894a5220",
+   "stream": [
+    [
+     2.98,
+     "No. It's been quite adequate. I don't eat breakfast."
+    ],
+    [
+     4.9,
+     "Downstairs."
+    ],
+    [
+     5.4,
+     "I"
+    ],
+    [
+     7.06,
+     "prepare my own,"
+    ],
+    [
+     11.08,
+     "So the two meals that I have, lunch and dinner, have been"
+    ],
+    [
+     12.9,
+     "quite satisfied."
+    ]
+   ],
+   "brain": [
+    {
+     "user": "Downstairs. I prepare my own, So the two meals that I have, lunch and dinner, have been quite satisfied.",
+     "said": "That sounds just right. It's good you're managing your own meals, and I hope there's someone nearby you can share a chat with now and then."
+    }
+   ]
+  },
+  {
+   "file": "sample_02.wav",
+   "audio_sha256": "f9eb45985f47aa89f12a99447a7445bca175b0b59895f455b3d57deffbfb3048",
+   "stream": [
+    [
+     2.06,
+     "I've been enjoying"
+    ],
+    [
+     3.8,
+     "getting together"
+    ],
+    [
+     4.38,
+     "with"
+    ],
+    [
+     6.06,
+     "different residents"
+    ],
+    [
+     8.8,
+     "usually individually,"
+    ],
+    [
+     10.24,
+     "on sharing"
+    ],
+    [
+     12.78,
+     "activities that we"
+    ],
+    [
+     14.74,
+     "both enjoy."
+    ],
+    [
+     17.44,
+     "For instance, we've had"
+    ],
+    [
+     19.04,
+     "Spanish,"
+    ],
+    [
+     24.06,
+     "was one of the things. I have a Scrabble Club"
+    ],
+    [
+     24.16,
+     "that I started here"
+    ],
+    [
+     27.08,
+     "And"
+    ],
+    [
+     28.16,
+     "workouts"
+    ],
+    [
+     31.34,
+     "out. So we've also"
+    ],
+    [
+     33.58,
+     "shared some inspirational"
+    ],
+    [
+     35.48,
+     "thoughts"
+    ],
+    [
+     36.26,
+     "together."
+    ],
+    [
+     37.52,
+     "Individually."
+    ],
+    [
+     39.6,
+     "So being able to"
+    ],
+    [
+     42.44,
+     "share and learn from each other has been"
+    ],
+    [
+     43.56,
+     "very"
+    ],
+    [
+     44.76,
+     "rewarding for me."
+    ]
+   ],
+   "brain": [
+    {
+     "user": "was one of the things. I have a Scrabble Club that I started here",
+     "said": "That sounds wonderful. It's lovely that you're finding shared interests with your neighbors, and starting a Scrabble Club is a great way to bring people together."
+    },
+    {
+     "user": "So being able to share and learn from each other has been very rewarding for me.",
+     "said": "How rewarding that must be. It sounds like you're building real friendships there."
+    }
+   ]
+  },
+  {
+   "file": "sample_03.wav",
+   "audio_sha256": "1109af76ca834ad76ebf85c7e7af53767bfd838e2df0b3019409e49282c33d92",
+   "stream": [
+    [
+     2.52,
+     "It started about ten years ago"
+    ],
+    [
+     3.5,
+     "when I"
+    ],
+    [
+     6.98,
+     "when... Actually, maybe even longer than that when I first came."
+    ],
+    [
+     8.18,
+     "There was a"
+    ],
+    [
+     12.1,
+     "resident friend, and I started playing."
+    ],
+    [
+     15.3,
+     "Just the two of us together, and it grew from there."
+    ]
+   ],
+   "brain": [
+    {
+     "user": "It started about ten years ago when I when... Actually, maybe even longer than that when I first came. There was a resident friend, and I started playing. Just the two of us together, and it grew from there.",
+     "said": "That sounds special. It's lovely how one friendship can grow into something bigger over the years."
+    }
+   ]
+  },
+  {
+   "file": "sample_04.wav",
+   "audio_sha256": "d4b7bdae4eb06fc30dfd5ee9aa8c8c3f48e849756cf1af14675df56f470fb8d1",
+   "stream": [
+    [
+     5.02,
+     "Well, it's on the calendar, and people just come who would like to play because"
+    ],
+    [
+     6.1,
+     "come and and play."
+    ],
+    [
+     11.12,
+     "We start usually with some inspiration that they"
+    ],
+    [
+     11.54,
+     "choose to bring, and then we have"
+    ],
+    [
+     14.14,
+     "one or two games of Scrabble following that."
+    ]
+   ],
+   "brain": [
+    {
+     "user": "Well, it's on the calendar, and people just come who would like to play because come and and play. We start usually with some inspiration that they choose to bring, and then we have one or two games of Scrabble following that.",
+     "said": "That sounds fun. Do people bring all kinds of different things for the inspiration part?"
+    }
+   ]
+  }
+ ]
+}

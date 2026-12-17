@@ -72,21 +72,39 @@ def turn_rows(call_id, turns):
 
 
 def replay(conn, resident_id, wav=AUDIO, speakers=SPEAKERS, reply=None, transport=None,
-           key_name="DEEPGRAM_API_KEY", now=None):
-    """Saves one completed call and its turns, all or nothing. Returns the call's id.
-    Takes the key's name; `transport` replaces the network."""
+           key_name="DEEPGRAM_API_KEY", now=None, said=None, duration=None):
+    """Saves one call and its turns, all or nothing. Returns the call's id.
+    Takes the key's name; `transport` replaces the network. `said` is the companion's words when
+    speech-to-text did not hear them (a call she was answered in); `duration` is the call's
+    seconds when the audio is only her side.
+
+    A saved reply that is Deepgram's error body saves status error, end_reason error and no
+    turns. A reply with no words (a silent clip) saves status missed, end_reason no_answer and no
+    turns. A live speech-to-text failure still raises stt.STTError and saves nothing (A2)."""
     mode = contract.data_mode()
     resident = conn.execute("select data_source from residents where id = %s", [resident_id]).fetchone()
     if resident is None or resident["data_source"] != mode:
         raise ValueError(f"no {mode} resident {resident_id}")
     turns = split_turns(json.loads(pathlib.Path(speakers).read_text()))
-    with wave.open(str(wav)) as audio:
-        duration = round(audio.getnframes() / audio.getframerate())
+    if duration is None:
+        with wave.open(str(wav)) as audio:
+            duration = round(audio.getnframes() / audio.getframerate())
+    status, end_reason = contract.CallStatus.COMPLETED, contract.EndReason.GOODBYE
     if reply:
-        transcript = stt.from_reply(json.loads(pathlib.Path(reply).read_text()))
+        body = json.loads(pathlib.Path(reply).read_text())
+        transcript = None if stt.is_error_reply(body) else stt.from_reply(body)
     else:
         transcript = stt.transcribe(wav, key_name=key_name, transport=transport)
-    place_words(turns, transcript)
+    if transcript is None:
+        status, end_reason, turns = contract.CallStatus.ERROR, contract.EndReason.ERROR, []
+    elif not transcript.words and said is None:
+        status, end_reason, turns = contract.CallStatus.MISSED, contract.EndReason.NO_ANSWER, []
+    else:
+        place_words(turns, transcript)
+        if said is not None:
+            for turn in turns:
+                if turn["role"] == contract.Speaker.COMPANION:
+                    turn["text"] = [said]
 
     ended = now or dt.datetime.now(dt.UTC)
     started = ended - dt.timedelta(seconds=duration)
@@ -94,8 +112,8 @@ def replay(conn, resident_id, wav=AUDIO, speakers=SPEAKERS, reply=None, transpor
     with conn.transaction():
         contract.insert(conn, "calls", {
             "id": call_id, "resident_id": resident_id, "scheduled_at": started, "started_at": started,
-            "ended_at": ended, "status": contract.CallStatus.COMPLETED,
-            "end_reason": contract.EndReason.GOODBYE, "duration_s": duration})
+            "ended_at": ended, "status": status, "end_reason": end_reason,
+            "duration_s": duration})
         for row in turn_rows(call_id, turns):
             contract.insert(conn, "turns", row)
     return call_id
