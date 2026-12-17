@@ -6,8 +6,9 @@
       "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
     },
     "docs/MILESTONES.md": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json docs/MILESTONES.md \u00b7 A9 empathy prompt: refresh the frozen A6 prompt fixture and add milestone A9",
       "milestone": "00",
-      "sha256": "ac1954536ab01b7506a3233ecb8864f4b2ae3a81b152bf90c4afdf3da688fd99"
+      "sha256": "3c78dc2e427ff2aa533eefd0096db6a6fae3a4a939afa13f9d383d5c635999b6"
     },
     "fixtures/dash/planted_cases.json": {
       "milestone": "02",
