@@ -513,3 +513,22 @@ A-voice fork next: ElevenLabs auto failover + A10 follow-ups under 7c8148f; A3 E
 latency measurements for JM; fix its worktree .env DATABASE_URL; lesson for the past merge.
 JM added the ElevenLabs MCP in the desktop app; this session cannot see it (tool list fixed
 at start) — JM restarts the app/session to load it (safe window now, not during B5 recording).
+
+## State 2026-12-17 16:00
+
+Main at db6b505. JM: raise the A3 latency budget for Fireworks. TEST-CHANGE tests/voice/
+budgets.py P95_BUDGET_S 1.5 -> 2.5 (db6b505). A-voice fork: unlock, edit, relock A3, re-run
+live A3 check + mutant, report p95; still measure the ElevenLabs alternative (separate
+decision if it beats 1.5 s); failover + follow-ups under 7c8148f.
+
+## State 2026-12-17 16:20
+
+Main at 887bf24. A-voice A3 live numbers (Fireworks brain): deepgram+kokoro 1.98/2.21/2.82 s;
+deepgram+ElevenLabs Flash TTS 1.39/1.35/1.30 s; ElevenLabs STT+TTS 1.39/2.02/2.82; ElevenLabs
+STT+kokoro 1.98/2.29/2.82. Brain not the bottleneck (0.15-0.29 s warm); Kokoro first audio is.
+JM chose: main .env TTS_PROVIDER=elevenlabs (STT deepgram, brain Fireworks); A3 budget stays
+2.5 s (db6b505). Failover generalised (887bf24): fall back to the other provider when
+configured and present (kokoro->elevenlabs TTS, elevenlabs TTS->kokoro, deepgram STT->
+elevenlabs STT). Fork's failover+follow-ups commit (A10 check PASS 33) verify-voice +
+premerge running; sha next. Fork fixed its worktree .env DATABASE_URL and recorded the
+hook-skip lesson.
