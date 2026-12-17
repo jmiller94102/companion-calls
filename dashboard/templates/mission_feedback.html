@@ -1,0 +1,26 @@
+{% extends "page.html" %}
+{% block content %}
+<p class="sub">Feedback the companion gathered, labeled by the mission goal it answered, across the residents in this mode. Every line is a stored goal status and stored turn; nothing is scored.</p>
+<div class="conv-metrics">
+  <div class="conv-metric"><span class="conv-metric-label">Covered goals</span><span class="conv-metric-value">{{ counts.covered }}</span></div>
+  <div class="conv-metric"><span class="conv-metric-label">Residents with feedback</span><span class="conv-metric-value">{{ counts.residents }}</span></div>
+  <div class="conv-metric"><span class="conv-metric-label">Different goals</span><span class="conv-metric-value">{{ counts.goals }}</span></div>
+</div>
+{% if not groups %}<p data-testid="empty">No covered mission goals yet.</p>{% endif %}
+{% for g in groups %}
+<section class="card viz mission-group">
+  <h2><span class="tag">{{ g.kind_label }}</span> {{ g.text }}</h2>
+  <p class="sub">{{ g.entries | length }} covered call{{ 's' if g.entries | length != 1 }} · {{ g.residents }} resident{{ 's' if g.residents != 1 }}</p>
+  {% for e in g.entries %}
+  <div class="goal">
+    <div class="goal-head"><b>{{ e.resident }}</b> <span class="sub">{{ e.at }}</span> <a href="/calls/{{ e.call_id }}">open the call</a> <span class="goal-status status-{{ e.status_tone }}">{{ e.status_words }} · turn {{ e.covered_turn_no }}</span></div>
+    <div class="goal-segment">
+      {% for t in e.segment %}
+      <div class="goal-turn"><b>Turn {{ t.turn_no }} · {{ t.who }}:</b> <span>{{ t.text }}</span>{% if t.private %} <span class="tag">private: never for family</span>{% endif %}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}
