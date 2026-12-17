@@ -227,6 +227,26 @@
                 color: var(--label); }
   .move-stat { display: inline-flex; align-items: center; gap: 6px; }
   .sentiment-row { margin-top: 14px; }
+  /* mission goals and their labeled segments */
+  .mission-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                     gap: 10px; margin: 4px 0 14px; }
+  .mission-metric { background: var(--bg); border-radius: 12px; padding: 10px 12px;
+                    display: flex; flex-direction: column; gap: 2px; }
+  .mission-metric-label { font-size: 13px; color: var(--label-2); font-weight: 500; }
+  .mission-metric-value { font-size: 20px; line-height: 1.2; font-weight: 600;
+                          letter-spacing: -0.01em; color: var(--label); }
+  .goal { border-top: 1px solid var(--sep); padding: 10px 0 4px; }
+  .goal:first-of-type { border-top: 0; }
+  .goal-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .goal-text { font-size: 15px; }
+  .goal-status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+                 background: var(--tag-bg); color: var(--tag-ink); }
+  .goal-status.status-good { background: var(--ok-bg); color: var(--ok-ink); }
+  .goal-status.status-warn { background: var(--amber-bg); color: var(--amber-ink); }
+  .goal-why { margin: 4px 0 0; }
+  .goal-segment { background: var(--bg); border-radius: 12px; padding: 8px 12px; margin-top: 8px; }
+  .goal-turn { font-size: 14px; margin-top: 4px; color: var(--label); }
+  .mission-group h2 .tag { margin-right: 6px; vertical-align: middle; }
   .feedback-verdict { font-size: 16px; }
   .survey { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 8px; max-width: 760px; }
   .survey-line { padding: 8px 12px; border-radius: 12px; font-size: 14px; }

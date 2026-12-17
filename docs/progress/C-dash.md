@@ -768,3 +768,21 @@ chapter bar.
   in the page's one nav element, so nav count stays 1 and the locked link tests (Trends,
   Alerts from workspace pages) click the rail. Plain-shell whole pages (/trends, /alerts,
   /family, errors) keep the top nav exactly as locked. C8 + c3 link tests pass (5 passed).
+
+# Missions: goals coming in, accomplished, labeled segments (2026-12-17, JM request)
+
+- crm.py: GOAL_LABELS / GOAL_TONES from GoalKind / GoalStatus; goal_segment (turns from the
+  steering move's turn, or the turn before the covered turn, up to covered_turn_no);
+  call_mission (this call's mission_goals: kind, text, why, status, covered turn, labeled
+  segment; counts total / covered / not_covered); mission_feedback (every covered goal in this
+  mode's sources grouped by goal text, each entry with resident, local time, call link and
+  labeled segment). Read only, source-filtered, contract enums only.
+- call.html: Mission card after the call head (own .mission-metric classes and no .viz class
+  so the locked C8 ".viz first" selector stays on the Conversation card; no data-testid).
+  Goals coming in / Covered (accomplished) X of N / Not covered, then each goal with kind tag,
+  text, why, status tag (covered green, rolled over amber, dropped/open grey), covered turn
+  and its labeled segment; link to /mission-feedback.
+- New GET /mission-feedback (app.py, mission_feedback.html, shell app): groups by goal text
+  with covered-call and resident counts, each covered call with its segment quotes; rail link
+  "Mission feedback" in Simulation.
+- Tests: locked C8 + rail + enum scan pass (13 passed).
