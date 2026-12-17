@@ -4,6 +4,10 @@
       "milestone": "A3",
       "sha256": "a0b9a8540fa2b9bf72552bd8dce110a3f7e030d0a4c61615aadffee9eaadb366"
     },
+    "tests/voice/fixtures/a5_guardrails.json": {
+      "milestone": "A5",
+      "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
+    },
     "tests/voice/mutants/A1.sh": {
       "milestone": "A1",
       "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
@@ -23,6 +27,10 @@
     "tests/voice/mutants/A4.sh": {
       "milestone": "A4",
       "sha256": "83f2c00ff5d97665ff752c5f9289a508998265d935e45e4dd34d80c6b7a3205a"
+    },
+    "tests/voice/mutants/A5.sh": {
+      "milestone": "A5",
+      "sha256": "47ec5ab68c6193f266c0e23d559d07aabca2ef2b78a6032b482dced72bd91916"
     },
     "tests/voice/record_a1.py": {
       "milestone": "A1",
@@ -90,6 +98,11 @@
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a4_skeleton.py \u00b7 the recording may be Fireworks Nexus auto",
       "milestone": "A4",
       "sha256": "5d72a429adb07c976de5e5568f937b7ab169de0217a383d61b87d72588e614e8"
+    },
+    "tests/voice/test_a5_guardrails.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py \u00b7 the pipeline test installs the recorded ears",
+      "milestone": "A5",
+      "sha256": "a56b97ef848ebbf27d55f27f723859f14a0fdaf0f1009d911f5eb2af8733854e"
     }
   },
   "milestones": {
@@ -120,6 +133,13 @@
       "min_passed": 4,
       "mutant": "tests/voice/mutants/A4.sh",
       "red_first": "skipped: TEST-CHANGE 2026-12-16 applied (brain_model may be fireworks_ai/nexus-auto; request cap is Groq-only); the recording exists so the check is green; the mutant still proves it red"
+    },
+    "A5": {
+      "check": "pytest tests/voice/test_a5_guardrails.py",
+      "head": "995d88285b0367d9908d0746ddc34d524ff54536",
+      "min_passed": 9,
+      "mutant": "tests/voice/mutants/A5.sh",
+      "red_first": "skipped: TEST-CHANGE 2026-12-16 applied (recorded ears installed in the pipeline test); the A5 code exists so the check is green; the mutant still proves it red"
     }
   },
   "session": "A-voice"

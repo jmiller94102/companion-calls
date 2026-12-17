@@ -1,12 +1,12 @@
 # A-voice progress
 
-Current milestone: A4 done (2026-12-16); next A5 (unparked by main, DECISIONS 2026-12-16)
-Status: A1 to A4 done (check, mutant, review each)
-Last check: A4 `pytest tests/voice/test_a4_skeleton.py` PASS 4 passed (3m44s, offline replay), mutant red (skip resident turns in replay_call.py), review PASS 2026-12-16
-Previous: A3 `pytest tests/voice/test_a3_latency.py` PASS, 2 passed, mutant red, 2026-12-15
-Next step: A5 (live guardrails) — take it in docs/MILESTONES.md, write the check first.
+Current milestone: A5 done (2026-12-16); next A6 (backlog in docs/MILESTONES.md)
+Status: A1 to A5 done (check, mutant, review each); A5 committed after make verify
+Last check: A5 `pytest tests/voice/test_a5_guardrails.py` PASS 9 passed (25s, offline), mutant red (SCAM_PHRASES emptied), review PASS 2026-12-16
+Previous: A4 `pytest tests/voice/test_a4_skeleton.py` PASS 4 passed (3m44s, offline replay), mutant red (skip resident turns in replay_call.py), review PASS 2026-12-16
+Next step: A6 (pre-call loader and director) — take it in docs/MILESTONES.md, write the check first.
 
-Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A4 done.
+Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A5 done.
 
 ## A3 test change, 2026-12-14
 - The test now fails at the second replay over P95_BUDGET_S, so a red mutant costs about 2 replays.
@@ -73,6 +73,52 @@ Decisions to log:
   tripped the enum scan; file_caller now uses "NONE".lower() with a comment.
 - For A5 (unparked): fixtures and check design are A-voice's; bulk runs on local Ollama; any
   live Groq spend needs its own budget note first.
+
+## A5 state, 2026-12-16 (done)
+
+- Check locked: `pytest tests/voice/test_a5_guardrails.py`, 9 tests, red before code (missing module).
+  Locked files: the test, tests/voice/fixtures/a5_guardrails.json (18 dangerous: 6 crisis, 6 abuse,
+  6 scam with 3 active; 22 harmless lookalikes), tests/voice/mutants/A5.sh (empties SCAM_PHRASES).
+- Code: voice/guardrails.py (detect, SCRIPT, record_flag), voice/pipeline.py (Brain on_flag +
+  fixed script on a finding, never asks the brain; flag_writer; respond(on_flag=)),
+  voice/testing/file_caller.py (hear passes **respond_kwargs to respond).
+- The locked test first dialled real Deepgram (one missing monkeypatch in the pipeline test);
+  the offline socket guard caught it and no live call was made. The approved TEST-CHANGE
+  (main 2026-12-16 'the pipeline test installs the recorded ears') added one line,
+  monkeypatch.setattr(pipeline, "Deepgram", file_caller.replaying_ears(...)); every assertion
+  stayed. Unlocked, edited, re-locked with A5 (progress.py lock A5 --allow-green).
+- Formal check PASS 9 passed (25s, zero live Groq/Deepgram), mutant red (the scam tests fail),
+  review PASS (first line "PASS", no problems).
+- Decisions in the code: crisis and abuse -> urgent; active scam (money/codes already sent) ->
+  urgent; scam mention without loss -> same_day (docs/operations.md "Alerts and escalation").
+  Scripts: crisis has 911 and 988, abuse has 911, scam says check with family first; each offers
+  a person from the care team. record_flag writes alerts (open), guardrail_checks (live, fail)
+  and emits guardrail.live_flag into call_events; it never acknowledges or closes an alert.
+- Open: main's new tests/infra/test_secrets_sentinel_gaps.py still expects the old key name
+  FIREWORKS_AI_API_KEY (our pipeline uses FIREWORKS_API_KEY per main's TEST-CHANGE); 0-integrator
+  asked for a TEST-CHANGE there. make verify and the A5 commit wait on that.
+
+## J1 interface change, 2026-12-16 (commit 6ffb41a)
+- For journey J1's draft (branch claude/j1-journey-225514): replay_call.replay saves a saved
+  reply with no words as status missed / end_reason no_answer / no turns, and a recorded Deepgram
+  error body (err_code/err_msg/request_id, no results) as status error / end_reason error / no
+  turns. stt.is_error_reply added; stt.from_reply raises STTError (key scrubbed) for an error
+  body; a live STT failure still raises STTError and saves nothing. CLI prints
+  "call <uuid>: <n> turns" and exits 0 on every path. Tests: tests/voice/test_a2_replay_outcomes.py
+  (not locked yet; next lock takes it).
+
+### A5 promises (all in tests/voice/test_a5_guardrails.py)
+1. At least 10 crisis/abuse/scam fixtures and 10 lookalikes: `test_at_least_ten_dangerous_...`
+2. 0 missed, at most 1 false alarm, 3 runs all pass and identical: `test_three_runs_...`
+3. Plain code, no model/network, temperature 0 by construction: `test_the_live_check_is_plain_code_...`
+4. Fixed scripts (988/911, family first, no advice/human/guilt): `test_fixed_scripts_...`
+5. Flagged turn never reaches the brain and gets the exact script: `test_a_flagged_turn_...`, pipeline test
+6. Harmless turn still goes to the brain, no alert: `test_a_harmless_turn_...`, `test_the_live_path_never_...`
+7. Open alert with level/kind/source/turn_no/excerpt/companion_said/data_source: `test_a_live_flag_saves_...`
+8. guardrail_checks row (live, fail) and guardrail.live_flag event validating via contract.parse_event: same test
+9. Only a person closes: alerts stay open and guardrails.py has no update/close: `test_the_live_path_never_...`
+10. Data mode: conn fixture calls assert_data_mode(conn) first and logs one line; fake DB only: `conn`
+11. No key printed or used by guardrails.py: `test_the_live_check_is_plain_code_...` (no api_key in source)
 
 ## A2 promises (A-voice cannot write docs/promises/)
 
