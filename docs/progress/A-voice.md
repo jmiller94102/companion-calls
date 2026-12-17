@@ -1,10 +1,10 @@
 # A-voice progress
 
-Current milestone: A7 done (2026-12-17); next A8 (demo replay, backlog)
-Status: A1 to A7 done (check, mutant, review each); J1 replay outcomes, J5 notifier, FAKE_DB TEST-CHANGE committed
-Last check: A7 `pytest tests/voice/test_a7_missions.py` PASS 4 passed (0.2s, offline), mutant red (event nudge dropped), review PASS 2026-12-17
-Previous: A6 `pytest tests/voice/test_a6_director.py` PASS 6 passed (2.6s, offline), mutant red, review PASS 2026-12-16
-Next step: A8 (demo replay) when queued; track-a-voice ready to merge (7a16cee then the A7 commit).
+Current milestone: A8 done (2026-12-17); no next milestone queued
+Status: A1 to A8 done (check, mutant, review each); J1 replay outcomes, J5 notifier, FAKE_DB TEST-CHANGE committed
+Last check: A8 `pytest tests/voice/test_a8_replay.py` PASS 5 passed (1.1s, offline), mutant red (replay marker skipped), review PASS 2026-12-17 (after contract v1.5 decision 8921c33)
+Previous: A7 `pytest tests/voice/test_a7_missions.py` PASS 4 passed (0.2s, offline), mutant red (event nudge dropped), review PASS 2026-12-17
+Next step: on 0-integrator's 'go': make verify-voice, scripts/premerge.sh, commit A8; then track-a-voice ready to merge.
 
 Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
 
@@ -227,6 +227,58 @@ All in tests/voice/test_a1_golden_transcript.py unless said.
 - Run progress.py with `PATH="$PWD/.venv/bin:$PATH"`: otherwise it finds the system Python 3.12 pytest.
 - The edit hook refuses any shell command that has a redirect and names a locked path.
 - stt.py is file-based. A4's live pipeline will need its own streaming speech-to-text with `filler_words=true`.
+
+## A8 state, 2026-12-17 (check locked, code written, waiting for 'go' to run)
+- Check locked: `pytest tests/voice/test_a8_replay.py`, 5 tests, red before code (missing
+  voice/testing/demo_replay.py). Locked: the test and tests/voice/mutants/A8.sh (skips the
+  replay marker: summary=None in voice/testing/demo_replay.py).
+- Design (A-voice's, no contract change): voice/testing/demo_replay.py replay_demo(conn,
+  resident_id, audio=, speakers=, reply=, now=) saves the recorded call through
+  replay_call.replay with the replay marker in calls.summary = REPLAY_MARKER ("Replay of a
+  recorded call."); the call detail page shows calls.summary. replay_call.replay gained a
+  summary=None kwarg (a plain replay leaves it None). word_error_rate(heard, recorded) is
+  plain-code edit distance over the recorded word count (0.05 threshold).
+- Recorded call now: JM's sanitized two-voice recording in fixtures/golden (sample_call.wav,
+  sample_call.speakers.json, sample_call.deepgram.json); its recorded transcript is the words
+  of that saved reply. fixtures/demo/good_call.* (a live demo call) does not exist yet; a
+  later demo call can be passed in. Offline: fake DB, no key, no network, no model.
+- Not yet run (timing constraint: B-sim's B4 check on companion_fake_b): git merge main
+  (main is at f6a7572), progress.py check A8, mutant, review, make verify-voice, premerge,
+  commit.
+- 2026-12-17 (only companion_fake_a touched, B4 running on _b): formal check attempt 1 failed
+  on word_error_rate not normalizing its inputs; fixed the code (normalizes both sides), lesson
+  filled. Attempt 2: PASS 5 passed (1.0s), mutant red (exit 1). Review running. Still to do
+  after 'go': merge main (f6a7572), make verify-voice, premerge, commit.
+- 2026-12-17 REVIEW FAIL (recorded via progress.py review A8 fail): reviewer found
+  voice/testing/demo_replay.py (with voice/testing/replay_call.py:117) writes calls.summary,
+  a column CONTRACT.md "Who writes and who reads" assigns to B-sim ("B-sim fills summary and
+  mood after every call"; "Each column has one writing session"), with no DECISIONS entry;
+  replay_call.replay (shared signature, DECISIONS 2026-12-17) gained summary= without a
+  logged decision. Check strength, WER, mutant and data mode were judged sound.
+- BLOCKED, needs 0-integrator/JM decision: where the replay marker lives. A-voice-writable
+  places: calls rows it inserts (columns not assigned to B-sim; calls.audio_path is "live
+  calls only" in schema comments), call_events (A-voice writes; event types validated by
+  contract.parse_event, so a new type is a contract change), call_tech_metrics (A-voice).
+  Options: (a) 0-integrator logs a DECISIONS entry / contract change adding a nullable
+  replay-marker column on calls (or assigning calls.summary for replay rows) and A-voice
+  writes it; (b) 0-integrator names an existing A-voice-writable column or event; and says
+  whether replay_call.replay keeps a summary= kwarg (needs a DECISIONS entry) or the marker
+  is passed another way. The locked test (test_the_replay_marker_is_saved_on_the_call,
+  test_a_plain_replay_without_the_marker_has_no_summary) and tests/voice/mutants/A8.sh pin
+  calls.summary/summary=, so a different location needs a TEST-CHANGE from main to unlock
+  them. A8 not committed; nothing merged; merge main / verify-voice / premerge still held.
+- 2026-12-17 DECISION (main 8921c33, contract v1.5, DECISIONS "A8 replay marker: calls.summary
+  on replayed calls, and the replay() summary= kwarg" + "JM's answers"): the replay marker
+  stays in calls.summary, and A-voice sets calls.summary to the replay marker on replayed
+  calls only (B-sim fills summary and mood after every live or sim call); replay() with
+  summary=None is the logged shared signature (additive to A6). No schema change, no
+  TEST-CHANGE; the locked test and mutant stay as locked. Merged main (8921c33); re-running
+  progress.py check A8 and the milestone-reviewer.
+- 2026-12-17 A8 DONE: after the merge, progress.py check A8 PASS (5 passed, 1.1s, mutant
+  red); fresh pack logs/review/A8.md; milestone-reviewer PASS ("the earlier finding is
+  resolved ... no other checklist problem remains"). Verdict recorded with progress.py
+  review A8 pass. Still to do on 0-integrator's 'go' (B-sim's B4 check on companion_fake_b
+  runs until ~11:06 local): make verify-voice, scripts/premerge.sh, commit.
 
 ## A7 state, 2026-12-17 (check locked, code written, waiting for 'go' to run)
 - Check locked: `pytest tests/voice/test_a7_missions.py`, 4 tests, red before code (missing

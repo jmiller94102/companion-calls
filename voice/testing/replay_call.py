@@ -72,11 +72,12 @@ def turn_rows(call_id, turns):
 
 
 def replay(conn, resident_id, wav=AUDIO, speakers=SPEAKERS, reply=None, transport=None,
-           key_name="DEEPGRAM_API_KEY", now=None, said=None, duration=None):
+           key_name="DEEPGRAM_API_KEY", now=None, said=None, duration=None, summary=None):
     """Saves one call and its turns, all or nothing. Returns the call's id.
     Takes the key's name; `transport` replaces the network. `said` is the companion's words when
     speech-to-text did not hear them (a call she was answered in); `duration` is the call's
-    seconds when the audio is only her side.
+    seconds when the audio is only her side; `summary` is saved as calls.summary (a replay
+    marker for the demo fallback, A8).
 
     A saved reply that is Deepgram's error body saves status error, end_reason error and no
     turns. A reply with no words (a silent clip) saves status missed, end_reason no_answer and no
@@ -113,7 +114,7 @@ def replay(conn, resident_id, wav=AUDIO, speakers=SPEAKERS, reply=None, transpor
         contract.insert(conn, "calls", {
             "id": call_id, "resident_id": resident_id, "scheduled_at": started, "started_at": started,
             "ended_at": ended, "status": status, "end_reason": end_reason,
-            "duration_s": duration})
+            "duration_s": duration, "summary": summary})
         for row in turn_rows(call_id, turns):
             contract.insert(conn, "turns", row)
     return call_id

@@ -52,3 +52,15 @@ Symptom: sim/thresholds.yaml: locked on main but the lock is gone here; tests/sc
 Root cause: main had moved ahead (B-sim's B4 merged) and progress.py check compares our locks against main before running anything; I ran it while holding the merge for a timing constraint, so the check failed as tampered although the A7 check and code were fine (4 passed, mutant red when run directly).
 Rule: merge main before running progress.py check; if a timing constraint forbids the merge, run the check and mutant directly and wait for the merge before the formal check.
 Enforced by: nothing yet (integrity.against runs first in progress.py check).
+
+## 2026-12-17T18:09:02Z · A-voice · A8 · check failed
+Symptom: exit 1; E       AssertionError: assert 1.0 == 0.0
+Root cause: the locked test passes raw words ("Hello", "WORLD!") to word_error_rate and expects case and punctuation to be ignored, but voice/testing/demo_replay.py compared the lists as given; only the replay test had normalized them first.
+Rule: a function that compares words normalizes both sides itself, so every caller gets the same comparison; the check tests the function directly with unnormalized input.
+Enforced by: tests/voice/test_a8_replay.py::test_word_error_rate_counts_edits_over_the_recorded_words.
+
+## 2026-12-17T18:09:49Z · A-voice · A8 · review failed
+Symptom: voice/testing/demo_replay.py writes calls.summary, a column CONTRACT.md assigns to B-sim, with no DECISIONS entry; replay_call.replay gained summary= without a logged decision. Needs a 0-integrator decision (or contract change) on where the replay marker lives.
+Root cause: A8 needed a place to show the replay marker, and I picked calls.summary because the call detail page shows it, without checking CONTRACT.md "Who writes and who reads": calls.summary belongs to B-sim ("B-sim fills summary and mood after every call"; "Each column has one writing session"). I also added summary= to replay_call.replay, a shared signature logged in DECISIONS, without a DECISIONS entry.
+Rule: before writing any table column, read its row in CONTRACT.md "Who writes and who reads"; a column belongs to one session, so a new need for another session's column (or a change to a logged shared signature) is a 0-integrator DECISIONS entry first, never a code decision. Check the marker column before locking the check.
+Enforced by: milestone-reviewer (contract drift check); CONTRACT.md who-writes table.
