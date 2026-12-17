@@ -422,3 +422,14 @@ passed, mutant red; verify-voice 138; premerge OK); review pack rebuilt at
 logs/review/A10.md; milestone-reviewer running. When PASS arrives with the sha, merge
 track-a-voice (scripts/merge-queue.sh track-a-voice) then full make verify on main; A-voice
 records progress.py review A10 pass.
+
+## State 2026-12-17 17:05
+
+A10 MERGED into main at 093d5cf (track-a-voice 54bb3ad; hook-gate 291 passed, audit 179
+files). J7.md updated for providers/speech-prep (20abe8d). Full make verify on main running
+(background). Remaining: C8 dashboard work on track-c-dash (931fdfe) unmerged; B5 third
+recording tomorrow then lock/review/merge; B7 backlog. A10 reviewer non-blocking follow-ups
+for track-a-voice: _setting_seconds float() error names no setting and leaks the value;
+providers._number accepts nan/inf; duplicate STT_PROVIDER setenv line in test_a10_settings.py.
+Main dashboard on 8791 needs a restart to pick up merged voice code only if it imports voice
+(it does not; dashboard reads Postgres).
