@@ -250,3 +250,22 @@ Delegated TEST-CHANGEs (morning report): 07 mutant 4b91b08; 08 Charlie->Delta 17
 strip + hold banner 28709ad; 09 success banner ad61e4a; conftest app-from-tree a6ace94; C2 pages
 J4/J5 surfaces 80a6ca8; J5 test x3 9b9ec19+5ae9780; B4 mutant 07caf2c; voice fixtures FAKE_DB
 627b47e.
+
+## State 2026-12-17 12:00
+
+Main at 60b572d. All milestones except 04 and 06 are DONE: 05, 07, 08, 09, 10, 11, all C2-C7,
+A8 (track-a-voice 9fcd65e merged), B4 (track-b-sim b717d70 merged, review PASS).
+Contract v1.5 (8921c33, text only): A-voice sets calls.summary to the replay marker on replayed
+calls only; replay_call.replay(..., summary=None); JM confirmed. DECISIONS also record JM's
+answers: 06 live call OK, A8 confirmed, B4 reply cache later (after 04, A8, 06, B8/B5/B7).
+04: check PASS at 19:56Z (5 passed in 41m07s, mutant red), attempt 6, column reviewing. Pack
+logs/review/04.md written; milestone-reviewer subagent running. Next: record verdict, commit.
+After 04 DONE: 06 live call on main (approved): DATA_MODE=live python -m voice.testing.file_caller
+--record (4 golden clips, RECORD_LIMIT 20 Groq requests, saves into companion as live), then
+milestone 06 check/review (draft on branch claude/m06-live-923a91, commit 5ac470f).
+Parallel sessions started 2026-12-17 ~11:45: dash-ux-review (local_73440814, companion-dash,
+track-c-dash): Gong-style CRM redesign of the dashboard, plan in its docs/progress/C-dash.md,
+no TEST-CHANGE requested, 'go' sent 11:57 to implement; companion-empathy (local_a57553b5,
+companion-voice, track-a-voice): diagnosis + proposal on companion empathy/brain (mission-driven
+feel), discussion only until JM/0-integrator picks refinements; B-sim on B8 (go sent 11:57).
+Dashboard shown to JM on 127.0.0.1:8791 (fake mode, main 60b572d).
