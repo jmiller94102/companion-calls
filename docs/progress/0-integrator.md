@@ -433,3 +433,14 @@ for track-a-voice: _setting_seconds float() error names no setting and leaks the
 providers._number accepts nan/inf; duplicate STT_PROVIDER setenv line in test_a10_settings.py.
 Main dashboard on 8791 needs a restart to pick up merged voice code only if it imports voice
 (it does not; dashboard reads Postgres).
+
+## State 2026-12-17 17:20
+
+ElevenLabs test clip (JM approved): key valid, free tier (10k chars/month, 113 used). The
+configured ELEVENLABS_VOICE_ID=GuflK5NRKwVLKwEeBYTy (library voice "Sarah - Warm and
+Grounded") is refused on the free plan via API: 402 paid_plan_required. A premade voice
+EXAVITQu4vr4xnSDxMaL ("Sarah - Mature, Reassuring, Confident") works: eleven_flash_v2_5,
+speed 0.8 / stability 0.45 / similarity 0.75, break tag OK, 62 KB clip at
+companion-voice/elevenlabs_test_clip.mp3 (untracked, do not commit). JM to set a premade
+voice id in .env or upgrade the plan. Never print the key (it appeared in a session message
+summary as a value-free id only).
