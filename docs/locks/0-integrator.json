@@ -102,7 +102,8 @@
     "scripts/integrity.py": {
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 unlock accepts only a new TEST-CHANGE heading",
       "milestone": "00",
-      "sha256": "e131b105764f26e9e34fea67a20265c7dca8b2260cb2dac61422285cc5966a85"
+      "sha256": "e131b105764f26e9e34fea67a20265c7dca8b2260cb2dac61422285cc5966a85",
+      "unlocked": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 add a relock command"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
