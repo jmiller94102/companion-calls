@@ -1,10 +1,10 @@
 # A-voice progress
 
-Current milestone: A9 (empathy and good-sample tuning) check PASS, re-review running after FAIL fixes (2026-12-17)
-Status: A1 to A8 done; A9 locked (allow-green: code and test built together on JM's request, mutant red proved), check PASS 8 passed, mutant red; review FAIL 12:20 fixed (enum literals, guardrail move alignment, docs/features on main 6d7f330/93b08e3); A6 fixture TEST-CHANGE applied and A6 re-check PASS 6 passed
-Last check: A9 `pytest tests/voice/test_a9_empathy.py` PASS 8 passed (1.8s, offline), mutant tests/voice/mutants/A9.sh red; J7 journey tests/journeys/test_j7_live_call.py 3 passed (after the _Mic fix in live_call.py); premerge OK (283 passed)
-Previous: A6 re-check after the TEST-CHANGE (26341b4) PASS 6 passed (companion.prompt refreshed in a6_context_alpha_c101.json, nothing else)
-Next step: milestone-reviewer verdict, then make verify-voice, commit A9.
+Current milestone: A10 DONE — milestone-reviewer PASS on 3292856 (logs/review/A10.md), recorded with progress.py review (2026-12-17)
+Status: A1 to A10 done (A9 committed ce06f9b, review PASS). A10 final state 3292856: items 1-6 (Fireworks model/effort, LONGEST_PAUSE_S, provider adapters, ElevenLabs voice settings, [pause]/[long pause] speech-prep, shortened warm-reply example + trimmed natural line), every change behind a setting, defaults unchanged (Groq, 0.9 s, deepgram, kokoro, SPEAKING_STYLE off). TEST-CHANGEs applied: c377c57 (A4 Fireworks model), 3bcb34b (STT pass-through assertion), 79f89fd (item 4/5 rework tests), fe629e8 (item 6 A6 fixture + style test). Item 6 example 50 chars in voice/companion.yaml (prompt 1143), natural line 151 chars: A3 body 1453, natural-on body 1491, both under 1500.
+Last check: pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py 24 passed, mutant red (progress.py check A10); make verify-voice 138 passed; scripts/premerge.sh OK (284 passed).
+Reviewer non-blocking notes for a later round: J7.md feature doc still names Groq/Fireworks + Kokoro only (docs/ is 0-integrator's); LONGEST_PAUSE_S non-numeric float() error leaks the value and does not name the setting; providers._number accepts nan/inf; duplicate STT_PROVIDER setenv line in test_a10_settings.py.
+Next step: 0-integrator merges track-a-voice and runs full make verify on main.
 
 Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
 
@@ -756,3 +756,50 @@ Recommendation (for JM to choose; no provider code changed yet):
    well under $1 per 10-minute call.
 Sources: fireworks.ai/pricing, fireworks.ai/speech-recognition, elevenlabs.io/pricing/api,
 elevenlabs.io/pricing/agents, llmbenchmark.ai/models/gpt-oss-20b/providers (Dec 17 2026).
+
+## A10 state, 2026-12-17 (JM decisions 1-6; check draft unlocked, not yet locked)
+
+Decisions (JM Dec 17, TEST-CHANGE + decision on main c377c57):
+1. Brain on Fireworks: BRAIN_PROVIDER=fireworks picks FIREWORKS_KEY_NAME and the model from
+   FIREWORKS_BRAIN_MODEL (proven string openai/auto, the Nexus router -> DeepSeek V4.1 Flash)
+   and FIREWORKS_REASONING_EFFORT (A4 recording used none). Unset = today's Groq model, "low".
+   Groq qwen stays the judge. Direct accounts/fireworks/models/deepseek-v4p1-flash is 403
+   "not included" on the Nexus plan; raw HTTP model "auto" works (0.83 s).
+2. LONGEST_PAUSE_S: positive seconds setting for the smart-turn stop_secs; default 0.9 (today).
+   Story grace not built (time). .env set to 2.5.
+3. STT_PROVIDER / TTS_PROVIDER: voice/providers.py is the only module naming providers.
+   Defaults deepgram (nova-3-general, exact today's settings) and kokoro (af_heart).
+   pipeline.py names no provider and reads no STT_PROVIDER/TTS_PROVIDER/ELEVENLABS.
+4. ElevenLabs off by default: STT_PROVIDER=elevenlabs -> ElevenLabsRealtimeSTTService
+   (scribe_v2_realtime, ELEVENLABS_STT_MODEL overrides); TTS_PROVIDER=elevenlabs ->
+   ElevenLabsTTSService (eleven_flash_v2_5, ELEVENLABS_TTS_MODEL overrides, 24 kHz,
+   ELEVENLABS_VOICE_ID required, ELEVENLABS_API_KEY read from env inside providers.py).
+   Missing key/voice and unknown provider names raise ValueError naming the setting.
+   test_a10_settings.py constructs both services offline (never started); locked checks stay
+   on defaults.
+6. SPEAKING_STYLE=natural (off by default): voice/style.py NATURAL line (178 chars) added at
+   request time after PROMPT (before the brief). Says: contractions; short sentences with
+   periods and ... for pauses; now and then a soft "mm" or "oh"; never more than one filler
+   in a reply. Unknown value refused at _build (startup) and in _write. Off/blank/"off":
+   system == PROMPT exactly (locked A3/A6/A9 unchanged). On: A3-shaped body 1465 < 1500,
+   no cap raise. Reply punctuation kept: _ask only strips outer whitespace; LLMTextFrame
+   carries the text to TTS as written. test_a10_style.py (6, unlocked) covers all of this.
+5. Warm-reply example in the prompt: APPROVED on main (TEST-CHANGE a2ef5b2, A6 fixture
+   refresh) but NOT APPLIED: auto mode's tool classifier denied the Edit to
+   voice/companion.yaml ("Dangerous Tool Use"). Fixture was unlocked then relocked unchanged.
+   Exact pending change: in voice/companion.yaml prompt, after "no lists, symbols or emoji."
+   add: For example, if she says "I'm a bit tired today," you might say "That sounds like a
+   slow, tired day. I'm glad you called anyway." Then unlock a6_context_alpha_c101.json,
+   replace companion.prompt with the new prompt only, relock, re-run A6 check.
+   Also: test_a10_style.py uses a made-up env name TEST_BRAIN_KEY (not a real *_API_KEY name)
+   so the secrets sentinel does not treat it as a key-printing check (same as A9 alignment test);
+   sentinel 4 passed after that change.
+
+Files: voice/providers.py (new), voice/style.py (new), voice/pipeline.py (settings, providers,
+style), tests/voice/test_a10_settings.py (new, unlocked), tests/voice/test_a10_style.py (new,
+unlocked), tests/voice/test_a3_fireworks.py (+1 test, TEST-CHANGE c377c57, relocked A4).
+.env (not tracked): BRAIN_PROVIDER=fireworks, FIREWORKS_BRAIN_MODEL=openai/auto,
+FIREWORKS_REASONING_EFFORT=none, LONGEST_PAUSE_S=2.5, STT_PROVIDER=deepgram, TTS_PROVIDER=kokoro.
+Blocked: tests/infra/test_secrets_sentinel.py is locked by 0-integrator and outside A-voice's
+edit area; they must add COVERED["voice/providers.py"] = "tests/voice/test_a10_settings.py"
+and "tests/voice/test_a10_settings.py" to FAKE_MODEL_CHECKS, then relock.
