@@ -51,7 +51,10 @@ from pipecat.turns.user_turn_strategies import UserTurnStrategies
 from pipecat.utils.string import TextPartForConcatenation, concatenate_aggregated_text
 from pipecat.workers.runner import WorkerRunner
 
+from db import contract
+from voice import brief as brief_mod
 from voice import companion as companion_config
+from voice import director as director_mod
 from voice import guardrails
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
@@ -202,11 +205,14 @@ class Brain(FrameProcessor):
     the fixed script is pushed instead of asking the brain (never improvising), and `on_flag`
     is awaited with (finding, turn_no, quote, script) so the caller can save the alert."""
 
-    def __init__(self, context, key_name="GROQ_API_KEY", on_flag=None):
+    def __init__(self, context, key_name="GROQ_API_KEY", on_flag=None, companion_context=None):
         super().__init__()
         self._context = context
         self._key_name = key_name
         self._on_flag = on_flag
+        self._companion_context = companion_context  # load_context dict, or None (no brief)
+        self._moves = []  # DirectorMove of each finished reply, in order (for the brief)
+        self._pending_move = None  # the move of the reply being written
         self._drafted = None  # the words the current draft answers
         self._number = 0  # of the current draft
         self._draft = None  # the task writing it
@@ -261,6 +267,11 @@ class Brain(FrameProcessor):
         await self.push_frame(LLMFullResponseStartFrame())
         await self.push_frame(LLMTextFrame(finding.script))
         await self.push_frame(LLMFullResponseEndFrame())
+        if self._companion_context is not None:
+            # A guardrail reply is an assistant message with no director move: keep the
+            # move list aligned with the assistant turns (None = no move for this turn).
+            self._moves.append(None)
+            self._pending_move = None
         if self._on_flag is not None:
             try:
                 await self._on_flag(finding, 2 * self._her_turns - 1, finding.quote, finding.script)
@@ -311,6 +322,10 @@ class Brain(FrameProcessor):
         await self.push_frame(LLMFullResponseStartFrame())
         await self.push_frame(LLMTextFrame(text))
         await self.push_frame(LLMFullResponseEndFrame())
+        if number == self._ended and self._companion_context is not None \
+                and self._pending_move is not None:
+            self._moves.append(self._pending_move)
+            self._pending_move = None
 
     async def _ask(self, messages, tries):
         """(reply, None), or (None, why there is none). A second try only if it can help."""
@@ -339,9 +354,41 @@ class Brain(FrameProcessor):
             pass
         return None, _scrubbed(why, self._key_name)
 
+    def _as_turns(self, messages):
+        """The conversation as contract-shaped turns for the director: each companion turn
+        carries the move the director chose for it (at most one steer per call, no goal
+        raised twice)."""
+        turns, mine = [], 0
+        for message in messages:
+            if message.get("role") == "user":
+                turns.append({"turn_no": len(turns) + 1,
+                              "speaker": str(contract.Speaker.RESIDENT),
+                              "text": str(message.get("content", ""))})
+            elif message.get("role") == "assistant":
+                turn = {"turn_no": len(turns) + 1,
+                        "speaker": str(contract.Speaker.COMPANION),
+                        "text": str(message.get("content", ""))}
+                move = self._moves[mine] if mine < len(self._moves) else None
+                if move is not None:
+                    turn["move"] = str(move.move)
+                    if move.mission_goal_id is not None:
+                        turn["mission_goal_id"] = str(move.mission_goal_id)
+                mine += 1
+                turns.append(turn)
+        return turns
+
     async def _write(self, messages):
+        system = PROMPT
+        if self._companion_context is not None:
+            # The good-sample brain: her memory and at most one gentle intention, chosen by
+            # plain code (voice/director.py, voice/missions.py, voice/brief.py). Without a
+            # companion_context (unit tests, A3's request check) the request is PROMPT alone.
+            turns = self._as_turns(messages)
+            move = director_mod.pick_move(self._companion_context, turns)
+            self._pending_move = move
+            system = PROMPT + "\n\n" + brief_mod.brief(self._companion_context, turns, move.move)
         asked = await OpenAILLMAdapter().get_llm_invocation_params(
-            LLMContext(messages), system_instruction=PROMPT, convert_developer_to_user=False)
+            LLMContext(messages), system_instruction=system, convert_developer_to_user=False)
         if self._key_name != FIREWORKS_KEY_NAME:
             await _pace.take()  # Groq's free limits only
         model, url = ((FIREWORKS_MODEL, FIREWORKS_URL) if self._key_name == FIREWORKS_KEY_NAME
@@ -468,7 +515,7 @@ def flag_writer(conn, call_id, resident_id):
     return on_flag
 
 
-def _build(speaker, stt_key_name, brain_key_name, on_flag=None):
+def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_context=None):
     """The processors in order, and the three that remember what happened."""
     stt = Deepgram(api_key=os.environ.get(stt_key_name, "").strip(), sample_rate=SAMPLE_RATE,
                    settings=DeepgramSTTService.Settings(model="nova-3-general"))
@@ -480,21 +527,27 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None):
             stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=turn)])))
     ears, mouth = Ears(), Mouth(speaker)
     voice = KokoroTTSService(settings=KokoroTTSService.Settings(voice=VOICE))
-    brain = Brain(context, brain_key_name, on_flag)
+    brain = Brain(context, brain_key_name, on_flag, companion_context=companion_context)
     pipeline = Pipeline([stt, ears, heard_by, brain, voice, Gate(), mouth, spoken_by])
     return pipeline, ears, brain, mouth
 
 
 async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
-                  brain_key_name="GROQ_API_KEY", on_flag=None):
+                  brain_key_name="GROQ_API_KEY", on_flag=None, companion_context=None,
+                  stop=None):
     """Listens until she has had her answer. Takes the keys' names, never their values.
-    `on_flag` is awaited when the live guardrails fire, to save the alert and event."""
+    `on_flag` is awaited when the live guardrails fire, to save the alert and event.
+    `companion_context` is a load_context dict: with it the brain sends the prompt plus her
+    memory brief and at most one gentle intention (voice/brief.py); without it, the prompt alone.
+    `stop` is an asyncio.Event for a multi-turn call (voice/testing/live_call.py): when given,
+    the loop keeps listening until it is set instead of returning after her first answer."""
     _quiet_logs()
     if os.environ.get("BRAIN_PROVIDER") == "fireworks":
         brain_key_name = FIREWORKS_KEY_NAME
     await _warm_up()  # both before listening, so neither is a silence after her words
     await _pace.wait()
-    pipeline, ears, brain, mouth = _build(speaker, stt_key_name, brain_key_name, on_flag)
+    pipeline, ears, brain, mouth = _build(speaker, stt_key_name, brain_key_name, on_flag,
+                                          companion_context)
     worker = PipelineWorker(pipeline, enable_rtvi=False,
                             params=PipelineParams(audio_in_sample_rate=SAMPLE_RATE))
     started, errors = asyncio.Event(), []
@@ -517,7 +570,7 @@ async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
     await runner.add_workers(worker)
     running, feeding = asyncio.create_task(runner.run()), asyncio.create_task(feed())
     try:
-        while not (errors or mouth.done()):
+        while not (errors or (mouth.done() if stop is None else stop.is_set())):
             if running.done() or feeding.done():
                 raise PipelineError("the pipeline stopped before she was answered")
             await asyncio.sleep(0.05)
