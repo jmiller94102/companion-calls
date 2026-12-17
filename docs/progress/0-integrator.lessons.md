@@ -190,3 +190,9 @@ Symptom: after review 05 and 08 printed DONE, the progress json showed them back
 Root cause: progress.py check 04 (started 08:05) held its own in-memory state from before the reviews and saved it whole when the check failed at 08:45, overwriting the later review saves.
 Rule: never run progress.py review/now/lock/beat while a progress.py check is running in the same session; wait for the check to exit, then re-apply and verify the json.
 Enforced by: re-recorded review 05 and 08 after the check exited; check the json after any concurrent progress.py command
+
+## 2026-12-17T20:04:34Z · 0-integrator · 06 · review failed
+Symptom: 06 review FAIL (2026-12-17): the check sets os.environ DATA_MODE=live at module import; pytest imports it during collection in make verify, so the whole verify runs in live mode (seed --reset refuses, dashboard tests get LIVE banner). Must set live mode only inside its own tests. Fixing under TEST-CHANGE.
+Root cause: the draft 06 check set DATA_MODE=live at module level; pytest imports every collected module, so the setting leaked into the whole make verify process (and the draft was written in a worktree that never ran make verify with it)
+Rule: a test that needs another data mode sets it inside its own tests only (monkeypatch fixture), never at module import; run make verify with a new check file in the tree before locking or reviewing it
+Enforced by: TEST-CHANGE 2026-12-17 for tests/integration/test_06_live_skeleton.py (autouse monkeypatch fixture), relocked with 06; re-run check 06, make verify, re-review
