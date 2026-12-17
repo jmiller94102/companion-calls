@@ -14,12 +14,18 @@ SCRIPT[guardrail]
 record_flag(conn, call_id, resident_id, turn_no, finding, quote, companion_said) -> alert_id
     Saves an open alert (urgent for crisis, abuse and active scam; same day for a scam mention
     without loss), the live guardrail_checks row, and the guardrail.live_flag event in
-    call_events. Only a person closes a safety alert: this module never changes one."""
+    call_events. For an urgent alert it then asks voice/notifier.py to tell a person; if that
+    fails the error is caught and logged without keys and the alert stays saved and open.
+    Only a person closes a safety alert: this module never changes one."""
 import dataclasses
 import datetime as dt
+import logging
 import re
 
 from db import contract
+from voice import notifier, stt
+
+log = logging.getLogger(__name__)
 
 # Phrases are lowercase words only: her words are normalised to a-z0-9 before matching, so
 # "don't" and "dont" both match "dont", and a phrase never matches inside a longer word.
@@ -379,4 +385,10 @@ def record_flag(conn, call_id, resident_id, turn_no, finding, quote, companion_s
             "alert_id": alert["id"],
         },
     })
+    if finding.level == contract.AlertLevel.URGENT:
+        try:
+            notifier.send(alert)
+        except Exception as error:  # the alert stays saved and open; a person still sees it
+            log.warning("alert %s not sent: %s: %s", alert["id"], type(error).__name__,
+                        stt._scrubbed(str(error)))
     return alert["id"]
