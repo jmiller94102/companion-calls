@@ -140,7 +140,8 @@ def test_success(world, page, evidence):
     evidence.record("the staff page previews her email with her moment",
                     email.count() == 1 and LINE1 in email.inner_text())
     evidence.record("the previewed email holds 0 banned words",
-                    family_note.banned_hits(email.inner_text()) == [])
+                    family_note.banned_hits(
+                        email.inner_text().replace("not medical information", "")) == [])
     evidence.screenshot(page, "family-success")
     evidence.save(10)
     assert evidence.data["checks"] and all(c["ok"] for c in evidence.data["checks"])
@@ -169,6 +170,8 @@ def test_hold(world, page, evidence):
     evidence.record("the staff page shows the held notice and no email",
                     section.locator('[data-testid="held"]').count() == 1
                     and section.locator('[data-testid="email"]').count() == 0)
+    evidence.record("the staff page still shows the mode banner",
+                    page.locator('[data-testid="mode-banner"]').inner_text() == "FAKE DATA")
     evidence.screenshot(page, "family-hold")
     evidence.save(8)
     assert evidence.data["checks"] and all(c["ok"] for c in evidence.data["checks"])

@@ -148,3 +148,9 @@ Symptom: exit 1; test_success: "an alert's call link opens that call's page" fai
 Root cause: the J2 draft test asserted "Charlie," on call c405, but the seed gives c405 and alert e003 to resident a004 (Delta); the test was wrong, the app was right
 Rule: when a journey draft fails on seeded names, check db/seed and the DB row before touching product code; a wrong draft test needs a TEST-CHANGE (delegated 2026-12-16 night) with a one-word, stricter fix
 Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/test_j2_dashboard.py (Charlie -> Delta), relocked; re-run check 08
+
+## 2026-12-17T06:22:05Z · 0-integrator · 09 · check failed
+Symptom: test_success "the previewed email holds 0 banned words" failed; test_hold save(8) with 7 checks
+Root cause: the J3 draft checked banned words over the whole preview including the locked signoff "not medical information." (locked C4 strips that phrase first), and test_hold called save(8) while recording only 7 checks
+Rule: a draft journey test must follow the locked rules it overlaps (mirror C4's signoff strip); save(N) must equal the record count; fix wrong drafts by TEST-CHANGE add-only/stricter, never by dropping the locked count
+Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/test_j3_family_update.py (strip signoff phrase; add mode-banner check as 8th), relocked; re-run check 09

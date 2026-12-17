@@ -349,8 +349,9 @@
       "sha256": "c9f427d7e08fbff8a9278eea9e28ab04d72bd05a9c2da96db7660222b41c6e9f"
     },
     "tests/journeys/test_j3_family_update.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/journeys/test_j3_family_update.py \u00b7 the locked signoff phrase, and test_hold's 8th check",
       "milestone": "07",
-      "sha256": "53aa09d4b4879556d7634e501a00f4790d65ed05a7e99f72060ea260cd9c24e5"
+      "sha256": "9858e13645f720a1ac79283bee28a07ca0ed8dd5999d23669bc9c66c0c0f6fb8"
     },
     "tests/journeys/test_j4_clinician_flag.py": {
       "milestone": "07",
