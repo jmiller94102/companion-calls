@@ -9,6 +9,7 @@
 # verify-contract) or main's full hook verify. Run it after `git merge main` on your branch.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+export PATH="$PWD/.venv/bin:$PATH"  # same as the Makefile: checks run with the venv's python3
 fail=0
 echo "premerge: audit"
 python3 scripts/integrity.py audit || fail=1
