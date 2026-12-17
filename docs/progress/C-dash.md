@@ -751,3 +751,20 @@ chapter bar.
   Non-blocking notes it left for 0-integrator: docs/features/J1.md and the DECISIONS C8 entry
   predate the 4 tests added before locking; the locked test file's docstring still says
   "unlocked check" (cannot edit while locked).
+
+# Call review turns as a phone-message thread (2026-12-17, JM request, after C8 lock)
+
+- call.html: each turn is a bubble: resident left, grey (var(--tag-bg), tail bottom-left);
+  companion right, blue (#2563eb, white text, tail bottom-right). The turn number and name
+  (b) sit as a small caption inside the bubble, the text below, and the stored Move line stays
+  inside the companion bubble; private tag, guardrail, wrong-memory and flag-quote marks stay
+  inside their turn's bubble. No test ids changed (turn, turn-text, director-move, etc.).
+- page.html: .turn is now a flex row (from-resident flex-start, from-companion flex-end),
+  .msg bubble, .msg-meta, .msg-body; dark mode uses the token colours for the resident bubble.
+- No C8 test file edit (it is locked); locked call-page checks and C8 82 passed before the
+  full verify-dash (827 passed).
+- Top bar dedupe (JM: remove duplicate toolbar when there is a side rail): _bar.html hides the
+  top nav on the app shell (workspace pages have the rail); _rail.html wraps its link groups
+  in the page's one nav element, so nav count stays 1 and the locked link tests (Trends,
+  Alerts from workspace pages) click the rail. Plain-shell whole pages (/trends, /alerts,
+  /family, errors) keep the top nav exactly as locked. C8 + c3 link tests pass (5 passed).
