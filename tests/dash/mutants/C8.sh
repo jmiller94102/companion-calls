@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# The call-rhythm strip drops its newest call: bubble counts no longer match the rows.
+# The conversation card swaps the resident and companion speaking-time metrics.
 cat >> dashboard/crm.py <<'PY'
 
 
-_real_bubbles = bubbles
+_real_tracks = call_tracks
 
 
-def bubbles(calls, timezone, width=260, height=40):
-    ordered = sorted(calls, key=lambda c: (c["scheduled_at"], str(c["id"])))[:-1]
-    return _real_bubbles(ordered, timezone, width, height)
+def call_tracks(turns, duration_s=None):
+    found = _real_tracks(turns, duration_s)
+    if found:
+        metrics = found["metrics"]
+        metrics[1]["value"], metrics[2]["value"] = metrics[2]["value"], metrics[1]["value"]
+    return found
 PY

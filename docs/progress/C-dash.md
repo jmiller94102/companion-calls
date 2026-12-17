@@ -721,3 +721,33 @@ chapter bar.
   legend and sentiment against SQL for every fake call. Unlocked.
 - Per-turn sentiment is not stored anywhere (only judge sentiment_start/end per call and
   calls.mood), so the sentiment bar spans the call start -> end; nothing is invented.
+
+# C8 · CRM-style dashboard UX locked (2026-12-17, 0-integrator: finish everything today)
+
+- Milestones C8 row merged from main (a4ea5ab): Check pytest tests/dash/test_c8_ux.py,
+  mutant "Break the conversation card (swap resident and companion speaking time)".
+- Mutant C8.sh rewritten: wraps call_tracks and swaps the Resident and Companion
+  speaking-time metric values; test_conversation_metrics_match_the_call_and_its_turns goes red.
+- progress.py lock C8 --allow-green (the UX already exists; the mutant proves the check can
+  fail): 20 tests, the C8 test file and its mutant locked.
+- progress.py check C8: PASS (20 passed, mutant red).
+- JM feedback folded in before locking:
+  - Conversation chapters now labelled by topic words (1-3 words, e.g. Family, Weather, Food,
+    Garden, Sleep, Feelings, Small talk) from a plain-code keyword list in crm.py (TOPICS /
+    topic_of), coloured by speaker. Not a finding; a reading aid.
+  - Companion moves (Laugh, Label, Steer, Mirror, Follow up, Comfort) shown as a stats box
+    (count + time each) and as coloured circle markers on the companion track (SVG circle
+    with title Turn N: Move; rect count per turn unchanged).
+  - "Resident feedback · simulated survey" card on the call review: simulated follow-up call
+    transcript + feedback score 1-5 (check-in row felt_heard/enjoyed/felt_pushed when present,
+    else post-call mood + 3), judge mean of the five pass-1 scores, gap and verdict (agree /
+    resident rates higher / resident rates lower / not comparable). Plain code, nothing placed
+    or saved; card says simulated. Resident account call rows get a one-line summary
+    (data-testid call-feedback).
+  - 4 more C8 tests: topic unit test, chapters by topic/speaker, move stats + markers, feedback
+    card + account feedback line (20 tests total).
+- make verify-dash: 827 passed; make audit passed; secrets scan passed.
+- Pack logs/review/C8.md; milestone-reviewer verdict PASS (recorded with progress.py review C8).
+  Non-blocking notes it left for 0-integrator: docs/features/J1.md and the DECISIONS C8 entry
+  predate the 4 tests added before locking; the locked test file's docstring still says
+  "unlocked check" (cannot edit while locked).

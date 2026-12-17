@@ -41,6 +41,10 @@
       "milestone": "C7",
       "sha256": "88160d920ab20d2402af8cdfc05d608de84cb08deca033763cf614e3f9be067e"
     },
+    "tests/dash/mutants/C8.sh": {
+      "milestone": "C8",
+      "sha256": "5af12a7651524991302c045f279d579b8c2d64e5103c511c5dbf9f370271d1dd"
+    },
     "tests/dash/test_c2_banner.py": {
       "milestone": "C3",
       "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
@@ -81,6 +85,10 @@
       "changed_by_decision": "2026-12-15 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c7_family_note.py \u00b7 fix the test's own mistakes and add cases",
       "milestone": "C7",
       "sha256": "ca9f4df6320689f733f473a82b6c693dbd289a279cf7c5425141f0ec60dd4640"
+    },
+    "tests/dash/test_c8_ux.py": {
+      "milestone": "C8",
+      "sha256": "5b5a240bfa1473b819497dbc7c25a3f926f53643b383cbbcee606bbfbd4e4851"
     },
     "tests/dash/verify_c4.py": {
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py tests/dash/mutants/C4_sweep.py tests/dash/verify_c4.py \u00b7 C4's privacy fix lands: fold in the review cases and fix the stale guard scripts",
@@ -134,6 +142,13 @@
       "min_passed": 188,
       "mutant": "tests/dash/mutants/C7.sh",
       "red_first": "skipped: fixed the test's own mistakes, added sweep gaps"
+    },
+    "C8": {
+      "check": "pytest tests/dash/test_c8_ux.py",
+      "head": "e2247879c6cfc87efdb7df7a5a57d5e43330616a",
+      "min_passed": 20,
+      "mutant": "tests/dash/mutants/C8.sh",
+      "red_first": "skipped: C8 checks the existing CRM dashboard UX (already built while unlocked); the swap-speaking-time mutant proves the check can fail"
     }
   },
   "session": "C-dash"
