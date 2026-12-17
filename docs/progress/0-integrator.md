@@ -94,10 +94,11 @@ Main queue, in order:
    area-verify commit rule (9f092c8, 0b19330, 941abb5). merge-queue relock failed on the old
    integrity.py (missing test_01/02_strict entries) — fixed once key-guards merges.
    DONE on main: key-guards merged 4b206f6 + relock 6af722e (dropped test_01/02_strict entries,
-   relocked integrity.py and test_04_merge.py), track-c-dash merged 79ffcce (C4 + J3 staff surface).
-   In flight in background: merge-queue claude/m05-validate-4914fc (b49f482). Next on main:
-   m05 live cases + lock/check/mutate/review 05, 04 re-check, J1/J2/J3 locks (07 after a4-finish
-   commits A5, 08, 09 now C-dash staff surface is on main).
+   relocked integrity.py and test_04_merge.py), track-c-dash merged 79ffcce (C4 + J3 staff surface),
+   m05 merged 839de20, A5 (track-a-voice) merged fd70350, fast hook gate d7cd436 (scripts/hook-gate.sh
+   ~75s; full make verify at milestones/check 04), 05 locked af37714, 05 check PASS, mutant red,
+   review PASS -> 05 DONE. 04 re-check running in background. Next: J1/J2/J3 locks, B4 from b3-b4,
+   A6 from A-voice, J4/J5 drafts merged after code.
 2. key-guards DONE (17a2d48 on claude/key-guards-d022b3, merged main ace3dab): relock now drops
    unlocked entries whose file is gone (tests/contract/test_01_strict.py, test_02_strict.py) and
    prints them; 39 fast tests pass, secrets scan clean. TODO on main: merge that branch, run
