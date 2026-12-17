@@ -374,3 +374,17 @@ running; both A10 test files relocked under 79f89fd. Fresh TEST-CHANGE heading f
 tests/voice/test_a10_settings.py logged 3bcb34b (reviewer note: assert _build's STT
 pass-through kwargs); fork merges main, adds it, relocks, re-checks, premerges, packs,
 reviewer once, sends sha + verdict. Reviewer PASS on a86ff92 is superseded, not recorded.
+
+## State 2026-12-17 15:25
+
+Main at 92ab9ee. JM chose SHORTEN for the A10 warm-reply example (A3 cap stays 1500; logged
+92ab9ee). Constraint: E <= 97 chars (A3 3-turn body 1400 + 2 + E <= 1499) and L + E <= 216
+(natural-on body 1279 + 2 + L + 2 + E <= 1499), so the natural line (210) must be trimmed too.
+Fork drafts the exact shortened example + trimmed natural line, measures both bodies, sends
+strings; 0-integrator logs fresh TEST-CHANGE headings (a6_context_alpha_c101.json + any A10
+test naming the line); fork applies, relocks A10, checks, verify-voice, premerge, packs,
+reviewer once, sends sha + verdict. A10 does not merge until item 6 is in.
+B-sim: third B5 recording approved for tomorrow (bb172ce); B-sim tells 0-integrator before
+start and regenerates the 10-label note for JM's check.
+Dashboard: dash-ux-review started a copy on 127.0.0.1:8000 (fake_c) from its worktree; main's
+dashboard stays on 8791.
