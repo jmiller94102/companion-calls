@@ -1,12 +1,15 @@
 # B-sim progress
 
-Current milestone: B3 · Speech metrics in code
-Status: B3 check passed 2026-12-14 (22 passed, mutant red) under the TEST-CHANGE on main (a5283bd).
-Code in scoring/metrics.py, her word lists in scoring/her_words.json. make verify 492 passed.
-PAUSED by JM (weekly allowance; voice loop first). Start no new step until told.
-B3 is NOT done: its review failed. JM: leave the locked test until after the demo. Then, with a
-TEST-CHANGE, add: repeat window days 3 and 10 count, days 2 and 11 do not; a 4-word answer is not
-short (test_b3_metrics.py:238 and :139). Then review, then B4, B8, B5, B7.
+Current milestone: B4 · Baselines and flags
+Status: B3 DONE 2026-12-16. Under the 2026-12-16 TEST-CHANGE (main b1cc5a2) two boundary cases
+were added to tests/scoring/test_b3_metrics.py, add-only: the 3-to-10-day repeat window pinned
+one earlier call at a time (days 3 and 10 count 1, days 2 and 11 count 0), and a 4-word turn
+expecting short_answer_ratio 0.0. Re-locked with B3 (23 tests), check 23 passed, mutant red,
+review PASS. Each new case was tried against its planted bug (SHORT_ANSWER_WORDS = 4,
+REPEAT_DAYS range(2,10) and range(4,12)) and turned red. Branch merged main 2a2457e (b3b09f4),
+make verify 1234 passed.
+B4 (Baselines and flags) next, then B8, B5, B7.
+B3 code: scoring/metrics.py, her word lists in scoring/her_words.json.
 B2 done, accepted by JM, not reviewed; its replay is committed (38c5a5a).
 Open questions (limits kept on purpose): the prompt was tuned on the labeled set, so its
 precision and recall overstate new calls. Dates use listed past verbs: an unlisted tense gives

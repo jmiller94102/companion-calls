@@ -139,6 +139,16 @@ def test_fillers_short_answers_and_an_odd_median():
             mood_words_per_100w=0.0, talk_share=1.0, short_answer_ratio=0.5)
 
 
+def test_a_four_word_answer_is_not_short():
+    # short is at most 3 words: the step past the limit, 4 words, is not a short answer
+    turns = [her(1, [("We", 0, 200), ("went", 300, 500), ("to", 600, 700),
+                     ("town.", 800, 1100)])]
+    assert_all(measure(turns), asr_mean_confidence=0.9, user_speech_seconds=1.1, word_count=4,
+            words_per_minute=4 * 60_000 / 1100, pause_ratio=0.0, fillers_per_100w=0.0,
+            vague_words_per_100w=0.0, mean_utterance_words=4.0, mood_words_per_100w=0.0,
+            talk_share=1.0, short_answer_ratio=0.0)
+
+
 def test_a_mark_with_no_letters_is_not_a_word():
     turns = [her(1, [("I", 0, 100), ("don’t", 200, 500), ("—", 600, 700),
                      ("know", 1500, 1800)])]
@@ -238,6 +248,10 @@ def test_a_repeat_across_days_is_3_to_10_days_old():
     assert_some(measure(today, earlier), repeats_across_days=2, repeats_within_call=0)
     both = [said(1, f"{store} {tomato}")]
     assert_some(measure(both, earlier), repeats_across_days=1)
+    # the window edges, one earlier call at a time: 3 and 10 days back count, 2 and 11 do not
+    for days_ago, want in ((3, 1), (10, 1), (2, 0), (11, 0)):
+        assert_some(measure([said(1, GOAT)], [call(days_ago, GOAT)]),
+                    repeats_across_days=want)
 
 
 # ---------- quality ----------
