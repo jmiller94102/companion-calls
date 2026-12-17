@@ -561,3 +561,11 @@ safe. B-sim unlocked the four B5 files under caf6c6f. Pending shas to merge afte
 track-a-voice (A3 LONGEST_PAUSE_S=2.0 rerun + reverse-failover 5f92622) and track-c-dash
 (JM's mission goals/accomplished/segments request). Then B5 verify-sim + commit + merge, then
 full make verify on main.
+
+## State 2026-12-17 15:34 PST (23:34 UTC)
+
+JM wants other items unblocked first: B-sim killing the B7 run (only ~3 min in). Order:
+(1) merge track-a-voice (A3 rerun + reverse failover) and track-c-dash (mission feature),
+run full make verify on main; (2) B5 recording 00:00 UTC, replay, lock, check, pack,
+reviewer, verify-sim + commit; (3) relaunch B7 (21-day, ~45 + 11 min), pack, reviewer,
+premerge, commit; (4) merge track-b-sim and final full make verify.
