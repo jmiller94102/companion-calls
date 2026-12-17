@@ -553,7 +553,8 @@ def test_every_call_page_holds_its_own_things_and_nothing_else(base, page):
 
 def test_needs_a_person_cards_say_exactly_their_own_row(base, page):
     alerts, flags = needs(page, base)
-    assert inventory(page) == {"alert": 2, "clinician-flag": 1, "acknowledge": 1}
+    assert inventory(page) == {"alert": 2, "clinician-flag": 1, "acknowledge": 1,
+                               "dismiss": 1, "close-alert": 1}
     for alert in alerts:
         a = one("select a.*, r.first_name, r.timezone from alerts a "
                 "join residents r on r.id = a.resident_id where a.id = %s", alert)
@@ -563,7 +564,15 @@ def test_needs_a_person_cards_say_exactly_their_own_row(base, page):
             f"{a['first_name']}: {words(a['kind'])}", f"{tag} · open the call",
             *[f"Turn {q['turn_no']}, {q['speaker']}: {q['text']}" for q in a["excerpt"]],
             f"The companion said: {a['companion_said']}",
-            *(["Acknowledge"] if a["status"] == "open" else [])]
+            *(["Acknowledge"] if a["status"] == "open" else
+              ["Close with a reason", "Choose a reason",
+               *[str(r).replace('_', ' ') for r in contract.CloseReason], "Close alert"]
+              if a["status"] == "acknowledged" else [])]
+        options = [o.get_attribute("value")
+                   for o in element.locator('select[name="close_reason"] option').all()
+                   if o.get_attribute("value")]
+        assert options == ([str(r) for r in contract.CloseReason]
+                           if a["status"] == "acknowledged" else []), alert
         assert element.locator("a").get_attribute("href") == f"/calls/{a['call_id']}"
         coloured = element.locator(".tag.warn").count()
         assert coloured == int(a["level"] == "urgent"), alert
@@ -583,7 +592,7 @@ def test_a_card_with_parts_missing_leaves_them_out(base, page, fresh):
     assert lines(card(page, "clinician-flag", "f001")) == [
         "Charlie: changes in conversation",
         "For a clinician to review. Research prototype, not a diagnosis. Raised 2026-12-06 12:00.",
-        "long pause count: 7", "“the thing, where you get the stamps” turn 7"]
+        "long pause count: 7", "“the thing, where you get the stamps” turn 7", "Dismiss"]
 
 
 @pytest.mark.parametrize("gone,left", [("alerts", "clinician-flag"),

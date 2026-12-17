@@ -45,7 +45,16 @@ Merged main (2ae379a then 0b95946; hook-gate OK). Implemented in dashboard/ only
   /needs-a-person inventory and card lines without the Dismiss button and the close-alert form
   that J4/J5 require; no code satisfies both. No locked file edited. secrets_scan clean.
 
-### TEST-CHANGE proposed (needs JM / 0-integrator approval; not applied)
+### TEST-CHANGE applied (2026-12-16 night, main 80a6ca8, JM delegated 2026-12-16 night)
+Merged main (5daba01, includes the DECISIONS heading; hook-gate OK on retry after a shared-DB
+schema race with A-voice's premerge). Unlocked tests/dash/test_c2_pages.py, applied exactly the
+proposed add-only/stricter change (inventory adds dismiss + close-alert; the acknowledged alert's
+lines gain the close-form lines and its select options are asserted against contract.CloseReason;
+the bare flag card's lines gain "Dismiss"). Relocked with C2. Targeted run: tests/dash/
+test_c2_pages.py 62 + tests/dash/test_j4_j5_surfaces.py 27 = 89 passed. progress.py check C2:
+PASS (62 passed, mutant red). No other locked test edited.
+
+Original proposal (applied as written):
 tests/dash/test_c2_pages.py only, add-only/stricter. Proposed DECISIONS entry:
 
     ## 2026-12-16 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · /needs-a-person gains the J4 Dismiss button and the J5 close-alert form
