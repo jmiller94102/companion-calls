@@ -312,8 +312,9 @@
       "sha256": "11a34356d712a6d3b45fea37324f2343bafc82f26cd3603620797f7164ecc611"
     },
     "tests/infra/test_secrets_sentinel_gaps.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel_gaps.py \u00b7 A10: ELEVENLABS_API_KEY runs under the sentinel; the Fireworks scenario ignores .env brain settings",
       "milestone": "05",
-      "sha256": "bdfac358d926f6d30be35490dc318544bf16422c62cc6f935e8f017a396c9a9f"
+      "sha256": "68d5e49ad36429c1acd5eac1e61828a45f247a945edb7e98893f1de1b5d3b66f"
     },
     "tests/integration/mutants/04.sh": {
       "milestone": "04",
