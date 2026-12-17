@@ -46,9 +46,9 @@
       "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
     },
     "tests/dash/test_c2_pages.py": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c2_pages.py \u00b7 add the three cases C2's review found",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c2_pages.py \u00b7 /needs-a-person gains the J4 Dismiss button and the J5 close-alert form",
       "milestone": "C2",
-      "sha256": "b51908c1462fcae4a1037523d47faa67cd459215d8b5e1d1910dbf5fe252bf74"
+      "sha256": "08ded5f865317219000d46c038dbb03db7e22a6d30beb693ab4c7b8b8a144089"
     },
     "tests/dash/test_c2_review.py": {
       "milestone": "C2",

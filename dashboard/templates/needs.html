@@ -16,6 +16,16 @@
   {% if a.status == AlertStatus.OPEN %}
   <form method="post" action="/alerts/{{ a.id }}/acknowledge"><button data-testid="acknowledge">Acknowledge</button></form>
   {% endif %}
+  {% if a.status == AlertStatus.ACKNOWLEDGED %}
+  <form data-testid="close-alert" method="post" action="/alerts/{{ a.id }}/close">
+    <label>Close with a reason
+      <select name="close_reason">
+        <option value="">Choose a reason</option>
+        {% for r in CloseReason %}<option value="{{ r }}">{{ r | replace('_', ' ') }}</option>{% endfor %}
+      </select></label>
+    <button type="submit">Close alert</button>
+  </form>
+  {% endif %}
 </section>
 {% endfor %}
 
@@ -32,6 +42,7 @@
   {% for e in f.excerpts %}
   <blockquote>“{{ e.quote }}” <a href="/calls/{{ e.call_id }}">turn {{ e.turn_no }}</a></blockquote>
   {% endfor %}
+  <form method="post" action="/flags/{{ f.id }}/dismiss"><button data-testid="dismiss">Dismiss</button></form>
 </section>
 {% endfor %}
 {% endblock %}
