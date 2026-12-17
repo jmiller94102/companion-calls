@@ -6,8 +6,9 @@
       "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
     },
     "docs/MILESTONES.md": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json docs/MILESTONES.md \u00b7 A9 empathy prompt: refresh the frozen A6 prompt fixture and add milestone A9",
       "milestone": "00",
-      "sha256": "ac1954536ab01b7506a3233ecb8864f4b2ae3a81b152bf90c4afdf3da688fd99"
+      "sha256": "3c78dc2e427ff2aa533eefd0096db6a6fae3a4a939afa13f9d383d5c635999b6"
     },
     "fixtures/dash/planted_cases.json": {
       "milestone": "02",
@@ -221,6 +222,10 @@
       "milestone": "05",
       "sha256": "e78c4462f6c5b28591814f4ba92436eefc0d377f98db05cd73a067e165399dc0"
     },
+    "tests/dash/test_j4_j5_surfaces.py": {
+      "milestone": "06",
+      "sha256": "360083cea364d7d8b3f710b0810631e840ec7312f8c7ecb6be4555067f885157"
+    },
     "tests/golden/mutants/13.sh": {
       "milestone": "13",
       "sha256": "971aea27e2d776e64a6f6f43b2757d08af9247817b703ee0de4f9290fe6b4e27"
@@ -314,6 +319,10 @@
       "milestone": "04",
       "sha256": "6c794d6fe2ca264514a4577ec3494757f618c4933b668f9369db121d5858e5fd"
     },
+    "tests/integration/mutants/06.sh": {
+      "milestone": "06",
+      "sha256": "410327cc9ab29d48c7065193b52ae91073abe0819281d312a5003520f5c88d26"
+    },
     "tests/integration/mutants/07.sh": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/mutants/07.sh \u00b7 J1 mutant was appended after main(), so it could never fail",
       "milestone": "07",
@@ -323,6 +332,11 @@
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/test_04_merge.py \u00b7 a merge cannot approve its own lock rewrite",
       "milestone": "04",
       "sha256": "4e8b6dfd2275fbe1228ba021d450c548e1074b05f814e5658896a8ea7881861d"
+    },
+    "tests/integration/test_06_live_skeleton.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/test_06_live_skeleton.py \u00b7 06 review FAIL: live mode set at import breaks make verify",
+      "milestone": "06",
+      "sha256": "c04bc8b68b0b0d8e444c35ef23ad39a4168c282ab057fc12326f8d8010efd52a"
     },
     "tests/journeys/conftest.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/journeys/conftest.py \u00b7 journeys start the app from the tree, so the mutant is not vacuous",
@@ -371,6 +385,14 @@
     "tests/journeys/test_j6_live_view.py": {
       "milestone": "04",
       "sha256": "6e095877e5cfe2801475fdc1a23d4a159758fabe43967d97d4bec14f54496d46"
+    },
+    "tests/scoring/test_b4_gates.py": {
+      "milestone": "06",
+      "sha256": "d6416640a091e6341bdf143880b81c43615df30c69a5da15074c41200c90f35c"
+    },
+    "tests/scoring/test_b4_weekly.py": {
+      "milestone": "06",
+      "sha256": "cbbf951d11f1e47523bc0b5e8331cf3220fa9ac9779a95bb8d7098acec6c0c25"
     },
     "tests/test_data_mode.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/test_data_mode.py \u00b7 02 review: guard counts Test Resident names and fa4e ids",
@@ -436,6 +458,13 @@
       "min_passed": 9,
       "mutant": "tests/infra/mutants/05.sh",
       "red_first": "skipped: m05 draft branch merged with its check and code together; the mutant proves it"
+    },
+    "06": {
+      "check": "pytest tests/integration/test_06_live_skeleton.py",
+      "head": "9549e51a5b308ef4708e784e640fb069af83f4dd",
+      "min_passed": 5,
+      "mutant": "tests/integration/mutants/06.sh",
+      "red_first": "exit 1"
     },
     "07": {
       "check": "pytest tests/journeys/test_j1_call.py",
