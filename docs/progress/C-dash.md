@@ -699,3 +699,25 @@ redo past data unless trivial.
 - tests/dash/test_c8_ux.py: 2 new tests (13 total) compare the call card rows and account
   lines against SQL for c304 and c101. C8 mutant unchanged.
 - Merged main (c377c57) into track-c-dash before verify-dash; branch held for 0-integrator.
+
+# Conversation card: speaking-time metrics, chapters, sentiment (2026-12-17, JM feedback)
+
+JM asked for metrics in the Conversation card (total call time, resident speaking time,
+companion speaking time) and a timeline segmented by text and sentiment like a player's
+chapter bar.
+- dashboard/crm.py: call_tracks(turns, duration_s) now also returns metrics (total from
+  calls.duration_s, else the last turn's end; speaking time = sum of each speaker's
+  ended_ms - started_ms), chapters (each turn from its start to the next turn's start,
+  coloured and labelled by the stored director move for companion turns, else Resident /
+  Companion), chapter_legend (tone, count, time) and sentiment_of(reviews) (judge pass 1
+  sentiment_start / sentiment_end as words and tones; "not recorded" when absent).
+  Colours/labels come from Move / Speaker / Tone in db/contract.py; nothing is scored.
+- call.html: three metric blocks, chapter strip (HTML flex, width by time), legend, then the
+  existing speaker SVG (still one rect per turn), then the judge sentiment gradient bar with
+  Start / End labels. No new data-testid (locked call-page inventory unchanged); no new SVG
+  rects in main.
+- page.html: tone custom properties and CSS for metrics, chapters, sentiment bar.
+- tests/dash/test_c8_ux.py: 3 new tests (16 total) compare metrics, chapter labels/widths/
+  legend and sentiment against SQL for every fake call. Unlocked.
+- Per-turn sentiment is not stored anywhere (only judge sentiment_start/end per call and
+  calls.mood), so the sentiment bar spans the call start -> end; nothing is invented.

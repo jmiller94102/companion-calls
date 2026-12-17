@@ -11,6 +11,22 @@
 {% if visuals.tracks %}
 <section class="card viz">
   <h2>Conversation</h2>
+  <div class="conv-metrics">
+    {% for m in visuals.tracks.metrics %}
+    <div class="conv-metric"><span class="conv-metric-label">{{ m.label }}</span><span class="conv-metric-value">{{ m.value }}</span></div>
+    {% endfor %}
+  </div>
+  <p class="conv-metric-label">Chapters by what the companion did (stored director move), or who spoke</p>
+  <div class="chapters" role="img" aria-label="Call chapters by director move">
+    {% for c in visuals.tracks.chapters %}
+    <div class="chapter tone-{{ c.tone }}" style="flex-grow: {{ c.pct }}"><span>{{ c.label }}</span></div>
+    {% endfor %}
+  </div>
+  <p class="viz-legend">
+    {% for l in visuals.tracks.chapter_legend %}
+    <span><span class="swatch tone-{{ l.tone }}"></span>{{ l.label }} ×{{ l.count }} · {{ l.time }}</span>
+    {% endfor %}
+  </p>
   <svg viewBox="0 0 {{ visuals.tracks.width }} {{ visuals.tracks.height }}" role="img" aria-label="Speaker timeline for this call">
     {% for track in visuals.tracks.tracks %}
     <line x1="10" x2="{{ visuals.tracks.width - 10 }}" y1="{{ track.segments[0].y + 9 if track.segments else 23 }}" y2="{{ track.segments[0].y + 9 if track.segments else 23 }}" stroke="#e3e3ea" stroke-width="1"/>
@@ -24,6 +40,13 @@
     <span><span class="swatch swatch-companion"></span>Companion</span>
     {% if visuals.tracks.seconds %}<span>{{ visuals.tracks.seconds }} s of turns</span>{% endif %}
   </p>
+  <div class="sentiment-row">
+    <span class="conv-metric-label">Judge sentiment{% if visuals.sentiment.pass %} · pass {{ visuals.sentiment.pass }}{% endif %}</span>
+    {% if visuals.sentiment.recorded %}
+    <div class="sentiment-bar" role="img" aria-label="Judge sentiment across the call, start to end" style="background: linear-gradient(90deg, var(--tone-{{ visuals.sentiment.start_tone }}), var(--tone-{{ visuals.sentiment.end_tone }}))"></div>
+    <p class="sentiment-labels"><span>Start: {{ visuals.sentiment.start_label }} ({{ visuals.sentiment.start }})</span><span>End: {{ visuals.sentiment.end_label }} ({{ visuals.sentiment.end }})</span></p>
+    {% else %}<p class="sub">Not recorded.</p>{% endif %}
+  </div>
 </section>
 {% endif %}
 
