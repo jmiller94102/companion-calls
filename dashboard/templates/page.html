@@ -190,6 +190,16 @@
   .swatch-companion { background: #0f766e; }
   .score-row { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 3px 0; }
   .score-row .score-label { min-width: 130px; color: var(--label-2); font-size: 13px; }
+  .models-list { margin: 6px 0 4px; }
+  .model-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 4px 0;
+               border-top: 1px solid var(--sep); }
+  .model-row:first-child { border-top: 0; }
+  .model-row dt { min-width: 180px; color: var(--label-2); font-size: 13px; }
+  .model-row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .model-name { font: 500 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                background: var(--bg); border: 1px solid var(--sep); border-radius: 7px;
+                padding: 2px 8px; color: var(--label); }
+  .models-line { flex: 1 1 100%; }
   .stars { display: inline-flex; gap: 2px; }
   .stars svg { width: 16px; height: 16px; }
   .star-on { color: #d97706; }

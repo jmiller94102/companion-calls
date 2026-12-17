@@ -60,6 +60,7 @@
     {% if c.duration_s is not none %}<span class="sub">{{ c.duration_s // 60 }} min {{ c.duration_s % 60 }} s</span>{% endif %}
     <span class="sub">mood {{ '%+d' % c.mood if c.mood is not none else '—' }}</span>
     {{ sim(c) }}
+    {% if c.models_line %}<span class="sub models-line" data-testid="call-models">{{ c.models_line }}</span>{% endif %}
   </div>
   {% endfor %}
 </section>
