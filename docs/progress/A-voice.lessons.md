@@ -82,3 +82,15 @@ Symptom: tests/journeys/test_j7_live_call.py: test_call and test_stop failed wit
 Root cause: voice/testing/live_call.py passed microphone() (a bare async generator) to pipeline.respond, but the journey test's fake respond and the runner contract expect a microphone that is callable (microphone() returns the stream) as well as async-iterable; respond's feed does `async for chunk in microphone`.
 Rule: a callable passed into a shared function must match the shape its other callers and tests use; make it both callable and async-iterable (voice/testing/live_call.py _Mic) and run the main-owned journey test for the runner before asking for the merge.
 Enforced by: tests/journeys/test_j7_live_call.py (main, test_page/test_call/test_stop).
+
+## 2026-12-17T21:18:12Z · A-voice · A10 · check failed
+Symptom: exit 2; ImportError while importing test module '/Users/joromini/python-projects/voice-companion/companion-voice/tests/voice/test_a10_settings.py'.
+Root cause: I ran `python3 scripts/progress.py check A10` with the system python3 on PATH; the check command `pytest ...` then used the system pytest, which has no psycopg (tests.contract.docspec imports it), so the check module could not even be imported although the same tests pass under .venv/bin/python.
+Rule: run progress.py (check, lock, pack) with the venv first on PATH: PATH="$PWD/.venv/bin:$PATH" python3 scripts/progress.py check <ID>, so the check command uses the pinned environment.
+Enforced by: nothing yet (this lesson; the A10 check passes with the venv on PATH).
+
+## 2026-12-17T21:34:03Z · A-voice · A10 · review failed
+Symptom: reviewer: tests only call the private helper _setting_seconds and providers.make_stt/make_tts directly; nothing asserts pipeline._build wires LONGEST_PAUSE_S into SmartTurnParams(stop_secs=...) or uses providers.make_stt/make_tts, so reverting _build to defaults leaves 12 green
+Root cause: the A10 checks tested the settings helpers and the provider adapters in isolation (pipeline._setting_seconds, providers.make_stt/make_tts) and only grepped pipeline.py's source for provider names; nothing called pipeline._build and checked that the setting value actually reached SmartTurnParams(stop_secs=...) or that _build called providers.make_stt/make_tts, so a pipeline reverting to the hard-coded defaults stayed green.
+Rule: a settings check must assert the setting reaches the object the call actually uses: call the real wiring function (_build) with the setting set and with it unset and assert the constructed analyzer/params and the provider factory calls, not just the helper and the adapter. Grepping source for a name is not a wiring check.
+Enforced by: tests/voice/test_a10_settings.py wiring tests added after TEST-CHANGE (calls pipeline._build with LONGEST_PAUSE_S set/unset and asserts stop_secs and that providers.make_stt/make_tts were called).

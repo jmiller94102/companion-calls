@@ -35,6 +35,19 @@ def test_fireworks_brain_uses_its_own_model_url_and_key(monkeypatch):
     assert seen["api_key"] == "not-a-real-key"
 
 
+def test_fireworks_model_and_effort_come_from_settings(monkeypatch):
+    monkeypatch.setenv("FIREWORKS_BRAIN_MODEL", "openai/auto")
+    monkeypatch.setenv("FIREWORKS_REASONING_EFFORT", "none")
+    seen = asked(monkeypatch, "FIREWORKS_API_KEY")
+    assert seen["model"] == "openai/auto"
+    assert seen["reasoning_effort"] == "none"
+    monkeypatch.delenv("FIREWORKS_BRAIN_MODEL")
+    monkeypatch.delenv("FIREWORKS_REASONING_EFFORT")
+    seen = asked(monkeypatch, "FIREWORKS_API_KEY")
+    assert seen["model"] == pipeline.FIREWORKS_MODEL
+    assert seen["reasoning_effort"] == "low"
+
+
 def test_the_switch_picks_the_fireworks_key_name(monkeypatch):
     names = []
 

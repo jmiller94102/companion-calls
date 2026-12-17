@@ -9,9 +9,9 @@
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
     "tests/voice/fixtures/a6_context_alpha_c101.json": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json docs/MILESTONES.md \u00b7 A9 empathy prompt: refresh the frozen A6 prompt fixture and add milestone A9",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",
       "milestone": "A6",
-      "sha256": "2d08db4f2eb33c95e53bdcba12164ce04bf3ee2f3893928a79772baedc978480"
+      "sha256": "2e3839633bff1c96ec6eadbd0248675f76a8d7f55f751452811d2c91776e9ed1"
     },
     "tests/voice/fixtures/a6_moves.json": {
       "milestone": "A6",
@@ -24,6 +24,10 @@
     "tests/voice/mutants/A1.sh": {
       "milestone": "A1",
       "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
+    },
+    "tests/voice/mutants/A10.sh": {
+      "milestone": "A10",
+      "sha256": "999c1e7ef3d7bf754d0dc97292f2506fbadd4f26c2309bee97ff2e781bc9a92e"
     },
     "tests/voice/mutants/A1_record_scrub.py": {
       "milestone": "A2",
@@ -89,6 +93,16 @@
       "milestone": "A4",
       "sha256": "cfd02a6f44c0d3759d7e84b9102f1d6608e7a46958ac91fd6c2983aa78e27458"
     },
+    "tests/voice/test_a10_settings.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py \u00b7 A10 reviewer note: assert the STT pass-through _build hands providers.make_stt",
+      "milestone": "A10",
+      "sha256": "ce0d4a31f407592e8e6d81fc6ae3f2df04ae0cbb78ce30597f4be7202a0587bb"
+    },
+    "tests/voice/test_a10_style.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",
+      "milestone": "A10",
+      "sha256": "7aef8d687882b19e1b2cdf7125a27c8d8ffdcea999d4dbdbe7fc45d626d81ff5"
+    },
     "tests/voice/test_a1_golden_transcript.py": {
       "milestone": "A1",
       "sha256": "9019e59624f6bb8d9c446c6f06f48fa4a91edc319c14e3864991f294b1c779c6"
@@ -110,9 +124,9 @@
       "sha256": "a160d199b6565f8a9ab350e9d2e59442efb8deb59d885a047a92e41a367e884c"
     },
     "tests/voice/test_a3_fireworks.py": {
-      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_fireworks.py \u00b7 Fireworks key name is FIREWORKS_API_KEY",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_fireworks.py tests/infra/test_secrets_sentinel.py \u00b7 A10 provider and pause settings: one added assertion and sentinel coverage for voice/providers.py",
       "milestone": "A4",
-      "sha256": "51e3f8558417d825680fccf7b66883492fe936c3c7e49d4b9256248b875ff897"
+      "sha256": "175dd097d0b9323a4d75c76a551e099fde6e5a17c1986dc3eb9ff2e243355bd0"
     },
     "tests/voice/test_a3_latency.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_latency.py \u00b7 stop at the second reply over budget",
@@ -154,6 +168,10 @@
     "tests/voice/test_a9_empathy.py": {
       "milestone": "A9",
       "sha256": "e4fa40be12870a0b02d0d56a3a54aa4aad02a56c0d57029db748df20fc4997ac"
+    },
+    "tests/voice/test_a9_guardrail_alignment.py": {
+      "milestone": "A10",
+      "sha256": "3acb211b96c0d72db347e6dd09dda68839f1c61a15acf6b2c3e9354ec78107aa"
     }
   },
   "milestones": {
@@ -163,6 +181,13 @@
       "min_passed": 14,
       "mutant": "tests/voice/mutants/A1.sh",
       "red_first": "exit 1"
+    },
+    "A10": {
+      "check": "pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py",
+      "head": "862db7de5e002a81278addb53b31e63b989ecbd3",
+      "min_passed": 6,
+      "mutant": "tests/voice/mutants/A10.sh",
+      "red_first": "exit 2"
     },
     "A2": {
       "check": "pytest tests/voice/test_a2_turns_saved.py",

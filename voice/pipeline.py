@@ -56,14 +56,36 @@ from voice import brief as brief_mod
 from voice import companion as companion_config
 from voice import director as director_mod
 from voice import guardrails
+from voice import providers
+from voice import style as style_mod
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
-# BRAIN_PROVIDER=fireworks in a run's environment (not .env) moves the reply model to Fireworks.
-# Groq stays the default until a TEST-CHANGE lets this flip; the Pace below is Groq's free limits.
+# BRAIN_PROVIDER=fireworks (in .env or a run's environment) moves the reply model to Fireworks.
+# Groq stays the default; the Fireworks model name and reasoning effort come from settings so
+# the model can be switched back without a code edit (JM 2026-12-17):
+#   FIREWORKS_BRAIN_MODEL   e.g. "openai/auto" (the Nexus router, routes to DeepSeek V4.1 Flash)
+#   FIREWORKS_REASONING_EFFORT  default "low" (the A4 recording used "none" on the router)
+# Unset, the defaults below are today's behavior. The Pace below is Groq's free limits only.
 FIREWORKS_MODEL = "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
 FIREWORKS_URL = "https://api.fireworks.ai/inference/v1"  # fixed, like BRAIN_URL
 FIREWORKS_KEY_NAME = "FIREWORKS_API_KEY"
+
+
+def _setting(name, default):
+    """A non-secret setting from the environment, or the default when unset or blank."""
+    return os.environ.get(name, "").strip() or default
+
+
+def _setting_seconds(name, default):
+    """A positive number of seconds from a setting, or the default when unset or blank."""
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    value = float(raw)
+    if value <= 0:
+        raise ValueError(f"{name} must be a positive number of seconds")
+    return value
 # The voice and prompt come from voice/companion.yaml (docs/architecture-future.md F2).
 _COMPANION = companion_config.load()
 VOICE = _COMPANION["voice"]
@@ -184,9 +206,7 @@ async def _warm_up():
     """The first words a process speaks come over half a second late. Says some to nobody."""
     global _warmed
     if not _warmed:
-        voice = KokoroTTSService(settings=KokoroTTSService.Settings(voice=VOICE))
-        async for _ in voice._kokoro.create_stream("Hello.", voice=VOICE, lang="en-us", speed=1.0):
-            pass
+        await providers.warm_up(KokoroTTSService, VOICE)
         _warmed = True
 
 
@@ -379,6 +399,9 @@ class Brain(FrameProcessor):
 
     async def _write(self, messages):
         system = PROMPT
+        line = style_mod.style_line()  # SPEAKING_STYLE=natural adds one short line; off = ""
+        if line:
+            system = PROMPT + "\n\n" + line
         if self._companion_context is not None:
             # The good-sample brain: her memory and at most one gentle intention, chosen by
             # plain code (voice/director.py, voice/missions.py, voice/brief.py). Without a
@@ -386,16 +409,20 @@ class Brain(FrameProcessor):
             turns = self._as_turns(messages)
             move = director_mod.pick_move(self._companion_context, turns)
             self._pending_move = move
-            system = PROMPT + "\n\n" + brief_mod.brief(self._companion_context, turns, move.move)
+            system = system + "\n\n" + brief_mod.brief(self._companion_context, turns, move.move)
         asked = await OpenAILLMAdapter().get_llm_invocation_params(
             LLMContext(messages), system_instruction=system, convert_developer_to_user=False)
         if self._key_name != FIREWORKS_KEY_NAME:
             await _pace.take()  # Groq's free limits only
-        model, url = ((FIREWORKS_MODEL, FIREWORKS_URL) if self._key_name == FIREWORKS_KEY_NAME
-                      else (BRAIN_MODEL, BRAIN_URL))
+        if self._key_name == FIREWORKS_KEY_NAME:
+            model, url = _setting("FIREWORKS_BRAIN_MODEL", FIREWORKS_MODEL), FIREWORKS_URL
+            effort = _setting("FIREWORKS_REASONING_EFFORT", "low")
+        else:
+            model, url, effort = BRAIN_MODEL, BRAIN_URL, "low"
         response = await litellm.acompletion(
             model=model, api_base=url, api_key=os.environ[self._key_name].strip(),
-            messages=asked["messages"], reasoning_effort="low", temperature=0.6, max_tokens=400,
+            messages=asked["messages"], reasoning_effort=effort,
+            temperature=0.6, max_tokens=400,
             timeout=BRAIN_DEADLINE_S, max_retries=0)  # _ask decides what is tried again
         return response.choices[0].message.content or ""
 
@@ -497,6 +524,11 @@ class Mouth(FrameProcessor):
         elif isinstance(frame, Drafted):
             self._words, self.answered = [], False
         elif isinstance(frame, TTSTextFrame):
+            # The transcript and the assistant context get clean text: no [pause] markers
+            # (voice/style.py), whatever pause form the voice was sent (voice/providers.py).
+            frame.text = style_mod.clean(frame.text)
+            if frame.raw_text:
+                frame.raw_text = style_mod.clean(frame.raw_text)
             self._words.append(frame.text)
         elif isinstance(frame, LLMFullResponseEndFrame):
             self.said, self.answered, self.quiet_since = " ".join(self._words), True, now()
@@ -517,16 +549,18 @@ def flag_writer(conn, call_id, resident_id):
 
 def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_context=None):
     """The processors in order, and the three that remember what happened."""
-    stt = Deepgram(api_key=os.environ.get(stt_key_name, "").strip(), sample_rate=SAMPLE_RATE,
-                   settings=DeepgramSTTService.Settings(model="nova-3-general"))
-    turn = LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=LONGEST_PAUSE_S))
+    stt = providers.make_stt(default_cls=Deepgram, settings_cls=DeepgramSTTService.Settings,
+                             key_name=stt_key_name, sample_rate=SAMPLE_RATE)
+    longest = _setting_seconds("LONGEST_PAUSE_S", LONGEST_PAUSE_S)
+    style_mod.style_line()  # refuse an unknown SPEAKING_STYLE at startup, not mid-call
+    turn = LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=longest))
     context = LLMContext()
     heard_by, spoken_by = LLMContextAggregatorPair(context, user_params=LLMUserAggregatorParams(
         vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=PAUSE_S)),
         user_turn_strategies=UserTurnStrategies(
             stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=turn)])))
     ears, mouth = Ears(), Mouth(speaker)
-    voice = KokoroTTSService(settings=KokoroTTSService.Settings(voice=VOICE))
+    voice = providers.make_tts(default_cls=KokoroTTSService, voice=VOICE)
     brain = Brain(context, brain_key_name, on_flag, companion_context=companion_context)
     pipeline = Pipeline([stt, ears, heard_by, brain, voice, Gate(), mouth, spoken_by])
     return pipeline, ears, brain, mouth
