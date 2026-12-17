@@ -317,3 +317,74 @@ Main at 3a0a3c6. 04, 06, A9, B8, track-c-dash redesign all DONE and merged:
 - Open for JM: B5 10-label check; provider choice (OpenRouter+ElevenLabs vs ElevenAgents);
   few-shot examples (needs A3 1500-char cap TEST-CHANGE); stricter never-steer rule; pause cap
   fix / Deepgram Flux; demo-call launcher.
+
+## State 2026-12-17 13:50
+
+Main at 2e5d977. A10 (provider and pause settings) is committed on track-a-voice (42a60fb)
+and waiting for its gaps TEST-CHANGE to reach it: main now has EXERCISED_HERE +
+test_the_elevenlabs branch under the sentinel and a fireworks scenario env that drops
+BRAIN_PROVIDER/FIREWORKS_BRAIN_MODEL/FIREWORKS_REASONING_EFFORT (DECISIONS e642bf2, a83ad12,
+396853f, 2e5d977; main premerge green 284 passed, audit 175 files). Told A-voice to merge
+main, re-run premerge, send the A10 sha; then merge track-a-voice (merge-queue) and A-voice
+runs its reviewer on logs/review/A10.md.
+Still open for JM: A10 item 5 Edit approval (voice/companion.yaml warm-reply example; heading
+a2ef5b2 already on main); ELEVENLABS_VOICE_ID in .env; ElevenLabs test TTS clip (in the
+companion-empathy-and-br session); B5 10-label check on the regenerated note; B5 third
+recording tomorrow (48 qwen requests, B-sim tells 0-integrator before start); demo-call
+launcher; few-shot beyond one; stricter never-steer; Deepgram Flux.
+Delegated TEST-CHANGEs tonight (morning report) add: sentinel FAKE_MODEL_CHECKS A9
+(4ce8578/6d7f330), A3 fireworks assertion + sentinel providers.py (c377c57), sentinel A10
+coverage (03a57ec), A6 prompt fixture A10 item 5 (a2ef5b2), MILESTONES A10 (50c26d3/862db7d),
+sentinel gaps A10 (e642bf2/a83ad12).
+
+## State 2026-12-17 14:10
+
+Main at fe3ca3f. A10 review FAILED on track-a-voice (wiring not proven): TEST-CHANGE
+tests/voice/test_a10_settings.py logged on main (fe3ca3f, add-only: LONGEST_PAUSE_S into the
+analyzer stop_secs 0.9/2.5, and _build's STT/TTS from providers.make_stt/make_tts). A-voice
+merges main, unlocks, adds the two tests, relocks A10, re-checks, re-packs and re-requests
+review. A10 stays unmerged until review passes. Delegated TEST-CHANGEs (morning report) add:
+tests/voice/test_a10_settings.py wiring (fe3ca3f).
+
+## State 2026-12-17 14:35
+
+Main at 7c32c32. JM sent updated A10 item 4/5 decisions (pause markers + speech-prep step,
+ElevenLabs speed/stability/similarity): TEST-CHANGE tests/voice/test_a10_style.py +
+tests/voice/test_a10_settings.py + the milestones file logged 79f89fd; the A10 pass rule
+updated and relocked 7c32c32 (audit 175 files). A-voice merges main, unlocks both tests,
+applies, relocks A10, re-checks (mutant red), re-packs logs/review/A10.md, asks for review.
+Item 5 warm-reply example (a6_context_alpha_c101.json) ON HOLD for JM: natural + 129-char
+example = 1624 chars > A3's 1500 cap (3 turns); shorten vs raise cap vs skip. Do not log a
+new heading until JM decides. Delegated TEST-CHANGEs (morning report) add: A10 item 5
+(79f89fd, 7c32c32).
+
+## State 2026-12-17 14:50
+
+Main at 039aab9. A-voice wiring fix a86ff92 on track-a-voice (premerge green, check A10
+14 passed, mutant red, re-review running); the fork session is doing JM's updated item 5
+rework in the same worktree. Merge order decided: A10 merges ONCE after the item 5 rework is
+committed, unlocked under heading 79f89fd, re-checked (mutant red), verify-voice, premerge,
+re-packed, and reviewed on the final state. Do not merge a86ff92 alone. Then merge
+track-a-voice and run full make verify on main.
+
+## State 2026-12-17 15:05
+
+Main at 3bcb34b. Fork's item 4/5 rework coded on track-a-voice: checks pass 24, verify-voice
+running; both A10 test files relocked under 79f89fd. Fresh TEST-CHANGE heading for
+tests/voice/test_a10_settings.py logged 3bcb34b (reviewer note: assert _build's STT
+pass-through kwargs); fork merges main, adds it, relocks, re-checks, premerges, packs,
+reviewer once, sends sha + verdict. Reviewer PASS on a86ff92 is superseded, not recorded.
+
+## State 2026-12-17 15:25
+
+Main at 92ab9ee. JM chose SHORTEN for the A10 warm-reply example (A3 cap stays 1500; logged
+92ab9ee). Constraint: E <= 97 chars (A3 3-turn body 1400 + 2 + E <= 1499) and L + E <= 216
+(natural-on body 1279 + 2 + L + 2 + E <= 1499), so the natural line (210) must be trimmed too.
+Fork drafts the exact shortened example + trimmed natural line, measures both bodies, sends
+strings; 0-integrator logs fresh TEST-CHANGE headings (a6_context_alpha_c101.json + any A10
+test naming the line); fork applies, relocks A10, checks, verify-voice, premerge, packs,
+reviewer once, sends sha + verdict. A10 does not merge until item 6 is in.
+B-sim: third B5 recording approved for tomorrow (bb172ce); B-sim tells 0-integrator before
+start and regenerates the 10-label note for JM's check.
+Dashboard: dash-ux-review started a copy on 127.0.0.1:8000 (fake_c) from its worktree; main's
+dashboard stays on 8791.

@@ -6,9 +6,9 @@
       "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
     },
     "docs/MILESTONES.md": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json docs/MILESTONES.md \u00b7 A9 empathy prompt: refresh the frozen A6 prompt fixture and add milestone A9",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_style.py tests/voice/test_a10_settings.py docs/MILESTONES.md \u00b7 A10 updated item 5: pause markers, speech-prep step, ElevenLabs voice settings",
       "milestone": "00",
-      "sha256": "3c78dc2e427ff2aa533eefd0096db6a6fae3a4a939afa13f9d383d5c635999b6"
+      "sha256": "d5e38883856c899438be44640ca6bade583b22d866381655b615cd08949df06e"
     },
     "fixtures/dash/planted_cases.json": {
       "milestone": "02",
@@ -307,13 +307,14 @@
       "sha256": "1d4ef0d963a2f24ac3619cb3f654a30ee4e36f7f2945d77c4519604aabb77c30"
     },
     "tests/infra/test_secrets_sentinel.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py \u00b7 test_a9_empathy.py is an offline fake-model check",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_fireworks.py tests/infra/test_secrets_sentinel.py \u00b7 A10 provider and pause settings: one added assertion and sentinel coverage for voice/providers.py",
       "milestone": "04",
-      "sha256": "ba7a325e2776a999a74a02667ad54d0302e2e2ee9a0f81ba4d87a5698dc2ac25"
+      "sha256": "11a34356d712a6d3b45fea37324f2343bafc82f26cd3603620797f7164ecc611"
     },
     "tests/infra/test_secrets_sentinel_gaps.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel_gaps.py \u00b7 follow-up to the entry above: no pytest.skip (the audit forbids skip)",
       "milestone": "05",
-      "sha256": "bdfac358d926f6d30be35490dc318544bf16422c62cc6f935e8f017a396c9a9f"
+      "sha256": "27aec50aa66b4f17405b20c8e6185bbc0718266581911b7225219ccaf61b194d"
     },
     "tests/integration/mutants/04.sh": {
       "milestone": "04",

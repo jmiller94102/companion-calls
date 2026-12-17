@@ -167,6 +167,13 @@ Pass rule: `pytest tests/voice/test_a9_empathy.py`: the configured prompt reflec
 
 Mutant: Steer on every stall
 
+### A10 · Provider and pause settings
+Check: `pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py`
+
+Pass rule: `pytest tests/voice/test_a10_settings.py tests/voice/test_a10_style.py`: the brain's Fireworks model and reasoning effort, LONGEST_PAUSE_S, STT_PROVIDER and TTS_PROVIDER come from settings with today's defaults (Groq, 0.9 s, deepgram, kokoro) unchanged, and pipeline._build wires LONGEST_PAUSE_S into the turn analyzer's stop_secs and takes its STT and TTS from voice/providers.py; voice/providers.py builds Deepgram and Kokoro by default and ElevenLabs from settings (model, voice id, speed, stability, similarity) with the key read by name; SPEAKING_STYLE=natural is off by default and fits the A3 request cap when on, and its [pause] and [long pause] markers become the voice's pause form in the speech-prep step before speaking and never reach the transcript or the assistant context; the offline tests name no real key
+
+Mutant: Flip a default (SPEAKING_STYLE defaults to natural, or STT_PROVIDER defaults to elevenlabs)
+
 ## B-sim
 
 ### B1 · Persona and one simulated day
