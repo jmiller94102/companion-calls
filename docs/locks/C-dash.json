@@ -25,8 +25,9 @@
       "sha256": "2cf590434b4c53dd628bac9720a66f7a1d51ee0d84a5e28581b9f72800fc2783"
     },
     "tests/dash/mutants/C4_sweep.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py tests/dash/mutants/C4_sweep.py tests/dash/verify_c4.py \u00b7 C4's privacy fix lands: fold in the review cases and fix the stale guard scripts",
       "milestone": "C4",
-      "sha256": "e93483d8fac675ba53db1e370933991b0cddf2708a7bc83b964ae0ddd67a3267"
+      "sha256": "f6a03c8a6ed81775a4c6ab0846b6200a0cb8e40cdef84c4076743797a5cce070"
     },
     "tests/dash/mutants/C5.sh": {
       "milestone": "C5",
@@ -45,9 +46,9 @@
       "sha256": "2a41c03ac114a34d615cffd6a84e75f434e31e01b1ddb6ffc3007ce5dbbc0070"
     },
     "tests/dash/test_c2_pages.py": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c2_pages.py \u00b7 add the three cases C2's review found",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c2_pages.py \u00b7 /needs-a-person gains the J4 Dismiss button and the J5 close-alert form",
       "milestone": "C2",
-      "sha256": "b51908c1462fcae4a1037523d47faa67cd459215d8b5e1d1910dbf5fe252bf74"
+      "sha256": "08ded5f865317219000d46c038dbb03db7e22a6d30beb693ab4c7b8b8a144089"
     },
     "tests/dash/test_c2_review.py": {
       "milestone": "C2",
@@ -59,9 +60,9 @@
       "sha256": "931b3b4526add100a90b69afad60a3e7859f60e7b0c3cbc40269696b07d032ee"
     },
     "tests/dash/test_c4_family.py": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py \u00b7 cases for C4's privacy findings",
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py \u00b7 /family staff surface J3 adds the hold reason and lift form",
       "milestone": "C4",
-      "sha256": "bc48294e527e160ed070f671dee27461f40f95c92a1d56d36b38a94168ccf989"
+      "sha256": "722eeaf6c446ce8c66d20d0e5d8cc67a8f8c11bd2b4bf4c85b6ffccacaa3569d"
     },
     "tests/dash/test_c5_review.py": {
       "milestone": "C7",
@@ -82,8 +83,9 @@
       "sha256": "ca9f4df6320689f733f473a82b6c693dbd289a279cf7c5425141f0ec60dd4640"
     },
     "tests/dash/verify_c4.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py tests/dash/mutants/C4_sweep.py tests/dash/verify_c4.py \u00b7 C4's privacy fix lands: fold in the review cases and fix the stale guard scripts",
       "milestone": "C4",
-      "sha256": "6816edc78c75fbdd0f4aed47fc6236c88a6b581893861ab63e6bd8dd0e972c8c"
+      "sha256": "d6f5efd99803f6532732821bb15ed9da0d0458920d97d753c9dff88db3318ffd"
     },
     "tests/dash/verify_c4_changed.py": {
       "milestone": "C5",
@@ -107,10 +109,10 @@
     },
     "C4": {
       "check": "pytest tests/dash/test_c4_family.py",
-      "head": "266cb9cd46b2c7c113b2f02fd4c102699b7038ff",
-      "min_passed": 251,
+      "head": "ebf9428bd61aa3c2c59676447fa50cc15dc1a406",
+      "min_passed": 359,
       "mutant": "tests/dash/mutants/C4.sh",
-      "red_first": "skipped: review cases added"
+      "red_first": "skipped: TEST-CHANGE bf2bd20: review cases folded in, stale sweep and verify fixed; code already exists"
     },
     "C5": {
       "check": "pytest tests/dash/test_c5_sim.py",

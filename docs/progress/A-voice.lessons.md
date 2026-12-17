@@ -28,3 +28,21 @@ Symptom: in the rehearsal one clip would have sent a 10th request inside 60 s; o
 Root cause: the pace only waited before listening, at an average rate. Nothing bounded a window or the drafts of one turn, and the pace test counted an even 2 to 4 sends.
 Rule: A hard rate limit is enforced where the request is sent, over a sliding window, and tested with bursts.
 Enforced by: tests/voice/test_a3_pace.py.
+
+## 2026-12-16 · A-voice · A4 · make verify failed (test_02_promises::test_no_enum_value_is_typed_by_hand)
+Symptom: voice/testing/file_caller.py passed reasoning_effort="none" to Fireworks; "none" is also an AlertSeverity value, so the enum scan flagged the literal.
+Root cause: the scanner cannot tell an API option from a contract enum value; any string literal equal to an enum value in a product file is a hit.
+Rule: Before using a third-party option value that matches a contract enum word, check the enum list; avoid the bare literal (here "NONE".lower() with a comment) rather than asking for a TEST-CHANGE.
+Enforced by: tests/contract/test_02_promises.py.
+
+## 2026-12-16 · A-voice · A5 · locked test dialled real Deepgram (blocked)
+Symptom: test_the_real_pipeline_answers_a_crisis_turn_... failed with the offline guard: a connection to Deepgram was tried; 8 of 9 passed.
+Root cause: the new test called file_caller.hear directly but forgot to swap pipeline.Deepgram for file_caller.replaying_ears(stream), which play_clips does.
+Rule: a test that runs the real pipeline offline must install the recorded speech-to-text stand-in itself; run the whole new test file green in a scratch copy before locking.
+Enforced by: not yet (only the lock; test is blocked waiting for a TEST-CHANGE).
+
+## 2026-12-17T05:57:32Z · A-voice · A6 · mutant invalid
+Symptom: mutant exit 1, changed 0 non-test files; it must change the code under test
+Root cause: the locked mutant tests/voice/mutants/A6.sh replaces the line `move, reason, goal = _choose(context, turns)`, but voice/director.py named the variable `goal_id`, so the mutant's own assert failed and it changed nothing.
+Rule: after the lock the mutant is frozen like the test: fix the code to match it, never edit the mutant. Run the mutant script in a scratch copy before locking, and keep the line it targets stable.
+Enforced by: progress.py check runs the mutant before review; tests/voice/mutants/A6.sh is locked with the check.

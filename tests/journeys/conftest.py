@@ -1,9 +1,32 @@
 """Shared by every journey check. Locked by 0-integrator."""
-import json, os, pathlib, subprocess, time
+import atexit, json, os, pathlib, socket, subprocess, sys, time
 import pytest
 
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 HEAD = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
                       text=True, check=True).stdout.strip()
+
+
+def _start_app():
+    """A fresh app from THIS tree on a free port, so doctor checks the code under test
+    (in integrity.py mutate's temp copy, not main's app)."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    bin_dir = str(pathlib.Path(sys.executable).parent)
+    env = {k: v for k, v in os.environ.items() if not k.endswith("_API" + "_KEY")}
+    env.update(PORT=str(port), PATH=bin_dir + os.pathsep + os.environ.get("PATH", ""))
+    r = subprocess.run(["bash", "scripts/serve.sh", "--restart"], cwd=ROOT, env=env,
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, "the app did not start\n" + r.stdout + r.stderr
+    atexit.register(lambda: subprocess.run(["bash", "scripts/serve.sh", "--stop"], cwd=ROOT,
+                                           env=env, capture_output=True, timeout=30))
+    os.environ["PORT"] = str(port)
+    os.environ["PATH"] = env["PATH"]
+    return port
+
+
+PORT = _start_app()
 
 
 @pytest.fixture(scope="session", autouse=True)

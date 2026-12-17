@@ -11,6 +11,7 @@ import sys
 import unicodedata
 import zoneinfo
 
+from dashboard import actions
 from db import contract
 from db.contract import UpdateMode
 
@@ -498,6 +499,10 @@ def run_week(conn, week_of, now, sources=None, resident_id=None, write=False):
                 found = dict(found, outcome="exists", row=None)
             else:
                 contract.insert(conn, "family_updates", found["row"])
+        if write:
+            mode = contract.family_update_mode(conn, row["id"], now)
+            reason = actions.system_reason(conn, row["id"], mode, now)
+            actions.write_system_status(conn, row["id"], mode, reason)
         results.append(found)
     return results
 
