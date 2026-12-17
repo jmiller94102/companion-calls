@@ -392,15 +392,18 @@ def cmd_unlock(args):
 
 
 def cmd_relock(args):
-    """Re-lock every file this session unlocked to its current sha; edits nothing, runs nothing."""
+    """Re-lock every file this session unlocked to its current sha; edits nothing, runs nothing.
+    An unlocked entry whose file is gone was deleted under its approved heading: drop it."""
     own = load_own()
     unlocked = [(p, e) for p, e in sorted(own["files"].items()) if e.get("unlocked")]
     if not unlocked:
         sys.exit(f"Nothing to relock: no file in {lock_path()} is marked unlocked.")
-    missing = [p for p, _ in unlocked if not os.path.exists(p)]
-    if missing:
-        sys.exit("Cannot relock: unlocked file(s) missing:\n  " + "\n  ".join(missing))
     for p, e in unlocked:
+        if not os.path.exists(p):
+            del own["files"][p]
+            print(f"dropped {p} (milestone {e['milestone']}): file is gone, deleted under its "
+                  f"approved heading: {e['unlocked']}")
+            continue
         own["files"][p] = {"sha256": sha(p), "milestone": e["milestone"],
                            "changed_by_decision": e["unlocked"]}
         print(f"relocked {p} (milestone {e['milestone']}) by: {e['unlocked']}")
