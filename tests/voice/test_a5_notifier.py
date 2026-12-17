@@ -5,6 +5,7 @@ first, then asks voice.notifier.send(alert) for urgent alerts (crisis, abuse, ac
 same-day alert pages no one. If send raises, the error is caught and logged without keys and
 the alert stays saved and open. Every test is offline and uses this session's fake database."""
 import logging
+import os
 import socket
 
 import pytest
@@ -30,7 +31,7 @@ def conn():
     """This session's seeded fake database. Calls the test adds are removed afterwards."""
     with contract.connect(seeded_url(), autocommit=True) as c:
         line = contract.assert_data_mode(conn=c)
-        assert line.startswith("DATA_MODE=fake db=companion_fake_a rows: "), line
+        assert line.startswith(f"DATA_MODE=fake db={os.environ['FAKE_DB']} rows: "), line
         before = {r["id"] for r in c.execute("select id from calls").fetchall()}
         try:
             yield c
