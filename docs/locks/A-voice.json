@@ -9,8 +9,9 @@
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
     "tests/voice/fixtures/a6_context_alpha_c101.json": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json docs/MILESTONES.md \u00b7 A9 empathy prompt: refresh the frozen A6 prompt fixture and add milestone A9",
       "milestone": "A6",
-      "sha256": "73a351510bc7d9a8ec0f0401ef1dacccc1b1193f1f7198105d49a9dc35f474ef"
+      "sha256": "2d08db4f2eb33c95e53bdcba12164ce04bf3ee2f3893928a79772baedc978480"
     },
     "tests/voice/fixtures/a6_moves.json": {
       "milestone": "A6",
@@ -55,6 +56,10 @@
     "tests/voice/mutants/A8.sh": {
       "milestone": "A8",
       "sha256": "ab1b4fd1aad3d5ed5eb95bdaeab666b9f64fda1513ae0a672ce1472213b95342"
+    },
+    "tests/voice/mutants/A9.sh": {
+      "milestone": "A9",
+      "sha256": "d30290799c5c10b953fcbf18365b6fb40e85dd958a5f85dea247753f4c4e4915"
     },
     "tests/voice/record_a1.py": {
       "milestone": "A1",
@@ -145,6 +150,10 @@
     "tests/voice/test_a8_replay.py": {
       "milestone": "A8",
       "sha256": "4489c42e381c457172e0122ab3d06f7387814e75feffa139946d35383c9d2549"
+    },
+    "tests/voice/test_a9_empathy.py": {
+      "milestone": "A9",
+      "sha256": "e4fa40be12870a0b02d0d56a3a54aa4aad02a56c0d57029db748df20fc4997ac"
     }
   },
   "milestones": {
@@ -203,6 +212,13 @@
       "min_passed": 5,
       "mutant": "tests/voice/mutants/A8.sh",
       "red_first": "exit 1"
+    },
+    "A9": {
+      "check": "pytest tests/voice/test_a9_empathy.py",
+      "head": "819ecb55edca4d0e3c439c0f8f1c04027dafe130",
+      "min_passed": 8,
+      "mutant": "tests/voice/mutants/A9.sh",
+      "red_first": "skipped: code and test were built together in the same turn on JM's 'build all the missing elements'; the check is green and the mutant tests/voice/mutants/A9.sh turns it red (proved by hand: 1 failed, restored 8 passed)"
     }
   },
   "session": "A-voice"

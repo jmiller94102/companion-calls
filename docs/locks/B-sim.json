@@ -58,9 +58,22 @@
       "milestone": "B4",
       "sha256": "e6d356d7139fff00b7c64bc7d7b9ae03094fe3a54ca4c9f20ca586da21b4bb49"
     },
+    "tests/scoring/test_b4_gates.py": {
+      "milestone": "B8",
+      "sha256": "d6416640a091e6341bdf143880b81c43615df30c69a5da15074c41200c90f35c"
+    },
+    "tests/scoring/test_b4_weekly.py": {
+      "milestone": "B8",
+      "sha256": "cbbf951d11f1e47523bc0b5e8331cf3220fa9ac9779a95bb8d7098acec6c0c25"
+    },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
       "sha256": "8efa4033d0881857ae949343e06989014c00e7224de5f9ae2627abb047f5f731"
+    },
+    "tests/sim/mutants/B8.sh": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/mutants/B8.sh tests/sim/test_b8_planner.py \u00b7 B8's mutant never matches and three test-side fixture bugs",
+      "milestone": "B8",
+      "sha256": "9cc14d04daf02e8699e414c83eed5cf994ba51a82337c5151f9bac7afe66c464"
     },
     "tests/sim/recorded/b1_first.json": {
       "milestone": "B1",
@@ -86,6 +99,11 @@
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/test_b1_one_day.py \u00b7 count only chats; the unload comes first",
       "milestone": "B1",
       "sha256": "1596dc8058410eacec949e6a0f5c572343aa3566cff3632fe09dc7ceee0f0f1b"
+    },
+    "tests/sim/test_b8_planner.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/mutants/B8.sh tests/sim/test_b8_planner.py \u00b7 B8's mutant never matches and three test-side fixture bugs",
+      "milestone": "B8",
+      "sha256": "1673890a89a6c7b932dbfb6ee133666c8099a2f0e4828d963b96a9b19f9a8747"
     }
   },
   "milestones": {
@@ -116,6 +134,13 @@
       "min_passed": 1,
       "mutant": "tests/scoring/mutants/B4.sh",
       "red_first": "exit 2"
+    },
+    "B8": {
+      "check": "pytest tests/sim/test_b8_planner.py",
+      "head": "7207be9c44804c0f04e1d3579c7c082a3b669ea6",
+      "min_passed": 6,
+      "mutant": "tests/sim/mutants/B8.sh",
+      "red_first": "exit 1"
     }
   },
   "session": "B-sim"

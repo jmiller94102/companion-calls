@@ -64,3 +64,21 @@ Symptom: voice/testing/demo_replay.py writes calls.summary, a column CONTRACT.md
 Root cause: A8 needed a place to show the replay marker, and I picked calls.summary because the call detail page shows it, without checking CONTRACT.md "Who writes and who reads": calls.summary belongs to B-sim ("B-sim fills summary and mood after every call"; "Each column has one writing session"). I also added summary= to replay_call.replay, a shared signature logged in DECISIONS, without a DECISIONS entry.
 Rule: before writing any table column, read its row in CONTRACT.md "Who writes and who reads"; a column belongs to one session, so a new need for another session's column (or a change to a logged shared signature) is a 0-integrator DECISIONS entry first, never a code decision. Check the marker column before locking the check.
 Enforced by: milestone-reviewer (contract drift check); CONTRACT.md who-writes table.
+
+## 2026-12-17T20:30:25Z · A-voice · A9 · review failed
+Symptom: reviewer: enum literals in adherence/brief/pipeline; _moves misaligned after a guardrail reply; docs/features J files not updated for the new prompt, brief and browser runner
+Root cause: the new voice files (adherence.py, brief.py, pipeline._as_turns) typed contract enum values as string literals ("resident", "companion", "comfort", "label", "laugh", "hobby", "preference", "unknown") instead of importing db.contract, which tests/contract/test_02_promises.py::test_no_enum_value_is_typed_by_hand scans for; Brain._moves was matched to assistant messages by position but a guardrail script reply (_say_script) is an assistant message with no move, so every later move was attached to the wrong turn; and docs/features (main's files) were not asked to cover the new prompt, brief and browser runner.
+Rule: in any voice/ file, never write a string equal to a contract enum value (compare through str(contract.Speaker.RESIDENT) etc., and check context keys the same way); run the enum scan over voice/ before locking. Any parallel list matched to conversation turns must record a placeholder for every reply path, including the guardrail script. A change to what a person hears or can run needs a docs/features entry; ask 0-integrator to write it on main.
+Enforced by: tests/contract/test_02_promises.py::test_no_enum_value_is_typed_by_hand (scan re-run over voice/ clean); tests/voice/test_a9_guardrail_alignment.py (guardrail reply keeps _moves aligned); milestone-reviewer.
+
+## 2026-12-17T20:30:34Z · A-voice · A9 · locked test changed
+Symptom: tests/sim/mutants/B8.sh: locked on main but the lock is gone here; tests/sim/test_b8_planner.py: locked on main but the lock is gone here
+Root cause: B-sim's B8 merged to main after my first merge and before the re-run of progress.py check A9; progress.py check compares our locks against main first, so it failed as tampered although the code was unchanged and the A9 tests were green.
+Rule: merge main again right before each formal progress.py check after a review fix, not only once at the start; any other session's merge makes the check see stale locks.
+Enforced by: nothing yet (integrity.against runs first in progress.py check).
+
+## 2026-12-17 · A-voice · A9 · check failed
+Symptom: tests/journeys/test_j7_live_call.py: test_call and test_stop failed with "TypeError: 'async_generator' object is not callable"; live_call logged it and closed the socket.
+Root cause: voice/testing/live_call.py passed microphone() (a bare async generator) to pipeline.respond, but the journey test's fake respond and the runner contract expect a microphone that is callable (microphone() returns the stream) as well as async-iterable; respond's feed does `async for chunk in microphone`.
+Rule: a callable passed into a shared function must match the shape its other callers and tests use; make it both callable and async-iterable (voice/testing/live_call.py _Mic) and run the main-owned journey test for the runner before asking for the merge.
+Enforced by: tests/journeys/test_j7_live_call.py (main, test_page/test_call/test_stop).

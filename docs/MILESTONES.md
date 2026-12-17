@@ -160,6 +160,13 @@ Pass rule: `pytest tests/voice/test_a8_replay.py`: replay word error rate ≤ 0.
 
 Mutant: Skip the replay marker
 
+### A9 · Empathy and good-sample tuning
+Check: `pytest tests/voice/test_a9_empathy.py`
+
+Pass rule: `pytest tests/voice/test_a9_empathy.py`: the configured prompt reflects her words first, asks at most one gentle question, never after a sad or tender turn, lets a decline go and carries at most one intention; the director steers at most once per call and treats a decline as follow_up; next_nudge returns at most one nudge and none after a decline; brief is at most 600 chars with no intention after comfort or label or a long story; the scorecard separates the good sample from the canned seed lines; the browser runner exists on 127.0.0.1 and names no key
+
+Mutant: Steer on every stall
+
 ## B-sim
 
 ### B1 · Persona and one simulated day
