@@ -1,0 +1,208 @@
+"""The weekly family update preview (milestone C4). Read only: nothing is sent or saved.
+
+Plain code decides the mode and whether an email shows (docs/family-update.md). The mode is the
+strictest of the stored status, the note's own mode and the contract's rule."""
+import datetime as dt
+import re
+import unicodedata
+
+from fastapi import Request
+
+from dashboard import queries
+from db import contract
+from db.contract import UpdateMode
+
+# A family note carries moments, never findings: any form of any of these withholds the whole note
+# (docs/family-update.md "What never goes in"). Unsure means withheld, so "fall" the season goes too.
+FINDING_WORDS = re.compile(
+    r"\b(scor(?:e[ds]?|ing)|flag(?:s|ged|ging)?|trend(?:s|ed|ing)?|\w*health\w*|memor(?:y|ies)|"
+    r"forg[eo]t\w*|declin\w*|pause\w*|confus\w*|\w*sleep\w*|slept|insomnia|"
+    r"pain(?:s|ed|ful\w*|less\w*|killers?)?|alert\w*|scam(?:s|med|ming|mer\w*)?|diagnos\w*|"
+    r"cognit\w*|dementia|alzheimer\w*|symptom\w*|risk\w*|worr\w*|fall(?:s|en|ing)?|fell|"
+    r"medic\w*|meds|pills?|doctors?|hospital\w*|ill|illness\w*|sick\w*|hurt\w*|sore\w*|"
+    r"(?:head|back|tooth|stomach|ear)?ach(?:e[ds]?|ing|y)|injur\w*|surger\w*|dizz\w*|"
+    r"depress\w*|anxi\w*)\b", re.IGNORECASE)
+# Words too common to show that a note repeats something private.
+SMALL_WORDS = frozenset("""a about after again all also am an and any are as at be because been
+before being between both but by ca came can come could day days did do does down each few for
+from get go going got had has have having he her here hers him his how i if in into is it its
+just like liked may me might more most much must my no nor not of off on only or other our out
+over really said same say see shall she should since so some someone something spoke such take
+tell than that the their them then there these they thing things this those thought to told too
+took under until up us very want was we week weeks went were what when where which while who
+whom why will with wo would yes you your""".split())
+IRREGULAR = {"paid": "pay", "sold": "sell", "lost": "lose", "stole": "steal", "stolen": "steal",
+             "gave": "give", "given": "give", "drove": "drive", "driven": "drive",
+             "children": "child", "men": "man", "women": "woman"}
+# Quote marks the quote check cannot pair up, so a note holding one is withheld.
+ODD_QUOTES = frozenset("«»‹›‚‛„‟′″＂＇`´")
+STRAIGHT = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"})
+SINGLE_QUOTED = re.compile(r"(?<!\w)'(.*?)'(?!\w)")
+PLAIN_SUBJECT = "Your week"
+# section, heading, test id, shown in a quiet week (no verdict, no gentle note)
+PARTS = (("week_sentence", "The week in a sentence", "email-week-sentence", False),
+         ("joys", "Moments of joy", "email-joys", True),
+         ("story", "A story from the week", "email-story", False),
+         ("people", "People mentioned", "email-people", False),
+         ("talk_about", "Things to talk about", "email-talk", True),
+         ("gentle_note", "A gentle note", "email-gentle", False),
+         ("days_line", None, "email-days", True))
+QUIET_MOMENTS = 2
+
+
+def strictest(*modes):
+    order = list(UpdateMode)  # normal, quiet, hold
+    return max((UpdateMode(m) for m in modes if m), key=order.index)
+
+
+def as_list(value):
+    return [x for x in (value if isinstance(value, list) else [value]) if x]
+
+
+def quotes_are_hers(text, lines):
+    """Every quoted span, single or double, is word for word in something she said."""
+    if ODD_QUOTES & set(text):
+        return False
+    # an apostrophe inside a word is set aside as a curly one, so only quote marks are left
+    marked = re.sub(r"(?<=\w)'(?=\w)", "’", text.translate(STRAIGHT))
+    pieces = marked.split('"')
+    if len(pieces) % 2 == 0:  # a quote mark left open
+        return False
+    # a lone mark after an s is a possessive; any other is a quote left open
+    if "'" in re.sub(r"(?<=s)'", "", SINGLE_QUOTED.sub("", marked)):
+        return False
+    said = [line.translate(STRAIGHT) for line in lines]
+    for span in [*pieces[1::2], *SINGLE_QUOTED.findall(marked)]:
+        quote = span.replace("’", "'").strip().rstrip(".,")
+        whole = rf"(?<![\w'-]){re.escape(quote)}(?![\w'-]|[.,]\d)"
+        if not quote or not any(re.search(whole, line) for line in said):
+            return False
+    return True
+
+
+def plain(text):
+    """The text with case, accents, curly apostrophes and spacing taken out of the comparison."""
+    letters = unicodedata.normalize("NFKD", text.translate(STRAIGHT))
+    return " ".join("".join(c for c in letters if not unicodedata.combining(c)).casefold().split())
+
+
+def stem(word):
+    """A rough root, the same for "move", "moves", "moved" and "moving"."""
+    word = IRREGULAR.get(word, word)
+    if len(word) > 4 and word.endswith(("ies", "ied")):
+        word = word[:-3] + "y"
+    elif len(word) > 4 and word.endswith("ing"):
+        word = word[:-3]
+    elif len(word) > 3 and word.endswith("ed"):
+        word = word[:-2]
+    elif len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        word = word[:-1]
+    if len(word) > 3 and word.endswith("e"):
+        word = word[:-1]
+    if len(word) > 3 and word[-1] == word[-2] and word[-1] not in "aeiou":
+        word = word[:-1]
+    return word
+
+
+def telling_words(text):
+    """The roots of the words that could give something away."""
+    words = (re.sub(r"(n't|'(s|re|ve|ll|d|m))$", "", w)
+             for w in re.findall(r"[^\W_]+(?:'[^\W_]+)*", plain(text)))
+    return {stem(w) for w in words if w not in SMALL_WORDS}
+
+
+def holds_hidden(text, hidden):
+    """Whether any of something private or sensitive of hers is in the text: the whole of it, or
+    any one telling word of it, in any case, order or ending. It cannot know a synonym."""
+    said, told = plain(text), telling_words(text)
+    for secret in hidden:
+        whole = plain(secret).strip(" .,!?")
+        if whole and re.search(rf"(?<!\w){re.escape(whole)}(?!\w)", said):
+            return True
+        if told & telling_words(secret):
+            return True
+    return False
+
+
+def readable(sections):
+    """Whether every part of a note is words or a list of words."""
+    return isinstance(sections, dict) and all(
+        value is None or isinstance(value, str)
+        or (isinstance(value, list) and all(isinstance(x, str) for x in value))
+        for value in sections.values())
+
+
+def passes(note, lines, hidden):
+    """The whole stored note is checked, whatever the mode leaves out."""
+    if not readable(note["sections"]):
+        return False
+    week = (note["week_of"], note["week_of"] + dt.timedelta(days=6))
+    own = [line["text"] for line in lines if week[0] <= line["day"] <= week[1]]
+    texts = [x for value in [note["subject"], *note["sections"].values()] for x in as_list(value)]
+    return all(not FINDING_WORDS.search(x) and quotes_are_hers(x, own)
+               and not holds_hidden(x, hidden) for x in texts)
+
+
+def shaped(mode, note):
+    """The email as this mode allows it."""
+    quiet = mode == UpdateMode.QUIET
+    parts = []
+    for key, heading, testid, in_quiet in PARTS:
+        value = note["sections"].get(key)
+        said = as_list(value)
+        if quiet:
+            said = said[:QUIET_MOMENTS] if key == "joys" else said if in_quiet else []
+        if said:
+            parts.append({"heading": heading, "testid": testid, "said": said,
+                          "bullets": isinstance(value, list)})
+    subject = PLAIN_SUBJECT if quiet else note["subject"] or PLAIN_SUBJECT
+    return {"subject": subject, "parts": parts}
+
+
+def preview(mode, note, consented, recipients, lines, hidden):
+    """Why no email shows, or the email."""
+    why = email = None
+    if mode == UpdateMode.HOLD:
+        why = "held"
+    elif not consented:
+        why = "no-consent"
+    elif not note:
+        why = "no-note"
+    elif not note["sections"]:
+        why = "not-written"
+    elif not recipients:
+        why = "no-recipient"
+    elif not passes(note, lines, hidden):
+        why = "withheld"
+    else:
+        email = dict(shaped(mode, note), to=recipients)
+    return {"mode": mode, "held": mode == UpdateMode.HOLD, "note": note, "why": why,
+            "email": email}
+
+
+def previews(conn, sources):
+    """One entry per resident."""
+    notes = {n["resident_id"]: n for n in queries.family_notes(conn, sources)}
+    consented = {c["resident_id"] for c in queries.family_consents(conn, sources)}
+    names = {n["resident_id"]: n["name"] for n in queries.family_names(conn, sources)}
+    recipients = queries.family_recipients(conn, sources)
+    lines, hidden = queries.family_lines(conn, sources), queries.family_hidden(conn, sources)
+    found = []
+    for r in queries.residents(conn, sources):
+        who, note = r["id"], notes.get(r["id"])
+        mode = strictest(r["family_mode"], note and note["mode"],
+                         contract.family_update_mode(conn, who))
+        shown = preview(mode, note, who in consented,
+                        [p["name"] for p in recipients if p["resident_id"] == who],
+                        [x for x in lines if x["resident_id"] == who],
+                        [h["text"] for h in hidden if h["resident_id"] == who])
+        found.append(dict(shown, resident=r, family_name=names[who]))
+    return found
+
+
+def add_routes(app, page, url, sources):
+    @app.get("/family")
+    def family(request: Request):
+        with contract.connect(url) as conn:
+            rows = previews(conn, sources())
+        return page(request, "Family update preview", "family.html", rows=rows)
