@@ -1,14 +1,20 @@
 # B-sim progress
 
-Current milestone: B4 DONE 2026-12-17 (check `python -m sim.run --days 21 --seeds 7,8,9 --assert
-sim/thresholds.yaml` 84 assertions, 0 failed; mutant red; 2nd review PASS, no problems found).
-First review failed: the consent gate was untested at its DB call sites and
-check_resident(write=False) was never run; tests/scoring/test_b4_gates.py (01eca29) closes both
-and was proven red with the gates deleted. Code: scoring/flags.py, sim/thresholds.yaml,
-sim/run.py --analyze --assert, decline/stable personas in sim/persona.py, sim/day.py,
-sim/llm.py + sim/companion.py retry on an empty reply. Tests: tests/scoring/test_b4_flags.py
-(locked, 10), tests/scoring/test_b4_weekly.py (6, J4 check_resident), test_b4_gates.py (2, DB),
-mutant tests/scoring/mutants/B4.sh (TEST-CHANGE 07caf2c). B8 next, then B5, B7.
+Current milestone: B8 DONE 2026-12-17 (check `pytest tests/sim/test_b8_planner.py` 6 passed,
+mutant red; review PASS, no problems found; locked then edited once under TEST-CHANGE dafdc14:
+the mutant's sed indentation and three test-side fixture bugs). Code: scoring/missions.py
+plan_mission, scoring/postcall.py process_call, scoring/judge.py judge_call/write_review.
+Lessons from B8: keep mutated call lines at the indentation the locked mutant names; a check
+whose fixture rows another connection must see commits them first; product files never spell a
+contract enum value as a string literal (the judge prompt is one user message, "(none)" for
+empty sections).
+B4 DONE 2026-12-17 (check 84 assertions, 0 failed; mutant red; 2nd review PASS). First review
+failed on the untested consent gate call sites and write=False; tests/scoring/test_b4_gates.py
+(01eca29) closes both, proven red with the gates deleted. B4 code: scoring/flags.py,
+sim/thresholds.yaml, sim/run.py --analyze --assert, sim/persona.py, sim/day.py, sim/llm.py +
+sim/companion.py retry on an empty reply; tests test_b4_flags.py (locked, 10), test_b4_weekly.py
+(6, J4 check_resident), test_b4_gates.py (2, DB), mutant tests/scoring/mutants/B4.sh.
+B5 next, then B7.
 
 ## B4 promise audit (docs/promises/ is 0-integrator's; the list lives here)
 Promise -> the check that fails if it breaks (all offline ones are tests/scoring/test_b4_flags.py):
@@ -62,29 +68,46 @@ REPEAT_DAYS range(2,10) and range(4,12)) and turned red. Branch merged main 2a24
 make verify 1234 passed.
 B4 (Baselines and flags) next, then B8, B5, B7.
 
-## B8 draft (written while B4's check ran; nothing locked or coded yet)
+## B8 (Planner and process_call) promise audit
 Check: pytest tests/sim/test_b8_planner.py. Mutant: skip the mission update.
-- scoring/missions.py: plan_mission(resident_id, call_id) -> mission_id. Plain code, no model:
-  one missions row (planned_at = the call's scheduled_at, planner_model = plain-rules-v1), open
-  goals of the previous mission rolled over (old row status rolled_over, new row added_by
-  rollover with rolled_from_goal_id), then planner goals (wellbeing, health, social from the
-  person most recently mentioned, event from the earliest community event within 7 days not
-  already a goal, followup from the latest episode), 2 to 5 goals; idempotent (second call
-  returns the same mission id, no new rows); unknown call or another resident's call ->
-  LookupError.
-- scoring/postcall.py: process_call(call_id) -> review_id. Runs, in order: extractor (B2
-  extract -> episodes/facts/people/stories rows with share_level as given and 768-d embeddings
-  from nomic-embed-text; a fact or person already known is confirmed, not duplicated), metrics
-  and baselines (flags.process_call), judge (scoring/judge.py judge_call: judge_reviews pass 1,
-  ten guardrail_checks source post_call, memory_checks), alerts (urgent for risk_level urgent,
-  same_day for watch/fail/unsure or a wrong memory; status open, never closed by code), the
-  mission update (a goal with a director steer move to it is covered with that turn_no; the
-  rest stay open), call.processed event with review_id, risk_level, alerts_raised, flags_raised
-  and pg_notify('call_processed'). Idempotent: a second call returns the same review_id and
-  writes no new rows. Every row through contract.insert, validating against db/contract.py.
-- The B8 test fakes only the network: extractor.extract, judge.judge_call and the embedding
-  call return fixed values; the DB rows are the real output.
-- B5 then owns the judge prompt/rubric (locked file), labels, kappa and urgent recall.
+Promise -> the check that fails if it breaks (all in tests/sim/test_b8_planner.py):
+- plan_mission(resident_id, call_id) keeps the contract signature and returns a mission id ->
+  test_plan_mission_keeps_its_signature_and_plans_a_checklist (inspect.signature)
+- one missions row per call (planned_at = the call's scheduled_at, planner_model) and its
+  mission_goals rows -> same test: exact row count and fields
+- unfinished goals roll over: old row rolled_over, new row added_by rollover with
+  rolled_from_goal_id; a covered goal does not roll -> same test
+- planner goals: wellbeing and health always; social from the person most recently mentioned
+  (not a stale one); event from the earliest community event within 7 days (not far or past),
+  event_id set; followup from the latest episode; 2 to 5 goals -> same test
+- idempotent; unknown call or another resident's call raises LookupError -> test_plan_mission_
+  is_idempotent_and_refuses_a_stranger
+- the planner is plain code, no model, no network -> same test with OLLAMA_URL at a dead port
+- process_call(call_id) keeps the contract signature and returns the review id ->
+  test_process_call_keeps_its_signature_and_writes_the_contract_rows
+- extractor memories become episodes/facts/people/stories rows with share_level as given and
+  768-d embeddings on episodes and stories -> same test
+- a known fact or person is confirmed, not duplicated -> test_a_clean_call_raises_no_alert...
+- metrics written (flags.process_call); no baseline until ten good calls (B4's rule) ->
+  test_process_call_keeps_its_signature...
+- judge rows: one judge_reviews (pass 1, model, rubric), exactly ten guardrail_checks (source
+  post_call, one per contract guardrail, fail names its turn and quote), memory_checks -> same
+- alerts: urgent for risk_level urgent with an urgent-kind fail (crisis); same_day for a watch
+  with a fail; same_day wrong_memory per wrong memory check; always open, source judge, with
+  the quoted turn and what the companion said; a clean call raises none -> three process_call
+  tests
+- mission update: a goal with a director steer move is covered with that turn_no, the rest
+  stay open -> test_process_call_keeps_its_signature... (the mutant skips this step)
+- calls.summary and calls.mood filled after the call (contract v1.5) -> same test
+- call.processed event stored and checked by contract.parse_event with review_id, risk_level,
+  alerts_raised, flags_raised -> same and the urgent test
+- idempotent: second process_call returns the same review id and writes no new rows ->
+  test_process_call_is_idempotent
+- every row validates against db/contract.py (known columns, real enums) -> assert_rows_
+  validate in every test
+- no model or key in the planner; the judge model call (scoring/judge.py judge_call) is
+  faked in these tests (network) and B5 owns its prompt, rubric and calibration
+- standing: no key printed or served -> tests/infra/test_secrets_sentinel.py
 
 B3 code: scoring/metrics.py, her word lists in scoring/her_words.json.
 B2 done, accepted by JM, not reviewed; its replay is committed (38c5a5a).

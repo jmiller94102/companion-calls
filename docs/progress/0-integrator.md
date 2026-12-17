@@ -269,3 +269,51 @@ no TEST-CHANGE requested, 'go' sent 11:57 to implement; companion-empathy (local
 companion-voice, track-a-voice): diagnosis + proposal on companion empathy/brain (mission-driven
 feel), discussion only until JM/0-integrator picks refinements; B-sim on B8 (go sent 11:57).
 Dashboard shown to JM on 127.0.0.1:8791 (fake mode, main 60b572d).
+
+## State 2026-12-17 12:10
+
+Main at 2ea14c2 (uncommitted: 06 check/mutant/promises/lock, fixtures/live/a4_call_id.txt,
+scripts/live_resident.py, DECISIONS entries for 06 live call + 06 TEST-CHANGE, lessons).
+04 DONE (review PASS 12:00, commit 9549e51). TEST-CHANGE 326b198/9549e51: integrity copy_repo
+takes TEST keys from .env.tracks only (before 06 live call). TEST-CHANGE dafdc14: B8 mutant
+8-space sed + three B8 test fixture bugs (B-sim fixing). TEST-CHANGE 2ea14c2: 06 check sets
+DATA_MODE=live inside its own tests (autouse monkeypatch fixture), not at import.
+06: live call made: call 3e3954f1-eafb-4637-84c1-1b684d9b7926 in companion, live, 50 turns,
+real Deepgram once (0 Groq) on the golden recording via replay_call; live resident Nora
+Fielding made by scripts/live_resident.py. Check 5/5 pass, mutant red, promises 12/13 (newest_call
+not run: needs a second live call). First review FAIL (import-time DATA_MODE=live broke make
+verify) fixed and re-checked; full make verify running in background; then repack + re-review.
+Open sessions: dash-ux-review implementing redesign on track-c-dash (verify-dash running);
+companion-empathy reading voice/ for empathy/brain diagnosis (no edits yet); B-sim fixing B8.
+Dashboard on 127.0.0.1:8791 (fake, main code).
+
+## State 2026-12-17 12:40
+
+Main at 819ecb5. 04 DONE (review PASS), 06 DONE (review PASS after one FAIL fixed: live mode
+moved into an autouse monkeypatch fixture; make verify 1459 passed; live call 3e3954f1-... in
+companion, 50 turns, 1 Deepgram request, 0 Groq; promises 12/13, newest_call not run).
+B8 DONE on track-b-sim (review PASS; B-sim running verify-sim + commit, then B5). B8 interface
+decision logged (7193d85). A9 (empathy/good-sample tuning) added to MILESTONES (819ecb5) at
+JM's request; TEST-CHANGE 26341b4 lets A-voice refresh the A6 prompt fixture; A-voice to lock
+A9, check, review, verify-voice, premerge, commit. Delegated TEST-CHANGEs so far tonight
+(morning report): 07, 08, 09 x2, conftest, C2 pages, J5 x3, B4 mutant, voice fixtures FAKE_DB,
+integrity .env.tracks, B8 mutant + test, 06 import-time DATA_MODE, A6 prompt fixture + MILESTONES.
+Contract v1.5 committed 8921c33 (A8 replay marker in calls.summary).
+
+## State 2026-12-17 12:55
+
+Main at 3a0a3c6. 04, 06, A9, B8, track-c-dash redesign all DONE and merged:
+- track-b-sim (B8) merged 887f2de; B5 design + Groq budget logged (66f2f96); B-sim recording
+  qwen judge replies (~42 requests) into tests/scoring/recorded/b5_judge.json; B5 lock waits for
+  JM's 10-label check (note: b5-labels-for-jm.md in the shared notes folder; 10 calls c304, c102,
+  c204, c306, c405, n01, n02, n06, n08, n13). Log JM's check in DECISIONS when JM answers.
+- track-c-dash (Gong-style CRM redesign + C8 unlocked check) merged 6a5ee7f; dashboard running
+  on 127.0.0.1:8791 from main (fake). Demo-call launcher parked for JM (needs A-voice entry
+  point, live-only guard, DECISIONS entry).
+- track-a-voice (A9 empathy: prompt, brief, next_nudge, one-steer/decline, adherence scorecard,
+  live_call browser runner) merged 3a0a3c6. docs/features/J7.md + tests/journeys/test_j7_live_call.py
+  on main (93b08e3). TEST-CHANGEs today: sentinel FAKE_MODEL_CHECKS (4ce8578/6d7f330), A6 prompt
+  fixture + MILESTONES A9 (26341b4/819ecb5).
+- Open for JM: B5 10-label check; provider choice (OpenRouter+ElevenLabs vs ElevenAgents);
+  few-shot examples (needs A3 1500-char cap TEST-CHANGE); stricter never-steer rule; pause cap
+  fix / Deepgram Flux; demo-call launcher.

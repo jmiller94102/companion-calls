@@ -19,7 +19,7 @@ COVERED = {"scripts/split_speakers.py": "tests/golden/test_13_deepgram.py",
 # Checks that name a key but call a fake model and never touch the network, so the forced
 # network failure cannot fail them. They use a made-up value and print nothing real. Each
 # one is listed by hand, and the product file it covers must still have a networked check.
-FAKE_MODEL_CHECKS = {"tests/voice/test_a3_fireworks.py"}
+FAKE_MODEL_CHECKS = {"tests/voice/test_a3_fireworks.py", "tests/voice/test_a9_empathy.py"}
 
 
 def key_checks():
