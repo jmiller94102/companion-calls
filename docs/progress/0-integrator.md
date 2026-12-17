@@ -76,6 +76,28 @@ Uncommitted: tests/integration/test_04_merge.py, tests/integration/mutants/04.sh
 docs/promises/04.md, docs/locks/0-integrator.json (04 locked), lessons entry.
 Another session committed 1033a61..b1cc5a2 on main while this session was running.
 
+## Unattended run (2026-12-16 night, JM asleep)
+
+Finish when: `04 is done AND 07, 08, 09 are locked with checks run, AND track-a-voice/track-b-sim
+are merged or reported, AND no background task of this session is still running.`
+Do NOT self-approve any TEST-CHANGE or contract change: stop and write the question in this file
+and in the final message. JM's approved decisions today: B4 and C4 TEST-CHANGEs (446e5b5).
+Order of work:
+1. Wait for 04 re-check (bg task) -> mutant 04 (already red) -> pack 04 -> milestone-reviewer ->
+   record review -> 04 done.
+2. Merge draft branches via scripts/merge-queue.sh: claude/j2-journey-dac5e1 (lock 08),
+   claude/j3-journey-633453 (lock 09; C-dash staff surface is on main), claude/j1-journey-225514
+   (lock 07; A5 + replay interface on main). For each: merge, progress.py lock <ID>, check <ID>
+   (may need fixes by track sessions), mutate, pack, milestone-reviewer, record.
+3. Message a4-finish: start A6 on track-a-voice. Message c-dash-j3: next C milestone not done
+   (C5 switch to sim run). b3-b4: B4 then merge. Merge track branches when they report.
+4. Never skip hooks, never push, never edit locked tests. JM delegated TEST-CHANGE approval for
+tonight (DECISIONS 6ecc1e9): only for a genuinely wrong test (contradicts contract/locked
+rule/milestone pass rule, or a JM-approved rename), add-only or stricter, never weakening,
+never dropping counts; say "JM delegated 2026-12-16 night" in Why and list each in the morning.
+JM, before sleep: a blocker must not stop the remaining work; the default answer is make the
+project better, and that is usually NOT by making a test easier to pass. Fix the code first.
+
 ## State 2026-12-16 evening (parallel work; handoff for compaction)
 
 Main (last commits): 501fe97 merge key-guards relock, 6ce55d8 DECISIONS; earlier today key-guards
@@ -88,15 +110,17 @@ Uncommitted in main's working tree right now:
   once A4's pipeline rename is in main). Never discard it.
 
 Main queue, in order:
-1. track-a-voice (A4) merge FAILED hook verify again (2nd try): sentinel test picks up new
-   tests/voice/test_a2_replay_outcomes.py line 34 literal "DEEPGRAM_API_KEY" (offline test looks
-   networked to locked sentinel) + transient create-all DB race (companion_fake_c dropped mid-run).
-   Aborted, main clean at 446e5b5; a4-finish fixing the literal on track-a-voice. When it reports:
-   re-queue `scripts/wait-quiet.sh 1800 && git merge --no-ff --no-edit track-a-voice`. After it lands:
-   commit the gaps rename + progress md; message a4-finish main is safe (it merges, verifies, commits A5).
-   J1 interface committed on track-a-voice as 6ffb41a; file_caller env rename 43492ca.
-   Main 446e5b5 logged B4 TEST-CHANGE (tests/scoring/test_b4_flags.py) and C4 TEST-CHANGE
-   (tests/dash/test_c4_family.py); b3-b4 and c-dash-j3 notified to merge main, unlock, apply, relock.
+1. track-a-voice (A4) MERGED into main at 1c16e96 (4th try, via merge-queue.sh); gaps rename
+   committed 818d75e; a4-finish told main is safe to merge, verify and commit A5.
+   New on main: scripts/premerge.sh, scripts/merge-queue.sh, wait-quiet seed pattern, CLAUDE.md
+   area-verify commit rule (9f092c8, 0b19330, 941abb5). merge-queue relock failed on the old
+   integrity.py (missing test_01/02_strict entries) — fixed once key-guards merges.
+   DONE on main: key-guards merged 4b206f6 + relock 6af722e (dropped test_01/02_strict entries,
+   relocked integrity.py and test_04_merge.py), track-c-dash merged 79ffcce (C4 + J3 staff surface),
+   m05 merged 839de20, A5 (track-a-voice) merged fd70350, fast hook gate d7cd436 (scripts/hook-gate.sh
+   ~75s; full make verify at milestones/check 04), 05 locked af37714, 05 check PASS, mutant red,
+   review PASS -> 05 DONE. 04 re-check running in background. Next: J1/J2/J3 locks, B4 from b3-b4,
+   A6 from A-voice, J4/J5 drafts merged after code.
 2. key-guards DONE (17a2d48 on claude/key-guards-d022b3, merged main ace3dab): relock now drops
    unlocked entries whose file is gone (tests/contract/test_01_strict.py, test_02_strict.py) and
    prints them; 39 fast tests pass, secrets scan clean. TODO on main: merge that branch, run
