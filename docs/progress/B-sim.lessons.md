@@ -118,3 +118,9 @@ Symptom: tests/dash/mutants/C8.sh: locked on main but the lock is gone here; tes
 Root cause: main moved again between my merge and the check (C8 merged with new locks), so against("main") saw locks missing here
 Rule: merge main and run progress.py check in the same minute while main is actively merging; re-check git log HEAD..main right before the check
 Enforced by: the tamper gate in progress.py check (integrity.against("main"))
+
+## 2026-12-17T23:27:00Z · B-sim · B7 · check failed
+Symptom: exit 1; psycopg.OperationalError: the connection is lost
+Root cause: I ran git merge main while the B7 sim.run was in flight; the merge hook-gate runs tests/contract/test_fake_dbs.py, which runs seed.py --create-all and resets all four fake databases including companion_fake_b, so the running sim lost its connection
+Rule: never run git merge, make verify-sim, seed.py or any hook-gate while a sim.run check is in flight on companion_fake_b; merge main before starting the check and hold merges until it ends
+Enforced by: the hook-gate itself (seed.py --create-all resets the fake DBs); the B7 check must be run right after the merge, with no merge during it
