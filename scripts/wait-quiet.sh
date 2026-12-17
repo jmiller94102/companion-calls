@@ -29,7 +29,11 @@ while :; do
       [ -z "$pid" ] && continue
       [ "$pid" = "$$" ] && continue
       [ "$pid" = "$PPID" ] && continue
-      line=$(ps -o command= -p "$pid" 2>/dev/null | cut -c1-90)
+      full=$(ps -o command= -p "$pid" 2>/dev/null)
+      # A shell that is itself waiting in wait-quiet.sh (for example "wait-quiet.sh && make
+      # verify") only names the command it will run; counting it would deadlock two sessions.
+      case "$full" in *wait-quiet.sh*) continue ;; esac
+      line=$(printf '%s' "$full" | cut -c1-90)
       [ -n "$line" ] && busy+=("$line")
     done < <(pgrep -f "$pat" 2>/dev/null || true)
   done
