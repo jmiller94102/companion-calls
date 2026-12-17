@@ -4,7 +4,15 @@
                    elevenlabs (Scribe realtime; model ELEVENLABS_STT_MODEL, default scribe_v2_realtime)
     TTS_PROVIDER   kokoro (default: the voice in voice/companion.yaml)
                    elevenlabs (Flash; model ELEVENLABS_TTS_MODEL, default eleven_flash_v2_5;
-                   voice ELEVENLABS_VOICE_ID)
+                   voice ELEVENLABS_VOICE_ID; voice settings ELEVENLABS_SPEED,
+                   ELEVENLABS_STABILITY, ELEVENLABS_SIMILARITY, unset = Pipecat's defaults)
+
+The speech-prep step before the voice is picked by TTS_PROVIDER (JM 2026-12-17): ElevenLabs
+gets <break time="0.4s" /> / <break time="0.9s" /> for [pause] / [long pause] (times from
+ELEVENLABS_BREAK_S / ELEVENLABS_LONG_BREAK_S, at most 3 s, ElevenLabs' limit), Kokoro gets a
+comma and a period, any other provider gets the markers stripped. It is registered as a Pipecat
+text transform, so only the text sent to synthesis changes; the reply keeps its markers for
+voice/style.py clean() to turn into the transcript's clean text.
 
 Provider names live only in this module; voice/pipeline.py reads no provider name and calls
 make_stt() / make_tts() / warm_up(). The defaults are today's behavior, so nothing changes
@@ -16,10 +24,15 @@ import os
 from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
 
+from voice import style as style_mod
+
 ELEVENLABS_KEY_NAME = "ELEVENLABS_API_KEY"
 ELEVENLABS_STT_MODEL = "scribe_v2_realtime"
 ELEVENLABS_TTS_MODEL = "eleven_flash_v2_5"
 ELEVENLABS_TTS_RATE = 24000
+ELEVENLABS_BREAK_S = 0.4  # a [pause]: one breath
+ELEVENLABS_LONG_BREAK_S = 0.9  # a [long pause]: after something heavy
+ELEVENLABS_LONGEST_BREAK_S = 3.0  # ElevenLabs' own limit per break tag
 
 
 def _setting(name, default=""):
@@ -31,6 +44,60 @@ def _key(name):
     if not value:
         raise ValueError(f"{name} is not set in .env")
     return value
+
+
+def _number(name):
+    """A number from a setting, or None when unset or blank; a bad value names the setting."""
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return None
+    try:
+        return float(raw)
+    except ValueError:
+        raise ValueError(f"{name} must be a number") from None
+
+
+def _break_seconds(name, default):
+    """A positive break time in seconds, at most ElevenLabs' 3 s; bad values name the setting."""
+    value = _number(name)
+    if value is None:
+        return default
+    if value <= 0 or value > ELEVENLABS_LONGEST_BREAK_S:
+        raise ValueError(f"{name} must be more than 0 and at most {ELEVENLABS_LONGEST_BREAK_S:g}"
+                         " seconds")
+    return value
+
+
+def break_times():
+    """(pause, long pause) in seconds for the ElevenLabs break tags."""
+    return (_break_seconds("ELEVENLABS_BREAK_S", ELEVENLABS_BREAK_S),
+            _break_seconds("ELEVENLABS_LONG_BREAK_S", ELEVENLABS_LONG_BREAK_S))
+
+
+def prepare_speech(text):
+    """The speech-prep step: the reply as the voice should get it, markers turned into the
+    voice's own pause for TTS_PROVIDER. Text without markers comes back unchanged."""
+    name = tts_provider()
+    if name == "elevenlabs":
+        pause, long_pause = break_times()
+        return style_mod.with_breaks(text, pause, long_pause)
+    if name == "kokoro":
+        return style_mod.clean(text)
+    return style_mod.strip_markers(text)
+
+
+async def _speech_transform(text, text_type):
+    """Pipecat text transform: runs just before synthesis, after the reply is aggregated."""
+    return prepare_speech(text)
+
+
+def _attach_speech_prep(service):
+    """Register the speech-prep step on a Pipecat TTS service, when it takes text transforms
+    (test doubles without add_text_transformer are returned as they are)."""
+    add = getattr(service, "add_text_transformer", None)
+    if callable(add):
+        add(_speech_transform)
+    return service
 
 
 def stt_provider():
@@ -63,15 +130,18 @@ def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE):
     class and `voice` the Kokoro voice id from voice/companion.yaml."""
     name = tts_provider()
     if name == "kokoro":
-        return default_cls(settings=default_cls.Settings(voice=voice))
+        return _attach_speech_prep(default_cls(settings=default_cls.Settings(voice=voice)))
     if name == "elevenlabs":
         voice_id = _setting("ELEVENLABS_VOICE_ID")
         if not voice_id:
             raise ValueError("ELEVENLABS_VOICE_ID is not set in .env")
-        return ElevenLabsTTSService(
+        service = ElevenLabsTTSService(
             api_key=_key(ELEVENLABS_KEY_NAME), sample_rate=sample_rate,
             settings=ElevenLabsTTSService.Settings(
-                model=_setting("ELEVENLABS_TTS_MODEL", ELEVENLABS_TTS_MODEL), voice=voice_id))
+                model=_setting("ELEVENLABS_TTS_MODEL", ELEVENLABS_TTS_MODEL), voice=voice_id,
+                speed=_number("ELEVENLABS_SPEED"), stability=_number("ELEVENLABS_STABILITY"),
+                similarity_boost=_number("ELEVENLABS_SIMILARITY")))
+        return _attach_speech_prep(service)
     raise ValueError(f"unknown TTS_PROVIDER {name!r}: use kokoro or elevenlabs")
 
 

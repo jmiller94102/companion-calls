@@ -524,6 +524,11 @@ class Mouth(FrameProcessor):
         elif isinstance(frame, Drafted):
             self._words, self.answered = [], False
         elif isinstance(frame, TTSTextFrame):
+            # The transcript and the assistant context get clean text: no [pause] markers
+            # (voice/style.py), whatever pause form the voice was sent (voice/providers.py).
+            frame.text = style_mod.clean(frame.text)
+            if frame.raw_text:
+                frame.raw_text = style_mod.clean(frame.raw_text)
             self._words.append(frame.text)
         elif isinstance(frame, LLMFullResponseEndFrame):
             self.said, self.answered, self.quiet_since = " ".join(self._words), True, now()
