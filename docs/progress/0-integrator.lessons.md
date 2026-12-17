@@ -142,3 +142,9 @@ Symptom: exit 1; journey conftest doctor failed: CHECK-RESULT: assertions=4 fail
 Root cause: journey checks expect a fresh fake-mode app started from main HEAD; after killing the stale live server nothing was listening on 8000 (make verify-journeys runs serve-restart first, progress.py check does not)
 Rule: before progress.py check for a journey milestone, run `scripts/serve.sh --restart` on main and confirm /health shows HEAD + fake
 Enforced by: ran serve.sh --restart; /health ok at ef7a3f7 fake; re-run check 08
+
+## 2026-12-17T06:20:23Z · 0-integrator · 08 · check failed
+Symptom: exit 1; test_success: "an alert's call link opens that call's page" failed
+Root cause: the J2 draft test asserted "Charlie," on call c405, but the seed gives c405 and alert e003 to resident a004 (Delta); the test was wrong, the app was right
+Rule: when a journey draft fails on seeded names, check db/seed and the DB row before touching product code; a wrong draft test needs a TEST-CHANGE (delegated 2026-12-16 night) with a one-word, stricter fix
+Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/test_j2_dashboard.py (Charlie -> Delta), relocked; re-run check 08
