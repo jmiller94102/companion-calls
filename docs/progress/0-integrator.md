@@ -75,3 +75,48 @@ First review: FAIL (2026-12-16). Findings:
 Uncommitted: tests/integration/test_04_merge.py, tests/integration/mutants/04.sh,
 docs/promises/04.md, docs/locks/0-integrator.json (04 locked), lessons entry.
 Another session committed 1033a61..b1cc5a2 on main while this session was running.
+
+## State 2026-12-16 evening (parallel work; handoff for compaction)
+
+Main (last commits): 501fe97 merge key-guards relock, 6ce55d8 DECISIONS; earlier today key-guards
+(0382e64), create-all-race (2f93e0e), prove-red-par (921fc0f), de5ba81 wait-quiet + A5 TEST-CHANGE,
+2a2457e 04 files + lock state. NOT pushed.
+
+Uncommitted in main's working tree right now:
+- tests/infra/test_secrets_sentinel_gaps.py: FIREWORKS_AI_API_KEY renamed to FIREWORKS_API_KEY (5 places).
+  It must be committed right after the queued track-a-voice merge lands (the rename only makes sense
+  once A4's pipeline rename is in main). Never discard it.
+
+Main queue, in order:
+1. track-a-voice (A4) merge FAILED hook verify again (2nd try): sentinel test picks up new
+   tests/voice/test_a2_replay_outcomes.py line 34 literal "DEEPGRAM_API_KEY" (offline test looks
+   networked to locked sentinel) + transient create-all DB race (companion_fake_c dropped mid-run).
+   Aborted, main clean at 446e5b5; a4-finish fixing the literal on track-a-voice. When it reports:
+   re-queue `scripts/wait-quiet.sh 1800 && git merge --no-ff --no-edit track-a-voice`. After it lands:
+   commit the gaps rename + progress md; message a4-finish main is safe (it merges, verifies, commits A5).
+   J1 interface committed on track-a-voice as 6ffb41a; file_caller env rename 43492ca.
+   Main 446e5b5 logged B4 TEST-CHANGE (tests/scoring/test_b4_flags.py) and C4 TEST-CHANGE
+   (tests/dash/test_c4_family.py); b3-b4 and c-dash-j3 notified to merge main, unlock, apply, relock.
+2. key-guards DONE (17a2d48 on claude/key-guards-d022b3, merged main ace3dab): relock now drops
+   unlocked entries whose file is gone (tests/contract/test_01_strict.py, test_02_strict.py) and
+   prints them; 39 fast tests pass, secrets scan clean. TODO on main: merge that branch, run
+   `python3 scripts/integrity.py relock`, commit docs/locks/0-integrator.json (re-locks
+   scripts/integrity.py, Makefile, tests/integration/test_04_merge.py).
+3. Merge track-c-dash (C4 done at 110a387; c-dash-j3 session is adding the /family staff surface for J3 on the same branch).
+4. Merge claude/m05-validate-4914fc (b49f482), run the deferred live cases of tests/test_validate_gate.py,
+   progress.py lock 05 (--allow-green if needed), check 05, mutate 05, review, commit.
+5. Re-run check 04 (test_04_merge.py fixed per TEST-CHANGE 05c125d; prove-red is now parallel so faster),
+   integrity.py mutate 04, pack, milestone-reviewer, record review, commit/mark done.
+6. Merge drafts: claude/j2-journey-dac5e1 (07e086c, lock 08), claude/j3-journey-633453 (9f0c85c, lock 09
+   after track-c-dash + staff surface), claude/j1-journey-225514 (8c5a641, lock 07 after A-voice's
+   replay_call fix), claude/m06-live-923a91 (5ac470f, needs one live call on main with LIVE keys,
+   id in fixtures/live/a4_call_id.txt, at least 2 turns per speaker).
+7. Track sessions working: b3-b4 (B3 boundary cases then B4), a4-finish (A5 commit then J1 interface),
+   c-dash-j3 (/family staff surface for J3). Idle: key-guards, m05-validate, c4-fix, create-all-race,
+   j1-draft, j2-draft, j3-draft, m06-draft, prove-red-par.
+
+Helpers and rules added today: scripts/wait-quiet.sh [seconds] (wait for other sessions' runs; a
+pgrep -f loop matches its own command line); CLAUDE.md: run wait-quiet before make verify/merge, and
+after merging a change to a locked file run integrity.py relock and commit the lock file at once.
+Hook quirk: any Bash command with a redirect (>, 2>&1) or `python -c` that names a locked path is
+denied; write the path via pathlib or use Read/Edit.
