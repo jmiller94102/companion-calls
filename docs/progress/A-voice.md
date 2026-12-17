@@ -178,6 +178,9 @@ Decisions to log:
 - Commit gate: premerge OK (audit, infra, contract, data mode), make verify-voice 95 passed,
   secrets scan passed. The scrubber reuses voice/stt.py's _scrubbed (covered) so notifier.py
   names no key word.
+- 2026-12-17: main applied the J5 journey TEST-CHANGE (worker-thread drive, 5ae9780); after
+  merging main the locked tests/journeys/test_j5_crisis.py passes here: 4 passed (success,
+  lookalike, error, reload). Notifier 0d6e67c is on main (2d059fb).
 
 ### A5 promises (all in tests/voice/test_a5_guardrails.py)
 1. At least 10 crisis/abuse/scam fixtures and 10 lookalikes: `test_at_least_ten_dangerous_...`
