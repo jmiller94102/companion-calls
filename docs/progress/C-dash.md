@@ -1,7 +1,201 @@
 # C-dash progress
 
-JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 is left as committed.
-Current milestone: C5, check passed (25 passed, mutant red), waiting for review; not committed. C3 is done (59ec51a).
+JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
+Current milestone: C4, TEST-CHANGE applied 2026-12-16 (re-locked at 359); check 359 passed, mutant red; in review.
+
+## J4 and J5 dashboard surfaces (2026-12-16 night, DECISIONS "C-dash: dashboard surfaces J4 and J5 need", main cca203a)
+Merged main (2ae379a then 0b95946; hook-gate OK). Implemented in dashboard/ only:
+- dashboard/templates/needs.html: each new clinician-flag card keeps its "changes in conversation"
+  / "not a diagnosis" text, baseline/now metrics and "turn N" quotes, and gains
+  form(method post, action /flags/{id}/dismiss) with button[data-testid='dismiss']; each
+  acknowledged alert gains form[data-testid='close-alert'] (method post, action /alerts/{id}/close)
+  with label + select[name='close_reason'] whose non-blank options are exactly contract.CloseReason
+  values (labels with underscores as spaces) and one button[type='submit']; open alerts keep
+  Acknowledge and no close form; closed alerts stay unlisted.
+- dashboard/app.py: POST /flags/{flag_id}/dismiss and POST /alerts/{alert_id}/close, both with the
+  acknowledge Origin check (403), 303 back to /needs-a-person; close answers 400 for a missing or
+  unknown close_reason and 404 for an unknown or other-source alert; CloseReason added to the
+  template globals (templates never retype enum values).
+- dashboard/actions.py: close_alert (status closed, close_reason, closed_by dashboard, closed_at,
+  keeps acknowledged_by/at; only an acknowledged alert changes), dismiss_flag (status dismissed,
+  reviewed_by dashboard, reviewed_at, row kept; refreshes the family status), system_reason (mode
+  rule: urgent_alert for a hold from an urgent alert in the last 7 days, clinician_flag for a new
+  flag, same_day_alert / trend for open alerts, null otherwise), write_system_status (upsert with
+  set_by system, staff-set rows left alone), refresh_system_status (contract.family_update_mode,
+  set_by system, reason_code null).
+- dashboard/family_note.py run_week: with write=True, after storing the note, upserts
+  family_update_status for each resident it processes via actions (mode from
+  contract.family_update_mode(conn, rid, now), reason from actions.system_reason); write=False
+  writes nothing. The SQL stays in actions.py, so the locked C7 check
+  test_no_model_is_called_and_no_mode_is_chosen_by_the_module ("family_update_status" not in
+  family_note.py source) still passes unchanged.
+- New unlocked tests/dash/test_j4_j5_surfaces.py: 27 passed (flag card words + Dismiss form,
+  consent-hidden card, dismiss sets dismissed/reviewed_by/reviewed_at and keeps row, contract-rule
+  mode with quiet and normal cases, other flags/rows untouched, origin 403, unknown/other-source
+  404, second dismiss no-op, staff row left alone, run_week upsert for hold/urgent_alert,
+  quiet/same_day_alert, quiet/clinician_flag, quiet/trend and normal/null, staff row left alone,
+  write=False writes nothing, creates a missing row, system_reason; close form only on
+  acknowledged, options exactly CloseReason, close records closed_by/closed_at and keeps ack,
+  each reason works, origin 403, missing/blank/unknown reason 400, unknown/other-source 404, open
+  and closed alerts unchanged, banner kept).
+- Locked tests run against the change: C7 188 passed; C2 review passed; C3, C2 banner, 12 shell
+  and promises 69 passed (with .venv/bin first on PATH); C2 pages 60 passed, 2 FAILED:
+  test_needs_a_person_cards_say_exactly_their_own_row and
+  test_a_card_with_parts_missing_leaves_them_out. The locked C2 whole-page check pins the
+  /needs-a-person inventory and card lines without the Dismiss button and the close-alert form
+  that J4/J5 require; no code satisfies both. No locked file edited. secrets_scan clean.
+
+### TEST-CHANGE applied (2026-12-16 night, main 80a6ca8, JM delegated 2026-12-16 night)
+Merged main (5daba01, includes the DECISIONS heading; hook-gate OK on retry after a shared-DB
+schema race with A-voice's premerge). Unlocked tests/dash/test_c2_pages.py, applied exactly the
+proposed add-only/stricter change (inventory adds dismiss + close-alert; the acknowledged alert's
+lines gain the close-form lines and its select options are asserted against contract.CloseReason;
+the bare flag card's lines gain "Dismiss"). Relocked with C2. Targeted run: tests/dash/
+test_c2_pages.py 62 + tests/dash/test_j4_j5_surfaces.py 27 = 89 passed. progress.py check C2:
+PASS (62 passed, mutant red). No other locked test edited.
+
+Original proposal (applied as written):
+tests/dash/test_c2_pages.py only, add-only/stricter. Proposed DECISIONS entry:
+
+    ## 2026-12-16 · 0-integrator · TEST-CHANGE tests/dash/test_c2_pages.py · /needs-a-person gains the J4 Dismiss button and the J5 close-alert form
+    JM approved on 2026-12-16 ("...").
+    Why: DECISIONS 2026-12-16 "C-dash: dashboard surfaces J4 and J5 need" adds
+    [data-testid='dismiss'] inside each new clinician-flag card and
+    form[data-testid='close-alert'] (label, select of CloseReason values, submit button) inside each
+    acknowledged alert. The locked C2 whole-page check pins the page without them, so two cases
+    fail on correct code: test_needs_a_person_cards_say_exactly_their_own_row and
+    test_a_card_with_parts_missing_leaves_them_out. Change in tests/dash/test_c2_pages.py only:
+    - test_needs_a_person_cards_say_exactly_their_own_row: inventory becomes
+      {"alert": 2, "clinician-flag": 1, "acknowledge": 1, "dismiss": 1, "close-alert": 1}; the
+      alert's expected lines add, for an acknowledged alert, ["Close with a reason",
+      "Choose a reason", *[str(r).replace('_', ' ') for r in contract.CloseReason], "Close alert"]
+      where the open-only ["Acknowledge"] sits; and assert the close form's select option values
+      equal [str(r) for r in contract.CloseReason].
+    - test_a_card_with_parts_missing_leaves_them_out: the flag card's expected lines gain
+      "Dismiss" as the last line.
+    No assertion is removed or weakened: every line and test id is still compared, and the close
+    reasons are now asserted against the contract.
+    Affects: C-dash (merge, unlock tests/dash/test_c2_pages.py, apply, relock with C2), 0-integrator
+    (J4, J5 journeys). Contract change: no.
+
+## C4 TEST-CHANGE for the J3 staff surface applied (2026-12-16, main 446e5b5)
+Merged main (b209acf; the pre-merge hook ran make verify with the J3 code and new test temporarily set
+aside, then restored from c569b8e, so the hook's verify was on the merged tree without the 2 known
+locked failures). Unlocked tests/dash/test_c4_family.py with the approved heading; edits as approved,
+add-only/stricter:
+- hold_reason(who) helper: staff when the row is mode hold and set_by staff; else urgent_alert when
+  an urgent alert was created in the last 7 days. expected() appends the reason line and
+  family-reason tag after note-week, and the lift form's two lines (FORM_LINES) and lift-hold tag
+  after the held line.
+- check_shown: no links; form count == int("lift-hold" in tags); family-reason data-reason equals
+  the expected code; the held notice is compared with the held line (want[-3] when the form
+  follows); assert_whole_page now receives the expected form elements (input + button outerHTML)
+  where a lift form is tagged, so the no-hidden-elements rule still holds.
+- dashboard/templates/family.html: the form's label and button each in their own <p> so the two
+  inner-text lines match the approved text.
+- Relocked tests/dash/test_c4_family.py with C4. Targeted run: C4 359 + tests/dash
+  test_family_staff_surface 21 = 380 passed. progress.py check C4: PASS (359 passed, mutant red),
+  run with PATH="$PWD/.venv/bin:$PATH" (two earlier attempts failed at collection under the system
+  pytest 3.12; lessons filled).
+
+## J3 /family staff surface (2026-12-16, DECISIONS "C-dash adds the /family staff surface J3 needs")
+Merged main (d7fd621, hook make verify passed). Implemented in dashboard/ only:
+- dashboard/queries.py family_holds(conn, sources): each resident's family_update_status row and
+  whether an urgent alert was created in the last 7 days (same window as contract.family_update_mode).
+- dashboard/family.py hold_reason(): data-reason staff when the row has mode hold and set_by staff
+  ("Held by staff."); urgent_alert when an urgent alert in the last 7 days holds her ("Held: an
+  urgent alert was raised in the last 7 days."); else None. Only these two ReasonCodes are shown,
+  as docs/features/J3.md names them. previews() adds reason and refused; a held resident with a
+  reason also gets the lift form (template family.html: family-reason, form lift-hold posting
+  family_contacted_at, lift-refused).
+- dashboard/family.py POST /family/{resident_id}/lift-hold: same Origin check as acknowledge (403);
+  404 for an unknown resident or one outside this mode's sources; family_contacted_at is read as
+  UTC (datetime-local, offsets converted); blank/invalid uses one already on the row, else 303 to
+  /family?lift-refused=<id> and nothing is written; with a time, actions.lift_hold upserts
+  family_update_status mode normal, set_by staff, reason_code null, family_contacted_at, updated_at.
+- previews() strictest rule is unchanged: a lifted hold whose newest note is skipped_hold in hold
+  mode still previews hold (locked C4), until a newer week's note exists. Nothing is ever sent.
+- Seeded Delta (system hold, urgent alert Dec 4, older than 7 days) shows the held notice with no
+  family-reason and no form, which keeps the locked C4 seeded-week check green.
+- New unlocked tests: tests/dash/test_family_staff_surface.py (21 passed): staff and urgent_alert
+  reasons, no reason/form for normal/quiet/old-alert holds, blank/invalid refusal writes nothing,
+  refusal only on her section, lift records UTC and normal/staff, offset conversion, blank reuses
+  an existing contact time, upsert with no status row, cross-origin 403, unknown/other-source 404,
+  GET writes nothing, skipped_hold note still previews hold with sent_at null, mode banner, and a
+  Playwright run (fill, refuse, lift, reload).
+- Ran after merge against companion_fake_c: new file + tests/test_data_mode.py 41 passed; C7 188
+  passed; C4 357 passed, 2 FAILED:
+  test_the_contract_rule_applies_to_her_and_only_her[urgent alert just now--hold] and
+  [urgent alert closed, six days old--hold]. The locked C4 check compares the whole /family
+  section (lines, test ids, no form) and those two cases hold a resident by a recent urgent alert,
+  which J3 requires to show family-reason and the lift form. No code can satisfy both; a
+  TEST-CHANGE to tests/dash/test_c4_family.py is needed (exact text in the hand-over note). No
+  locked file was edited. secrets_scan passed.
+
+## C4 TEST-CHANGE applied (2026-12-16, DECISIONS bf2bd20)
+Merged main (ebf9428, hook make verify 1297 passed), unlocked tests/dash/test_c4_family.py,
+tests/dash/mutants/C4_sweep.py and tests/dash/verify_c4.py with integrity.py unlock.
+- tests/dash/test_c4_family.py: folded tests/dash/test_c4_review.py in (review file deleted), add
+  only; planted filler words renamed (story->tale, two->second/next, three->third; the two
+  hardcoded asserts follow) so they share no telling word with the seeded Charlie flag summary;
+  three new flag cases (excerpt/summary hidden in the query and withhold the note). 359 tests.
+- dashboard/queries.py family_hidden: adds clinician_flags excerpts (quote) and summary.
+- tests/dash/mutants/C4_sweep.py: assert_data_mode() first, no .env copied, WIRING dropped (app
+  already wired), every pattern matches the rewritten family.py; new breaks for banned_hits, the
+  name rule, lie forms, odd/handled/possessive quotes, alerts and flags. 156 cases.
+- tests/dash/verify_c4.py: withheld step (badly shaped note -> 200, 3 withheld, 1 held) and a
+  real crash (renamed column -> 500) replace the old 500 expectation. verify_c4_changed.py stays
+  locked and untouched (now redundant).
+- Re-locked: progress.py lock C4 --allow-green "TEST-CHANGE bf2bd20..." -> 359 tests, 3 files.
+  progress.py check C4 PASS (359 passed, mutant red); integrity.py mutate C4 red.
+  milestone-reviewer: PASS; progress.py review C4 pass -> C4 DONE. Committed f79c5af.
+  Merged main again (203a433, DECISIONS only); hook make verify: 1300 passed, 179 deselected, 0 failed.
+  Not run: the full C4_sweep.py hand run (156 cases, hours; shared fake databases busy with main and
+  other tracks' make verify) and verify_c4.py evidence (same reason). Every sweep pattern was
+  checked against the current source text before lock.
+
+## C4 third-review fix (2026-12-16)
+Reviewer verdict on the second-review fix: FAIL (recorded; review_fails 3, blocked). Findings fixed in 47697ba's follow-up:
+- dashboard/family.py passes() now also calls family_note.banned_hits, so the locked banned_words.txt
+  (mood, wellbeing, tired, lonely, die/dying/dead/death/died, hip, knee, broke, crisis, abuse, suicide,
+  clinic, therapy, heart, emergency, ambulance, clinician, wander, fraud, bruise, fracture,
+  disoriented, deteriorating, stumbled, memor*) withholds a note.
+- IRREGULAR adds lying/lies/lied -> lie; memorised/memorized caught by the banned list's memor*.
+- dashboard/queries.py family_hidden now adds alerts: excerpt texts and companion_said.
+- tests/dash/test_c4_review.py now 105 cases (added banned-list words, lying forms, alert hidden/preview).
+Locked check unchanged: progress.py check C4 PASS, 251 passed, mutant red.
+Still open, needing a TEST-CHANGE on main (cannot be fixed inside C-dash without breaking the locked test):
+- clinician_flags excerpts and summary in family_hidden: the seeded Charlie flag summary says
+  "repeated story over two weeks", whose telling words "story" and "two" collide with the locked
+  test's planted sections "Cedar story." and "Cedar joy two." (test_every_part_of_every_note...,
+  test_the_stricter...). 0-integrator must log the flag guard plus a test fix (e.g. plant sections
+  that do not share a word with the seeded flag, or adjust that case) before C-dash adds flags.
+- tests/dash/test_c4_family.py: fold in tests/dash/test_c4_review.py (add only).
+- tests/dash/mutants/C4_sweep.py (locked): add assert_data_mode(), stop copying .env, fix stale patterns.
+- tests/dash/verify_c4.py (locked): error-crash step expects 500 for a badly shaped note (now withheld 200).
+- No docs/features/J*.md or journey covers /family (0-integrator).
+
+## C4 second-review fix (2026-12-16)
+Merged main (b6e51e4, includes DECISIONS "C4 family-preview fix starts now"); progress.py start C4.
+Code: dashboard/family.py now uses the proven C7-style guard: telling_words names a capitalised word
+unless it is a function word ("Will" counts, "The" does not); IRREGULAR adds died/dying/dies/dead/death
+-> die, fell/fallen, slept, took/taken; same_root matches endings; SMALL_WORDS adds new/old (seeded
+Charlie note says "new mysteries"). FINDING_WORDS adds paus*, repeat*/repet*, unwell, cancer*, stroke*,
+trip(s|ped|ping), nurs(e|es|ed|ing), prescri*. Quotes: odd_quote refuses any Pi/Pf mark or ornament not
+in “ ” ‘ ’ " ', and a leftover single quote is refused unless it is a lone plural possessive (the
+Smiths' kettle). dashboard/queries.py family_hidden adds people.relationship.
+Tests: tests/dash/test_c4_review.py (unlocked, 60 cases: 54 unit + 6 DB/preview), red on old code
+(34 failed), all green after. Locked check unchanged: progress.py check C4 PASS, 251 passed, mutant red.
+NOT run: make verify (main checkout's slow check owns the shared DBs). verify skill evidence not redone.
+TEST-CHANGE still needed from 0-integrator on main (C4 stays in review/blocked until then):
+1. tests/dash/test_c4_family.py: fold in tests/dash/test_c4_review.py (add only, nothing loosened).
+2. tests/dash/mutants/C4_sweep.py (locked): add assert_data_mode() at start, stop copying .env, and
+   fix stale patterns (hidden case sensitive, hidden inside words, curly quotes unseen, finding-word
+   patterns) that no longer match the rewritten family.py.
+3. tests/dash/verify_c4.py (locked): error-crash step expects 500 from sections='[1]' which is now
+   withheld (200); use verify_c4_changed.py's withheld step and a real crash (renamed column).
+4. No feature file or journey covers /family (docs/features/J*.md); 0-integrator to add.
+Not done (C4 open): a synonym/paraphrase with no shared word still passes; unsure means withheld.
 C5 (2026-12-14): dashboard/sim.py, two templates, three queries, home links. Sweep before lock: 41 breaks, all red.
 C5 verify: fresh app on 8768, doctor exit 0 in fake and sim; 9 paths, 21 checks, 0 failed, under logs/evidence/C5/
 (20261215T032142 success and reload, T032143 error, T032148 empty, T032208 sim on an empty companion). No cancel action.

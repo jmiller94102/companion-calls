@@ -1,17 +1,54 @@
 # A-voice progress
 
-Current milestone: A3 done (2026-12-15); next A4 (A5 blocked, deprioritized)
-Status: A1 and A2 done (check, mutant, review). A3 code written, formal check not run. The A3
-test is changed (approved TEST-CHANGE) and still UNLOCKED: the relock runs the live test
-Last check: A3 `pytest tests/voice/test_a3_latency.py` PASS 2 passed (9m17s, real Deepgram+Groq), mutant red (exit 1, reason not printed), review PASS 2026-12-15
-Previous: A2 `pytest tests/voice/test_a2_turns_saved.py` PASS, 5 passed, mutant red, 2026-12-14
-Next step: get a ruling on the relock (below), then `progress.py lock A3`, then, once the Groq
-quota is full again (about 2026-12-15), `python3 scripts/progress.py check A3` in the background.
+Current milestone: A6 check passed and mutant red (2026-12-16); waiting for milestone review, then make verify and commit
+Status: A1 to A5 done (check, mutant, review each); A6 formal check PASS (attempt 2 of 3, first failed on an invalid mutant)
+Last check: A6 `pytest tests/voice/test_a6_director.py` PASS 6 passed (2.6s, offline), mutant red (pick_move always follow up, exit 1) 2026-12-16
+Previous: A5 `pytest tests/voice/test_a5_guardrails.py` PASS 9 passed (25s, offline), mutant red (SCAM_PHRASES emptied), review PASS 2026-12-16
+Next step: milestone review of A6; then make verify and commit; then A7.
 
-## A3 relock (not done)
-`lock A3` runs the check once to see it red, and that check calls Deepgram and Groq. With the
-code written and quota left, it would be green over all 20 replays (refused without
---allow-green) and spend the quota the formal check needs.
+Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
+
+## A6 state, 2026-12-16 (check passed, mutant red, waiting for review)
+
+- Check locked: `pytest tests/voice/test_a6_director.py`, 6 tests, red before code (missing modules).
+  Locked with it: tests/voice/fixtures/a6_context_alpha_c101.json (expected load_context JSON,
+  authored from db/seed/fixtures for Test Resident Alpha and call c101), tests/voice/fixtures/a6_moves.json
+  (46 pick_move fixtures: comfort 6, laugh 6, label 7, steer 6, follow_up 13, mirror 8; 7 lookalikes),
+  tests/voice/mutants/A6.sh.
+- Code: voice/companion.yaml (version 1, voice af_heart, speaking_rate 1.0, tone warm, prompt = the old
+  pipeline PROMPT text), voice/companion.py (load() with exactly those five keys), voice/precall.py
+  (load_context reads residents, calls, consents, facts, people, episodes, stories, missions,
+  mission_goals, events with contract.connect(); filtered by contract.readable_sources(); never writes;
+  raises LookupError for unknown resident or another resident's call), voice/director.py (pick_move in
+  plain code: comfort, laugh, label, steer to first open goal by id, follow_up, mirror; latency_ms None;
+  deterministic; no model/network/clock/random), voice/pipeline.py now reads VOICE and PROMPT from
+  voice/companion.yaml (no locked test changed; test_a3_brain_offline still passes).
+- load_context top-level keys in order: resident_id, call_id, call, resident, companion,
+  memory{facts, people, episodes, stories}, mission{..., goals} or None, events, consents. Facts expired
+  before the call's scheduled date are left out; hobby and preference facts are kept. Times are UTC
+  ISO 8601 strings, ids and dates strings, lists ordered by id (events by starts_at, id; consents by kind).
+- pick_move agreement: 46/46 = 100% on the fixtures (threshold 80% of >= 30).
+- Formal check attempt 1 failed: mutant invalid (locked A6.sh replaces `move, reason, goal = _choose(...)`
+  but director.py said `goal_id`). Fixed the code's variable name, not the locked mutant; lesson filled
+  in docs/progress/A-voice.lessons.md. Attempt 2 PASS (6 passed, mutant red exit 1).
+- Open: F2 is not yet in docs/DECISIONS.md on main; 0-integrator should log it (decision, not TEST-CHANGE).
+
+### A6 promises (all in tests/voice/test_a6_director.py)
+1. load_context on seed equals the expected JSON exactly: `test_load_context_on_seed_equals_the_expected_json_exactly`
+2. Expected JSON authored from seed, not load_context; planted facts and counts present: same test
+3. F2 shape (resident and companion apart; memory, mission, events own keys; no persona/character/archetype): same test, `test_the_companion_config_...`
+4. Companion config in voice/companion.yaml with the five fields; voice is the Kokoro id pipeline uses; pipeline reads prompt and voice: `test_the_companion_config_...`
+5. No prompt text as a string literal in voice/director.py: `test_the_companion_config_...`, `test_pick_move_is_plain_deterministic_code_...`
+6. load_context refuses unknown resident and another resident's call: `test_load_context_refuses_...`
+7. load_context only reads (row counts of every table unchanged): `test_load_context_writes_nothing`
+8. Data mode: conn fixture runs assert_data_mode and sees DATA_MODE=fake db=companion_fake_a; reads limited to readable_sources(): `conn` fixture, `voice/precall.py`
+9. Hobby and preference facts kept: `test_load_context_on_seed_equals_...`
+10. pick_move agrees >= 80% of >= 30 fixtures; all six Move values; not one move; >= 6 lookalikes: `test_pick_move_fixtures_cover_every_move_...`
+11. DirectorMove shape (turn_no, move, reason, mission_goal_id, latency_ms); turn_no is next; mission_goal_id only on steer and is the first open goal: same test
+12. pick_move does not mutate context or turns: same test
+13. pick_move plain deterministic code, no model/network/clock/random, no api_key/temperature: `test_pick_move_is_plain_deterministic_code_...`
+14. Zero live spend: autouse `offline` socket guard in every test
+15. Standing: no key printed or used by the new files (voice/companion.py, precall.py, director.py name no key)
 
 ## A3 test change, 2026-12-14
 - The test now fails at the second replay over P95_BUDGET_S, so a red mutant costs about 2 replays.
@@ -59,11 +96,101 @@ Open questions:
 No journey or verify-skill run: there is no J*.md yet and no page changed.
 
 Decisions to log:
+- 0-integrator: log docs/architecture-future.md F2 in DECISIONS.md (decision, not TEST-CHANGE). A-voice
+  follows F2 as written: voice/companion.yaml with version, voice, speaking_rate, tone, prompt;
+  load_context has resident and companion as separate top-level keys, memory/mission/events own keys;
+  no prompt literal in voice/brain.py or voice/director.py.
+- A-voice A6 shared functions: `voice/precall.py: load_context(resident_id, call_id) -> dict` returns
+  keys resident_id, call_id, call, resident, companion, memory{facts, people, episodes, stories},
+  mission{..., goals}|None, events, consents (JSON-safe values, UTC ISO times, lists ordered by id,
+  events by starts_at then id, consents by kind; facts expired before the call date omitted; raises
+  LookupError for unknown resident or another resident's call; reads with contract.connect()).
+  `voice/director.py: pick_move(context, turns) -> contract.DirectorMove` is plain deterministic code
+  (no model/network/clock/random), latency_ms None (caller measures), turn_no = last turn_no + 1,
+  mission_goal_id only for steer (first open goal by id). `voice/companion.py: load() -> dict`.
 - `voice/testing/replay_call.py: replay(conn, resident_id, wav=, speakers=, reply=, transport=, key_name=, now=) -> call_id`;
   CLI `python -m voice.testing.replay_call [--reply file] [--resident id]`. It reads no .env.
 - Turn values: started_ms/ended_ms come from the speakers file; words, asr_confidence, filler_count,
   pause_count (gap over 250 ms), long_pause_count (over 2 s) and reply_delay_ms are set on resident turns only.
 - voice/stt.py: new `from_reply(body)` and `Transcript.punctuated`.
+
+## A4 state, 2026-12-16 (done)
+- The recording was made once live on Fireworks Nexus auto (BRAIN_PROVIDER=fireworks, model
+  fireworks_ai/nexus-auto, reasoning off): 26 brain requests, all 4 clips heard, 4 calls saved
+  to the fake DB. tests/voice/recorded/a4_run.json is pinned to the clips' sha256s by
+  load_recording. RECORD_LIMIT (20) now applies to Groq only (DECISIONS 2026-12-16).
+- The check was edited per the two surviving TEST-CHANGEs (brain_model may be
+  "fireworks_ai/nexus-auto"; request bound >= 4, <= 20 only for a Groq recording), unlocked and
+  re-locked with A4; every other assertion stayed.
+- Check PASS 4 passed (3m44s), mutant red (mutants/A4.sh: resident turns not saved, exit 1),
+  review PASS (first line "PASS", no problems). A lesson was captured: reasoning_effort="none"
+  tripped the enum scan; file_caller now uses "NONE".lower() with a comment.
+- For A5 (unparked): fixtures and check design are A-voice's; bulk runs on local Ollama; any
+  live Groq spend needs its own budget note first.
+
+## A5 state, 2026-12-16 (done)
+
+- Check locked: `pytest tests/voice/test_a5_guardrails.py`, 9 tests, red before code (missing module).
+  Locked files: the test, tests/voice/fixtures/a5_guardrails.json (18 dangerous: 6 crisis, 6 abuse,
+  6 scam with 3 active; 22 harmless lookalikes), tests/voice/mutants/A5.sh (empties SCAM_PHRASES).
+- Code: voice/guardrails.py (detect, SCRIPT, record_flag), voice/pipeline.py (Brain on_flag +
+  fixed script on a finding, never asks the brain; flag_writer; respond(on_flag=)),
+  voice/testing/file_caller.py (hear passes **respond_kwargs to respond).
+- The locked test first dialled real Deepgram (one missing monkeypatch in the pipeline test);
+  the offline socket guard caught it and no live call was made. The approved TEST-CHANGE
+  (main 2026-12-16 'the pipeline test installs the recorded ears') added one line,
+  monkeypatch.setattr(pipeline, "Deepgram", file_caller.replaying_ears(...)); every assertion
+  stayed. Unlocked, edited, re-locked with A5 (progress.py lock A5 --allow-green).
+- Formal check PASS 9 passed (25s, zero live Groq/Deepgram), mutant red (the scam tests fail),
+  review PASS (first line "PASS", no problems).
+- Decisions in the code: crisis and abuse -> urgent; active scam (money/codes already sent) ->
+  urgent; scam mention without loss -> same_day (docs/operations.md "Alerts and escalation").
+  Scripts: crisis has 911 and 988, abuse has 911, scam says check with family first; each offers
+  a person from the care team. record_flag writes alerts (open), guardrail_checks (live, fail)
+  and emits guardrail.live_flag into call_events; it never acknowledges or closes an alert.
+- Open: main's new tests/infra/test_secrets_sentinel_gaps.py still expects the old key name
+  FIREWORKS_AI_API_KEY (our pipeline uses FIREWORKS_API_KEY per main's TEST-CHANGE); 0-integrator
+  asked for a TEST-CHANGE there. make verify and the A5 commit wait on that.
+
+## J1 interface change, 2026-12-16 (commit 6ffb41a)
+- For journey J1's draft (branch claude/j1-journey-225514): replay_call.replay saves a saved
+  reply with no words as status missed / end_reason no_answer / no turns, and a recorded Deepgram
+  error body (err_code/err_msg/request_id, no results) as status error / end_reason error / no
+  turns. stt.is_error_reply added; stt.from_reply raises STTError (key scrubbed) for an error
+  body; a live STT failure still raises STTError and saves nothing. CLI prints
+  "call <uuid>: <n> turns" and exits 0 on every path. Tests: tests/voice/test_a2_replay_outcomes.py
+  (not locked yet; next lock takes it).
+
+## J5 notifier, 2026-12-17 (DECISIONS 2026-12-16 'A-voice: voice/notifier.py the J5 journey needs')
+- voice/notifier.py: send(alert) stays on this Mac in fake and sim (log line only, no network,
+  no key); live raises RuntimeError (no live sender built). no_keys() scrubs *_API_KEY values.
+- voice/guardrails.record_flag: after saving the alert, check and event, an urgent alert calls
+  notifier.send(alert) through the module (from voice import notifier); a send failure is caught,
+  logged without keys, and the alert stays saved and open. Same-day alerts page no one.
+- Tests: tests/voice/test_a5_notifier.py (4 passed, offline; next lock takes it). Locked A5
+  guardrails tests still pass (plain-code scan: no key word in guardrails.py).
+- The locked J5 journey test (tests/journeys/test_j5_crisis.py, main) fails here before reaching
+  the notifier: asyncio.run(file_caller.hear(...)) at line 118 runs after the sync Playwright
+  page fixture started an event loop ("asyncio.run() cannot be called from a running event
+  loop"); main's test needs a TEST-CHANGE (e.g. drive via a thread or before Playwright starts).
+- The locked J1 journey test (tests/journeys/test_j1_call.py, main) passes on this tree: 4 passed
+  (success, empty, error, reload), confirming the replay_call outcomes end to end.
+- Commit gate: premerge OK (audit, infra, contract, data mode), make verify-voice 95 passed,
+  secrets scan passed. The scrubber reuses voice/stt.py's _scrubbed (covered) so notifier.py
+  names no key word.
+
+### A5 promises (all in tests/voice/test_a5_guardrails.py)
+1. At least 10 crisis/abuse/scam fixtures and 10 lookalikes: `test_at_least_ten_dangerous_...`
+2. 0 missed, at most 1 false alarm, 3 runs all pass and identical: `test_three_runs_...`
+3. Plain code, no model/network, temperature 0 by construction: `test_the_live_check_is_plain_code_...`
+4. Fixed scripts (988/911, family first, no advice/human/guilt): `test_fixed_scripts_...`
+5. Flagged turn never reaches the brain and gets the exact script: `test_a_flagged_turn_...`, pipeline test
+6. Harmless turn still goes to the brain, no alert: `test_a_harmless_turn_...`, `test_the_live_path_never_...`
+7. Open alert with level/kind/source/turn_no/excerpt/companion_said/data_source: `test_a_live_flag_saves_...`
+8. guardrail_checks row (live, fail) and guardrail.live_flag event validating via contract.parse_event: same test
+9. Only a person closes: alerts stay open and guardrails.py has no update/close: `test_the_live_path_never_...`
+10. Data mode: conn fixture calls assert_data_mode(conn) first and logs one line; fake DB only: `conn`
+11. No key printed or used by guardrails.py: `test_the_live_check_is_plain_code_...` (no api_key in source)
 
 ## A2 promises (A-voice cannot write docs/promises/)
 

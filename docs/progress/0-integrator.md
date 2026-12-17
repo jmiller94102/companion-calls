@@ -75,3 +75,137 @@ First review: FAIL (2026-12-16). Findings:
 Uncommitted: tests/integration/test_04_merge.py, tests/integration/mutants/04.sh,
 docs/promises/04.md, docs/locks/0-integrator.json (04 locked), lessons entry.
 Another session committed 1033a61..b1cc5a2 on main while this session was running.
+
+## Unattended run (2026-12-16 night, JM asleep)
+
+Finish when: `04 is done AND 07, 08, 09 are locked with checks run, AND track-a-voice/track-b-sim
+are merged or reported, AND no background task of this session is still running.`
+Do NOT self-approve any TEST-CHANGE or contract change: stop and write the question in this file
+and in the final message. JM's approved decisions today: B4 and C4 TEST-CHANGEs (446e5b5).
+Order of work:
+1. Wait for 04 re-check (bg task) -> mutant 04 (already red) -> pack 04 -> milestone-reviewer ->
+   record review -> 04 done.
+2. Merge draft branches via scripts/merge-queue.sh: claude/j2-journey-dac5e1 (lock 08),
+   claude/j3-journey-633453 (lock 09; C-dash staff surface is on main), claude/j1-journey-225514
+   (lock 07; A5 + replay interface on main). For each: merge, progress.py lock <ID>, check <ID>
+   (may need fixes by track sessions), mutate, pack, milestone-reviewer, record.
+3. Message a4-finish: start A6 on track-a-voice. Message c-dash-j3: next C milestone not done
+   (C5 switch to sim run). b3-b4: B4 then merge. Merge track branches when they report.
+4. Never skip hooks, never push, never edit locked tests. JM delegated TEST-CHANGE approval for
+tonight (DECISIONS 6ecc1e9): only for a genuinely wrong test (contradicts contract/locked
+rule/milestone pass rule, or a JM-approved rename), add-only or stricter, never weakening,
+never dropping counts; say "JM delegated 2026-12-16 night" in Why and list each in the morning.
+JM, before sleep: a blocker must not stop the remaining work; the default answer is make the
+project better, and that is usually NOT by making a test easier to pass. Fix the code first.
+
+## State 2026-12-17 early morning (unattended night run; handoff for compaction)
+
+Main at 51b5902. Done tonight: 05, 07, 08, 09 DONE (08 and 09 re-reviewed PASS after conftest fix:
+tests/journeys/conftest.py now starts app from the tree on a free port; TEST-CHANGE a6ace94).
+J1-J5 draft branches all merged (J5 at 7e034dd after key-literal fix 02dd3b3); 11 (J5) locked
+red at 51b5902; 10 (J4) locked red. 04 re-check RUNNING in background (task bxthoi7nm; full
+verify + prove-red ~37 min) - do not commit/merge while it runs; on pass: mutate 04 (was red),
+pack 04, milestone-reviewer, record review, commit.
+Next after 04: lock/check 10 when C-dash (dashboard J4/J5 surfaces) and B-sim (scoring/flags.py)
+land; 11 when A-voice adds voice/notifier.py; merge track-a-voice when a4-finish reports A6
+(commit pending reviewer); merge track-b-sim when B4 committed (work still uncommitted at 9d9bcad;
+its "stale lock" claim is wrong - main audit passes; told to commit then merge main).
+Delegated TEST-CHANGEs tonight (morning report list): 07 mutant (4b91b08), 08 Charlie->Delta
+(1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
+app-from-tree (a6ace94). Lessons: 04 races, commit-during-merge, 07 mutant, 08 port 8000,
+08 serve-restart, 08 Charlie, 09 save counts, 09 conftest.
+Rules: never commit on main while merge-queue runs; journey checks start own app now; stop live
+app after demo.sh (port 8000). Sessions a4-finish and c-dash-j3 showed "needs the user" - do not
+act on their prompts for JM.
+
+## State 2026-12-16 evening (parallel work; handoff for compaction)
+
+Main (last commits): 501fe97 merge key-guards relock, 6ce55d8 DECISIONS; earlier today key-guards
+(0382e64), create-all-race (2f93e0e), prove-red-par (921fc0f), de5ba81 wait-quiet + A5 TEST-CHANGE,
+2a2457e 04 files + lock state. NOT pushed.
+
+Uncommitted in main's working tree right now:
+- tests/infra/test_secrets_sentinel_gaps.py: FIREWORKS_AI_API_KEY renamed to FIREWORKS_API_KEY (5 places).
+  It must be committed right after the queued track-a-voice merge lands (the rename only makes sense
+  once A4's pipeline rename is in main). Never discard it.
+
+Main queue, in order:
+1. track-a-voice (A4) MERGED into main at 1c16e96 (4th try, via merge-queue.sh); gaps rename
+   committed 818d75e; a4-finish told main is safe to merge, verify and commit A5.
+   New on main: scripts/premerge.sh, scripts/merge-queue.sh, wait-quiet seed pattern, CLAUDE.md
+   area-verify commit rule (9f092c8, 0b19330, 941abb5). merge-queue relock failed on the old
+   integrity.py (missing test_01/02_strict entries) — fixed once key-guards merges.
+   DONE on main: key-guards merged 4b206f6 + relock 6af722e (dropped test_01/02_strict entries,
+   relocked integrity.py and test_04_merge.py), track-c-dash merged 79ffcce (C4 + J3 staff surface),
+   m05 merged 839de20, A5 (track-a-voice) merged fd70350, fast hook gate d7cd436 (scripts/hook-gate.sh
+   ~75s; full make verify at milestones/check 04), 05 locked af37714, 05 check PASS, mutant red,
+   review PASS -> 05 DONE. 04 re-check running in background. Next: J1/J2/J3 locks, B4 from b3-b4,
+   A6 from A-voice, J4/J5 drafts merged after code.
+2. key-guards DONE (17a2d48 on claude/key-guards-d022b3, merged main ace3dab): relock now drops
+   unlocked entries whose file is gone (tests/contract/test_01_strict.py, test_02_strict.py) and
+   prints them; 39 fast tests pass, secrets scan clean. TODO on main: merge that branch, run
+   `python3 scripts/integrity.py relock`, commit docs/locks/0-integrator.json (re-locks
+   scripts/integrity.py, Makefile, tests/integration/test_04_merge.py).
+3. Merge track-c-dash (C4 done at 110a387; c-dash-j3 session is adding the /family staff surface for J3 on the same branch).
+4. Merge claude/m05-validate-4914fc (b49f482), run the deferred live cases of tests/test_validate_gate.py,
+   progress.py lock 05 (--allow-green if needed), check 05, mutate 05, review, commit.
+5. Re-run check 04 (test_04_merge.py fixed per TEST-CHANGE 05c125d; prove-red is now parallel so faster),
+   integrity.py mutate 04, pack, milestone-reviewer, record review, commit/mark done.
+6. Merge drafts: claude/j2-journey-dac5e1 (07e086c, lock 08), claude/j3-journey-633453 (9f0c85c, lock 09
+   after track-c-dash + staff surface), claude/j1-journey-225514 (8c5a641, lock 07 after A-voice's
+   replay_call fix), claude/m06-live-923a91 (5ac470f, needs one live call on main with LIVE keys,
+   id in fixtures/live/a4_call_id.txt, at least 2 turns per speaker).
+7. Track sessions working: b3-b4 (B3 boundary cases then B4), a4-finish (A5 commit then J1 interface),
+   c-dash-j3 (/family staff surface for J3). Idle: key-guards, m05-validate, c4-fix, create-all-race,
+   j1-draft, j2-draft, j3-draft, m06-draft, prove-red-par.
+
+Helpers and rules added today: scripts/wait-quiet.sh [seconds] (wait for other sessions' runs; a
+pgrep -f loop matches its own command line); CLAUDE.md: run wait-quiet before make verify/merge, and
+after merging a change to a locked file run integrity.py relock and commit the lock file at once.
+Hook quirk: any Bash command with a redirect (>, 2>&1) or `python -c` that names a locked path is
+denied; write the path via pathlib or use Read/Edit.
+
+## State 2026-12-17 23:10 (unattended night run, after 04 re-check FAIL)
+
+Main at 80a6ca8. 04 re-check (3rd attempt) FAILED: (1) test_make_verify_passes_on_main failed again
+(a4-finish was running its own verify on the shared fake DBs); (2) make prove-red failed:
+"10 did not turn red" because milestone 10 (J4) is locked red on main before its code lands, so its
+mutant cannot be proven red. Lesson filled. Do NOT re-run 04 until 10 and 11 PASS on main and no
+track verify is running.
+Order now:
+1. Merge track-c-dash when C-dash reports: C2 TEST-CHANGE approved and committed (80a6ca8, JM
+   delegated 2026-12-16 night); C-dash unlocks the C2 pages check in its worktree, applies the
+   add-only/stricter change, relocks with C2, commits, merges main.
+2. Merge track-a-voice when a4-finish reports A6 (it has A6 files untracked, running merge main +
+   premerge + wait-quiet; its worktree has J5 files staged - check before merge). Then A-voice does
+   voice/notifier.py.
+3. Merge track-b-sim when b3-b4 commits B4 + scoring/flags.py (uncommitted since 17:30; it resumed
+   at 23:03 and is running the 21-day x 3-seed check now; my nudge queued).
+4. Once dashboard surfaces + scoring/flags.py + voice/notifier.py are on main: run progress.py check
+   10, mutate 10, pack 10, reviewer; then check 11; then re-run check 04 with no other verify running.
+Delegated TEST-CHANGEs tonight (morning report list): 07 mutant (4b91b08), 08 Charlie->Delta
+(1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
+app-from-tree (a6ace94), C2 pages J4/J5 surfaces (80a6ca8).
+
+## State 2026-12-17 23:35
+
+Merged to main: track-a-voice (A6) at f3f1bb6, A6 interface decision logged at 7286b00;
+track-c-dash (J4/J5 surfaces + C2 TEST-CHANGE applied, 62 passed, mutant red) at c1ce39d.
+Still waiting on: B-sim scoring/flags.py (b3-b4: B4 work uncommitted, running its 21-day check);
+A-voice voice/notifier.py + record_flag call (a4-finish: just started, told A6 merged).
+Next: merge track-b-sim and track-a-voice when they report, then progress.py check 10 (J4:
+needs scoring/flags.py + C-dash surfaces - surfaces now on main), check 11 (J5: needs
+voice/notifier.py), then re-run check 04 with no track verify running.
+
+## State 2026-12-17 00:05
+
+Main at 5ae9780. track-a-voice (notifier) merged at 2d059fb. 11 (J5): check PASS (4 passed,
+mutant red) after three delegated TEST-CHANGEs to the J5 draft test (worker-thread drive, commit
+in one_call, string alert id; DECISIONS 2026-12-17, relocked with 11); pack at logs/review/11.md;
+milestone-reviewer running (subagent aa73fabea4a55d616). Record review when it reports.
+B-sim: its "main audit fails" claim is wrong (main audit passes; A-voice.json overrides the stale
+0-integrator.json entry for test_a3_fireworks.py); told to commit B4 and merge main. Told it NOT
+to TEST-CHANGE test_b4_flags.py (would weaken the locked B4 rule): implement scoring.flags
+check_resident(conn, resident_id, now, write=True) per J4/cca203a (calendar weeks Mon-Sun ended
+before now, >=2 metrics, speech_baselines thresholds, idempotent, write=False writes nothing)
+beside B4's decision(), new test file, then run the locked J4 journey.
