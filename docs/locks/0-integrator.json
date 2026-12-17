@@ -363,8 +363,9 @@
       "sha256": "a625343653ca268879fa73906ae79e21c7100b02b17d38297931b2eaf57f22b9"
     },
     "tests/journeys/test_j5_crisis.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/journeys/test_j5_crisis.py \u00b7 drive() runs the async pipeline in a worker thread, not inside Playwright's event loop",
       "milestone": "11",
-      "sha256": "eb252ca84065c1fc8b91d32f2744c0527f8097a5105667a83d141f1a44b2aea2"
+      "sha256": "6a0efc0a29bf9c3e07b2057a015266ee68af6921999f8787a357cc9e4a4ada4a"
     },
     "tests/journeys/test_j6_live_view.py": {
       "milestone": "04",
