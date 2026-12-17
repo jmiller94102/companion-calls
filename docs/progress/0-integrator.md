@@ -186,3 +186,13 @@ Order now:
 Delegated TEST-CHANGEs tonight (morning report list): 07 mutant (4b91b08), 08 Charlie->Delta
 (1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
 app-from-tree (a6ace94), C2 pages J4/J5 surfaces (80a6ca8).
+
+## State 2026-12-17 23:35
+
+Merged to main: track-a-voice (A6) at f3f1bb6, A6 interface decision logged at 7286b00;
+track-c-dash (J4/J5 surfaces + C2 TEST-CHANGE applied, 62 passed, mutant red) at c1ce39d.
+Still waiting on: B-sim scoring/flags.py (b3-b4: B4 work uncommitted, running its 21-day check);
+A-voice voice/notifier.py + record_flag call (a4-finish: just started, told A6 merged).
+Next: merge track-b-sim and track-a-voice when they report, then progress.py check 10 (J4:
+needs scoring/flags.py + C-dash surfaces - surfaces now on main), check 11 (J5: needs
+voice/notifier.py), then re-run check 04 with no track verify running.
