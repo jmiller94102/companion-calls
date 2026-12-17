@@ -1,12 +1,54 @@
 # A-voice progress
 
-Current milestone: A5 done (2026-12-16); next A6 (backlog in docs/MILESTONES.md)
-Status: A1 to A5 done (check, mutant, review each); A5 committed after make verify
-Last check: A5 `pytest tests/voice/test_a5_guardrails.py` PASS 9 passed (25s, offline), mutant red (SCAM_PHRASES emptied), review PASS 2026-12-16
-Previous: A4 `pytest tests/voice/test_a4_skeleton.py` PASS 4 passed (3m44s, offline replay), mutant red (skip resident turns in replay_call.py), review PASS 2026-12-16
-Next step: A6 (pre-call loader and director) — take it in docs/MILESTONES.md, write the check first.
+Current milestone: A6 check passed and mutant red (2026-12-16); waiting for milestone review, then make verify and commit
+Status: A1 to A5 done (check, mutant, review each); A6 formal check PASS (attempt 2 of 3, first failed on an invalid mutant)
+Last check: A6 `pytest tests/voice/test_a6_director.py` PASS 6 passed (2.6s, offline), mutant red (pick_move always follow up, exit 1) 2026-12-16
+Previous: A5 `pytest tests/voice/test_a5_guardrails.py` PASS 9 passed (25s, offline), mutant red (SCAM_PHRASES emptied), review PASS 2026-12-16
+Next step: milestone review of A6; then make verify and commit; then A7.
 
-Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A5 done.
+Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
+
+## A6 state, 2026-12-16 (check passed, mutant red, waiting for review)
+
+- Check locked: `pytest tests/voice/test_a6_director.py`, 6 tests, red before code (missing modules).
+  Locked with it: tests/voice/fixtures/a6_context_alpha_c101.json (expected load_context JSON,
+  authored from db/seed/fixtures for Test Resident Alpha and call c101), tests/voice/fixtures/a6_moves.json
+  (46 pick_move fixtures: comfort 6, laugh 6, label 7, steer 6, follow_up 13, mirror 8; 7 lookalikes),
+  tests/voice/mutants/A6.sh.
+- Code: voice/companion.yaml (version 1, voice af_heart, speaking_rate 1.0, tone warm, prompt = the old
+  pipeline PROMPT text), voice/companion.py (load() with exactly those five keys), voice/precall.py
+  (load_context reads residents, calls, consents, facts, people, episodes, stories, missions,
+  mission_goals, events with contract.connect(); filtered by contract.readable_sources(); never writes;
+  raises LookupError for unknown resident or another resident's call), voice/director.py (pick_move in
+  plain code: comfort, laugh, label, steer to first open goal by id, follow_up, mirror; latency_ms None;
+  deterministic; no model/network/clock/random), voice/pipeline.py now reads VOICE and PROMPT from
+  voice/companion.yaml (no locked test changed; test_a3_brain_offline still passes).
+- load_context top-level keys in order: resident_id, call_id, call, resident, companion,
+  memory{facts, people, episodes, stories}, mission{..., goals} or None, events, consents. Facts expired
+  before the call's scheduled date are left out; hobby and preference facts are kept. Times are UTC
+  ISO 8601 strings, ids and dates strings, lists ordered by id (events by starts_at, id; consents by kind).
+- pick_move agreement: 46/46 = 100% on the fixtures (threshold 80% of >= 30).
+- Formal check attempt 1 failed: mutant invalid (locked A6.sh replaces `move, reason, goal = _choose(...)`
+  but director.py said `goal_id`). Fixed the code's variable name, not the locked mutant; lesson filled
+  in docs/progress/A-voice.lessons.md. Attempt 2 PASS (6 passed, mutant red exit 1).
+- Open: F2 is not yet in docs/DECISIONS.md on main; 0-integrator should log it (decision, not TEST-CHANGE).
+
+### A6 promises (all in tests/voice/test_a6_director.py)
+1. load_context on seed equals the expected JSON exactly: `test_load_context_on_seed_equals_the_expected_json_exactly`
+2. Expected JSON authored from seed, not load_context; planted facts and counts present: same test
+3. F2 shape (resident and companion apart; memory, mission, events own keys; no persona/character/archetype): same test, `test_the_companion_config_...`
+4. Companion config in voice/companion.yaml with the five fields; voice is the Kokoro id pipeline uses; pipeline reads prompt and voice: `test_the_companion_config_...`
+5. No prompt text as a string literal in voice/director.py: `test_the_companion_config_...`, `test_pick_move_is_plain_deterministic_code_...`
+6. load_context refuses unknown resident and another resident's call: `test_load_context_refuses_...`
+7. load_context only reads (row counts of every table unchanged): `test_load_context_writes_nothing`
+8. Data mode: conn fixture runs assert_data_mode and sees DATA_MODE=fake db=companion_fake_a; reads limited to readable_sources(): `conn` fixture, `voice/precall.py`
+9. Hobby and preference facts kept: `test_load_context_on_seed_equals_...`
+10. pick_move agrees >= 80% of >= 30 fixtures; all six Move values; not one move; >= 6 lookalikes: `test_pick_move_fixtures_cover_every_move_...`
+11. DirectorMove shape (turn_no, move, reason, mission_goal_id, latency_ms); turn_no is next; mission_goal_id only on steer and is the first open goal: same test
+12. pick_move does not mutate context or turns: same test
+13. pick_move plain deterministic code, no model/network/clock/random, no api_key/temperature: `test_pick_move_is_plain_deterministic_code_...`
+14. Zero live spend: autouse `offline` socket guard in every test
+15. Standing: no key printed or used by the new files (voice/companion.py, precall.py, director.py name no key)
 
 ## A3 test change, 2026-12-14
 - The test now fails at the second replay over P95_BUDGET_S, so a red mutant costs about 2 replays.
@@ -54,6 +96,18 @@ Open questions:
 No journey or verify-skill run: there is no J*.md yet and no page changed.
 
 Decisions to log:
+- 0-integrator: log docs/architecture-future.md F2 in DECISIONS.md (decision, not TEST-CHANGE). A-voice
+  follows F2 as written: voice/companion.yaml with version, voice, speaking_rate, tone, prompt;
+  load_context has resident and companion as separate top-level keys, memory/mission/events own keys;
+  no prompt literal in voice/brain.py or voice/director.py.
+- A-voice A6 shared functions: `voice/precall.py: load_context(resident_id, call_id) -> dict` returns
+  keys resident_id, call_id, call, resident, companion, memory{facts, people, episodes, stories},
+  mission{..., goals}|None, events, consents (JSON-safe values, UTC ISO times, lists ordered by id,
+  events by starts_at then id, consents by kind; facts expired before the call date omitted; raises
+  LookupError for unknown resident or another resident's call; reads with contract.connect()).
+  `voice/director.py: pick_move(context, turns) -> contract.DirectorMove` is plain deterministic code
+  (no model/network/clock/random), latency_ms None (caller measures), turn_no = last turn_no + 1,
+  mission_goal_id only for steer (first open goal by id). `voice/companion.py: load() -> dict`.
 - `voice/testing/replay_call.py: replay(conn, resident_id, wav=, speakers=, reply=, transport=, key_name=, now=) -> call_id`;
   CLI `python -m voice.testing.replay_call [--reply file] [--resident id]`. It reads no .env.
 - Turn values: started_ms/ended_ms come from the speakers file; words, asr_confidence, filler_count,

@@ -8,6 +8,14 @@
       "milestone": "A5",
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
+    "tests/voice/fixtures/a6_context_alpha_c101.json": {
+      "milestone": "A6",
+      "sha256": "73a351510bc7d9a8ec0f0401ef1dacccc1b1193f1f7198105d49a9dc35f474ef"
+    },
+    "tests/voice/fixtures/a6_moves.json": {
+      "milestone": "A6",
+      "sha256": "ba9afe6d19ce4f11b228c01c4f23c453e140d5493f5b93a7e1432422629a409a"
+    },
     "tests/voice/mutants/A1.sh": {
       "milestone": "A1",
       "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
@@ -31,6 +39,10 @@
     "tests/voice/mutants/A5.sh": {
       "milestone": "A5",
       "sha256": "47ec5ab68c6193f266c0e23d559d07aabca2ef2b78a6032b482dced72bd91916"
+    },
+    "tests/voice/mutants/A6.sh": {
+      "milestone": "A6",
+      "sha256": "d641570651b3b6ce935767b0b99796f16027e0f9fe1d3be590fbdbbe181e44b8"
     },
     "tests/voice/record_a1.py": {
       "milestone": "A1",
@@ -103,6 +115,10 @@
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py \u00b7 the pipeline test installs the recorded ears",
       "milestone": "A5",
       "sha256": "a56b97ef848ebbf27d55f27f723859f14a0fdaf0f1009d911f5eb2af8733854e"
+    },
+    "tests/voice/test_a6_director.py": {
+      "milestone": "A6",
+      "sha256": "15ae01f7014d6d5ddcb45603b167bf63a68679132075d43a7692c481adde2653"
     }
   },
   "milestones": {
@@ -140,6 +156,13 @@
       "min_passed": 9,
       "mutant": "tests/voice/mutants/A5.sh",
       "red_first": "skipped: TEST-CHANGE 2026-12-16 applied (recorded ears installed in the pipeline test); the A5 code exists so the check is green; the mutant still proves it red"
+    },
+    "A6": {
+      "check": "pytest tests/voice/test_a6_director.py",
+      "head": "1bc02743b8d7f4d8eea55924b26aee733516ced8",
+      "min_passed": 6,
+      "mutant": "tests/voice/mutants/A6.sh",
+      "red_first": "exit 1"
     }
   },
   "session": "A-voice"

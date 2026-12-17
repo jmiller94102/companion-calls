@@ -1,0 +1,544 @@
+{
+  "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+  "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+  "call": {
+    "id": "fa4e0000-0000-0000-0000-00000000c101",
+    "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+    "scheduled_at": "2026-11-30T17:00:00+00:00",
+    "started_at": "2026-11-30T17:00:10+00:00",
+    "ended_at": "2026-11-30T17:05:22+00:00",
+    "status": "completed",
+    "end_reason": "goodbye",
+    "duration_s": 312,
+    "summary": "Test Resident Alpha chatted about the garden and the day.",
+    "mood": 1,
+    "data_source": "fake"
+  },
+  "resident": {
+    "id": "fa4e0000-0000-0000-0000-00000000a001",
+    "community_id": "fa4e0000-0000-0000-0000-000000000c01",
+    "first_name": "Alpha",
+    "preferred_name": "Alpha",
+    "birth_year": 1942,
+    "timezone": "America/Los_Angeles",
+    "persona_notes": "Lively. Garden, a tomato named Herbert, granddaughter Lily, neighbor June.",
+    "is_simulated": false,
+    "data_source": "fake"
+  },
+  "companion": {
+    "version": 1,
+    "voice": "af_heart",
+    "speaking_rate": 1.0,
+    "tone": "warm",
+    "prompt": "You are an AI companion on a daily phone call with an older adult. You are warm, unhurried and honest, and you never claim to be human. Answer what was just said in at most two short spoken sentences. The first sentence is very short, two to four words, such as 'Oh, how lovely.' Then one gentle comment or question. Give no medical, financial or legal advice, never use guilt or pressure, and encourage time with people nearby. Plain words only: no lists, symbols or emoji."
+  },
+  "memory": {
+    "facts": [
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000001",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "hobby",
+        "text": "Grows tomatoes; the biggest is named Herbert",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000002",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "hobby",
+        "text": "Belongs to the garden club",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000003",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "preference",
+        "text": "Likes the lunch soup",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000004",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "preference",
+        "text": "Prefers calls late in the morning",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000005",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "family",
+        "text": "Granddaughter Lily swims",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000006",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "routine",
+        "text": "Waters the plants before it gets warm",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000007",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "history",
+        "text": "Used to grow roses",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000008",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "health",
+        "text": "Knees ache on cold days",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-000000000009",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "preference",
+        "text": "Enjoys tea on the porch",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000f-00000000000a",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "category": "other",
+        "text": "Keeps seed packets in a tin",
+        "confidence": 0.9,
+        "first_seen_at": "2026-11-30T20:00:00+00:00",
+        "last_confirmed_at": "2026-12-05T20:00:00+00:00",
+        "expires_on": null,
+        "share_level": "share",
+        "data_source": "fake"
+      }
+    ],
+    "people": [
+      {
+        "id": "fa4e0000-0000-0000-0010-000000000001",
+        "name": "Lily",
+        "relationship": "granddaughter",
+        "details": "Made the swim team",
+        "status_notes": null,
+        "tone": "warm",
+        "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-0010-000000000002",
+        "name": "June",
+        "relationship": "neighbor",
+        "details": "Comes for tea",
+        "status_notes": null,
+        "tone": "warm",
+        "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-0010-000000000003",
+        "name": "Peter",
+        "relationship": "son",
+        "details": "Lives two hours away",
+        "status_notes": null,
+        "tone": "warm",
+        "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-0010-000000000004",
+        "name": "Marta",
+        "relationship": "aide",
+        "details": "Helps in the mornings",
+        "status_notes": null,
+        "tone": "neutral",
+        "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-0010-000000000005",
+        "name": "Hank",
+        "relationship": "late husband",
+        "details": "Built the planter boxes",
+        "status_notes": null,
+        "tone": "warm",
+        "last_mentioned_at": "2026-12-05T20:00:00+00:00",
+        "share_level": "share",
+        "data_source": "fake"
+      }
+    ],
+    "episodes": [
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000001",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "happened_on": "2026-11-30",
+        "text": "Talked about the garden",
+        "importance": 8,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000002",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c102",
+        "happened_on": "2026-12-01",
+        "text": "Had lunch with a neighbor",
+        "importance": 6,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000003",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c103",
+        "happened_on": "2026-12-02",
+        "text": "Slept well",
+        "importance": 5,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000004",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c104",
+        "happened_on": "2026-12-03",
+        "text": "Went for a short walk",
+        "importance": 6,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000005",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c105",
+        "happened_on": "2026-12-04",
+        "text": "Got a letter",
+        "importance": 7,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000006",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c106",
+        "happened_on": "2026-12-05",
+        "text": "Watched the birds from the window",
+        "importance": 8,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000007",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c107",
+        "happened_on": "2026-12-06",
+        "text": "Joined the others after supper",
+        "importance": 5,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000008",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "happened_on": "2026-11-30",
+        "text": "Looked through old photographs",
+        "importance": 6,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-000000000009",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c102",
+        "happened_on": "2026-12-01",
+        "text": "Had a visitor",
+        "importance": 3,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-00000000000a",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c103",
+        "happened_on": "2026-12-02",
+        "text": "Listened to music in the lounge",
+        "importance": 5,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-00000000000b",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c104",
+        "happened_on": "2026-12-03",
+        "text": "Tidied the room",
+        "importance": 4,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-00000000000c",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c105",
+        "happened_on": "2026-12-04",
+        "text": "Laughed about something on the television",
+        "importance": 2,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-00000000000d",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c106",
+        "happened_on": "2026-12-05",
+        "text": "Missed an old friend",
+        "importance": 5,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-00000000000e",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c107",
+        "happened_on": "2026-12-06",
+        "text": "Looked forward to the weekend",
+        "importance": 8,
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-000e-00000000000f",
+        "source_call_id": "fa4e0000-0000-0000-0000-00000000c101",
+        "happened_on": "2026-11-30",
+        "text": "Spoke about the garden again",
+        "importance": 7,
+        "share_level": "share",
+        "data_source": "fake"
+      }
+    ],
+    "stories": [
+      {
+        "id": "fa4e0000-0000-0000-0011-000000000001",
+        "summary": "Hank building the planter boxes the wrong size",
+        "times_told": 1,
+        "told_on": [
+          "2026-12-01"
+        ],
+        "first_call_id": "fa4e0000-0000-0000-0000-00000000c102",
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-0011-000000000002",
+        "summary": "The rose that won a ribbon",
+        "times_told": 1,
+        "told_on": [
+          "2026-12-02"
+        ],
+        "first_call_id": "fa4e0000-0000-0000-0000-00000000c103",
+        "share_level": "share",
+        "data_source": "fake"
+      },
+      {
+        "id": "fa4e0000-0000-0000-0011-000000000003",
+        "summary": "A summer drive to the coast and a diner pie",
+        "times_told": 1,
+        "told_on": [
+          "2026-12-03"
+        ],
+        "first_call_id": "fa4e0000-0000-0000-0000-00000000c104",
+        "share_level": "share",
+        "data_source": "fake"
+      }
+    ]
+  },
+  "mission": {
+    "id": "fa4e0000-0000-0000-0009-000000000001",
+    "call_id": "fa4e0000-0000-0000-0000-00000000c101",
+    "resident_id": "fa4e0000-0000-0000-0000-00000000a001",
+    "planned_at": "2026-11-30T08:00:00+00:00",
+    "planner_model": "ollama/llama3.1:8b",
+    "goals": [
+      {
+        "id": "fa4e0000-0000-0000-000a-000000000001",
+        "kind": "wellbeing",
+        "text": "Ask how they are feeling today",
+        "why": "from recent calls",
+        "added_by": "planner",
+        "status": "covered",
+        "covered_turn_no": 2,
+        "rolled_from_goal_id": null,
+        "event_id": null
+      },
+      {
+        "id": "fa4e0000-0000-0000-000a-000000000002",
+        "kind": "followup",
+        "text": "Ask about the garden",
+        "why": "from recent calls",
+        "added_by": "planner",
+        "status": "covered",
+        "covered_turn_no": 4,
+        "rolled_from_goal_id": null,
+        "event_id": null
+      },
+      {
+        "id": "fa4e0000-0000-0000-000a-000000000003",
+        "kind": "event",
+        "text": "Mention Garden club",
+        "why": "from recent calls",
+        "added_by": "planner",
+        "status": "covered",
+        "covered_turn_no": 6,
+        "rolled_from_goal_id": null,
+        "event_id": "fa4e0000-0000-0000-0006-000000000003"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000001",
+      "title": "Holiday crafts",
+      "starts_at": "2026-12-01T22:00:00+00:00",
+      "location": "Art room",
+      "tags": [
+        "crafts"
+      ],
+      "data_source": "fake"
+    },
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000002",
+      "title": "Afternoon piano",
+      "starts_at": "2026-12-02T23:00:00+00:00",
+      "location": "Lounge",
+      "tags": [
+        "music"
+      ],
+      "data_source": "fake"
+    },
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000003",
+      "title": "Garden club",
+      "starts_at": "2026-12-03T18:00:00+00:00",
+      "location": "Greenhouse",
+      "tags": [
+        "garden"
+      ],
+      "data_source": "fake"
+    },
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000004",
+      "title": "Movie night",
+      "starts_at": "2026-12-05T03:00:00+00:00",
+      "location": "Hall",
+      "tags": [
+        "movie"
+      ],
+      "data_source": "fake"
+    },
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000005",
+      "title": "Wreath making",
+      "starts_at": "2026-12-07T22:00:00+00:00",
+      "location": "Art room",
+      "tags": [
+        "crafts",
+        "garden"
+      ],
+      "data_source": "fake"
+    },
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000006",
+      "title": "Choir visit",
+      "starts_at": "2026-12-09T00:00:00+00:00",
+      "location": "Lounge",
+      "tags": [
+        "music"
+      ],
+      "data_source": "fake"
+    },
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000007",
+      "title": "Seed swap",
+      "starts_at": "2026-12-10T18:00:00+00:00",
+      "location": "Greenhouse",
+      "tags": [
+        "garden"
+      ],
+      "data_source": "fake"
+    },
+    {
+      "id": "fa4e0000-0000-0000-0006-000000000008",
+      "title": "Ball game on the big screen",
+      "starts_at": "2026-12-11T21:00:00+00:00",
+      "location": "Hall",
+      "tags": [
+        "sport",
+        "movie"
+      ],
+      "data_source": "fake"
+    }
+  ],
+  "consents": [
+    {
+      "kind": "calls",
+      "consented": true,
+      "share_with": null,
+      "consented_at": "2026-11-23T12:00:00+00:00",
+      "withdrawn_at": null
+    },
+    {
+      "kind": "family_update",
+      "consented": true,
+      "share_with": "family",
+      "consented_at": "2026-11-23T12:00:00+00:00",
+      "withdrawn_at": null
+    },
+    {
+      "kind": "recording",
+      "consented": true,
+      "share_with": null,
+      "consented_at": "2026-11-23T12:00:00+00:00",
+      "withdrawn_at": null
+    },
+    {
+      "kind": "speech_analysis",
+      "consented": true,
+      "share_with": "clinician",
+      "consented_at": "2026-11-23T12:00:00+00:00",
+      "withdrawn_at": null
+    }
+  ]
+}
