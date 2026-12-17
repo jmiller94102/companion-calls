@@ -52,6 +52,10 @@
       "milestone": "A7",
       "sha256": "64fc7f4e7f27d96ee135ae2a5217fb148779896bccedebd322fd626c1d9c1676"
     },
+    "tests/voice/mutants/A8.sh": {
+      "milestone": "A8",
+      "sha256": "ab1b4fd1aad3d5ed5eb95bdaeab666b9f64fda1513ae0a672ce1472213b95342"
+    },
     "tests/voice/record_a1.py": {
       "milestone": "A1",
       "sha256": "dc353a75f22a441c05b8caacf1a32625ecc675dac41f3e52ef063fe586843bdc"
@@ -137,6 +141,10 @@
     "tests/voice/test_a7_missions.py": {
       "milestone": "A7",
       "sha256": "d5f201d83c126ebf0af1d4bae229dbe1f8c30af40847930c7bfb55fe686c4582"
+    },
+    "tests/voice/test_a8_replay.py": {
+      "milestone": "A8",
+      "sha256": "4489c42e381c457172e0122ab3d06f7387814e75feffa139946d35383c9d2549"
     }
   },
   "milestones": {
@@ -187,6 +195,13 @@
       "head": "b3a658fed154297e84f41ace0fb3e3d95a049391",
       "min_passed": 4,
       "mutant": "tests/voice/mutants/A7.sh",
+      "red_first": "exit 1"
+    },
+    "A8": {
+      "check": "pytest tests/voice/test_a8_replay.py",
+      "head": "a637f0cfadc094d1d0b1fcfd42411a548b87065b",
+      "min_passed": 5,
+      "mutant": "tests/voice/mutants/A8.sh",
       "red_first": "exit 1"
     }
   },
