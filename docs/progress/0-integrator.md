@@ -569,3 +569,12 @@ JM wants other items unblocked first: B-sim killing the B7 run (only ~3 min in).
 run full make verify on main; (2) B5 recording 00:00 UTC, replay, lock, check, pack,
 reviewer, verify-sim + commit; (3) relaunch B7 (21-day, ~45 + 11 min), pack, reviewer,
 premerge, commit; (4) merge track-b-sim and final full make verify.
+
+## State 2026-12-17 15:40 PST
+
+Correction: main's hook-gate and make verify reset only main's FAKE_DB (companion_fake_0);
+--create-all creates missing DBs only. The B7 kill came from merging main inside companion-sim
+(fake_b). So B7 relaunched NOW in parallel with main's merges/verify; only companion-sim's
+verify-sim and merges inside companion-sim must wait for B7 (~00:35 UTC). Plan: merge
+track-a-voice + track-c-dash, full make verify; B5 recording 00:00 UTC + lock/check/review;
+after B7: B5 verify-sim + commit, merge track-b-sim, final full make verify (~16:50 PST).
