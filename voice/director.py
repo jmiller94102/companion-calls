@@ -9,7 +9,9 @@
 #   comfort   she sounds low, lonely, worried, in pain or grieving
 #   laugh     she laughed or found something funny
 #   label     she named a feeling (proud, frustrated, embarrassed, happy, angry...)
-#   steer     she gave a short, stalled answer and the mission has an open goal to steer to
+#   (decline) she said no or declined a topic: FOLLOW_UP, let it go
+#   steer     she gave a short, stalled answer, the mission has an open goal, and this call
+#             has not steered yet (at most one steer per call)
 #   follow_up she asked a question, shared something she did or plans to do, mentioned a
 #             person, or has a small problem; also opens the call
 #   mirror    a plain statement to reflect back
@@ -76,6 +78,15 @@ PLAN = re.compile(r"\b(?:" + "|".join(_PLAN_WORDS) + r")\b", re.I)
 _PROBLEM_WORDS = ("i can'?t find", "i can'?t remember", "i can'?t open", "i can'?t reach")
 PROBLEM = re.compile(r"\b(?:" + "|".join(_PROBLEM_WORDS) + r")\b", re.I)
 
+# She declined a topic or a suggestion. The companion lets it go: FOLLOW_UP, never STEER,
+# and voice/missions.py drops the goal for the rest of the call (the good sample, line 16).
+_DECLINE_PHRASES = (
+    "no thanks?", "no thank you", "not now", "not today", "i'?d rather not", "i would rather not",
+    r"rather not (?:talk|say|discuss)", r"don'?t want to (?:talk|discuss)", "do not want to (?:talk|discuss)",
+    "let'?s not", "skip (?:that|it)", "no,? i'?m fine", "no,? i'?m good",
+)
+DECLINE = re.compile(r"^(?:(?:oh|well|um|uh)[, ]+)*no[.! ]*$|\b(?:" + "|".join(_DECLINE_PHRASES) + r")\b", re.I)
+
 
 def _last_resident_text(turns):
     """Her latest line, or None if she has not spoken yet."""
@@ -92,6 +103,11 @@ def _open_goal(context):
         if goal.get("status") == contract.GoalStatus.OPEN:
             return goal.get("id")
     return None
+
+
+def _steered_before(turns):
+    """True if an earlier turn in this call already steered: at most one steer per call."""
+    return any(str(turn.get("move", "")).lower() == str(contract.Move.STEER) for turn in turns)
 
 
 def _mentions_person(context, text):
@@ -115,15 +131,17 @@ def _choose(context, turns):
         return contract.Move.LAUGH, "she laughed", None
     if LABEL.search(text):
         return contract.Move.LABEL, "she named a feeling", None
+    if DECLINE.search(text):
+        return contract.Move.FOLLOW_UP, "she declined; let it go and move on warmly", None
     words = re.findall(r"[a-z']+", text.lower())
     stalled = (STALLED.match(text.strip()) is not None
                or STALLED_PHRASE.search(text) is not None
                or (len(words) <= 2 and "?" not in text))
     if stalled:
-        goal_id = _open_goal(context)
+        goal_id = None if _steered_before(turns) else _open_goal(context)
         if goal_id is not None:
             return contract.Move.STEER, "she gave a short answer; steer to an open goal", goal_id
-        return contract.Move.FOLLOW_UP, "she gave a short answer; no open goal to steer to", None
+        return contract.Move.FOLLOW_UP, "she gave a short answer; let her lead", None
     if "?" in text:
         return contract.Move.FOLLOW_UP, "she asked a question", None
     if DID.search(text) or PLAN.search(text) or PROBLEM.search(text):

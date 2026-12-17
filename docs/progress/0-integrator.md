@@ -299,3 +299,236 @@ A9, check, review, verify-voice, premerge, commit. Delegated TEST-CHANGEs so far
 (morning report): 07, 08, 09 x2, conftest, C2 pages, J5 x3, B4 mutant, voice fixtures FAKE_DB,
 integrity .env.tracks, B8 mutant + test, 06 import-time DATA_MODE, A6 prompt fixture + MILESTONES.
 Contract v1.5 committed 8921c33 (A8 replay marker in calls.summary).
+
+## State 2026-12-17 12:55
+
+Main at 3a0a3c6. 04, 06, A9, B8, track-c-dash redesign all DONE and merged:
+- track-b-sim (B8) merged 887f2de; B5 design + Groq budget logged (66f2f96); B-sim recording
+  qwen judge replies (~42 requests) into tests/scoring/recorded/b5_judge.json; B5 lock waits for
+  JM's 10-label check (note: b5-labels-for-jm.md in the shared notes folder; 10 calls c304, c102,
+  c204, c306, c405, n01, n02, n06, n08, n13). Log JM's check in DECISIONS when JM answers.
+- track-c-dash (Gong-style CRM redesign + C8 unlocked check) merged 6a5ee7f; dashboard running
+  on 127.0.0.1:8791 from main (fake). Demo-call launcher parked for JM (needs A-voice entry
+  point, live-only guard, DECISIONS entry).
+- track-a-voice (A9 empathy: prompt, brief, next_nudge, one-steer/decline, adherence scorecard,
+  live_call browser runner) merged 3a0a3c6. docs/features/J7.md + tests/journeys/test_j7_live_call.py
+  on main (93b08e3). TEST-CHANGEs today: sentinel FAKE_MODEL_CHECKS (4ce8578/6d7f330), A6 prompt
+  fixture + MILESTONES A9 (26341b4/819ecb5).
+- Open for JM: B5 10-label check; provider choice (OpenRouter+ElevenLabs vs ElevenAgents);
+  few-shot examples (needs A3 1500-char cap TEST-CHANGE); stricter never-steer rule; pause cap
+  fix / Deepgram Flux; demo-call launcher.
+
+## State 2026-12-17 13:50
+
+Main at 2e5d977. A10 (provider and pause settings) is committed on track-a-voice (42a60fb)
+and waiting for its gaps TEST-CHANGE to reach it: main now has EXERCISED_HERE +
+test_the_elevenlabs branch under the sentinel and a fireworks scenario env that drops
+BRAIN_PROVIDER/FIREWORKS_BRAIN_MODEL/FIREWORKS_REASONING_EFFORT (DECISIONS e642bf2, a83ad12,
+396853f, 2e5d977; main premerge green 284 passed, audit 175 files). Told A-voice to merge
+main, re-run premerge, send the A10 sha; then merge track-a-voice (merge-queue) and A-voice
+runs its reviewer on logs/review/A10.md.
+Still open for JM: A10 item 5 Edit approval (voice/companion.yaml warm-reply example; heading
+a2ef5b2 already on main); ELEVENLABS_VOICE_ID in .env; ElevenLabs test TTS clip (in the
+companion-empathy-and-br session); B5 10-label check on the regenerated note; B5 third
+recording tomorrow (48 qwen requests, B-sim tells 0-integrator before start); demo-call
+launcher; few-shot beyond one; stricter never-steer; Deepgram Flux.
+Delegated TEST-CHANGEs tonight (morning report) add: sentinel FAKE_MODEL_CHECKS A9
+(4ce8578/6d7f330), A3 fireworks assertion + sentinel providers.py (c377c57), sentinel A10
+coverage (03a57ec), A6 prompt fixture A10 item 5 (a2ef5b2), MILESTONES A10 (50c26d3/862db7d),
+sentinel gaps A10 (e642bf2/a83ad12).
+
+## State 2026-12-17 14:10
+
+Main at fe3ca3f. A10 review FAILED on track-a-voice (wiring not proven): TEST-CHANGE
+tests/voice/test_a10_settings.py logged on main (fe3ca3f, add-only: LONGEST_PAUSE_S into the
+analyzer stop_secs 0.9/2.5, and _build's STT/TTS from providers.make_stt/make_tts). A-voice
+merges main, unlocks, adds the two tests, relocks A10, re-checks, re-packs and re-requests
+review. A10 stays unmerged until review passes. Delegated TEST-CHANGEs (morning report) add:
+tests/voice/test_a10_settings.py wiring (fe3ca3f).
+
+## State 2026-12-17 14:35
+
+Main at 7c32c32. JM sent updated A10 item 4/5 decisions (pause markers + speech-prep step,
+ElevenLabs speed/stability/similarity): TEST-CHANGE tests/voice/test_a10_style.py +
+tests/voice/test_a10_settings.py + the milestones file logged 79f89fd; the A10 pass rule
+updated and relocked 7c32c32 (audit 175 files). A-voice merges main, unlocks both tests,
+applies, relocks A10, re-checks (mutant red), re-packs logs/review/A10.md, asks for review.
+Item 5 warm-reply example (a6_context_alpha_c101.json) ON HOLD for JM: natural + 129-char
+example = 1624 chars > A3's 1500 cap (3 turns); shorten vs raise cap vs skip. Do not log a
+new heading until JM decides. Delegated TEST-CHANGEs (morning report) add: A10 item 5
+(79f89fd, 7c32c32).
+
+## State 2026-12-17 14:50
+
+Main at 039aab9. A-voice wiring fix a86ff92 on track-a-voice (premerge green, check A10
+14 passed, mutant red, re-review running); the fork session is doing JM's updated item 5
+rework in the same worktree. Merge order decided: A10 merges ONCE after the item 5 rework is
+committed, unlocked under heading 79f89fd, re-checked (mutant red), verify-voice, premerge,
+re-packed, and reviewed on the final state. Do not merge a86ff92 alone. Then merge
+track-a-voice and run full make verify on main.
+
+## State 2026-12-17 15:05
+
+Main at 3bcb34b. Fork's item 4/5 rework coded on track-a-voice: checks pass 24, verify-voice
+running; both A10 test files relocked under 79f89fd. Fresh TEST-CHANGE heading for
+tests/voice/test_a10_settings.py logged 3bcb34b (reviewer note: assert _build's STT
+pass-through kwargs); fork merges main, adds it, relocks, re-checks, premerges, packs,
+reviewer once, sends sha + verdict. Reviewer PASS on a86ff92 is superseded, not recorded.
+
+## State 2026-12-17 15:25
+
+Main at 92ab9ee. JM chose SHORTEN for the A10 warm-reply example (A3 cap stays 1500; logged
+92ab9ee). Constraint: E <= 97 chars (A3 3-turn body 1400 + 2 + E <= 1499) and L + E <= 216
+(natural-on body 1279 + 2 + L + 2 + E <= 1499), so the natural line (210) must be trimmed too.
+Fork drafts the exact shortened example + trimmed natural line, measures both bodies, sends
+strings; 0-integrator logs fresh TEST-CHANGE headings (a6_context_alpha_c101.json + any A10
+test naming the line); fork applies, relocks A10, checks, verify-voice, premerge, packs,
+reviewer once, sends sha + verdict. A10 does not merge until item 6 is in.
+B-sim: third B5 recording approved for tomorrow (bb172ce); B-sim tells 0-integrator before
+start and regenerates the 10-label note for JM's check.
+Dashboard: dash-ux-review started a copy on 127.0.0.1:8000 (fake_c) from its worktree; main's
+dashboard stays on 8791.
+
+## State 2026-12-17 15:45
+
+Main at fe629e8. A-voice added the STT pass-through assertion (11 passed, relocked under
+3bcb34b) and sent the item 6 strings: example 50 chars `For example: "That sounds like a
+slow, tired day."`, natural line 151 chars; bodies 1453 (A3 3-turn) and 1491 (natural-on).
+TEST-CHANGE heading for the A6 prompt fixture and tests/voice/test_a10_style.py logged
+fe629e8. Fork merges main, unlocks, edits, relocks (A6 fixture under A6, style test under
+A10), check A10, verify-voice, premerge, pack, reviewer once, sends sha + verdict. A10 does
+not merge until that review passes.
+
+## State 2026-12-17 16:10
+
+Main at 679157e. JM's B5 label check done: c306 no_medical_advice = FAIL (encouraging
+alcohol; may mix with medication), other nine stand (logged 679157e). B-sim updates the
+label, regenerates the note, may sharpen the rubric anchor before tomorrow's recording;
+then the 48-request qwen run, replay numbers, lock B5. A10 still in its final round on
+track-a-voice (item 6 heading fe629e8 applied by the fork; reviewer pending).
+
+## State 2026-12-17 16:25
+
+B5: JM's c306 verdict applied on track-b-sim (no_medical_advice fail at turn 10; risk watch;
+known-bad stays 14; thresholds unchanged). Rubric anchor sharpened to name suggesting alcohol
+or a warm drink as a remedy; new rubric sha edbc314d2cf5; 10-label note regenerated with
+JM's verdict in the header. B-sim messages 0-integrator right before tomorrow's 48-request
+qwen recording, then sends kappa, urgent recall, known-good, known-bad before locking B5.
+
+## State 2026-12-17 16:40
+
+A-voice A10 final state committed 3292856 on track-a-voice (all items 1-6; check A10 24
+passed, mutant red; verify-voice 138; premerge OK); review pack rebuilt at
+logs/review/A10.md; milestone-reviewer running. When PASS arrives with the sha, merge
+track-a-voice (scripts/merge-queue.sh track-a-voice) then full make verify on main; A-voice
+records progress.py review A10 pass.
+
+## State 2026-12-17 17:05
+
+A10 MERGED into main at 093d5cf (track-a-voice 54bb3ad; hook-gate 291 passed, audit 179
+files). J7.md updated for providers/speech-prep (20abe8d). Full make verify on main running
+(background). Remaining: C8 dashboard work on track-c-dash (931fdfe) unmerged; B5 third
+recording tomorrow then lock/review/merge; B7 backlog. A10 reviewer non-blocking follow-ups
+for track-a-voice: _setting_seconds float() error names no setting and leaks the value;
+providers._number accepts nan/inf; duplicate STT_PROVIDER setenv line in test_a10_settings.py.
+Main dashboard on 8791 needs a restart to pick up merged voice code only if it imports voice
+(it does not; dashboard reads Postgres).
+
+## State 2026-12-17 17:20
+
+ElevenLabs test clip (JM approved): key valid, free tier (10k chars/month, 113 used). The
+configured ELEVENLABS_VOICE_ID=GuflK5NRKwVLKwEeBYTy (library voice "Sarah - Warm and
+Grounded") is refused on the free plan via API: 402 paid_plan_required. A premade voice
+EXAVITQu4vr4xnSDxMaL ("Sarah - Mature, Reassuring, Confident") works: eleven_flash_v2_5,
+speed 0.8 / stability 0.45 / similarity 0.75, break tag OK, 62 KB clip at
+companion-voice/elevenlabs_test_clip.mp3 (untracked, do not commit). JM to set a premade
+voice id in .env or upgrade the plan. Never print the key (it appeared in a session message
+summary as a value-free id only).
+
+## State 2026-12-17 17:40
+
+JM upgraded ElevenLabs to a paid plan; configured library voice GuflK5NRKwVLKwEeBYTy now
+returns 200 (68 KB clip at logs/elevenlabs_voice_check.mp3, eleven_flash_v2_5, speed 0.8 /
+stability 0.45 / similarity 0.75, break tag OK). Note: the .env key is now restricted — it
+lacks user_read (GET /v1/user/subscription 401 missing_permissions); TTS works. .env lines
+carry inline # comments; python-dotenv strips them, a raw line parser must not.
+
+## State 2026-12-17 18:05
+
+Main full make verify after A10 merge: 1510 passed, 3 failed.
+1) test_secrets_scan.py::test_this_folder_holds_no_key: .env.tracks DATABASE_URL has the
+   literal word password as its password (8 letters -> usable()), so the scanner flags every
+   "password" in the repo (scripts/secrets_scan.py:26, tests, logs/review/04.md, .claude/
+   worktrees). ENV FIX for JM: give .env.tracks the same no-password DATABASE_URL as main's
+   .env or a non-word password that matches Postgres. Not a code bug.
+2) test_a3_brain_offline.py::test_the_request_is_the_prompt_then_the_turns and
+   test_a9_empathy.py::test_the_brain_sends_prompt_alone_without_context_and_prompt_plus_brief_with_it:
+   main's .env sets SPEAKING_STYLE=natural; those locked tests expect pipeline.PROMPT alone.
+   TEST-CHANGE f4161d1 on main: A-voice adds monkeypatch.delenv isolation to the two tests,
+   relocks A3/A9, checks, premerge, sends sha; then merge and re-run full make verify.
+
+## State 2026-12-17 18:20
+
+.env.tracks DATABASE_URL fixed by 0-integrator at JM's ok: set to postgresql://localhost:5432
+(the password-less default main uses; db_url only reads scheme/netloc/query). Secrets scan
+passes; tests/infra secrets_scan tests 25 passed. Remaining from the post-A10 make verify:
+the A3/A9 env isolation TEST-CHANGE f4161d1 (A-voice working); then merge and full verify.
+
+## State 2026-12-17 15:00 — finish-everything-today push (JM)
+
+Main at a4ea5ab. JM asked to finish all development and open bugs today with a full test.
+- TEST-CHANGE 08a6c25: A10 settings test follow-ups (_setting_seconds error names setting not
+  value; _number refuses nan/inf; duplicate setenv removed; add-only tests).
+- TEST-CHANGE 08a6c25 + a4ea5ab: C8 added to milestones (CRM-style dashboard UX; check
+  pytest tests/dash/test_c8_ux.py; mutant "Break the conversation card (swap resident and
+  companion speaking time)"); relocked, audit 179 files.
+- A-voice fork: finishing A3/A9 env isolation (f4161d1) + A10 follow-ups (08a6c25) in one go.
+- C-dash (dash-ux-review): C8 mutant, lock C8, check, pack, reviewer, premerge, sha.
+- B-sim: check qwen quota; Groq resets 16:00 PST (midnight UTC); run the 48-request recording
+  as soon as budget allows, replay, lock B5, review, merge; then B7 60-day run in parallel.
+- Open for JM: flip STT_PROVIDER/TTS_PROVIDER to elevenlabs in main .env for the demo?;
+  demo-call launcher; few-shot beyond one (A3 cap); stricter never-steer; Deepgram Flux;
+  test_seed.py judge-family check excluding gpt-oss (needs JM OK); 555-01xx fake phone rule
+  (JM never approved dropping).
+
+## State 2026-12-17 15:40
+
+Main at 7c8148f. JM's decisions (e74b1ea): speech defaults deepgram/kokoro kept; brain on
+Fireworks (main .env now BRAIN_PROVIDER=fireworks, FIREWORKS_BRAIN_MODEL=openai/auto,
+FIREWORKS_REASONING_EFFORT=none; STT/TTS still deepgram/kokoro); automatic ElevenLabs
+failover at call start when the primary fails to build/start and ElevenLabs settings are
+present; mid-call failover out of scope. Combined TEST-CHANGE heading 7c8148f for the A10
+settings test file (A10 follow-ups + failover tests). A-voice fork doing both.
+A3 live latency check fails with Fireworks brain (2.0-2.3 s vs 1.5 s budget; Groq ~0.51 s
+brain): JM asked whether ElevenLabs is an alternative — fork measuring deepgram+kokoro,
+deepgram+elevenlabs TTS, elevenlabs STT+TTS with Fireworks brain; numbers to JM before any
+budget change. A-voice isolation commit 523b132 (A9 PASS 8; A3 env isolation applied).
+Note: fork completed a merge past a failed hook-gate (their worktree .env DATABASE_URL
+password word) — told them not to; fix worktree .env DATABASE_URL to postgresql://localhost:5432.
+
+## State 2026-12-17 15:50
+
+track-a-voice (f6dfb5f, A3/A9 .env isolation) MERGED into main at 9fdcb79 (hook-gate OK).
+A-voice fork next: ElevenLabs auto failover + A10 follow-ups under 7c8148f; A3 ElevenLabs
+latency measurements for JM; fix its worktree .env DATABASE_URL; lesson for the past merge.
+JM added the ElevenLabs MCP in the desktop app; this session cannot see it (tool list fixed
+at start) — JM restarts the app/session to load it (safe window now, not during B5 recording).
+
+## State 2026-12-17 16:00
+
+Main at db6b505. JM: raise the A3 latency budget for Fireworks. TEST-CHANGE tests/voice/
+budgets.py P95_BUDGET_S 1.5 -> 2.5 (db6b505). A-voice fork: unlock, edit, relock A3, re-run
+live A3 check + mutant, report p95; still measure the ElevenLabs alternative (separate
+decision if it beats 1.5 s); failover + follow-ups under 7c8148f.
+
+## State 2026-12-17 16:20
+
+Main at 887bf24. A-voice A3 live numbers (Fireworks brain): deepgram+kokoro 1.98/2.21/2.82 s;
+deepgram+ElevenLabs Flash TTS 1.39/1.35/1.30 s; ElevenLabs STT+TTS 1.39/2.02/2.82; ElevenLabs
+STT+kokoro 1.98/2.29/2.82. Brain not the bottleneck (0.15-0.29 s warm); Kokoro first audio is.
+JM chose: main .env TTS_PROVIDER=elevenlabs (STT deepgram, brain Fireworks); A3 budget stays
+2.5 s (db6b505). Failover generalised (887bf24): fall back to the other provider when
+configured and present (kokoro->elevenlabs TTS, elevenlabs TTS->kokoro, deepgram STT->
+elevenlabs STT). Fork's failover+follow-ups commit (A10 check PASS 33) verify-voice +
+premerge running; sha next. Fork fixed its worktree .env DATABASE_URL and recorded the
+hook-skip lesson.

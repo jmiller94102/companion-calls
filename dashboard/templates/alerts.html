@@ -5,7 +5,7 @@
 {% if not alerts %}<p data-testid="empty">No alerts are waiting.</p>{% endif %}
 
 {% for a in alerts %}
-<section data-testid="alert" data-id="{{ a.id }}" data-level="{{ a.level }}" data-status="{{ a.status }}">
+<section class="card alert-card{{ ' is-urgent' if a.level == AlertLevel.URGENT }}" data-testid="alert" data-id="{{ a.id }}" data-level="{{ a.level }}" data-status="{{ a.status }}">
   <h2>{{ a.first_name or 'System' }}: {{ a.kind | replace('_', ' ') }} {{ sim(a) }}</h2>
   <p><span class="tag{% if a.level == AlertLevel.URGENT %} warn{% endif %}">{{ a.level | replace('_', ' ') }}</span>
      {{ a.status }} · {{ a.created_at | local(a.timezone) }}

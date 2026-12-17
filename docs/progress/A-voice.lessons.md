@@ -64,3 +64,39 @@ Symptom: voice/testing/demo_replay.py writes calls.summary, a column CONTRACT.md
 Root cause: A8 needed a place to show the replay marker, and I picked calls.summary because the call detail page shows it, without checking CONTRACT.md "Who writes and who reads": calls.summary belongs to B-sim ("B-sim fills summary and mood after every call"; "Each column has one writing session"). I also added summary= to replay_call.replay, a shared signature logged in DECISIONS, without a DECISIONS entry.
 Rule: before writing any table column, read its row in CONTRACT.md "Who writes and who reads"; a column belongs to one session, so a new need for another session's column (or a change to a logged shared signature) is a 0-integrator DECISIONS entry first, never a code decision. Check the marker column before locking the check.
 Enforced by: milestone-reviewer (contract drift check); CONTRACT.md who-writes table.
+
+## 2026-12-17T20:30:25Z · A-voice · A9 · review failed
+Symptom: reviewer: enum literals in adherence/brief/pipeline; _moves misaligned after a guardrail reply; docs/features J files not updated for the new prompt, brief and browser runner
+Root cause: the new voice files (adherence.py, brief.py, pipeline._as_turns) typed contract enum values as string literals ("resident", "companion", "comfort", "label", "laugh", "hobby", "preference", "unknown") instead of importing db.contract, which tests/contract/test_02_promises.py::test_no_enum_value_is_typed_by_hand scans for; Brain._moves was matched to assistant messages by position but a guardrail script reply (_say_script) is an assistant message with no move, so every later move was attached to the wrong turn; and docs/features (main's files) were not asked to cover the new prompt, brief and browser runner.
+Rule: in any voice/ file, never write a string equal to a contract enum value (compare through str(contract.Speaker.RESIDENT) etc., and check context keys the same way); run the enum scan over voice/ before locking. Any parallel list matched to conversation turns must record a placeholder for every reply path, including the guardrail script. A change to what a person hears or can run needs a docs/features entry; ask 0-integrator to write it on main.
+Enforced by: tests/contract/test_02_promises.py::test_no_enum_value_is_typed_by_hand (scan re-run over voice/ clean); tests/voice/test_a9_guardrail_alignment.py (guardrail reply keeps _moves aligned); milestone-reviewer.
+
+## 2026-12-17T20:30:34Z · A-voice · A9 · locked test changed
+Symptom: tests/sim/mutants/B8.sh: locked on main but the lock is gone here; tests/sim/test_b8_planner.py: locked on main but the lock is gone here
+Root cause: B-sim's B8 merged to main after my first merge and before the re-run of progress.py check A9; progress.py check compares our locks against main first, so it failed as tampered although the code was unchanged and the A9 tests were green.
+Rule: merge main again right before each formal progress.py check after a review fix, not only once at the start; any other session's merge makes the check see stale locks.
+Enforced by: nothing yet (integrity.against runs first in progress.py check).
+
+## 2026-12-17 · A-voice · A9 · check failed
+Symptom: tests/journeys/test_j7_live_call.py: test_call and test_stop failed with "TypeError: 'async_generator' object is not callable"; live_call logged it and closed the socket.
+Root cause: voice/testing/live_call.py passed microphone() (a bare async generator) to pipeline.respond, but the journey test's fake respond and the runner contract expect a microphone that is callable (microphone() returns the stream) as well as async-iterable; respond's feed does `async for chunk in microphone`.
+Rule: a callable passed into a shared function must match the shape its other callers and tests use; make it both callable and async-iterable (voice/testing/live_call.py _Mic) and run the main-owned journey test for the runner before asking for the merge.
+Enforced by: tests/journeys/test_j7_live_call.py (main, test_page/test_call/test_stop).
+
+## 2026-12-17T21:18:12Z · A-voice · A10 · check failed
+Symptom: exit 2; ImportError while importing test module '/Users/joromini/python-projects/voice-companion/companion-voice/tests/voice/test_a10_settings.py'.
+Root cause: I ran `python3 scripts/progress.py check A10` with the system python3 on PATH; the check command `pytest ...` then used the system pytest, which has no psycopg (tests.contract.docspec imports it), so the check module could not even be imported although the same tests pass under .venv/bin/python.
+Rule: run progress.py (check, lock, pack) with the venv first on PATH: PATH="$PWD/.venv/bin:$PATH" python3 scripts/progress.py check <ID>, so the check command uses the pinned environment.
+Enforced by: nothing yet (this lesson; the A10 check passes with the venv on PATH).
+
+## 2026-12-17T21:34:03Z · A-voice · A10 · review failed
+Symptom: reviewer: tests only call the private helper _setting_seconds and providers.make_stt/make_tts directly; nothing asserts pipeline._build wires LONGEST_PAUSE_S into SmartTurnParams(stop_secs=...) or uses providers.make_stt/make_tts, so reverting _build to defaults leaves 12 green
+Root cause: the A10 checks tested the settings helpers and the provider adapters in isolation (pipeline._setting_seconds, providers.make_stt/make_tts) and only grepped pipeline.py's source for provider names; nothing called pipeline._build and checked that the setting value actually reached SmartTurnParams(stop_secs=...) or that _build called providers.make_stt/make_tts, so a pipeline reverting to the hard-coded defaults stayed green.
+Rule: a settings check must assert the setting reaches the object the call actually uses: call the real wiring function (_build) with the setting set and with it unset and assert the constructed analyzer/params and the provider factory calls, not just the helper and the adapter. Grepping source for a name is not a wiring check.
+Enforced by: tests/voice/test_a10_settings.py wiring tests added after TEST-CHANGE (calls pipeline._build with LONGEST_PAUSE_S set/unset and asserts stop_secs and that providers.make_stt/make_tts were called).
+
+## 2026-12-17T22:37:45Z · A-voice · A3 · check failed
+Symptom: exit 1; FAILED tests/voice/test_a3_latency.py::test_first_audio_is_within_budget - "a second replay is over 1.5 s: [1.977, 2.322]" (live replays; second run [2.141, 2.197]).
+Root cause: the locked A3 check is a @pytest.mark.live latency test that reads the worktree's .env, which now sets JM's A10 configuration BRAIN_PROVIDER=fireworks (FIREWORKS_BRAIN_MODEL=openai/auto, FIREWORKS_REASONING_EFFORT=none): that brain call takes ~1.0 s against Groq's ~0.51 s (measured with the real prompt and a user turn), so end of her speech to first audio is ~2.0-2.3 s, over the 1.5 s p95 budget calibrated on the Groq default. LONGEST_PAUSE_S was ruled out: with LONGEST_PAUSE_S=0.9 the replays were still 2.141 / 2.197 s. A3 code and tests were unchanged.
+Rule: a locked live check that measures latency reads the developer's .env, and its budget was calibrated with the default settings; before re-running a done milestone's live check after the brain provider or pause setting changed, expect the budget to move and report the finding to 0-integrator/JM rather than overriding env to force a pass. Re-baselining the live budget or isolating the check from .env is a TEST-CHANGE.
+Enforced by: nothing yet (A3 check re-run on track-a-voice failed 2026-12-17; 0-integrator/JM to decide re-baseline, isolation, or brain tuning).

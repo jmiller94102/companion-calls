@@ -3,7 +3,7 @@
 {% if not calls %}<p data-testid="empty">No call is happening now.</p>
 {% else %}<p data-testid="live-count">{{ calls | length }} call{{ '' if calls | length == 1 else 's' }} happening now.</p>{% endif %}
 {% for c in calls %}
-<section data-testid="live-call" data-id="{{ c.id }}">
+<section class="card" data-testid="live-call" data-id="{{ c.id }}">
   <h2>{{ c.first_name }} {{ c.last_name or '' }} {{ sim(c) }}</h2>
   <div>Call {{ c.scheduled_at | local(c.timezone) }} · {{ c.status | replace('_', ' ') }} · <a href="/calls/{{ c.id }}">open the call</a></div>
   {% if not c.events %}<div>No events yet.</div>{% endif %}

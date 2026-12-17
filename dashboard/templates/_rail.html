@@ -1,0 +1,24 @@
+<aside class="rail" data-testid="rail" aria-label="Workspace">
+  <a class="rail-brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c.9 0 1.7.5 2.1 1.3l1.6 3.1 3.4.5c1.8.3 2.6 2.5 1.3 3.8l-2.5 2.4.6 3.4c.3 1.8-1.6 3.2-3.2 2.4L12 18l-3.3 1.4c-1.6.8-3.5-.6-3.2-2.4l.6-3.4-2.5-2.4C2.3 9.9 3.1 7.7 4.9 7.4l3.4-.5 1.6-3.1C10.3 3 11.1 2.5 12 2.5zm0 4.3a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4z"/></svg>
+    <span>Companion calls</span>
+  </a>
+  <div class="rail-group">
+    <span class="rail-label">Workspace</span>
+    <a class="rail-item" href="/"{% if active == '/' %} aria-current="page"{% endif %} data-testid="rail-link">Overview</a>
+    <a class="rail-item" href="/needs-a-person"{% if active == '/needs-a-person' %} aria-current="page"{% endif %} data-testid="rail-link">Needs a person</a>
+    <a class="rail-item" href="/residents"{% if active == '/residents' %} aria-current="page"{% endif %} data-testid="rail-link">Residents</a>
+  </div>
+  <div class="rail-group">
+    <span class="rail-label">Views</span>
+    <a class="rail-item" href="/trends"{% if active == '/trends' %} aria-current="page"{% endif %} data-testid="rail-link">Trends</a>
+    <a class="rail-item" href="/alerts"{% if active == '/alerts' %} aria-current="page"{% endif %} data-testid="rail-link">Alerts</a>
+    <a class="rail-item" href="/family"{% if active == '/family' %} aria-current="page"{% endif %} data-testid="rail-link">Family preview</a>
+    <a class="rail-item" href="/live"{% if active == '/live' %} aria-current="page"{% endif %} data-testid="rail-link">Live calls</a>
+  </div>
+  <div class="rail-group">
+    <span class="rail-label">Simulation</span>
+    <a class="rail-item" href="/missions"{% if active == '/missions' %} aria-current="page"{% endif %} data-testid="rail-link">Sim missions</a>
+    <a class="rail-item" href="/agreement"{% if active == '/agreement' %} aria-current="page"{% endif %} data-testid="rail-link">Judge agreement</a>
+  </div>
+</aside>
