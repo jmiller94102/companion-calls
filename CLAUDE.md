@@ -50,9 +50,20 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
 ## Commits
 - Commit small and often, never once per phase. One per finished milestone, one per fix or guard.
 - Commit only when make verify passes and the key-leak check (scripts/secrets_scan.py) finds
-  nothing. The pre-commit hook runs the scan; never skip a hook.
-- Before make verify or git merge main, run scripts/wait-quiet.sh: it waits for other
-  sessions' runs. A `pgrep -f` wait loop matches its own command line and never exits.
+  nothing. Tracks run the full make verify once per finished milestone and commit on their
+  area check (make verify-voice | verify-sim | verify-dash | verify-contract) plus the audit;
+  main commits only when full make verify passes. The pre-commit hook runs the scan; never
+  skip a hook.
+- The pre-merge hook runs scripts/hook-gate.sh (about 2 minutes: both audits, tests/infra,
+  tests/contract, the root tests). Full make verify runs at milestones: progress.py check 04
+  (evening merge), before locking a milestone, and in the track's own verify before it asks
+  for a merge. Re-run scripts/install-hooks.sh after changing the hook.
+- Before asking 0-integrator to merge your branch, run scripts/premerge.sh on it (after
+  git merge main): a ~1 minute gate with the audit, sentinel, contract and data-mode checks
+  that otherwise fail the 14 minute hook verify on main.
+- Before make verify, git merge main or scripts/seed.py --reset, run scripts/wait-quiet.sh:
+  it waits for other sessions' runs. A `pgrep -f` wait loop matches its own command line and
+  never exits.
 - After merging a branch that changes a locked file: unlock before the merge, then re-lock
   (integrity.py relock, or the next lock) and commit the lock file at once; committed main's
   lock must never be left stale, or every track's git merge main fails make audit.
@@ -133,7 +144,9 @@ scripts/doctor.py, evidence folders named). A green build alone is not verified.
     python scripts/seed.py --reset --shift-to-today   # fake week into your FAKE_DB
     python3 scripts/progress.py next|start|beat|now|lock|check|review|block|decision|show
     python3 scripts/integrity.py audit|mutate <ID>|pack <ID>
-    scripts/wait-quiet.sh [seconds]    # wait until no other session's verify, test, mutant or merge runs
+    scripts/wait-quiet.sh [seconds]    # wait until no other session's verify, test, mutant, seed or merge runs
+    scripts/premerge.sh                # tracks: fast main-side gate before asking for a merge
+    scripts/merge-queue.sh b1 [b2...]  # 0-integrator: unattended ordered merges, stops on first failure
 
 ## Reference docs (read one section, only when needed)
 docs/plan.md scope · docs/KIT.md loop and board · docs/HARNESS.md checks and journeys ·

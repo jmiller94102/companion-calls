@@ -29,7 +29,7 @@ def test_groq_is_still_the_brain_by_default(monkeypatch):
 
 
 def test_fireworks_brain_uses_its_own_model_url_and_key(monkeypatch):
-    seen = asked(monkeypatch, "FIREWORKS_AI_API_KEY")
+    seen = asked(monkeypatch, "FIREWORKS_API_KEY")
     assert seen["model"].startswith("fireworks_ai/")
     assert seen["api_base"] == "https://api.fireworks.ai/inference/v1"
     assert seen["api_key"] == "not-a-real-key"
@@ -41,7 +41,7 @@ def test_the_switch_picks_the_fireworks_key_name(monkeypatch):
     monkeypatch.setattr(pipeline, "_warm_up", lambda: asyncio.sleep(0))
     monkeypatch.setattr(pipeline._pace, "wait", lambda: asyncio.sleep(0))
     monkeypatch.setattr(pipeline, "_build", lambda *a: stop_build(names, a))
-    for value, expected in ((None, "GROQ_API_KEY"), ("fireworks", "FIREWORKS_AI_API_KEY")):
+    for value, expected in ((None, "GROQ_API_KEY"), ("fireworks", "FIREWORKS_API_KEY")):
         if value:
             monkeypatch.setenv("BRAIN_PROVIDER", value)
         else:

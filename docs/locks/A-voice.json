@@ -4,6 +4,10 @@
       "milestone": "A3",
       "sha256": "a0b9a8540fa2b9bf72552bd8dce110a3f7e030d0a4c61615aadffee9eaadb366"
     },
+    "tests/voice/fixtures/a5_guardrails.json": {
+      "milestone": "A5",
+      "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
+    },
     "tests/voice/mutants/A1.sh": {
       "milestone": "A1",
       "sha256": "0e2f45e2de0b35ac3c8858faa17c0176eca32b98c489f98d299d22c1f85b6bd1"
@@ -20,9 +24,21 @@
       "milestone": "A3",
       "sha256": "f5f933027d9c7e915c16ab286963ccaa083bddc779250cff7d9d9d25f1dbb28c"
     },
+    "tests/voice/mutants/A4.sh": {
+      "milestone": "A4",
+      "sha256": "83f2c00ff5d97665ff752c5f9289a508998265d935e45e4dd34d80c6b7a3205a"
+    },
+    "tests/voice/mutants/A5.sh": {
+      "milestone": "A5",
+      "sha256": "47ec5ab68c6193f266c0e23d559d07aabca2ef2b78a6032b482dced72bd91916"
+    },
     "tests/voice/record_a1.py": {
       "milestone": "A1",
       "sha256": "dc353a75f22a441c05b8caacf1a32625ecc675dac41f3e52ef063fe586843bdc"
+    },
+    "tests/voice/record_a4.py": {
+      "milestone": "A4",
+      "sha256": "2373b3249eeaf323e35d0d57b8fe4acc73308284691035fc1a4a17da7de418ed"
     },
     "tests/voice/recorded/a1_fallback_01.json": {
       "milestone": "A1",
@@ -39,6 +55,10 @@
     "tests/voice/recorded/a1_fallback_04.json": {
       "milestone": "A1",
       "sha256": "bbc16f0ddd43ae9a53a82ce43739e37506dc696b43f89d689fc025690058c448"
+    },
+    "tests/voice/recorded/a4_run.json": {
+      "milestone": "A4",
+      "sha256": "cfd02a6f44c0d3759d7e84b9102f1d6608e7a46958ac91fd6c2983aa78e27458"
     },
     "tests/voice/test_a1_golden_transcript.py": {
       "milestone": "A1",
@@ -60,10 +80,29 @@
       "milestone": "A3",
       "sha256": "a160d199b6565f8a9ab350e9d2e59442efb8deb59d885a047a92e41a367e884c"
     },
+    "tests/voice/test_a3_fireworks.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_fireworks.py \u00b7 Fireworks key name is FIREWORKS_API_KEY",
+      "milestone": "A4",
+      "sha256": "51e3f8558417d825680fccf7b66883492fe936c3c7e49d4b9256248b875ff897"
+    },
     "tests/voice/test_a3_latency.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_latency.py \u00b7 stop at the second reply over budget",
       "milestone": "A3",
       "sha256": "eb189195f7ee017f1dbbff3044a066a2e10f549a521418c6e277d82cdc149501"
+    },
+    "tests/voice/test_a3_pace.py": {
+      "milestone": "A4",
+      "sha256": "51081284fb67800bbc28c4789183d68ea6d711efd289f28f1f47922d1336c6be"
+    },
+    "tests/voice/test_a4_skeleton.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a4_skeleton.py \u00b7 the recording may be Fireworks Nexus auto",
+      "milestone": "A4",
+      "sha256": "5d72a429adb07c976de5e5568f937b7ab169de0217a383d61b87d72588e614e8"
+    },
+    "tests/voice/test_a5_guardrails.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py \u00b7 the pipeline test installs the recorded ears",
+      "milestone": "A5",
+      "sha256": "a56b97ef848ebbf27d55f27f723859f14a0fdaf0f1009d911f5eb2af8733854e"
     }
   },
   "milestones": {
@@ -87,6 +126,20 @@
       "min_passed": 2,
       "mutant": "tests/voice/mutants/A3.sh",
       "red_first": "exit 1"
+    },
+    "A4": {
+      "check": "pytest tests/voice/test_a4_skeleton.py",
+      "head": "7a8d6dd5019444f25d9c7cbe36f09a4227c54665",
+      "min_passed": 4,
+      "mutant": "tests/voice/mutants/A4.sh",
+      "red_first": "skipped: TEST-CHANGE 2026-12-16 applied (brain_model may be fireworks_ai/nexus-auto; request cap is Groq-only); the recording exists so the check is green; the mutant still proves it red"
+    },
+    "A5": {
+      "check": "pytest tests/voice/test_a5_guardrails.py",
+      "head": "995d88285b0367d9908d0746ddc34d524ff54536",
+      "min_passed": 9,
+      "mutant": "tests/voice/mutants/A5.sh",
+      "red_first": "skipped: TEST-CHANGE 2026-12-16 applied (recorded ears installed in the pipeline test); the A5 code exists so the check is green; the mutant still proves it red"
     }
   },
   "session": "A-voice"

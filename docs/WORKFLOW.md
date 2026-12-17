@@ -7,7 +7,10 @@ when you need the how or why.
 - In ~/python-projects/voice-companion/companion, every evening and optionally at lunch.
 - Order: contract and decisions log first, then B, then A, then C.
 - make verify must pass before and after each merge. Stop at the first failure.
-- Merge with git merge --no-ff so the pre-merge-commit hook runs make verify.
+- Merge with git merge --no-ff: the pre-merge-commit hook runs scripts/hook-gate.sh (about 2
+  minutes: both audits, tests/infra, tests/contract, root tests). Full make verify runs at
+  milestones (progress.py check 04 and before locking) and on the track's branch before it
+  asks for a merge (scripts/premerge.sh then its area verify).
 - Afterwards every track merges main (the orchestrator loop does it): git merge main --no-ff --no-edit && make verify
 
 ## Work milestone by milestone
