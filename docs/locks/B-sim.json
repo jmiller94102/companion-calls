@@ -1,5 +1,9 @@
 {
   "files": {
+    "sim/thresholds.yaml": {
+      "milestone": "B4",
+      "sha256": "261bd5183b1139e335c1f0586b3ed48b570efa28d4f9c1e4504b6036b18d66cc"
+    },
     "tests/scoring/b2_labels.json": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/b2_labels.json \u00b7 t15: the cat Biscuit is not a person",
       "milestone": "B2",
@@ -12,6 +16,11 @@
     "tests/scoring/mutants/B3.sh": {
       "milestone": "B3",
       "sha256": "cafae358f8f7a8c9061d2b534c86df79c6806b294b8a979fbffa1271fde888a2"
+    },
+    "tests/scoring/mutants/B4.sh": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/mutants/B4.sh \u00b7 the mutant's sed no longer matches, so it changes nothing",
+      "milestone": "B4",
+      "sha256": "f4a576300fe3821dcbd8e1be485eaa8a288b4807357f4e3eee418c2e406217c5"
     },
     "tests/scoring/recorded/b2_extractor.json": {
       "milestone": "B2",
@@ -40,9 +49,14 @@
       "sha256": "4f83d3733c878b1893727b2512f32930c2cc1da1e964093008eba0c0dc88f1ca"
     },
     "tests/scoring/test_b3_metrics.py": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b3_metrics.py \u00b7 two mistakes in the test itself",
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b3_metrics.py \u00b7 the two boundary cases B3's review named",
       "milestone": "B3",
-      "sha256": "f24c09f9c85deea4443ddb04734fefa31cef098432378d7bc9e9e2a79e99b28a"
+      "sha256": "f08d5a6563d0da636155611db4a20edcb0b85222735bafc9ca93293534d78386"
+    },
+    "tests/scoring/test_b4_flags.py": {
+      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b4_flags.py \u00b7 one wrong lookalike sentence in the excerpt-signs case",
+      "milestone": "B4",
+      "sha256": "e6d356d7139fff00b7c64bc7d7b9ae03094fe3a54ca4c9f20ca586da21b4bb49"
     },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
@@ -91,10 +105,17 @@
     },
     "B3": {
       "check": "pytest tests/scoring/test_b3_metrics.py",
-      "head": "38c5a5ab76056a27a99ddefe7ce03a4a0905e155",
-      "min_passed": 22,
+      "head": "b3b09f4fd29478a59d1aa9011af44df55b1edf64",
+      "min_passed": 23,
       "mutant": "tests/scoring/mutants/B3.sh",
-      "red_first": "skipped: relock after TEST-CHANGE on main a5283bd; the code already exists and the mutant proves the check"
+      "red_first": "skipped: relock after TEST-CHANGE on main b1cc5a2 (the two boundary cases); the code already exists and the mutant proves the check"
+    },
+    "B4": {
+      "check": "python -m sim.run --days 21 --seeds 7,8,9 --assert sim/thresholds.yaml",
+      "head": "9d9bcad675e77b8efde6709f96b1d7018ea74dec",
+      "min_passed": 1,
+      "mutant": "tests/scoring/mutants/B4.sh",
+      "red_first": "exit 2"
     }
   },
   "session": "B-sim"

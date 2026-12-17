@@ -81,4 +81,16 @@ Enforced by: not yet (contract tests read every session's fake database)
 Symptom: test_b3_metrics.py:238 the 3-to-10-day window is not pinned: range(2,10) or range(4,12) still passes; assert days 3 and 10 count 1, days 2 and 11 count 0, one earlier call at a time. test_b3_metrics.py:139 the at-most-3-words short-answer limit has no 4-word case; SHORT_ANSWER_WORDS = 4 passes; add a 4-word turn expecting 0.0.
 Root cause: my B3 cases tested values inside each limit, never just past it on both sides.
 Rule: for every threshold or range, write a case on each edge and one step outside it, before locking.
-Enforced by: not yet
+Enforced by: tests/scoring/test_b3_metrics.py (days 2/3/10/11 one call at a time; a 4-word turn), added by TEST-CHANGE 2026-12-16
+
+## 2026-12-17 · B-sim · B4 · a 21-day sim run died on a reply with no spoken words
+Symptom: twice at the same spot (day 12, the companion's opening): speech.clean raised "the model returned no spoken words". The first time the content was empty; the second time it was non-empty and cleaned to nothing (a bare stage direction). Retrying the identical request did not help: the model at that cache state answers the same way every time.
+Root cause: Ollama at temperature 0 with one seed is not fixed across cache states (LESSONS 2026-12-14); a long run reaches a state where one request gets an empty or stage-direction answer, and one such reply failed the whole run.
+Rule: a model-backed run must survive a reply with no spoken words: ask again with a fresh seed a fixed number of times (base + attempt), and only then fail; never substitute a canned line.
+Enforced by: sim/llm.py chat() (empty content, EMPTY_ATTEMPTS) and sim/day.py ask() (no spoken words after clean); a live re-record may then hold a retry's seed, which B1's locked seed check would need a TEST-CHANGE for
+
+## 2026-12-17T08:52:09Z · B-sim · B4 · mutant invalid
+Symptom: mutant exit 0, changed 0 non-test files; it must change the code under test
+Root cause: the locked sed anchored `^MIN_METRICS_MOVED = 3$` missed the line, which had a trailing comment
+Rule: before a formal check, dry-run the locked mutant's sed on a temp copy; keep mutated constants on a bare line
+Enforced by: scoring/flags.py:32 is bare `MIN_METRICS_MOVED = 3`; the sed was tried on a temp copy first
