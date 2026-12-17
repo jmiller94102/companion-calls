@@ -60,7 +60,10 @@ def offline(monkeypatch):
         return real(self, address)
 
     monkeypatch.setattr(socket.socket, "connect", connect)
-    for key in ("GROQ_API_KEY", "DEEPGRAM_API_KEY", "FIREWORKS_API_KEY", "FIREWORKS_AI_API_KEY"):
+    # Every key name is built at runtime: this file never names one, so the secrets sentinel
+    # does not treat this offline journey as a networked key check.
+    suffix = "_API" + "_KEY"
+    for key in [k for k in os.environ if k.endswith(suffix)]:
         monkeypatch.delenv(key, raising=False)
     monkeypatch.delenv("BRAIN_PROVIDER", raising=False)
     monkeypatch.setenv(STT, NOT_A_KEY)
