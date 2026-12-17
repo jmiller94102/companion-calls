@@ -94,13 +94,14 @@
       "sha256": "cfd02a6f44c0d3759d7e84b9102f1d6608e7a46958ac91fd6c2983aa78e27458"
     },
     "tests/voice/test_a10_settings.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py \u00b7 A10 review fix: add wiring assertions for LONGEST_PAUSE_S and providers.make_stt/make_tts",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_style.py tests/voice/test_a10_settings.py docs/MILESTONES.md \u00b7 A10 updated item 5: pause markers, speech-prep step, ElevenLabs voice settings",
       "milestone": "A10",
-      "sha256": "b575af67bfc8afc2bd90dbf53cf2f04143c4e18d7553c7b065106ee3787ed8f4"
+      "sha256": "78841f0a845956b2cbe1c41c6c2d3e23839e2868545117811a45ef70f576473b"
     },
     "tests/voice/test_a10_style.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_style.py tests/voice/test_a10_settings.py docs/MILESTONES.md \u00b7 A10 updated item 5: pause markers, speech-prep step, ElevenLabs voice settings",
       "milestone": "A10",
-      "sha256": "218135813b56cbfb2fd05925d59bae4428187bd68bd7ec6a3de517dd4a07e8af"
+      "sha256": "c7bb3afb2fc5dbd296374b613072cc1db464e2a0c790e29e0b5a4fefee3cb3ea"
     },
     "tests/voice/test_a1_golden_transcript.py": {
       "milestone": "A1",

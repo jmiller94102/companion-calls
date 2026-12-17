@@ -24,7 +24,8 @@ def clean_env(monkeypatch):
     for name in ("BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL", "FIREWORKS_REASONING_EFFORT",
                  "LONGEST_PAUSE_S", "SPEAKING_STYLE", "STT_PROVIDER", "TTS_PROVIDER",
                  "ELEVENLABS_STT_MODEL", "ELEVENLABS_TTS_MODEL", "ELEVENLABS_VOICE_ID",
-                 ELEVENLABS_KEY):
+                 "ELEVENLABS_SPEED", "ELEVENLABS_STABILITY", "ELEVENLABS_SIMILARITY",
+                 "ELEVENLABS_BREAK_S", "ELEVENLABS_LONG_BREAK_S", ELEVENLABS_KEY):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -138,6 +139,66 @@ def test_elevenlabs_starts_up_for_both_switches_from_the_environment(monkeypatch
     monkeypatch.delenv("ELEVENLABS_VOICE_ID")
     with pytest.raises(ValueError, match="ELEVENLABS_VOICE_ID is not set"):
         providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+
+
+def test_elevenlabs_voice_settings_come_from_the_environment(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "elevenlabs")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fakevoiceid123")
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert tts._settings.voice == "fakevoiceid123"
+    # Unset: Pipecat's own defaults (nothing sent), so today's behavior is unchanged.
+    assert tts._settings.speed is None
+    assert tts._settings.stability is None
+    assert tts._settings.similarity_boost is None
+    values = {"ELEVENLABS_SPEED": "0.8", "ELEVENLABS_STABILITY": "0.45",
+              "ELEVENLABS_SIMILARITY": "0.75"}
+    for name, value in values.items():
+        monkeypatch.setenv(name, value)
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert tts._settings.speed == 0.8
+    assert tts._settings.stability == 0.45
+    assert tts._settings.similarity_boost == 0.75
+    # A bad number is refused naming the setting, never a value.
+    for name, value in values.items():
+        monkeypatch.setenv(name, "fast")
+        with pytest.raises(ValueError, match=name):
+            providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+        monkeypatch.setenv(name, value)
+
+
+def test_break_times_are_settings_with_todays_defaults(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    assert providers.break_times() == (0.4, 0.9)
+    monkeypatch.setenv("ELEVENLABS_BREAK_S", "0.25")
+    monkeypatch.setenv("ELEVENLABS_LONG_BREAK_S", "1.2")
+    assert providers.break_times() == (0.25, 1.2)
+    for name in ("ELEVENLABS_BREAK_S", "ELEVENLABS_LONG_BREAK_S"):
+        for bad in ("soon", "0", "-1", "4"):
+            monkeypatch.setenv(name, bad)
+            with pytest.raises(ValueError, match=name):
+                providers.break_times()
+        monkeypatch.setenv(name, "0.4" if name == "ELEVENLABS_BREAK_S" else "0.9")
+
+
+def test_elevenlabs_voice_gets_the_speech_prep_step(monkeypatch):
+    from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "elevenlabs")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fakevoiceid123")
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert isinstance(tts, ElevenLabsTTSService)
+    transforms = [fn for kind, fn in tts._text_transforms if kind == "*"]
+    assert len(transforms) == 1
+    out = asyncio.run(transforms[0]("I'm sorry[pause] that's hard.[long pause] I'm here.",
+                                     "sentence"))
+    assert out == ('I\'m sorry <break time="0.4s" /> that\'s hard. '
+                   '<break time="0.9s" /> I\'m here.')
 
 
 def test_unknown_provider_names_are_refused(monkeypatch):

@@ -1,6 +1,6 @@
 # A-voice progress
 
-Current milestone: A10 (provider, pause and speaking-style settings) review FAIL fixed (wiring tests added under TEST-CHANGE fe3ca3f), check PASS 14 passed mutant red, premerge OK 284 passed, committed; re-review requested (2026-12-17)
+Current milestone: A10 review PASS on a86ff92 (not recorded as done: 0-integrator says merge only after fork's item 5/6 rework lands on track-a-voice; final review from the final state) (2026-12-17)
 Status: A1 to A9 done (A9 committed ce06f9b, review PASS). A10: items 1-4 + item 6 built behind settings, defaults unchanged; tests/voice/test_a10_settings.py (6) and tests/voice/test_a10_style.py (6) pass; locked offline voice checks pass (a3_brain_offline, a3_fireworks, a7, a9 x2); DB-backed a4_skeleton/a5_guardrails/a6_director 19 passed on default providers. Fireworks settings assertion added to test_a3_fireworks.py under TEST-CHANGE (c377c57) and relocked. Sentinel (tests/infra/test_secrets_sentinel.py) fails 3 until 0-integrator applies their two lines (COVERED voice/providers.py, FAKE_MODEL_CHECKS test_a10_settings.py): their lock, outside A-voice's edit area.
 Last check: pytest tests/voice/test_a10_style.py 6 passed; pytest tests/voice/test_a3_fireworks.py tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py 25 passed (before style.py)
 Next step: 0-integrator sentinel edit, then make verify-voice, scripts/premerge.sh, commit A10. Item 5 (warm-reply example) needs a TEST-CHANGE for the A6 fixture companion.prompt; one example (~125 chars) fits the 1500 cap (body ~1413).
