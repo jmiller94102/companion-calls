@@ -6,7 +6,7 @@
 
 {% for row in rows %}
 {% set r = row.resident %}
-<section data-testid="resident" data-id="{{ r.id }}" data-mode="{{ row.mode }}">
+<section class="card" data-testid="resident" data-id="{{ r.id }}" data-mode="{{ row.mode }}">
   <h2>{{ r.first_name }} {{ r.last_name or '' }} {{ sim(r) }}</h2>
   <p data-testid="family-mode">Family update mode: <span class="tag{% if row.held %} warn{% endif %}">{{ row.mode }}</span></p>
   {% if row.note %}<p data-testid="note-week">Note for the week of {{ row.note.week_of }}: {{ row.note.status.replace('_', ' ') }}.</p>{% endif %}

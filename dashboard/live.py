@@ -81,7 +81,7 @@ def add_routes(app, page, url, sources):
 
     @app.get("/live")
     def live_view(request: Request):
-        return page(request, "Live view", "live.html", calls=found())
+        return page(request, "Live view", "live.html", shell="app", calls=found())
 
     @app.get("/live/feed")
     def live_feed(request: Request):
