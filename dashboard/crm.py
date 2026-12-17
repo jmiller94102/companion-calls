@@ -10,7 +10,7 @@ import zoneinfo
 
 from dashboard import family, panels, queries
 from db import contract
-from db.contract import AlertLevel, CallStatus, Speaker, UpdateMode
+from db.contract import AlertLevel, CallStatus, Move, Speaker, Tone, UpdateMode
 
 # What a call bubble looks like: its tone and words, from the call's own status.
 TONE = {CallStatus.COMPLETED: "good", CallStatus.MISSED: "bad", CallStatus.DROPPED: "warn",
@@ -240,9 +240,31 @@ def account(conn, sources, resident_id):
         "trends": trend_row}}
 
 
-def call_tracks(turns):
-    """Two speaker tracks across the call, from each turn's stored start and end. None when the
-    call has no turns."""
+# The timeline's colours: speaker tracks, the companion's stored director moves and the judge's
+# stored start and end sentiment. Every label and colour is chosen here, in code, from the
+# contract's own enums and the stored values; nothing is scored or guessed.
+MOVE_LABELS = {Move.MIRROR: "Mirror", Move.LABEL: "Label", Move.FOLLOW_UP: "Follow up",
+               Move.STEER: "Steer", Move.LAUGH: "Laugh", Move.COMFORT: "Comfort"}
+MOVE_TONES = {Move.MIRROR: "violet", Move.LABEL: "blue", Move.FOLLOW_UP: "cyan",
+              Move.STEER: "amber", Move.LAUGH: "pink", Move.COMFORT: "green"}
+SPEAKER_LABELS = {Speaker.RESIDENT: "Resident", Speaker.COMPANION: "Companion"}
+SPEAKER_TONES = {Speaker.RESIDENT: "indigo", Speaker.COMPANION: "teal"}
+SENTIMENT_LABELS = {-2: "very negative", -1: Tone.NEGATIVE, 0: Tone.NEUTRAL, 1: "positive",
+                    2: "very positive"}
+SENTIMENT_TONES = {-2: "red", -1: "amber", 0: "grey", 1: "green", 2: "deep-green"}
+
+
+def clock(seconds):
+    """A length of time as a person reads it: '6 min 54 s' or '40 s'."""
+    seconds = int(round(seconds))
+    return f"{seconds} s" if seconds < 60 else f"{seconds // 60} min {seconds % 60} s"
+
+
+def call_tracks(turns, duration_s=None):
+    """The call's timeline from its stored rows: two speaker tracks across the call, the three
+    speaking-time metrics, a chapter strip (each turn from its start to the next turn's start,
+    coloured and named by the stored director move or, without one, by who spoke) and the
+    judge's stored start and end sentiment. None when the call has no turns."""
     if not turns:
         return None
     width, height, pad = 640, 76, 10
@@ -259,8 +281,50 @@ def call_tracks(turns):
             segments.append({"x": x, "w": w, "y": y, "turn_no": t["turn_no"],
                              "private": bool(t["private"]), "move": t["move"]})
         tracks.append({"who": str(who), "label": label, "segments": segments})
+    spoken = {Speaker.RESIDENT: 0, Speaker.COMPANION: 0}
+    for t in turns:
+        spoken[t["speaker"]] += max(0, (t["ended_ms"] or 0) - (t["started_ms"] or 0))
+    total_s = duration_s if duration_s else round(total / 1000)
+    metrics = [
+        {"label": "Total call time", "value": clock(total_s)},
+        {"label": "Resident speaking time", "value": clock(spoken[Speaker.RESIDENT] / 1000)},
+        {"label": "Companion speaking time", "value": clock(spoken[Speaker.COMPANION] / 1000)},
+    ]
+    chapters, seen_tones = [], {}
+    for i, t in enumerate(turns):
+        start = t["started_ms"] or 0
+        end = turns[i + 1]["started_ms"] if i + 1 < len(turns) else total
+        if end <= start:
+            end = max(start + 1, t["ended_ms"] or start + 1)
+        if t["speaker"] == Speaker.COMPANION and t["move"] in MOVE_LABELS:
+            label, tone = MOVE_LABELS[t["move"]], MOVE_TONES[t["move"]]
+        else:
+            label, tone = SPEAKER_LABELS[t["speaker"]], SPEAKER_TONES[t["speaker"]]
+        chapters.append({"turn_no": t["turn_no"], "label": label, "tone": tone,
+                         "pct": round((end - start) / total * 100, 2),
+                         "seconds": round((end - start) / 1000, 1)})
+        entry = seen_tones.setdefault(tone, {"tone": tone, "label": label, "count": 0, "ms": 0})
+        entry["count"] += 1
+        entry["ms"] += end - start
+    legend = [{"tone": v["tone"], "label": v["label"], "count": v["count"],
+               "time": clock(v["ms"] / 1000)} for v in seen_tones.values()]
     return {"width": width, "height": height, "tracks": tracks,
-            "seconds": round(total / 1000)}
+            "seconds": round(total / 1000), "metrics": metrics,
+            "chapters": chapters, "chapter_legend": legend}
+
+
+def sentiment_of(reviews):
+    """The judge's stored start and end sentiment for the call (first pass), as words and tones.
+    Absent values stay absent: nothing is filled in."""
+    first = reviews[0] if reviews else None
+    start = first["sentiment_start"] if first else None
+    end = first["sentiment_end"] if first else None
+    return {"recorded": start is not None and end is not None, "pass": first["pass"] if first else None,
+            "start": start, "end": end,
+            "start_label": SENTIMENT_LABELS.get(start, "not recorded"),
+            "end_label": SENTIMENT_LABELS.get(end, "not recorded"),
+            "start_tone": SENTIMENT_TONES.get(start, "grey"),
+            "end_tone": SENTIMENT_TONES.get(end, "grey")}
 
 
 SCORE_COLUMNS = (("empathy", "Empathy"), ("listening", "Listening"),
@@ -332,6 +396,9 @@ def call_visuals(conn, sources, call_id, reviews):
         "left join director_moves d on d.call_id = t.call_id and d.turn_no = t.turn_no "
         "and t.speaker = %s where c.data_source = any(%s) and t.call_id = %s order by t.turn_no",
         [Speaker.COMPANION, sources, call_id]).fetchall()
-    return {"tracks": call_tracks(turns), "scores": score_rows(reviews),
+    call = conn.execute("select duration_s from calls where data_source = any(%s) and id = %s",
+                        [sources, call_id]).fetchone()
+    return {"tracks": call_tracks(turns, call["duration_s"] if call else None),
+            "scores": score_rows(reviews), "sentiment": sentiment_of(reviews),
             "models": call_models(conn, sources, call_id)}
 

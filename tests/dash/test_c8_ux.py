@@ -300,3 +300,91 @@ def test_account_call_rows_name_the_models_of_each_call(page):
                 assert line.count() == 1 and line.inner_text().strip() == want, call
             else:
                 assert line.count() == 0, call
+
+
+def clock_s(seconds):
+    seconds = int(round(seconds))
+    return f"{seconds} s" if seconds < 60 else f"{seconds // 60} min {seconds % 60} s"
+
+
+def test_conversation_metrics_match_the_call_and_its_turns(page):
+    client = app()
+    checked = 0
+    for c in rows("select id, duration_s from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        turns = rows("select speaker, started_ms, ended_ms from turns where call_id = %s", c["id"])
+        if not turns:
+            assert page.locator(".conv-metrics").count() == 0
+            continue
+        checked += 1
+        spoke = {contract.Speaker.RESIDENT: 0, contract.Speaker.COMPANION: 0}
+        for t in turns:
+            spoke[t["speaker"]] += max(0, t["ended_ms"] - t["started_ms"])
+        total = c["duration_s"] or round(max(t["ended_ms"] for t in turns) / 1000)
+        want = [("Total call time", clock_s(total)),
+                ("Resident speaking time", clock_s(spoke[contract.Speaker.RESIDENT] / 1000)),
+                ("Companion speaking time", clock_s(spoke[contract.Speaker.COMPANION] / 1000))]
+        got = [(m.locator(".conv-metric-label").inner_text().strip(),
+                m.locator(".conv-metric-value").inner_text().strip())
+               for m in page.locator(".conv-metric").all()]
+        assert got == want, c["id"]
+    assert checked >= 20
+
+
+def test_chapters_cover_the_timeline_labelled_by_move_or_speaker(page):
+    client = app()
+    moves = {"mirror": "Mirror", "label": "Label", "follow_up": "Follow up", "steer": "Steer",
+             "laugh": "Laugh", "comfort": "Comfort"}
+    checked = 0
+    for c in rows("select id from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        turns = rows("select t.turn_no, t.speaker, t.started_ms, t.ended_ms, d.move from turns t "
+                     "left join director_moves d on d.call_id = t.call_id and d.turn_no = t.turn_no "
+                     "and t.speaker = 'companion' where t.call_id = %s order by t.turn_no", c["id"])
+        if not turns:
+            assert page.locator(".chapters").count() == 0
+            continue
+        checked += 1
+        total = max(t["ended_ms"] for t in turns)
+        want = []
+        for i, t in enumerate(turns):
+            if t["speaker"] == contract.Speaker.COMPANION and t["move"]:
+                want.append(moves[t["move"]])
+            else:
+                want.append("Resident" if t["speaker"] == contract.Speaker.RESIDENT else "Companion")
+        chapters = page.locator(".chapters .chapter").all()
+        assert [ch.locator("span").inner_text().strip() for ch in chapters] == want, c["id"]
+        pcts = [float(ch.evaluate("e => e.style.flexGrow")) for ch in chapters]
+        assert abs(sum(pcts) - 100) < 0.5, (c["id"], sum(pcts))
+        legend = [s.inner_text().strip() for s in page.locator(".chapters + .viz-legend > span").all()]
+        assert len(legend) == len(set(want)), c["id"]
+        for line in legend:
+            assert any(line.startswith(w + " ") for w in set(want)), (c["id"], line)
+    assert checked >= 20
+
+
+def test_judge_sentiment_bar_shows_the_stored_start_and_end(page):
+    client = app()
+    labels = {-2: "very negative", -1: "negative", 0: "neutral", 1: "positive", 2: "very positive"}
+    checked = 0
+    for c in rows("select id from calls where data_source = 'fake' order by id"):
+        get(page, client, f"/calls/{c['id']}")
+        if not page.locator(".conv-metrics").count():
+            continue
+        reviews = rows("select * from judge_reviews where call_id = %s order by pass", c["id"])
+        first = reviews[0] if reviews else None
+        start = first["sentiment_start"] if first else None
+        end = first["sentiment_end"] if first else None
+        row = page.locator(".sentiment-row")
+        assert row.count() == 1, c["id"]
+        if start is not None and end is not None:
+            checked += 1
+            assert row.locator(".sentiment-bar").count() == 1, c["id"]
+            assert f"pass {first['pass']}" in row.inner_text()
+            text = row.locator(".sentiment-labels").inner_text()
+            assert f"Start: {labels[start]} ({start})" in text, c["id"]
+            assert f"End: {labels[end]} ({end})" in text, c["id"]
+        else:
+            assert row.locator(".sentiment-bar").count() == 0, c["id"]
+            assert "Not recorded" in row.inner_text(), c["id"]
+    assert checked >= 20
