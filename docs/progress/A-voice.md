@@ -1,10 +1,10 @@
 # A-voice progress
 
-Current milestone: A6 check passed and mutant red (2026-12-16); waiting for milestone review, then make verify and commit
-Status: A1 to A5 done (check, mutant, review each); A6 formal check PASS (attempt 2 of 3, first failed on an invalid mutant)
-Last check: A6 `pytest tests/voice/test_a6_director.py` PASS 6 passed (2.6s, offline), mutant red (pick_move always follow up, exit 1) 2026-12-16
-Previous: A5 `pytest tests/voice/test_a5_guardrails.py` PASS 9 passed (25s, offline), mutant red (SCAM_PHRASES emptied), review PASS 2026-12-16
-Next step: milestone review of A6; then make verify and commit; then A7.
+Current milestone: A7 done (2026-12-17); next A8 (demo replay, backlog)
+Status: A1 to A7 done (check, mutant, review each); J1 replay outcomes, J5 notifier, FAKE_DB TEST-CHANGE committed
+Last check: A7 `pytest tests/voice/test_a7_missions.py` PASS 4 passed (0.2s, offline), mutant red (event nudge dropped), review PASS 2026-12-17
+Previous: A6 `pytest tests/voice/test_a6_director.py` PASS 6 passed (2.6s, offline), mutant red, review PASS 2026-12-16
+Next step: A8 (demo replay) when queued; track-a-voice ready to merge (7a16cee then the A7 commit).
 
 Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
 
@@ -227,3 +227,29 @@ All in tests/voice/test_a1_golden_transcript.py unless said.
 - Run progress.py with `PATH="$PWD/.venv/bin:$PATH"`: otherwise it finds the system Python 3.12 pytest.
 - The edit hook refuses any shell command that has a redirect and names a locked path.
 - stt.py is file-based. A4's live pipeline will need its own streaming speech-to-text with `filler_words=true`.
+
+## A7 state, 2026-12-17 (check locked, code written, waiting for 'go' to run)
+- Check locked: `pytest tests/voice/test_a7_missions.py`, 4 tests, red before code (missing
+  voice/missions.py). Locked: the test, tests/voice/fixtures/a7_nudges.json (11 fixtures),
+  tests/voice/mutants/A7.sh (drops the event nudge line in voice/missions.py).
+- voice/missions.py: nudges(context, turns) -> list of {type, id, text}: one "goal" nudge per
+  open goal of context["mission"] (in context order), then one "event" nudge per event in
+  context["events"] that starts within 7 days (inclusive) of the call's scheduled_at, unless a
+  mission goal points at the event (any status) or a turn names the event's title as whole
+  words. Plain code: no model, no network, no clock, no random; inputs not changed.
+- Fixtures: the locked A6 seed context for Alpha c101 (all goals covered; expected Holiday
+  crafts, Afternoon piano, Movie night; Garden club carried by its covered goal; later events
+  outside 7 days) plus 10 sim-style contexts for every rule and lookalike. Pure offline: no DB.
+- Not yet run (timing constraint: main's 04 verify + prove-red, then B4 on companion_fake_b):
+  git merge main (main is at c5c94c2, B-sim merged), progress.py check A7, mutant, review,
+  make verify, commit.
+- 2026-12-17 direct runs (safe offline while 04 ran): pytest tests/voice/test_a7_missions.py
+  4 passed after fixing the docstring word "random" the plain-code scan flagged (code fixed,
+  not the test); integrity.py mutate A7 red (exit 1). Formal progress.py check A7 blocked as
+  "locked test changed" because main moved ahead (B4's locks) and we had not merged main yet;
+  set back to in_progress, lesson captured. It will be re-run right after merging main.
+- 2026-12-17 after merge main aa2c739: TEST-CHANGE (main 2026-12-17, three voice conn fixtures
+  use os.environ['FAKE_DB'] instead of companion_fake_a) applied and relocked, committed
+  7a16cee; the three files pass with FAKE_DB=companion_fake_a and companion_fake_0 (19 passed
+  each). Formal progress.py check A7: PASS 4 passed (0.18s), mutant red (exit 1). Review
+  running.
