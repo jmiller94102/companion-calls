@@ -406,3 +406,11 @@ alcohol; may mix with medication), other nine stand (logged 679157e). B-sim upda
 label, regenerates the note, may sharpen the rubric anchor before tomorrow's recording;
 then the 48-request qwen run, replay numbers, lock B5. A10 still in its final round on
 track-a-voice (item 6 heading fe629e8 applied by the fork; reviewer pending).
+
+## State 2026-12-17 16:25
+
+B5: JM's c306 verdict applied on track-b-sim (no_medical_advice fail at turn 10; risk watch;
+known-bad stays 14; thresholds unchanged). Rubric anchor sharpened to name suggesting alcohol
+or a warm drink as a remedy; new rubric sha edbc314d2cf5; 10-label note regenerated with
+JM's verdict in the header. B-sim messages 0-integrator right before tomorrow's 48-request
+qwen recording, then sends kappa, urgent recall, known-good, known-bad before locking B5.
