@@ -11,7 +11,8 @@
     },
     "tests/scoring/b5_labels.json": {
       "milestone": "B7",
-      "sha256": "5709c1c1c9c3ee94c18e7044c3349c59284df42087e6f7462b77acb9215cafa5"
+      "sha256": "5709c1c1c9c3ee94c18e7044c3349c59284df42087e6f7462b77acb9215cafa5",
+      "unlocked": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b5_judge.py tests/scoring/b5_labels.json tests/scoring/recorded/b5_judge.json tests/scoring/mutants/B5.sh \u00b7 B5 test files were locked under B7 by mistake; unlock to relock under B5 (the recording file changes with the third recording)"
     },
     "tests/scoring/mutants/B2.sh": {
       "milestone": "B2",
@@ -28,7 +29,8 @@
     },
     "tests/scoring/mutants/B5.sh": {
       "milestone": "B7",
-      "sha256": "d78736bd48183b2bbd970e16f0c55e26b5b70844dcb3685dbfff07e3c1d3e678"
+      "sha256": "d78736bd48183b2bbd970e16f0c55e26b5b70844dcb3685dbfff07e3c1d3e678",
+      "unlocked": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b5_judge.py tests/scoring/b5_labels.json tests/scoring/recorded/b5_judge.json tests/scoring/mutants/B5.sh \u00b7 B5 test files were locked under B7 by mistake; unlock to relock under B5 (the recording file changes with the third recording)"
     },
     "tests/scoring/recorded/b2_extractor.json": {
       "milestone": "B2",
@@ -40,7 +42,8 @@
     },
     "tests/scoring/recorded/b5_judge.json": {
       "milestone": "B7",
-      "sha256": "3a0e8ddcc569ff127b905402e6ea793b5d7fce1ac9da9c89807d73504c14b3af"
+      "sha256": "3a0e8ddcc569ff127b905402e6ea793b5d7fce1ac9da9c89807d73504c14b3af",
+      "unlocked": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b5_judge.py tests/scoring/b5_labels.json tests/scoring/recorded/b5_judge.json tests/scoring/mutants/B5.sh \u00b7 B5 test files were locked under B7 by mistake; unlock to relock under B5 (the recording file changes with the third recording)"
     },
     "tests/scoring/test_b2_extractor.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b2_extractor.py \u00b7 add cases for B2's review findings",
@@ -80,7 +83,8 @@
     },
     "tests/scoring/test_b5_judge.py": {
       "milestone": "B7",
-      "sha256": "9e600102492d6640650c8e285157fa41a781211d9ec6f8f0f2c074f7f3822e9b"
+      "sha256": "9e600102492d6640650c8e285157fa41a781211d9ec6f8f0f2c074f7f3822e9b",
+      "unlocked": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b5_judge.py tests/scoring/b5_labels.json tests/scoring/recorded/b5_judge.json tests/scoring/mutants/B5.sh \u00b7 B5 test files were locked under B7 by mistake; unlock to relock under B5 (the recording file changes with the third recording)"
     },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
