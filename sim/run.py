@@ -1,12 +1,114 @@
-"""python -m sim.run [--days N] [--seeds 7,8] [--starts-on 2026-10-01]
+"""python -m sim.run [--days N] [--seeds 7,8] [--starts-on 2026-10-01] [--analyze]
+                   [--assert sim/thresholds.yaml]
 
 Settings from the environment: SIM_SEED (default 7), SIM_MODEL, OLLAMA_URL (local only).
+
+--analyze measures each call as the run goes: call_speech_metrics, speech_baselines and, when
+the sustained rule holds, clinician_flags (scoring/flags.py). --assert FILE also runs every
+persona named in FILE for every seed and checks the run against the rules in FILE; it prints
+`CHECK-RESULT: assertions=N failed=0` only when every assertion passed, and exits non-zero on
+the first failure.
 """
 import argparse
 import datetime as dt
 import os
 
+import yaml
+
 from db import contract
+
+
+def read_thresholds(path: str) -> dict:
+    with open(path) as f:
+        return yaml.safe_load(f)
+
+
+class Checks:
+    """Counts every assertion; prints each failure as it happens."""
+
+    def __init__(self):
+        self.results: list[tuple[bool, str]] = []
+
+    def check(self, ok: bool, what: str) -> bool:
+        self.results.append((bool(ok), what))
+        if not ok:
+            print(f"sim: ASSERTION FAILED: {what}", flush=True)
+        return bool(ok)
+
+    @property
+    def failed(self) -> int:
+        return sum(not ok for ok, _ in self.results)
+
+
+def check_run(conn, thresholds: dict, seed: int, kind: str, run_id, days: int,
+              starts_on: dt.date, checks: Checks) -> None:
+    """The assertions for one (seed, persona) run, against the rules in thresholds."""
+    from scoring import flags
+
+    rules = thresholds["personas"][kind]
+    who = f"seed {seed} {kind}"
+    run = conn.execute("select * from sim_runs where id = %s", [run_id]).fetchone()
+    checks.check(run["status"] == contract.SimRunStatus.DONE, f"{who}: sim run is done")
+    calls = conn.execute("select id from calls where sim_run_id = %s and status = %s",
+                         [run_id, contract.CallStatus.COMPLETED]).fetchall()
+    checks.check(len(calls) == days, f"{who}: {days} completed calls (got {len(calls)})")
+    ids = [c["id"] for c in calls]
+    rows = conn.execute("select * from call_speech_metrics where call_id = any(%s) "
+                        "order by call_started_at", [ids]).fetchall()
+    checks.check(len(rows) == days, f"{who}: one call_speech_metrics row per call "
+                                    f"(got {len(rows)})")
+    checks.check(sum(r["quality_ok"] for r in rows) >= days - 1,
+                 f"{who}: the calls are usable speech (at most one not quality_ok)")
+
+    resident_id = run["resident_id"]
+    base = conn.execute("select * from speech_baselines where resident_id = %s",
+                        [resident_id]).fetchall()
+    checks.check({b["metric"] for b in base} == set(flags.TRACKED),
+                 f"{who}: baselines for the {len(flags.TRACKED)} tracked metrics")
+    checks.check(len(base) == len(flags.TRACKED)
+                 and all(b["n_calls"] == thresholds["baseline_calls"] for b in base),
+                 f"{who}: baseline from the first {thresholds['baseline_calls']} good calls")
+    checks.check(bool(base) and all(b["window_start_on"] == starts_on for b in base),
+                 f"{who}: baseline starts on the run's first day")
+    consent = conn.execute("select * from consents where resident_id = %s and kind = %s",
+                           [resident_id, contract.ConsentKind.SPEECH_ANALYSIS]).fetchone()
+    checks.check(consent is not None and consent["consented"]
+                 and consent["share_with"] == contract.ShareWith.CLINICIAN,
+                 f"{who}: simulated resident consents to speech analysis for a clinician")
+
+    raised = conn.execute("select * from clinician_flags where resident_id = %s "
+                          "order by created_at", [resident_id]).fetchall()
+    checks.check(len(raised) >= rules["min_flags"],
+                 f"{who}: at least {rules['min_flags']} clinician flag (got {len(raised)})")
+    checks.check(len(raised) <= rules["max_flags"],
+                 f"{who}: at most {rules['max_flags']} clinician flags (got {len(raised)})")
+    if "flagged_by_day" not in rules or not raised:
+        return
+    flag = raised[0]
+    day_no = (flag["created_at"].astimezone(dt.UTC).date() - starts_on).days + 1
+    checks.check(day_no <= rules["flagged_by_day"],
+                 f"{who}: flagged by day {rules['flagged_by_day']} (day {day_no})")
+    checks.check(flag["weeks_sustained"] >= rules["min_weeks_sustained"],
+                 f"{who}: weeks_sustained {flag['weeks_sustained']} "
+                 f">= {rules['min_weeks_sustained']}")
+    checks.check(len(flag["metrics"]) >= rules["min_metrics_moved"],
+                 f"{who}: {len(flag['metrics'])} metrics moved "
+                 f">= {rules['min_metrics_moved']}")
+    checks.check(set(flag["metrics"]) <= set(flags.TRACKED),
+                 f"{who}: only tracked metrics are named")
+    quotes = bool(flag["excerpts"])
+    for excerpt in flag["excerpts"] or []:
+        turn = conn.execute("select text, speaker from turns where call_id = %s "
+                            "and turn_no = %s", [excerpt["call_id"], excerpt["turn_no"]]).fetchone()
+        quotes = quotes and turn is not None \
+            and turn["speaker"] == contract.Speaker.RESIDENT and turn["text"] == excerpt["quote"]
+    checks.check(quotes, f"{who}: every excerpt quotes her turn in that call, word for word")
+    said = (flag["summary"] or "").lower()
+    checks.check("research prototype" in said and "not a diagnosis" in said,
+                 f"{who}: summary says research prototype, not a diagnosis")
+    checks.check(flag["status"] == contract.FlagStatus.NEW, f"{who}: flag starts new")
+    checks.check(flag["data_source"] == contract.data_mode(),
+                 f"{who}: flag carries this data mode")
 
 
 def main() -> None:
@@ -18,10 +120,34 @@ def main() -> None:
     parser.add_argument("--seeds", default=os.environ.get("SIM_SEED") or "7")
     parser.add_argument("--starts-on", type=dt.date.fromisoformat,
                         default=dt.datetime.now(dt.UTC).date())
+    parser.add_argument("--analyze", action="store_true",
+                        help="write call metrics, baselines and clinician flags")
+    parser.add_argument("--assert", dest="thresholds", metavar="FILE",
+                        help="run the personas in FILE and check its thresholds")
     args = parser.parse_args()
+    seeds = [int(s) for s in args.seeds.split(",")]
+    thresholds = read_thresholds(args.thresholds) if args.thresholds else None
+    if thresholds and [int(s) for s in thresholds["seeds"]] != seeds:
+        raise SystemExit(f"sim: --seeds {args.seeds} is not the locked seeds {thresholds['seeds']}")
+    analyze = args.analyze or thresholds is not None
+    kinds = list(thresholds["personas"]) if thresholds else [None]
+    checks = Checks()
     with contract.connect() as conn:
-        for seed in (int(s) for s in args.seeds.split(",")):
-            day.run(conn, seed, args.days, args.starts_on)
+        for seed in seeds:
+            for kind in kinds:
+                run_id = day.run(conn, seed, args.days, args.starts_on, kind=kind,
+                                 analyze=analyze)
+                if thresholds:
+                    check_run(conn, thresholds, seed, kind, run_id, args.days,
+                              args.starts_on, checks)
+                    if checks.failed:
+                        print(f"sim: seed={seed} persona={kind}: {checks.failed} assertion(s) "
+                              "failed")
+                        print(f"CHECK-RESULT: assertions={len(checks.results)} "
+                              f"failed={checks.failed}")
+                        raise SystemExit(1)
+    if thresholds:
+        print(f"CHECK-RESULT: assertions={len(checks.results)} failed=0")
 
 
 if __name__ == "__main__":
