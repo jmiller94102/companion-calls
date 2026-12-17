@@ -16,6 +16,7 @@ recorded clip's timing with a local brain server and a guard that blocks any con
 leaves this Mac; the database is this session's seeded fake database."""
 import asyncio
 import json
+import os
 import socket
 
 import pytest
@@ -97,7 +98,7 @@ def conn():
     Calls the test adds are removed afterwards with their alerts, checks and events."""
     with contract.connect(seeded_url(), autocommit=True) as c:
         line = contract.assert_data_mode(conn=c)
-        assert line.startswith("DATA_MODE=fake db=companion_fake_a rows: "), line
+        assert line.startswith(f"DATA_MODE=fake db={os.environ['FAKE_DB']} rows: "), line
         before = {r["id"] for r in c.execute("select id from calls").fetchall()}
         try:
             yield c

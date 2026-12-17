@@ -186,3 +186,86 @@ Order now:
 Delegated TEST-CHANGEs tonight (morning report list): 07 mutant (4b91b08), 08 Charlie->Delta
 (1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
 app-from-tree (a6ace94), C2 pages J4/J5 surfaces (80a6ca8).
+
+## State 2026-12-17 23:35
+
+Merged to main: track-a-voice (A6) at f3f1bb6, A6 interface decision logged at 7286b00;
+track-c-dash (J4/J5 surfaces + C2 TEST-CHANGE applied, 62 passed, mutant red) at c1ce39d.
+Still waiting on: B-sim scoring/flags.py (b3-b4: B4 work uncommitted, running its 21-day check);
+A-voice voice/notifier.py + record_flag call (a4-finish: just started, told A6 merged).
+Next: merge track-b-sim and track-a-voice when they report, then progress.py check 10 (J4:
+needs scoring/flags.py + C-dash surfaces - surfaces now on main), check 11 (J5: needs
+voice/notifier.py), then re-run check 04 with no track verify running.
+
+## State 2026-12-17 00:05
+
+Main at 5ae9780. track-a-voice (notifier) merged at 2d059fb. 11 (J5): check PASS (4 passed,
+mutant red) after three delegated TEST-CHANGEs to the J5 draft test (worker-thread drive, commit
+in one_call, string alert id; DECISIONS 2026-12-17, relocked with 11); pack at logs/review/11.md;
+milestone-reviewer running (subagent aa73fabea4a55d616). Record review when it reports.
+B-sim: its "main audit fails" claim is wrong (main audit passes; A-voice.json overrides the stale
+0-integrator.json entry for test_a3_fireworks.py); told to commit B4 and merge main. Told it NOT
+to TEST-CHANGE test_b4_flags.py (would weaken the locked B4 rule): implement scoring.flags
+check_resident(conn, resident_id, now, write=True) per J4/cca203a (calendar weeks Mon-Sun ended
+before now, >=2 metrics, speech_baselines thresholds, idempotent, write=False writes nothing)
+beside B4's decision(), new test file, then run the locked J4 journey.
+
+## State 2026-12-17 00:56
+
+Main at 07caf2c. 11 (J5) DONE. track-a-voice (A6 + notifier) and track-c-dash (J4/J5 surfaces)
+merged. B4 check PASSED (84 assertions, 0 failed, six 21-day runs, ~49 min) but its mutant was
+INVALID: B4.sh's sed 's/^MIN_METRICS_MOVED = 3$/' no longer matches (line has a trailing comment),
+changed 0 files. TEST-CHANGE logged on main at 07caf2c (JM delegated 2026-12-16 night): match the
+constant with a trailing-comment-tolerant pattern and grep the result.
+BLOCKER: b3-b4 session is in needs_input since 00:31 on a permission prompt for a read-only
+sim_runs query (python heredoc); queued messages (commit now, fix mutant) sit behind it. JM must
+approve it in that session or tell 0-integrator how to proceed. Once unblocked: merge main, commit
+B4 + check_resident (scoring/flags.py, sim/*.py, sim/thresholds.yaml, tests/scoring/test_b4_flags.py,
+test_b4_weekly.py, mutants/B4.sh, notes, lock), unlock/fix/relock B4.sh, run locked J4 journey,
+re-run progress.py check B4 (~49 min check + ~8 min mutant), report; then 0-integrator merges
+track-b-sim, runs check 10 + mutate + review, then check 04.
+Delegated TEST-CHANGEs tonight (morning report): 07 mutant (4b91b08), 08 Charlie->Delta (1720bf2),
+09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest app-from-tree
+(a6ace94), C2 pages J4/J5 surfaces (80a6ca8), J5 test x3 (9b9ec19, 5ae9780), B4 mutant (07caf2c).
+
+## State 2026-12-17 08:10
+
+Main at b8d113b. 11 (J5) DONE; track-b-sim (B4 + check_resident) merged b8d113b; 10 (J4) check
+PASS 4/4 mutant red, review PASS recorded, DONE. B4: check 84/0 mutant red, B-sim's reviewer
+running (B-sim records its own verdict; told not to run verify or merge while 04 runs).
+Starting 04 re-check on quiet main (full verify + prove-red; prove-red includes B4 mutant ~8 min).
+
+## State 2026-12-17 09:40
+
+Main at 627b47e. 05, 08 DONE (re-recorded after a running 04 check clobbered the state; lesson).
+04: prove-red PASSED (all mutants red incl. B4); make verify failed 1439 passed, 8 errors - NOT a
+race. The 8 errors are setup failures in A-voice's three voice test files (a5 guardrails, a5
+notifier, a6 director): conn fixtures hardcode the A-voice fake DB name while main's make verify
+runs with companion_fake_0. TEST-CHANGE logged (627b47e, JM delegated 2026-12-16 night): assert
+against os.environ['FAKE_DB']. A-voice has 'go' to merge main, apply, relock A5/A6, finish A7
+(check offline, pack, reviewer, verify-voice, premerge), commit, report.
+B-sim on hold; after track-a-voice merges, B-sim gets 'go' for check B4 (~1 h, second review),
+then track-b-sim merges, then 04 runs on final main (~40 min).
+Delegated TEST-CHANGEs (morning report): 07 mutant 4b91b08; 08 Charlie->Delta 1720bf2; 09 signoff
+strip + hold banner 28709ad; 09 success banner ad61e4a; conftest app-from-tree a6ace94; C2 pages
+J4/J5 surfaces 80a6ca8; J5 test x3 9b9ec19+5ae9780; B4 mutant 07caf2c; voice fixtures FAKE_DB
+627b47e.
+
+## State 2026-12-17 12:00
+
+Main at 60b572d. All milestones except 04 and 06 are DONE: 05, 07, 08, 09, 10, 11, all C2-C7,
+A8 (track-a-voice 9fcd65e merged), B4 (track-b-sim b717d70 merged, review PASS).
+Contract v1.5 (8921c33, text only): A-voice sets calls.summary to the replay marker on replayed
+calls only; replay_call.replay(..., summary=None); JM confirmed. DECISIONS also record JM's
+answers: 06 live call OK, A8 confirmed, B4 reply cache later (after 04, A8, 06, B8/B5/B7).
+04: check PASS at 19:56Z (5 passed in 41m07s, mutant red), attempt 6, column reviewing. Pack
+logs/review/04.md written; milestone-reviewer subagent running. Next: record verdict, commit.
+After 04 DONE: 06 live call on main (approved): DATA_MODE=live python -m voice.testing.file_caller
+--record (4 golden clips, RECORD_LIMIT 20 Groq requests, saves into companion as live), then
+milestone 06 check/review (draft on branch claude/m06-live-923a91, commit 5ac470f).
+Parallel sessions started 2026-12-17 ~11:45: dash-ux-review (local_73440814, companion-dash,
+track-c-dash): Gong-style CRM redesign of the dashboard, plan in its docs/progress/C-dash.md,
+no TEST-CHANGE requested, 'go' sent 11:57 to implement; companion-empathy (local_a57553b5,
+companion-voice, track-a-voice): diagnosis + proposal on companion empathy/brain (mission-driven
+feel), discussion only until JM/0-integrator picks refinements; B-sim on B8 (go sent 11:57).
+Dashboard shown to JM on 127.0.0.1:8791 (fake mode, main 60b572d).

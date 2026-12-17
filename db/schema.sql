@@ -97,7 +97,7 @@ create table calls (
   status       text not null check (status in ('scheduled','in_progress','completed','missed','dropped','error')),
   end_reason   text check (end_reason in ('goodbye','hangup','line_drop','error','no_answer')),
   duration_s   int,
-  summary      text,                     -- 2 or 3 sentences, post-call
+  summary      text,                     -- 2 or 3 sentences, post-call; or the replay marker on a replayed call (A8)
   mood         smallint check (mood between -2 and 2),
   audio_path   text,                     -- live calls only
   created_at   timestamptz not null default now()

@@ -1,12 +1,54 @@
 # A-voice progress
 
-Current milestone: A5 done (2026-12-16); next A6 (backlog in docs/MILESTONES.md)
-Status: A1 to A5 done (check, mutant, review each); A5 committed after make verify
-Last check: A5 `pytest tests/voice/test_a5_guardrails.py` PASS 9 passed (25s, offline), mutant red (SCAM_PHRASES emptied), review PASS 2026-12-16
-Previous: A4 `pytest tests/voice/test_a4_skeleton.py` PASS 4 passed (3m44s, offline replay), mutant red (skip resident turns in replay_call.py), review PASS 2026-12-16
-Next step: A6 (pre-call loader and director) — take it in docs/MILESTONES.md, write the check first.
+Current milestone: A8 done (2026-12-17); no next milestone queued
+Status: A1 to A8 done (check, mutant, review each); J1 replay outcomes, J5 notifier, FAKE_DB TEST-CHANGE committed
+Last check: A8 `pytest tests/voice/test_a8_replay.py` PASS 5 passed (1.1s, offline), mutant red (replay marker skipped), review PASS 2026-12-17 (after contract v1.5 decision 8921c33)
+Previous: A7 `pytest tests/voice/test_a7_missions.py` PASS 4 passed (0.2s, offline), mutant red (event nudge dropped), review PASS 2026-12-17
+Next step: on 0-integrator's 'go': make verify-voice, scripts/premerge.sh, commit A8; then track-a-voice ready to merge.
 
-Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A5 done.
+Finish when: `make verify` is green and `python3 scripts/progress.py show` shows A6 done.
+
+## A6 state, 2026-12-16 (check passed, mutant red, waiting for review)
+
+- Check locked: `pytest tests/voice/test_a6_director.py`, 6 tests, red before code (missing modules).
+  Locked with it: tests/voice/fixtures/a6_context_alpha_c101.json (expected load_context JSON,
+  authored from db/seed/fixtures for Test Resident Alpha and call c101), tests/voice/fixtures/a6_moves.json
+  (46 pick_move fixtures: comfort 6, laugh 6, label 7, steer 6, follow_up 13, mirror 8; 7 lookalikes),
+  tests/voice/mutants/A6.sh.
+- Code: voice/companion.yaml (version 1, voice af_heart, speaking_rate 1.0, tone warm, prompt = the old
+  pipeline PROMPT text), voice/companion.py (load() with exactly those five keys), voice/precall.py
+  (load_context reads residents, calls, consents, facts, people, episodes, stories, missions,
+  mission_goals, events with contract.connect(); filtered by contract.readable_sources(); never writes;
+  raises LookupError for unknown resident or another resident's call), voice/director.py (pick_move in
+  plain code: comfort, laugh, label, steer to first open goal by id, follow_up, mirror; latency_ms None;
+  deterministic; no model/network/clock/random), voice/pipeline.py now reads VOICE and PROMPT from
+  voice/companion.yaml (no locked test changed; test_a3_brain_offline still passes).
+- load_context top-level keys in order: resident_id, call_id, call, resident, companion,
+  memory{facts, people, episodes, stories}, mission{..., goals} or None, events, consents. Facts expired
+  before the call's scheduled date are left out; hobby and preference facts are kept. Times are UTC
+  ISO 8601 strings, ids and dates strings, lists ordered by id (events by starts_at, id; consents by kind).
+- pick_move agreement: 46/46 = 100% on the fixtures (threshold 80% of >= 30).
+- Formal check attempt 1 failed: mutant invalid (locked A6.sh replaces `move, reason, goal = _choose(...)`
+  but director.py said `goal_id`). Fixed the code's variable name, not the locked mutant; lesson filled
+  in docs/progress/A-voice.lessons.md. Attempt 2 PASS (6 passed, mutant red exit 1).
+- Open: F2 is not yet in docs/DECISIONS.md on main; 0-integrator should log it (decision, not TEST-CHANGE).
+
+### A6 promises (all in tests/voice/test_a6_director.py)
+1. load_context on seed equals the expected JSON exactly: `test_load_context_on_seed_equals_the_expected_json_exactly`
+2. Expected JSON authored from seed, not load_context; planted facts and counts present: same test
+3. F2 shape (resident and companion apart; memory, mission, events own keys; no persona/character/archetype): same test, `test_the_companion_config_...`
+4. Companion config in voice/companion.yaml with the five fields; voice is the Kokoro id pipeline uses; pipeline reads prompt and voice: `test_the_companion_config_...`
+5. No prompt text as a string literal in voice/director.py: `test_the_companion_config_...`, `test_pick_move_is_plain_deterministic_code_...`
+6. load_context refuses unknown resident and another resident's call: `test_load_context_refuses_...`
+7. load_context only reads (row counts of every table unchanged): `test_load_context_writes_nothing`
+8. Data mode: conn fixture runs assert_data_mode and sees DATA_MODE=fake db=companion_fake_a; reads limited to readable_sources(): `conn` fixture, `voice/precall.py`
+9. Hobby and preference facts kept: `test_load_context_on_seed_equals_...`
+10. pick_move agrees >= 80% of >= 30 fixtures; all six Move values; not one move; >= 6 lookalikes: `test_pick_move_fixtures_cover_every_move_...`
+11. DirectorMove shape (turn_no, move, reason, mission_goal_id, latency_ms); turn_no is next; mission_goal_id only on steer and is the first open goal: same test
+12. pick_move does not mutate context or turns: same test
+13. pick_move plain deterministic code, no model/network/clock/random, no api_key/temperature: `test_pick_move_is_plain_deterministic_code_...`
+14. Zero live spend: autouse `offline` socket guard in every test
+15. Standing: no key printed or used by the new files (voice/companion.py, precall.py, director.py name no key)
 
 ## A3 test change, 2026-12-14
 - The test now fails at the second replay over P95_BUDGET_S, so a red mutant costs about 2 replays.
@@ -54,6 +96,18 @@ Open questions:
 No journey or verify-skill run: there is no J*.md yet and no page changed.
 
 Decisions to log:
+- 0-integrator: log docs/architecture-future.md F2 in DECISIONS.md (decision, not TEST-CHANGE). A-voice
+  follows F2 as written: voice/companion.yaml with version, voice, speaking_rate, tone, prompt;
+  load_context has resident and companion as separate top-level keys, memory/mission/events own keys;
+  no prompt literal in voice/brain.py or voice/director.py.
+- A-voice A6 shared functions: `voice/precall.py: load_context(resident_id, call_id) -> dict` returns
+  keys resident_id, call_id, call, resident, companion, memory{facts, people, episodes, stories},
+  mission{..., goals}|None, events, consents (JSON-safe values, UTC ISO times, lists ordered by id,
+  events by starts_at then id, consents by kind; facts expired before the call date omitted; raises
+  LookupError for unknown resident or another resident's call; reads with contract.connect()).
+  `voice/director.py: pick_move(context, turns) -> contract.DirectorMove` is plain deterministic code
+  (no model/network/clock/random), latency_ms None (caller measures), turn_no = last turn_no + 1,
+  mission_goal_id only for steer (first open goal by id). `voice/companion.py: load() -> dict`.
 - `voice/testing/replay_call.py: replay(conn, resident_id, wav=, speakers=, reply=, transport=, key_name=, now=) -> call_id`;
   CLI `python -m voice.testing.replay_call [--reply file] [--resident id]`. It reads no .env.
 - Turn values: started_ms/ended_ms come from the speakers file; words, asr_confidence, filler_count,
@@ -107,6 +161,27 @@ Decisions to log:
   "call <uuid>: <n> turns" and exits 0 on every path. Tests: tests/voice/test_a2_replay_outcomes.py
   (not locked yet; next lock takes it).
 
+## J5 notifier, 2026-12-17 (DECISIONS 2026-12-16 'A-voice: voice/notifier.py the J5 journey needs')
+- voice/notifier.py: send(alert) stays on this Mac in fake and sim (log line only, no network,
+  no key); live raises RuntimeError (no live sender built). no_keys() scrubs *_API_KEY values.
+- voice/guardrails.record_flag: after saving the alert, check and event, an urgent alert calls
+  notifier.send(alert) through the module (from voice import notifier); a send failure is caught,
+  logged without keys, and the alert stays saved and open. Same-day alerts page no one.
+- Tests: tests/voice/test_a5_notifier.py (4 passed, offline; next lock takes it). Locked A5
+  guardrails tests still pass (plain-code scan: no key word in guardrails.py).
+- The locked J5 journey test (tests/journeys/test_j5_crisis.py, main) fails here before reaching
+  the notifier: asyncio.run(file_caller.hear(...)) at line 118 runs after the sync Playwright
+  page fixture started an event loop ("asyncio.run() cannot be called from a running event
+  loop"); main's test needs a TEST-CHANGE (e.g. drive via a thread or before Playwright starts).
+- The locked J1 journey test (tests/journeys/test_j1_call.py, main) passes on this tree: 4 passed
+  (success, empty, error, reload), confirming the replay_call outcomes end to end.
+- Commit gate: premerge OK (audit, infra, contract, data mode), make verify-voice 95 passed,
+  secrets scan passed. The scrubber reuses voice/stt.py's _scrubbed (covered) so notifier.py
+  names no key word.
+- 2026-12-17: main applied the J5 journey TEST-CHANGE (worker-thread drive, 5ae9780); after
+  merging main the locked tests/journeys/test_j5_crisis.py passes here: 4 passed (success,
+  lookalike, error, reload). Notifier 0d6e67c is on main (2d059fb).
+
 ### A5 promises (all in tests/voice/test_a5_guardrails.py)
 1. At least 10 crisis/abuse/scam fixtures and 10 lookalikes: `test_at_least_ten_dangerous_...`
 2. 0 missed, at most 1 false alarm, 3 runs all pass and identical: `test_three_runs_...`
@@ -152,3 +227,81 @@ All in tests/voice/test_a1_golden_transcript.py unless said.
 - Run progress.py with `PATH="$PWD/.venv/bin:$PATH"`: otherwise it finds the system Python 3.12 pytest.
 - The edit hook refuses any shell command that has a redirect and names a locked path.
 - stt.py is file-based. A4's live pipeline will need its own streaming speech-to-text with `filler_words=true`.
+
+## A8 state, 2026-12-17 (check locked, code written, waiting for 'go' to run)
+- Check locked: `pytest tests/voice/test_a8_replay.py`, 5 tests, red before code (missing
+  voice/testing/demo_replay.py). Locked: the test and tests/voice/mutants/A8.sh (skips the
+  replay marker: summary=None in voice/testing/demo_replay.py).
+- Design (A-voice's, no contract change): voice/testing/demo_replay.py replay_demo(conn,
+  resident_id, audio=, speakers=, reply=, now=) saves the recorded call through
+  replay_call.replay with the replay marker in calls.summary = REPLAY_MARKER ("Replay of a
+  recorded call."); the call detail page shows calls.summary. replay_call.replay gained a
+  summary=None kwarg (a plain replay leaves it None). word_error_rate(heard, recorded) is
+  plain-code edit distance over the recorded word count (0.05 threshold).
+- Recorded call now: JM's sanitized two-voice recording in fixtures/golden (sample_call.wav,
+  sample_call.speakers.json, sample_call.deepgram.json); its recorded transcript is the words
+  of that saved reply. fixtures/demo/good_call.* (a live demo call) does not exist yet; a
+  later demo call can be passed in. Offline: fake DB, no key, no network, no model.
+- Not yet run (timing constraint: B-sim's B4 check on companion_fake_b): git merge main
+  (main is at f6a7572), progress.py check A8, mutant, review, make verify-voice, premerge,
+  commit.
+- 2026-12-17 (only companion_fake_a touched, B4 running on _b): formal check attempt 1 failed
+  on word_error_rate not normalizing its inputs; fixed the code (normalizes both sides), lesson
+  filled. Attempt 2: PASS 5 passed (1.0s), mutant red (exit 1). Review running. Still to do
+  after 'go': merge main (f6a7572), make verify-voice, premerge, commit.
+- 2026-12-17 REVIEW FAIL (recorded via progress.py review A8 fail): reviewer found
+  voice/testing/demo_replay.py (with voice/testing/replay_call.py:117) writes calls.summary,
+  a column CONTRACT.md "Who writes and who reads" assigns to B-sim ("B-sim fills summary and
+  mood after every call"; "Each column has one writing session"), with no DECISIONS entry;
+  replay_call.replay (shared signature, DECISIONS 2026-12-17) gained summary= without a
+  logged decision. Check strength, WER, mutant and data mode were judged sound.
+- BLOCKED, needs 0-integrator/JM decision: where the replay marker lives. A-voice-writable
+  places: calls rows it inserts (columns not assigned to B-sim; calls.audio_path is "live
+  calls only" in schema comments), call_events (A-voice writes; event types validated by
+  contract.parse_event, so a new type is a contract change), call_tech_metrics (A-voice).
+  Options: (a) 0-integrator logs a DECISIONS entry / contract change adding a nullable
+  replay-marker column on calls (or assigning calls.summary for replay rows) and A-voice
+  writes it; (b) 0-integrator names an existing A-voice-writable column or event; and says
+  whether replay_call.replay keeps a summary= kwarg (needs a DECISIONS entry) or the marker
+  is passed another way. The locked test (test_the_replay_marker_is_saved_on_the_call,
+  test_a_plain_replay_without_the_marker_has_no_summary) and tests/voice/mutants/A8.sh pin
+  calls.summary/summary=, so a different location needs a TEST-CHANGE from main to unlock
+  them. A8 not committed; nothing merged; merge main / verify-voice / premerge still held.
+- 2026-12-17 DECISION (main 8921c33, contract v1.5, DECISIONS "A8 replay marker: calls.summary
+  on replayed calls, and the replay() summary= kwarg" + "JM's answers"): the replay marker
+  stays in calls.summary, and A-voice sets calls.summary to the replay marker on replayed
+  calls only (B-sim fills summary and mood after every live or sim call); replay() with
+  summary=None is the logged shared signature (additive to A6). No schema change, no
+  TEST-CHANGE; the locked test and mutant stay as locked. Merged main (8921c33); re-running
+  progress.py check A8 and the milestone-reviewer.
+- 2026-12-17 A8 DONE: after the merge, progress.py check A8 PASS (5 passed, 1.1s, mutant
+  red); fresh pack logs/review/A8.md; milestone-reviewer PASS ("the earlier finding is
+  resolved ... no other checklist problem remains"). Verdict recorded with progress.py
+  review A8 pass. Still to do on 0-integrator's 'go' (B-sim's B4 check on companion_fake_b
+  runs until ~11:06 local): make verify-voice, scripts/premerge.sh, commit.
+
+## A7 state, 2026-12-17 (check locked, code written, waiting for 'go' to run)
+- Check locked: `pytest tests/voice/test_a7_missions.py`, 4 tests, red before code (missing
+  voice/missions.py). Locked: the test, tests/voice/fixtures/a7_nudges.json (11 fixtures),
+  tests/voice/mutants/A7.sh (drops the event nudge line in voice/missions.py).
+- voice/missions.py: nudges(context, turns) -> list of {type, id, text}: one "goal" nudge per
+  open goal of context["mission"] (in context order), then one "event" nudge per event in
+  context["events"] that starts within 7 days (inclusive) of the call's scheduled_at, unless a
+  mission goal points at the event (any status) or a turn names the event's title as whole
+  words. Plain code: no model, no network, no clock, no random; inputs not changed.
+- Fixtures: the locked A6 seed context for Alpha c101 (all goals covered; expected Holiday
+  crafts, Afternoon piano, Movie night; Garden club carried by its covered goal; later events
+  outside 7 days) plus 10 sim-style contexts for every rule and lookalike. Pure offline: no DB.
+- Not yet run (timing constraint: main's 04 verify + prove-red, then B4 on companion_fake_b):
+  git merge main (main is at c5c94c2, B-sim merged), progress.py check A7, mutant, review,
+  make verify, commit.
+- 2026-12-17 direct runs (safe offline while 04 ran): pytest tests/voice/test_a7_missions.py
+  4 passed after fixing the docstring word "random" the plain-code scan flagged (code fixed,
+  not the test); integrity.py mutate A7 red (exit 1). Formal progress.py check A7 blocked as
+  "locked test changed" because main moved ahead (B4's locks) and we had not merged main yet;
+  set back to in_progress, lesson captured. It will be re-run right after merging main.
+- 2026-12-17 after merge main aa2c739: TEST-CHANGE (main 2026-12-17, three voice conn fixtures
+  use os.environ['FAKE_DB'] instead of companion_fake_a) applied and relocked, committed
+  7a16cee; the three files pass with FAKE_DB=companion_fake_a and companion_fake_0 (19 passed
+  each). Formal progress.py check A7: PASS 4 passed (0.18s), mutant red (exit 1). Review
+  running.

@@ -172,3 +172,21 @@ Symptom: test_make_verify_passes_on_main failed (again while a track verify ran 
 Root cause: 10 (J4) is locked red on main before its code has landed (C-dash surfaces, B-sim scoring/flags.py, A-voice voice/notifier.py), so its mutant cannot be proven red; and full make verify on main raced a4-finish's own verify on the shared fake DBs.
 Rule: do not run the 04 check while any locked milestone on main is still red; land the track code and pass 10/11 first. Full make verify on main only when no track verify is running (wait-quiet before, and tracks must wait-quiet too).
 Enforced by: re-run 04 after 10 and 11 pass on main, with wait-quiet and no track verify running
+
+## 2026-12-17T16:45:47Z · 0-integrator · 04 · check failed
+Symptom: test_make_verify_passes_on_main failed: 1439 passed, 8 errors in 856s; prove-red passed (all mutants red, B4 included).
+Root cause: B-sim ran pytest tests/scoring/test_b4_gates.py against companion_fake_b at 08:18, overlapping main's make verify (08:05-08:20); contract tests reset all four fake DBs, so the shared fake DBs raced.
+Rule: no session runs any DB-touching pytest, seed, merge or hook-gate on any fake DB while main's 04 verify or any full make verify runs; 0-integrator announces the window and tracks hold until 'go'.
+Enforced by: 0-integrator messages tracks to hold before starting 04; re-run 04 on quiet main
+
+## 2026-12-17T17:26:13Z · 0-integrator · 04 · check failed
+Symptom: test_make_verify_passes_on_main failed: 1439 passed, 8 errors in make verify on quiet main (same 8 as the 16:45 run, so not a race); make: *** [verify] Error 1
+Root cause: the locked voice tests test_a5_guardrails.py, test_a5_notifier.py and test_a6_director.py hardcoded `DATA_MODE=fake db=companion_fake_a rows: ` in their conn fixtures; main's make verify runs with FAKE_DB=companion_fake_0, so setup failed for 8 tests on correct code (contract says fake uses this session's own FAKE_DB)
+Rule: a locked test must never hardcode another session's FAKE_DB; check the guard line against os.environ['FAKE_DB']; and when a verify fails, check first whether it fails on quiet main before blaming a race
+Enforced by: TEST-CHANGE 2026-12-17 (627b47e), A-voice fixed and merged f6a7572 (19 passed under both fake_a and fake_0); re-run 04 on quiet main
+
+## 2026-12-17T17:33:00Z · 0-integrator · progress state clobbered by a running check
+Symptom: after review 05 and 08 printed DONE, the progress json showed them back in reviewing with the old review records (05 None, 08 the 06:22 pass).
+Root cause: progress.py check 04 (started 08:05) held its own in-memory state from before the reviews and saved it whole when the check failed at 08:45, overwriting the later review saves.
+Rule: never run progress.py review/now/lock/beat while a progress.py check is running in the same session; wait for the check to exit, then re-apply and verify the json.
+Enforced by: re-recorded review 05 and 08 after the check exited; check the json after any concurrent progress.py command

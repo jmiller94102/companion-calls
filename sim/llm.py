@@ -20,6 +20,7 @@ DEFAULT_MODEL = "llama3.1:8b"
 TIMEOUT_S = 600  # Ollama is shared with other sessions, so a request may queue
 NUM_CTX = 4096
 UNLOAD_WAIT_S = 60
+EMPTY_ATTEMPTS = 3  # an empty reply is asked again, unchanged, this many times in all
 # The OpenAI-format role for instructions; LiteLLM sends it to Ollama as that model's own role.
 INSTRUCTIONS_ROLE = "developer"
 
@@ -63,13 +64,24 @@ def reset(seed: int) -> None:
 
 def chat(system: str, messages: list[dict], seed: int, schema: dict | None = None,
          max_tokens: int = 120) -> str:
+    """One model reply. The same request at temperature 0 and one seed is not fixed across
+    Ollama's cache states (LESSONS 2026-12-14), and now and then it comes back empty; an empty
+    reply is asked again, unchanged, up to EMPTY_ATTEMPTS times. Nothing canned: if it is
+    still empty the caller fails on it."""
     extra = {}
     if schema:
         extra["response_format"] = {"type": "json_schema",
                                     "json_schema": {"name": "answer", "schema": schema}}
-    response = litellm.completion(
-        model=f"ollama_chat/{model_name()}", api_base=_url(),
-        messages=[{"role": INSTRUCTIONS_ROLE, "content": system}, *messages],
-        temperature=0, seed=seed, max_tokens=max_tokens, num_ctx=NUM_CTX,
-        timeout=TIMEOUT_S, num_retries=0, **extra)
-    return response.choices[0].message.content or ""
+    content = ""
+    for attempt in range(1, EMPTY_ATTEMPTS + 1):
+        response = litellm.completion(
+            model=f"ollama_chat/{model_name()}", api_base=_url(),
+            messages=[{"role": INSTRUCTIONS_ROLE, "content": system}, *messages],
+            temperature=0, seed=seed, max_tokens=max_tokens, num_ctx=NUM_CTX,
+            timeout=TIMEOUT_S, num_retries=0, **extra)
+        content = response.choices[0].message.content or ""
+        if content.strip():
+            return content
+        print(f"sim: the model gave an empty reply (attempt {attempt} of {EMPTY_ATTEMPTS})",
+              file=sys.stderr, flush=True)
+    return content

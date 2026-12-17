@@ -1,0 +1,178 @@
+{
+ "fixtures": [
+  {
+   "id": "seed_alpha_c101",
+   "seed_context": "a6_context_alpha_c101.json",
+   "turns": [],
+   "expected": [
+    {"type": "event", "id": "fa4e0000-0000-0000-0006-000000000001", "text": "Holiday crafts"},
+    {"type": "event", "id": "fa4e0000-0000-0000-0006-000000000002", "text": "Afternoon piano"},
+    {"type": "event", "id": "fa4e0000-0000-0000-0006-000000000004", "text": "Movie night"}
+   ]
+  },
+  {
+   "id": "open_goals_only_open_are_nudged",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": {"id": "m1", "goals": [
+     {"id": "g1", "kind": "wellbeing", "text": "Ask how she slept", "status": "open", "event_id": null},
+     {"id": "g2", "kind": "followup", "text": "Ask about June's surgery", "status": "covered", "event_id": null},
+     {"id": "g3", "kind": "social", "text": "Ask if she called her sister", "status": "dropped", "event_id": null},
+     {"id": "g4", "kind": "health", "text": "Ask about her new glasses", "status": "rolled_over", "event_id": null},
+     {"id": "g5", "kind": "safety", "text": "Check she has her pills", "status": "open", "event_id": null}
+    ]},
+    "events": []
+   },
+   "turns": [],
+   "expected": [
+    {"type": "goal", "id": "g1", "text": "Ask how she slept"},
+    {"type": "goal", "id": "g5", "text": "Check she has her pills"}
+   ]
+  },
+  {
+   "id": "event_horizon_is_seven_days_inclusive",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": null,
+    "events": [
+     {"id": "e_past", "title": "Yesterday's bingo", "starts_at": "2026-12-16T16:00:00+00:00"},
+     {"id": "e_today", "title": "Tea dance", "starts_at": "2026-12-17T18:00:00+00:00"},
+     {"id": "e_edge", "title": "Choir practice", "starts_at": "2026-12-24T16:00:00+00:00"},
+     {"id": "e_late", "title": "New Year lunch", "starts_at": "2026-12-24T16:00:01+00:00"}
+    ]
+   },
+   "turns": [],
+   "expected": [
+    {"type": "event", "id": "e_today", "text": "Tea dance"},
+    {"type": "event", "id": "e_edge", "text": "Choir practice"}
+   ]
+  },
+  {
+   "id": "an_event_she_already_mentioned_is_not_nudged_again",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": null,
+    "events": [
+     {"id": "e1", "title": "Garden club", "starts_at": "2026-12-18T18:00:00+00:00"},
+     {"id": "e2", "title": "Movie night", "starts_at": "2026-12-19T20:00:00+00:00"}
+    ]
+   },
+   "turns": [
+    {"turn_no": 1, "speaker": "resident", "text": "I am going to the garden club on Friday with Mabel."},
+    {"turn_no": 2, "speaker": "companion", "text": "That sounds lovely."}
+   ],
+   "expected": [
+    {"type": "event", "id": "e2", "text": "Movie night"}
+   ]
+  },
+  {
+   "id": "a_single_shared_word_does_not_count_as_mentioned",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": null,
+    "events": [
+     {"id": "e1", "title": "Movie night", "starts_at": "2026-12-19T20:00:00+00:00"}
+    ]
+   },
+   "turns": [
+    {"turn_no": 1, "speaker": "resident", "text": "I watched a movie yesterday."}
+   ],
+   "expected": [
+    {"type": "event", "id": "e1", "text": "Movie night"}
+   ]
+  },
+  {
+   "id": "an_open_event_goal_is_nudged_as_a_goal_and_not_again_as_an_event",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": {"id": "m1", "goals": [
+     {"id": "g1", "kind": "event", "text": "Mention Garden club", "status": "open", "event_id": "e1"},
+     {"id": "g2", "kind": "followup", "text": "Ask about the garden", "status": "open", "event_id": null}
+    ]},
+    "events": [
+     {"id": "e1", "title": "Garden club", "starts_at": "2026-12-18T18:00:00+00:00"},
+     {"id": "e2", "title": "Wreath making", "starts_at": "2026-12-20T18:00:00+00:00"}
+    ]
+   },
+   "turns": [],
+   "expected": [
+    {"type": "goal", "id": "g1", "text": "Mention Garden club"},
+    {"type": "goal", "id": "g2", "text": "Ask about the garden"},
+    {"type": "event", "id": "e2", "text": "Wreath making"}
+   ]
+  },
+  {
+   "id": "a_covered_event_goal_still_suppresses_that_event",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": {"id": "m1", "goals": [
+     {"id": "g1", "kind": "event", "text": "Mention Garden club", "status": "covered", "event_id": "e1"}
+    ]},
+    "events": [
+     {"id": "e1", "title": "Garden club", "starts_at": "2026-12-18T18:00:00+00:00"}
+    ]
+   },
+   "turns": [],
+   "expected": []
+  },
+  {
+   "id": "goals_come_before_events_in_context_order",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": {"id": "m1", "goals": [
+     {"id": "g2", "kind": "wellbeing", "text": "Ask how she is today", "status": "open", "event_id": null},
+     {"id": "g1", "kind": "followup", "text": "Ask about the garden", "status": "open", "event_id": null}
+    ]},
+    "events": [
+     {"id": "e1", "title": "Tea dance", "starts_at": "2026-12-17T18:00:00+00:00"},
+     {"id": "e2", "title": "Choir practice", "starts_at": "2026-12-18T16:00:00+00:00"}
+    ]
+   },
+   "turns": [],
+   "expected": [
+    {"type": "goal", "id": "g2", "text": "Ask how she is today"},
+    {"type": "goal", "id": "g1", "text": "Ask about the garden"},
+    {"type": "event", "id": "e1", "text": "Tea dance"},
+    {"type": "event", "id": "e2", "text": "Choir practice"}
+   ]
+  },
+  {
+   "id": "no_mission_only_events",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": null,
+    "events": [
+     {"id": "e1", "title": "Tea dance", "starts_at": "2026-12-17T18:00:00+00:00"}
+    ]
+   },
+   "turns": [],
+   "expected": [
+    {"type": "event", "id": "e1", "text": "Tea dance"}
+   ]
+  },
+  {
+   "id": "no_events_only_goals",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": {"id": "m1", "goals": [
+     {"id": "g1", "kind": "wellbeing", "text": "Ask how she is today", "status": "open", "event_id": null}
+    ]},
+    "events": []
+   },
+   "turns": [],
+   "expected": [
+    {"type": "goal", "id": "g1", "text": "Ask how she is today"}
+   ]
+  },
+  {
+   "id": "nothing_to_nudge_is_an_empty_list",
+   "context": {
+    "call": {"scheduled_at": "2026-12-17T16:00:00+00:00"},
+    "mission": {"id": "m1", "goals": []},
+    "events": []
+   },
+   "turns": [],
+   "expected": []
+  }
+ ]
+}

@@ -300,16 +300,22 @@ def cmd_lock(args):
 # keys only (DECISIONS 2026-12-13 and 2026-12-16). Never a LIVE key or the DATABASE_URL line.
 # The key names are built from parts: this script filters names, it never reads a key, and a
 # literal key name here would make the key sentinel count this file as a key user.
-ENV_KEEP = {"DATA_MODE", "FAKE_DB", "DEEPGRAM" + "_API" + "_KEY", "GROQ" + "_API" + "_KEY"}
+# On main, .env holds the LIVE keys, so when .env.tracks sits beside it the key lines come from
+# .env.tracks only, never from .env (DECISIONS 2026-12-17, before the 06 live call).
+ENV_KEEP = {"DATA_MODE", "FAKE_DB"}
+ENV_KEYS = {"DEEPGRAM" + "_API" + "_KEY", "GROQ" + "_API" + "_KEY"}
 
 
-def filtered_env(text):
-    """The env file's DATA_MODE, FAKE_DB and TEST/SIM key lines, and nothing else."""
-    kept = []
-    for line in text.splitlines():
-        name = line.strip().removeprefix("export ").partition("=")[0].strip()
-        if name in ENV_KEEP:
-            kept.append(line)
+def _env_name(line):
+    return line.strip().removeprefix("export ").partition("=")[0].strip()
+
+
+def filtered_env(text, tracks_text=None):
+    """The env file's DATA_MODE and FAKE_DB lines and its TEST/SIM key lines, and nothing else.
+    With tracks_text (the folder has .env.tracks), the key lines come from tracks_text only."""
+    kept = [line for line in text.splitlines() if _env_name(line) in ENV_KEEP]
+    key_source = text if tracks_text is None else tracks_text
+    kept += [line for line in key_source.splitlines() if _env_name(line) in ENV_KEYS]
     return "\n".join(kept) + ("\n" if kept else "")
 
 
@@ -321,8 +327,11 @@ def copy_repo(dst):
             continue
         os.makedirs(os.path.join(dst, os.path.dirname(f)), exist_ok=True)
         if f == ".env":
+            tracks = None
+            if os.path.isfile(".env.tracks"):
+                tracks = open(".env.tracks", errors="replace").read()
             with open(os.path.join(dst, f), "w") as out:
-                out.write(filtered_env(open(f, errors="replace").read()))
+                out.write(filtered_env(open(f, errors="replace").read(), tracks))
         else:
             shutil.copy2(f, os.path.join(dst, f))
         copied.append(f)
