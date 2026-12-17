@@ -98,6 +98,28 @@ never dropping counts; say "JM delegated 2026-12-16 night" in Why and list each 
 JM, before sleep: a blocker must not stop the remaining work; the default answer is make the
 project better, and that is usually NOT by making a test easier to pass. Fix the code first.
 
+## State 2026-12-17 early morning (unattended night run; handoff for compaction)
+
+Main at e331d8b. Done tonight: 04 check failed twice on races (concurrent track verify; stale live
+app on 8000 left by 05 live check) -> lesson; 04 re-check NOT yet re-run. 05 DONE. 07 DONE (J1
+mutant fixed via TEST-CHANGE, 4b91b08/ad88029). 08 review PASS recorded earlier, but re-checking
+now after conftest fix (below). 09 review FAIL -> TEST-CHANGE tests/journeys/conftest.py (a6ace94,
+e331d8b): conftest now starts app from the tree on a free port (like J1), so mutant red is real.
+Mutants 08 and 09 red again after fix; checks 08+09 re-running in bg task b9bmbz7dh; then re-review
+08 and 09 (record review 09 pass only after re-check; 08 may need re-review note).
+Merged: j2/j3/j1/j4 draft branches (J5 branch claude/j5-journey-24de7b fixed at 02dd3b3, merge
+still TODO via merge-queue; then lock 11). 10 (J4) locked red, needs C-dash (dashboard surfaces)
+and B-sim (scoring/flags.py) - both assigned (DECISIONS cca203a). A-voice: A6 check/mutant done,
+awaiting reviewer; then voice/notifier.py for J5. a4-finish and c-dash-j3 showed "needs the user"
+- check their prompts before acting. B-sim B4 work uncommitted; keeps claiming main's lock is
+stale - main audit passes; told to commit first.
+Delegated TEST-CHANGEs tonight (list for JM morning report): 07 mutant (4b91b08), 08 Charlie->
+Delta (1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
+app-from-tree (a6ace94). Lessons: 04 races, commit-during-merge, 07 mutant, 08 port 8000, 08
+serve-restart, 08 Charlie, 09 save counts, 09 conftest.
+Rules: never commit on main while merge-queue runs; journey checks start own app now; stop live
+app after demo.sh (port 8000).
+
 ## State 2026-12-16 evening (parallel work; handoff for compaction)
 
 Main (last commits): 501fe97 merge key-guards relock, 6ce55d8 DECISIONS; earlier today key-guards
