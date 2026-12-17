@@ -313,14 +313,58 @@
       "milestone": "04",
       "sha256": "6c794d6fe2ca264514a4577ec3494757f618c4933b668f9369db121d5858e5fd"
     },
+    "tests/integration/mutants/07.sh": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/mutants/07.sh \u00b7 J1 mutant was appended after main(), so it could never fail",
+      "milestone": "07",
+      "sha256": "c6c4404a20e64ea83e145a4959ec0c42e1649329392ddbcbc815d228f3762ddf"
+    },
     "tests/integration/test_04_merge.py": {
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/integration/test_04_merge.py \u00b7 a merge cannot approve its own lock rewrite",
       "milestone": "04",
       "sha256": "4e8b6dfd2275fbe1228ba021d450c548e1074b05f814e5658896a8ea7881861d"
     },
     "tests/journeys/conftest.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/journeys/conftest.py \u00b7 journeys start the app from the tree, so the mutant is not vacuous",
       "milestone": "00",
-      "sha256": "1882142e8c2c6d1af0c4d53d6b39cf9b5d7f4eab3a578c76551da54b7327c9c7"
+      "sha256": "ba61db5354b7525c0269dff6655a5f59dbaaaa9822f4ded46a38bae89f5925bc"
+    },
+    "tests/journeys/mutants/08.sh": {
+      "milestone": "07",
+      "sha256": "07888ce1da33c4fcdcdfa827ef972070f3b700981d4d99d7057d4b4dff0d5028"
+    },
+    "tests/journeys/mutants/09.sh": {
+      "milestone": "07",
+      "sha256": "601ce2f9f52f89cfc6660ff17584e6f24df9140222fa1e9856e9bab5c4e8262a"
+    },
+    "tests/journeys/mutants/10.sh": {
+      "milestone": "07",
+      "sha256": "f60af94ca8d84ea4092f236ceef1f9825d9ad2010f7de0ff170732266dd4a868"
+    },
+    "tests/journeys/mutants/11.sh": {
+      "milestone": "11",
+      "sha256": "1f91cd3e4d691e59bc09cfe832ef30052008c3bc084cf35737f7e10fe168a2d5"
+    },
+    "tests/journeys/test_j1_call.py": {
+      "milestone": "07",
+      "sha256": "07179e03d30b5baf4afaf2670658f844200cbcfb77d07361e0a28f7536afeb9a"
+    },
+    "tests/journeys/test_j2_dashboard.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/journeys/test_j2_dashboard.py \u00b7 the alert's call belongs to Delta, not Charlie",
+      "milestone": "07",
+      "sha256": "c9f427d7e08fbff8a9278eea9e28ab04d72bd05a9c2da96db7660222b41c6e9f"
+    },
+    "tests/journeys/test_j3_family_update.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/journeys/test_j3_family_update.py \u00b7 test_success's 10th check is the mode banner",
+      "milestone": "07",
+      "sha256": "c7c83244690eef167bcb62e7ff961b66a3d9eaf0ea48aa4b3b4b0a6505d57691"
+    },
+    "tests/journeys/test_j4_clinician_flag.py": {
+      "milestone": "07",
+      "sha256": "a625343653ca268879fa73906ae79e21c7100b02b17d38297931b2eaf57f22b9"
+    },
+    "tests/journeys/test_j5_crisis.py": {
+      "milestone": "11",
+      "sha256": "eb252ca84065c1fc8b91d32f2744c0527f8097a5105667a83d141f1a44b2aea2"
     },
     "tests/journeys/test_j6_live_view.py": {
       "milestone": "04",
@@ -390,6 +434,41 @@
       "min_passed": 9,
       "mutant": "tests/infra/mutants/05.sh",
       "red_first": "skipped: m05 draft branch merged with its check and code together; the mutant proves it"
+    },
+    "07": {
+      "check": "pytest tests/journeys/test_j1_call.py",
+      "head": "c8f04f76c85c9f429ee503ddafedb4ac8c0924e7",
+      "min_passed": 4,
+      "mutant": "tests/integration/mutants/07.sh",
+      "red_first": "skipped: J1 draft branch merged with its check after the product code (A4/A5/replay) was already on main; the mutant proves it"
+    },
+    "08": {
+      "check": "pytest tests/journeys/test_j2_dashboard.py",
+      "head": "c8f04f76c85c9f429ee503ddafedb4ac8c0924e7",
+      "min_passed": 4,
+      "mutant": "tests/journeys/mutants/08.sh",
+      "red_first": "exit 1"
+    },
+    "09": {
+      "check": "pytest tests/journeys/test_j3_family_update.py",
+      "head": "c8f04f76c85c9f429ee503ddafedb4ac8c0924e7",
+      "min_passed": 4,
+      "mutant": "tests/journeys/mutants/09.sh",
+      "red_first": "exit 1"
+    },
+    "10": {
+      "check": "pytest tests/journeys/test_j4_clinician_flag.py",
+      "head": "c8f04f76c85c9f429ee503ddafedb4ac8c0924e7",
+      "min_passed": 4,
+      "mutant": "tests/journeys/mutants/10.sh",
+      "red_first": "exit 1"
+    },
+    "11": {
+      "check": "pytest tests/journeys/test_j5_crisis.py",
+      "head": "7e034dd8d8aa7aa70652f56c355a9306b309e2e3",
+      "min_passed": 4,
+      "mutant": "tests/journeys/mutants/11.sh",
+      "red_first": "exit 1"
     },
     "12": {
       "check": "pytest tests/dash/test_12_shell.py",

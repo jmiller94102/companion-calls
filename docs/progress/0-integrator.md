@@ -98,6 +98,26 @@ never dropping counts; say "JM delegated 2026-12-16 night" in Why and list each 
 JM, before sleep: a blocker must not stop the remaining work; the default answer is make the
 project better, and that is usually NOT by making a test easier to pass. Fix the code first.
 
+## State 2026-12-17 early morning (unattended night run; handoff for compaction)
+
+Main at 51b5902. Done tonight: 05, 07, 08, 09 DONE (08 and 09 re-reviewed PASS after conftest fix:
+tests/journeys/conftest.py now starts app from the tree on a free port; TEST-CHANGE a6ace94).
+J1-J5 draft branches all merged (J5 at 7e034dd after key-literal fix 02dd3b3); 11 (J5) locked
+red at 51b5902; 10 (J4) locked red. 04 re-check RUNNING in background (task bxthoi7nm; full
+verify + prove-red ~37 min) - do not commit/merge while it runs; on pass: mutate 04 (was red),
+pack 04, milestone-reviewer, record review, commit.
+Next after 04: lock/check 10 when C-dash (dashboard J4/J5 surfaces) and B-sim (scoring/flags.py)
+land; 11 when A-voice adds voice/notifier.py; merge track-a-voice when a4-finish reports A6
+(commit pending reviewer); merge track-b-sim when B4 committed (work still uncommitted at 9d9bcad;
+its "stale lock" claim is wrong - main audit passes; told to commit then merge main).
+Delegated TEST-CHANGEs tonight (morning report list): 07 mutant (4b91b08), 08 Charlie->Delta
+(1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
+app-from-tree (a6ace94). Lessons: 04 races, commit-during-merge, 07 mutant, 08 port 8000,
+08 serve-restart, 08 Charlie, 09 save counts, 09 conftest.
+Rules: never commit on main while merge-queue runs; journey checks start own app now; stop live
+app after demo.sh (port 8000). Sessions a4-finish and c-dash-j3 showed "needs the user" - do not
+act on their prompts for JM.
+
 ## State 2026-12-16 evening (parallel work; handoff for compaction)
 
 Main (last commits): 501fe97 merge key-guards relock, 6ce55d8 DECISIONS; earlier today key-guards
@@ -144,3 +164,25 @@ pgrep -f loop matches its own command line); CLAUDE.md: run wait-quiet before ma
 after merging a change to a locked file run integrity.py relock and commit the lock file at once.
 Hook quirk: any Bash command with a redirect (>, 2>&1) or `python -c` that names a locked path is
 denied; write the path via pathlib or use Read/Edit.
+
+## State 2026-12-17 23:10 (unattended night run, after 04 re-check FAIL)
+
+Main at 80a6ca8. 04 re-check (3rd attempt) FAILED: (1) test_make_verify_passes_on_main failed again
+(a4-finish was running its own verify on the shared fake DBs); (2) make prove-red failed:
+"10 did not turn red" because milestone 10 (J4) is locked red on main before its code lands, so its
+mutant cannot be proven red. Lesson filled. Do NOT re-run 04 until 10 and 11 PASS on main and no
+track verify is running.
+Order now:
+1. Merge track-c-dash when C-dash reports: C2 TEST-CHANGE approved and committed (80a6ca8, JM
+   delegated 2026-12-16 night); C-dash unlocks the C2 pages check in its worktree, applies the
+   add-only/stricter change, relocks with C2, commits, merges main.
+2. Merge track-a-voice when a4-finish reports A6 (it has A6 files untracked, running merge main +
+   premerge + wait-quiet; its worktree has J5 files staged - check before merge). Then A-voice does
+   voice/notifier.py.
+3. Merge track-b-sim when b3-b4 commits B4 + scoring/flags.py (uncommitted since 17:30; it resumed
+   at 23:03 and is running the 21-day x 3-seed check now; my nudge queued).
+4. Once dashboard surfaces + scoring/flags.py + voice/notifier.py are on main: run progress.py check
+   10, mutate 10, pack 10, reviewer; then check 11; then re-run check 04 with no other verify running.
+Delegated TEST-CHANGEs tonight (morning report list): 07 mutant (4b91b08), 08 Charlie->Delta
+(1720bf2), 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest
+app-from-tree (a6ace94), C2 pages J4/J5 surfaces (80a6ca8).

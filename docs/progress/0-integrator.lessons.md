@@ -112,3 +112,63 @@ Symptom: every track's git merge main failed make audit on scripts/integrity.py 
 Root cause: unlock wrote the fixed lock only in the working tree; the merge commit left the old sha in committed main
 Rule: after merging a branch that changes a locked file, run integrity.py relock and commit the lock file at once
 Enforced by: CLAUDE.md "Commits"; integrity.py relock (TEST-CHANGE 2026-12-16)
+
+## 2026-12-17T06:05:48Z · 0-integrator · 04 · check failed
+Symptom: test_make_verify_passes_on_main_including_audit_main: make verify gave 1390 passed, 3 errors in 13:59
+Root cause: tracks ran their own verifies while 04's inner make verify ran; shared fake DBs raced and three tests errored at setup/teardown (not a code defect; all 1390 others passed)
+Rule: run progress.py check 04 only when the queue is quiet and no track is running a verify; rerun after the queued draft merges, and ask tracks to run scripts/wait-quiet.sh before any full make verify
+Enforced by: scripts/wait-quiet.sh; CLAUDE.md "Commits" (wait-quiet before make verify)
+
+## 2026-12-17T06:10:00Z · 0-integrator · merges · committed while a merge-queue merge was mid-hook
+Symptom: a plain lesson commit (530af8e) swallowed the staged J2 draft files of an in-flight git merge --no-ff, making a non-merge commit with draft files on main
+Root cause: ran git add + git commit while merge-queue.sh had a merge waiting in its pre-merge hook (index held the staged merge tree); git merge was killed and main reset --soft to cca203a to repair
+Rule: never run git add/commit on main while merge-queue.sh or a git merge --no-ff is running; wait for the queue to finish or stop it first; commit only when no merge is in progress
+Enforced by: check `ps` / `.git/MERGE_HEAD` or queue output before committing on main; merge-queue is the only writer on main during a queue run
+
+## 2026-12-17T06:16:45Z · 0-integrator · 07 · mutant survived
+Symptom: check still passes with the code broken
+Root cause: tests/integration/mutants/07.sh appended its replay wrapper after the `if __name__ == "__main__": main()` block of voice/testing/replay_call.py; the CLI ran main() with the original replay before the wrapper was defined, so the mutation never took effect
+Rule: a mutant that wraps a function in a module with a __main__ block must insert the wrapper BEFORE that block (or replace the code in place); after any mutant change re-run integrity.py mutate <ID> and confirm red
+Enforced by: TEST-CHANGE 2026-12-17 (JM delegated 2026-12-16 night), mutant 07 fixed and relocked; mutate 07 red
+
+## 2026-12-17T06:18:49Z · 0-integrator · 08 · check failed
+Symptom: exit 1; journey conftest doctor failed: CHECK-RESULT: assertions=4 failed=2 (app data_mode matches failed)
+Root cause: the 05 live check (scripts/demo.sh in DATA_MODE=live) had left a live-mode dashboard running on port 8000 from an old sha (839de20); journey conftest doctor expects a fresh fake-mode app at HEAD
+Rule: after any live check or demo.sh run, stop the dashboard it started (port 8000 must be free before journey checks); doctor/health on 8000 tells mode and sha
+Enforced by: killed the stale server; re-run progress.py check 08; verify port 8000 free before journey checks
+
+## 2026-12-17T06:19:29Z · 0-integrator · 08 · check failed
+Symptom: exit 1; journey conftest doctor failed: CHECK-RESULT: assertions=4 failed=3 (no app answering on port 8000)
+Root cause: journey checks expect a fresh fake-mode app started from main HEAD; after killing the stale live server nothing was listening on 8000 (make verify-journeys runs serve-restart first, progress.py check does not)
+Rule: before progress.py check for a journey milestone, run `scripts/serve.sh --restart` on main and confirm /health shows HEAD + fake
+Enforced by: ran serve.sh --restart; /health ok at ef7a3f7 fake; re-run check 08
+
+## 2026-12-17T06:20:23Z · 0-integrator · 08 · check failed
+Symptom: exit 1; test_success: "an alert's call link opens that call's page" failed
+Root cause: the J2 draft test asserted "Charlie," on call c405, but the seed gives c405 and alert e003 to resident a004 (Delta); the test was wrong, the app was right
+Rule: when a journey draft fails on seeded names, check db/seed and the DB row before touching product code; a wrong draft test needs a TEST-CHANGE (delegated 2026-12-16 night) with a one-word, stricter fix
+Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/test_j2_dashboard.py (Charlie -> Delta), relocked; re-run check 08
+
+## 2026-12-17T06:22:05Z · 0-integrator · 09 · check failed
+Symptom: test_success "the previewed email holds 0 banned words" failed; test_hold save(8) with 7 checks
+Root cause: the J3 draft checked banned words over the whole preview including the locked signoff "not medical information." (locked C4 strips that phrase first), and test_hold called save(8) while recording only 7 checks
+Rule: a draft journey test must follow the locked rules it overlaps (mirror C4's signoff strip); save(N) must equal the record count; fix wrong drafts by TEST-CHANGE add-only/stricter, never by dropping the locked count
+Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/test_j3_family_update.py (strip signoff phrase; add mode-banner check as 8th), relocked; re-run check 09
+
+## 2026-12-17T06:23:36Z · 0-integrator · 09 · check failed
+Symptom: test_success: 9 checks recorded, fewer than the locked 10
+Root cause: same draft defect in test_success: it records 9 checks then calls save(10); the draft's save counts were one higher than its record calls on both success and hold
+Rule: when fixing a draft's save(N) mismatch, count every record call first and add a meaningful assertion to reach N; never lower N
+Enforced by: TEST-CHANGE 2026-12-17 (mode-banner check added as test_success's 10th), relocked; re-run check 09
+
+## 2026-12-17T06:26:30Z · 0-integrator · 09 · review failed
+Symptom: journey hits app on 8000 started from main, not the tree; in mutate's temp copy doctor --expect-sha HEAD fails before tests, so mutant red is vacuous; fix conftest to start app from the tree on a free port
+Root cause: tests/journeys/conftest.py checked doctor against the PORT app (main's, or nothing) instead of starting an app from the tree; J1's own test already did it right, J2-J5 relied on the conftest
+Rule: a journey check must start the app from the tree under test on a free port (like test_j1_call._start_app); a mutant that is red only because doctor failed proves nothing
+Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/conftest.py (start app from tree on free port, stop at exit), relocked; re-run mutate and checks 08, 09; re-review 08 and 09
+
+## 2026-12-17T07:08:38Z · 0-integrator · 04 · check failed
+Symptom: test_make_verify_passes_on_main failed (again while a track verify ran its contract tests on the shared fake DBs) and test_make_prove_red_turns_every_mutant_red failed: "prove-red: 10 did not turn red" (0-integrator.10).
+Root cause: 10 (J4) is locked red on main before its code has landed (C-dash surfaces, B-sim scoring/flags.py, A-voice voice/notifier.py), so its mutant cannot be proven red; and full make verify on main raced a4-finish's own verify on the shared fake DBs.
+Rule: do not run the 04 check while any locked milestone on main is still red; land the track code and pass 10/11 first. Full make verify on main only when no track verify is running (wait-quiet before, and tracks must wait-quiet too).
+Enforced by: re-run 04 after 10 and 11 pass on main, with wait-quiet and no track verify running
