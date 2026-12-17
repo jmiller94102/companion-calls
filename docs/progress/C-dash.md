@@ -3,6 +3,40 @@
 JM resumed C-dash for C5, C7 and C6 (docs/DECISIONS.md); C4 was left as committed, then unblocked 2026-12-16.
 Current milestone: C4, TEST-CHANGE applied 2026-12-16 (re-locked at 359); check 359 passed, mutant red; in review.
 
+## J3 /family staff surface (2026-12-16, DECISIONS "C-dash adds the /family staff surface J3 needs")
+Merged main (d7fd621, hook make verify passed). Implemented in dashboard/ only:
+- dashboard/queries.py family_holds(conn, sources): each resident's family_update_status row and
+  whether an urgent alert was created in the last 7 days (same window as contract.family_update_mode).
+- dashboard/family.py hold_reason(): data-reason staff when the row has mode hold and set_by staff
+  ("Held by staff."); urgent_alert when an urgent alert in the last 7 days holds her ("Held: an
+  urgent alert was raised in the last 7 days."); else None. Only these two ReasonCodes are shown,
+  as docs/features/J3.md names them. previews() adds reason and refused; a held resident with a
+  reason also gets the lift form (template family.html: family-reason, form lift-hold posting
+  family_contacted_at, lift-refused).
+- dashboard/family.py POST /family/{resident_id}/lift-hold: same Origin check as acknowledge (403);
+  404 for an unknown resident or one outside this mode's sources; family_contacted_at is read as
+  UTC (datetime-local, offsets converted); blank/invalid uses one already on the row, else 303 to
+  /family?lift-refused=<id> and nothing is written; with a time, actions.lift_hold upserts
+  family_update_status mode normal, set_by staff, reason_code null, family_contacted_at, updated_at.
+- previews() strictest rule is unchanged: a lifted hold whose newest note is skipped_hold in hold
+  mode still previews hold (locked C4), until a newer week's note exists. Nothing is ever sent.
+- Seeded Delta (system hold, urgent alert Dec 4, older than 7 days) shows the held notice with no
+  family-reason and no form, which keeps the locked C4 seeded-week check green.
+- New unlocked tests: tests/dash/test_family_staff_surface.py (21 passed): staff and urgent_alert
+  reasons, no reason/form for normal/quiet/old-alert holds, blank/invalid refusal writes nothing,
+  refusal only on her section, lift records UTC and normal/staff, offset conversion, blank reuses
+  an existing contact time, upsert with no status row, cross-origin 403, unknown/other-source 404,
+  GET writes nothing, skipped_hold note still previews hold with sent_at null, mode banner, and a
+  Playwright run (fill, refuse, lift, reload).
+- Ran after merge against companion_fake_c: new file + tests/test_data_mode.py 41 passed; C7 188
+  passed; C4 357 passed, 2 FAILED:
+  test_the_contract_rule_applies_to_her_and_only_her[urgent alert just now--hold] and
+  [urgent alert closed, six days old--hold]. The locked C4 check compares the whole /family
+  section (lines, test ids, no form) and those two cases hold a resident by a recent urgent alert,
+  which J3 requires to show family-reason and the lift form. No code can satisfy both; a
+  TEST-CHANGE to tests/dash/test_c4_family.py is needed (exact text in the hand-over note). No
+  locked file was edited. secrets_scan passed.
+
 ## C4 TEST-CHANGE applied (2026-12-16, DECISIONS bf2bd20)
 Merged main (ebf9428, hook make verify 1297 passed), unlocked tests/dash/test_c4_family.py,
 tests/dash/mutants/C4_sweep.py and tests/dash/verify_c4.py with integrity.py unlock.
