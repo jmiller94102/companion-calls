@@ -466,3 +466,50 @@ Main full make verify after A10 merge: 1510 passed, 3 failed.
    main's .env sets SPEAKING_STYLE=natural; those locked tests expect pipeline.PROMPT alone.
    TEST-CHANGE f4161d1 on main: A-voice adds monkeypatch.delenv isolation to the two tests,
    relocks A3/A9, checks, premerge, sends sha; then merge and re-run full make verify.
+
+## State 2026-12-17 18:20
+
+.env.tracks DATABASE_URL fixed by 0-integrator at JM's ok: set to postgresql://localhost:5432
+(the password-less default main uses; db_url only reads scheme/netloc/query). Secrets scan
+passes; tests/infra secrets_scan tests 25 passed. Remaining from the post-A10 make verify:
+the A3/A9 env isolation TEST-CHANGE f4161d1 (A-voice working); then merge and full verify.
+
+## State 2026-12-17 15:00 — finish-everything-today push (JM)
+
+Main at a4ea5ab. JM asked to finish all development and open bugs today with a full test.
+- TEST-CHANGE 08a6c25: A10 settings test follow-ups (_setting_seconds error names setting not
+  value; _number refuses nan/inf; duplicate setenv removed; add-only tests).
+- TEST-CHANGE 08a6c25 + a4ea5ab: C8 added to milestones (CRM-style dashboard UX; check
+  pytest tests/dash/test_c8_ux.py; mutant "Break the conversation card (swap resident and
+  companion speaking time)"); relocked, audit 179 files.
+- A-voice fork: finishing A3/A9 env isolation (f4161d1) + A10 follow-ups (08a6c25) in one go.
+- C-dash (dash-ux-review): C8 mutant, lock C8, check, pack, reviewer, premerge, sha.
+- B-sim: check qwen quota; Groq resets 16:00 PST (midnight UTC); run the 48-request recording
+  as soon as budget allows, replay, lock B5, review, merge; then B7 60-day run in parallel.
+- Open for JM: flip STT_PROVIDER/TTS_PROVIDER to elevenlabs in main .env for the demo?;
+  demo-call launcher; few-shot beyond one (A3 cap); stricter never-steer; Deepgram Flux;
+  test_seed.py judge-family check excluding gpt-oss (needs JM OK); 555-01xx fake phone rule
+  (JM never approved dropping).
+
+## State 2026-12-17 15:40
+
+Main at 7c8148f. JM's decisions (e74b1ea): speech defaults deepgram/kokoro kept; brain on
+Fireworks (main .env now BRAIN_PROVIDER=fireworks, FIREWORKS_BRAIN_MODEL=openai/auto,
+FIREWORKS_REASONING_EFFORT=none; STT/TTS still deepgram/kokoro); automatic ElevenLabs
+failover at call start when the primary fails to build/start and ElevenLabs settings are
+present; mid-call failover out of scope. Combined TEST-CHANGE heading 7c8148f for the A10
+settings test file (A10 follow-ups + failover tests). A-voice fork doing both.
+A3 live latency check fails with Fireworks brain (2.0-2.3 s vs 1.5 s budget; Groq ~0.51 s
+brain): JM asked whether ElevenLabs is an alternative — fork measuring deepgram+kokoro,
+deepgram+elevenlabs TTS, elevenlabs STT+TTS with Fireworks brain; numbers to JM before any
+budget change. A-voice isolation commit 523b132 (A9 PASS 8; A3 env isolation applied).
+Note: fork completed a merge past a failed hook-gate (their worktree .env DATABASE_URL
+password word) — told them not to; fix worktree .env DATABASE_URL to postgresql://localhost:5432.
+
+## State 2026-12-17 15:50
+
+track-a-voice (f6dfb5f, A3/A9 .env isolation) MERGED into main at 9fdcb79 (hook-gate OK).
+A-voice fork next: ElevenLabs auto failover + A10 follow-ups under 7c8148f; A3 ElevenLabs
+latency measurements for JM; fix its worktree .env DATABASE_URL; lesson for the past merge.
+JM added the ElevenLabs MCP in the desktop app; this session cannot see it (tool list fixed
+at start) — JM restarts the app/session to load it (safe window now, not during B5 recording).
