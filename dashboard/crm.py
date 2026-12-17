@@ -6,11 +6,13 @@ them, so a fake row never reaches a live page. Every number, warning and coordin
 out here, in plain code: a warning only restates a row that already exists, and nothing is
 scored, guessed or diagnosed."""
 import datetime as dt
+import re
 import zoneinfo
 
 from dashboard import family, panels, queries
 from db import contract
-from db.contract import AlertLevel, CallStatus, Speaker, UpdateMode
+from db.contract import (AlertLevel, CallStatus, CheckinAnswer, Move, RatingSource, Speaker, Tone,
+                         UpdateMode)
 
 # What a call bubble looks like: its tone and words, from the call's own status.
 TONE = {CallStatus.COMPLETED: "good", CallStatus.MISSED: "bad", CallStatus.DROPPED: "warn",
@@ -224,10 +226,23 @@ def account(conn, sources, resident_id):
     trend_row = next((row for row in panels.resident_trends(conn, sources)
                       if row["resident"]["id"] == resident_id), None)
     by_call = models_for(conn, sources, resident_id=resident_id)
+    checkins = {row["call_id"]: row for row in conn.execute(
+        "select r.* from resident_ratings r join calls c on c.id = r.call_id "
+        "where c.data_source = any(%s) and c.resident_id = %s and r.source = %s",
+        [sources, resident_id, RatingSource.CHECKIN]).fetchall()}
+    judged = {row["call_id"]: round(float(row["avg"]), 1) for row in conn.execute(
+        "select j.call_id, (j.empathy + j.listening + j.question_quality + j.move_fit "
+        "+ j.mission_progress) / 5.0 as avg from judge_reviews j join calls c on c.id = j.call_id "
+        "where c.data_source = any(%s) and c.resident_id = %s and j.pass = 1 "
+        "and j.empathy is not null and j.listening is not null and j.question_quality is not null "
+        "and j.move_fit is not null and j.mission_progress is not null",
+        [sources, resident_id]).fetchall()}
     shown_calls = [{"id": c["id"], "at": when(c["scheduled_at"], tz), "status": c["status"],
                     "status_words": words(c["status"]), "duration_s": c["duration_s"],
                     "mood": c["mood"], "summary": c["summary"], "data_source": c["data_source"],
-                    "models_line": models_line(by_call.get(c["id"], {}))}
+                    "models_line": models_line(by_call.get(c["id"], {})),
+                    "feedback_line": feedback_line(feedback_of(
+                        c["mood"], checkins.get(c["id"]), judged.get(c["id"])))}
                    for c in calls]
     return {"account": {
         "resident": r, "name": " ".join(filter(None, [r["first_name"], r["last_name"]])),
@@ -240,14 +255,90 @@ def account(conn, sources, resident_id):
         "trends": trend_row}}
 
 
-def call_tracks(turns):
-    """Two speaker tracks across the call, from each turn's stored start and end. None when the
-    call has no turns."""
+# The timeline's colours: speaker tracks, the companion's stored director moves and the judge's
+# stored start and end sentiment. Every label and colour is chosen here, in code, from the
+# contract's own enums and the stored values; nothing is scored or guessed.
+MOVE_LABELS = {Move.MIRROR: "Mirror", Move.LABEL: "Label", Move.FOLLOW_UP: "Follow up",
+               Move.STEER: "Steer", Move.LAUGH: "Laugh", Move.COMFORT: "Comfort"}
+MOVE_TONES = {Move.MIRROR: "violet", Move.LABEL: "blue", Move.FOLLOW_UP: "cyan",
+              Move.STEER: "amber", Move.LAUGH: "pink", Move.COMFORT: "green"}
+MOVE_HEX = {Move.MIRROR: "#7c3aed", Move.LABEL: "#2563eb", Move.FOLLOW_UP: "#0891b2",
+            Move.STEER: "#d97706", Move.LAUGH: "#db2777", Move.COMFORT: "#16a34a"}
+SPEAKER_LABELS = {Speaker.RESIDENT: "Resident", Speaker.COMPANION: "Companion"}
+SPEAKER_TONES = {Speaker.RESIDENT: "indigo", Speaker.COMPANION: "teal"}
+SENTIMENT_LABELS = {-2: "very negative", -1: Tone.NEGATIVE, 0: Tone.NEUTRAL, 1: "positive",
+                    2: "very positive"}
+SENTIMENT_TONES = {-2: "red", -1: "amber", 0: "grey", 1: "green", 2: "deep-green"}
+
+# Chapter topics: a short plain-code keyword list matched to each turn's own words, so a
+# chapter strip reads like a table of contents (Family, Weather, Food, ...). It is a reading
+# aid, not a finding: every label is 1 to 3 words and unmatched turns read Small talk. The
+# words carry a leading space so they match whole words only (low text is space-padded).
+SMALL_TALK = "Small talk"
+TOPICS = (
+    ("Phone call", (" gift card", " gift cards", " in jail", " telephone", " phone")),
+    ("Family", (" grandson", " granddaughter", " grandchild", " daughter", " son", " sister",
+                " brother", " niece", " nephew", " family", " mother", " father", " aunt",
+                " uncle", " wife", " husband", " little one", " holidays")),
+    ("Pets", (" cat", " dog", " pet", " puppy", " kitten")),
+    ("Garden", (" garden", " tomato", " tomatoes", " rose", " roses", " watered", " plant",
+                " plants", " flower", " flowers", " lawn", " weeds")),
+    ("Health", (" hospital", " operation", " surgery", " knee", " knees", " glasses", " doctor",
+                " medicine", " nurse", " aide", " pain", " ache", " checkup")),
+    ("Visitors", (" visitor", " visitors", " neighbor", " neighbour", " came over",
+                  " stopped by", " called", " visit", " company", " friend", " friends")),
+    ("Home", (" porch", " cupboard", " hinge", " garage", " kitchen", " house", " window",
+              " room", " door", " roof", " floor")),
+    ("Woodworking", (" wood", " whittle", " planes", " chair", " tool", " tools", " sanding",
+                     " carving")),
+    ("Reading", (" book", " read", " reading", " mystery", " detective", " library", " paper",
+                 " story", " stories")),
+    ("Sleep", (" sleep", " slept", " bed", " nap", " tired", " night")),
+    ("Sports", (" game", " team", " ninth", " ball", " swim", " golf", " bowling", " match",
+                " score", " radio")),
+    ("Fishing", (" fish", " fishing", " pier", " caught", " hook", " rod", " lake")),
+    ("Outings", (" walk", " walked", " mailbox", " trip", " drove", " coast", " stamps",
+                 " post office", " went to", " out by", " hall", " bus", " train", " park",
+                 " shop", " shops", " store", " church")),
+    ("Food", (" lunch", " dinner", " breakfast", " soup", " tea", " pie", " diner",
+              " eat", " ate", " meal", " food", " cook", " baking", " coffee", " drink",
+              " recipe")),
+    ("Weather", (" weather", " warm", " cold", " rain", " snow", " sunny", " storm", " wind",
+                 " hot", " chilly", " flood", " flooded", " forecast")),
+    ("Feelings", (" lonely", " happy", " sad", " worried", " worrying", " glad", " feel",
+                  " feeling", " feelings", " sense", " love", " miss")),
+    ("Memories", (" used to", " years ago", " remember", " when i was", " ever tell",
+                  " that trip", " seventy two", " back then")),
+)
+
+
+def topic_of(text):
+    """The short topic label for one turn's words: the first keyword group with a whole-word
+    match, else Small talk. Punctuation is treated as a space."""
+    low = " " + re.sub(r"[^a-z0-9]+", " ", (text or "").lower()) + " "
+    for label, words in TOPICS:
+        if any(word + " " in low for word in words):
+            return label
+    return SMALL_TALK
+
+
+def clock(seconds):
+    """A length of time as a person reads it: '6 min 54 s' or '40 s'."""
+    seconds = int(round(seconds))
+    return f"{seconds} s" if seconds < 60 else f"{seconds // 60} min {seconds % 60} s"
+
+
+def call_tracks(turns, duration_s=None):
+    """The call's timeline from its stored rows: two speaker tracks across the call, the three
+    speaking-time metrics, a chapter strip (each turn from its start to the next turn's start,
+    coloured by who spoke and named by its topic words), the companion's stored director moves
+    as counts and timeline markers, and the judge's stored start and end sentiment. None when
+    the call has no turns."""
     if not turns:
         return None
     width, height, pad = 640, 76, 10
     total = max((t["ended_ms"] or 0) for t in turns) or 1
-    tracks = []
+    tracks, markers = [], []
     for who, label, y in ((Speaker.RESIDENT, "Resident", 14), (Speaker.COMPANION, "Companion", 46)):
         segments = []
         for t in turns:
@@ -258,9 +349,66 @@ def call_tracks(turns):
             w = round(max(3.0, (end - start) / total * (width - 2 * pad)), 1)
             segments.append({"x": x, "w": w, "y": y, "turn_no": t["turn_no"],
                              "private": bool(t["private"]), "move": t["move"]})
+            if who == Speaker.COMPANION and t["move"] in MOVE_LABELS:
+                markers.append({"cx": round(x + w / 2, 1), "cy": y - 5, "turn_no": t["turn_no"],
+                                "label": MOVE_LABELS[t["move"]], "hex": MOVE_HEX[t["move"]]})
         tracks.append({"who": str(who), "label": label, "segments": segments})
+    spoken = {Speaker.RESIDENT: 0, Speaker.COMPANION: 0}
+    for t in turns:
+        spoken[t["speaker"]] += max(0, (t["ended_ms"] or 0) - (t["started_ms"] or 0))
+    total_s = duration_s if duration_s else round(total / 1000)
+    metrics = [
+        {"label": "Total call time", "value": clock(total_s)},
+        {"label": "Resident speaking time", "value": clock(spoken[Speaker.RESIDENT] / 1000)},
+        {"label": "Companion speaking time", "value": clock(spoken[Speaker.COMPANION] / 1000)},
+    ]
+    chapters, seen_tones = [], {}
+    for i, t in enumerate(turns):
+        start = t["started_ms"] or 0
+        end = turns[i + 1]["started_ms"] if i + 1 < len(turns) else total
+        if end <= start:
+            end = max(start + 1, t["ended_ms"] or start + 1)
+        label, tone = topic_of(t["text"]), SPEAKER_TONES[t["speaker"]]
+        chapters.append({"turn_no": t["turn_no"], "label": label, "tone": tone,
+                         "who": str(t["speaker"]),
+                         "pct": round((end - start) / total * 100, 2),
+                         "seconds": round((end - start) / 1000, 1)})
+        entry = seen_tones.setdefault(tone, {"tone": tone, "label": SPEAKER_LABELS[t["speaker"]],
+                                             "count": 0, "ms": 0})
+        entry["count"] += 1
+        entry["ms"] += end - start
+    legend = [{"tone": v["tone"], "label": v["label"], "count": v["count"],
+               "time": clock(v["ms"] / 1000)} for v in seen_tones.values()]
+    moves, seen_moves = [], {}
+    for t in turns:
+        if t["speaker"] != Speaker.COMPANION or t["move"] not in MOVE_LABELS:
+            continue
+        entry = seen_moves.setdefault(t["move"], {
+            "move": str(t["move"]), "label": MOVE_LABELS[t["move"]], "tone": MOVE_TONES[t["move"]],
+            "count": 0, "ms": 0})
+        entry["count"] += 1
+        entry["ms"] += max(0, (t["ended_ms"] or 0) - (t["started_ms"] or 0))
+    for v in seen_moves.values():
+        moves.append({"label": v["label"], "tone": v["tone"], "count": v["count"],
+                      "time": clock(v["ms"] / 1000)})
     return {"width": width, "height": height, "tracks": tracks,
-            "seconds": round(total / 1000)}
+            "seconds": round(total / 1000), "metrics": metrics,
+            "chapters": chapters, "chapter_legend": legend,
+            "moves": moves, "markers": markers}
+
+
+def sentiment_of(reviews):
+    """The judge's stored start and end sentiment for the call (first pass), as words and tones.
+    Absent values stay absent: nothing is filled in."""
+    first = reviews[0] if reviews else None
+    start = first["sentiment_start"] if first else None
+    end = first["sentiment_end"] if first else None
+    return {"recorded": start is not None and end is not None, "pass": first["pass"] if first else None,
+            "start": start, "end": end,
+            "start_label": SENTIMENT_LABELS.get(start, "not recorded"),
+            "end_label": SENTIMENT_LABELS.get(end, "not recorded"),
+            "start_tone": SENTIMENT_TONES.get(start, "grey"),
+            "end_tone": SENTIMENT_TONES.get(end, "grey")}
 
 
 SCORE_COLUMNS = (("empathy", "Empathy"), ("listening", "Listening"),
@@ -280,6 +428,74 @@ def score_rows(reviews):
         out.append({"model": review["model"], "risk_level": review["risk_level"],
                     "needs_human": review["needs_human"], "rows": rows})
     return out
+
+
+# Resident feedback, simulated: a follow-up survey call whose lines and score are worked out in
+# plain code from what is already stored for the call (its post-call mood, her check-in row and
+# the judge's scores). No call is placed, nothing is saved, and the card says it is simulated.
+MOOD_FEEDBACK = {-2: ("It was a hard chat today.", 1), -1: ("It was not great today.", 2),
+                 0: ("It was okay.", 3), 1: ("It was a good chat.", 4),
+                 2: ("It was a lovely chat.", 5)}
+CHECKIN_FEEDBACK = {CheckinAnswer.YES: "Yes, it went well.",
+                    CheckinAnswer.UNSURE: "I'm not sure.",
+                    CheckinAnswer.NO: "No, not really."}
+
+
+def judge_average(review):
+    """The mean of the five stored judge scores for one pass, 1 decimal; None if any is missing."""
+    if not review:
+        return None
+    values = [review[column] for column, _ in SCORE_COLUMNS]
+    return round(sum(values) / len(values), 1) if all(v is not None for v in values) else None
+
+
+def feedback_of(mood, checkin, judge):
+    """The simulated survey: her feedback score (1 to 5) from the check-in row when there is one,
+    else from the post-call mood; the judge's mean; the gap and who rates higher. A missing
+    signal stays missing (not simulated / not comparable)."""
+    heard = checkin["felt_heard"] if checkin else None
+    enjoyed = checkin["enjoyed"] if checkin else None
+    pushed = checkin["felt_pushed"] if checkin else None
+    if None not in (heard, enjoyed, pushed):
+        score = round((heard + enjoyed + (6 - pushed)) / 3, 1)
+        basis = f"Check-in: felt heard {heard}, enjoyed {enjoyed}, felt pushed {pushed}"
+    elif mood is not None:
+        score = float(mood + 3)
+        basis = f"Post-call mood {mood:+d}"
+    else:
+        score, basis = None, "No mood or check-in stored"
+    if score is not None and judge is not None:
+        gap = round(score - judge, 1)
+        verdict = ("agree" if abs(gap) <= 0.5
+                   else ("resident rates higher" if gap > 0 else "resident rates lower"))
+    else:
+        gap, verdict = None, "not comparable"
+    answer = checkin["checkin_answer"] if checkin else None
+    if answer in CHECKIN_FEEDBACK:
+        first = CHECKIN_FEEDBACK[answer]
+    elif mood in MOOD_FEEDBACK:
+        first = MOOD_FEEDBACK[mood][0]
+    else:
+        first = "I'd rather not say."
+    why = checkin["why"] if checkin and checkin["why"] else "Nothing else to add."
+    return {"score": score, "score_text": f"{score} of 5" if score is not None else "not simulated",
+            "basis": basis, "judge": judge,
+            "judge_text": f"{judge} of 5" if judge is not None else "not judged",
+            "gap": gap, "verdict": verdict, "lines": [
+                {"who": "Survey agent", "text": "How did today's chat go for you?"},
+                {"who": "Resident (simulated)", "text": first},
+                {"who": "Survey agent",
+                 "text": "Was there anything you'd change, or anything you want us to know?"},
+                {"who": "Resident (simulated)", "text": why},
+                {"who": "Survey agent", "text": "Thank you. That helps us improve."}]}
+
+
+def feedback_line(found):
+    """One line for a resident's call list: feedback, judge and who rates higher."""
+    if found["score"] is None:
+        return ""
+    return (f"Resident feedback (simulated) {found['score_text']} · "
+            f"Judge {found['judge_text']} · {found['verdict']}")
 
 
 MODEL_ROLES = ("Planner", "Director", "Judge", "Sim run", "Speech features version")
@@ -327,11 +543,22 @@ def models_line(roles):
 def call_visuals(conn, sources, call_id, reviews):
     """The call review's visuals: speaker tracks, judge stars and the models used. Reads only."""
     turns = conn.execute(
-        "select t.turn_no, t.speaker, t.started_ms, t.ended_ms, t.private, d.move "
+        "select t.turn_no, t.speaker, t.text, t.started_ms, t.ended_ms, t.private, d.move "
         "from turns t join calls c on c.id = t.call_id "
         "left join director_moves d on d.call_id = t.call_id and d.turn_no = t.turn_no "
         "and t.speaker = %s where c.data_source = any(%s) and t.call_id = %s order by t.turn_no",
         [Speaker.COMPANION, sources, call_id]).fetchall()
-    return {"tracks": call_tracks(turns), "scores": score_rows(reviews),
+    call = conn.execute("select duration_s, mood from calls where data_source = any(%s) and id = %s",
+                        [sources, call_id]).fetchone()
+    checkin = conn.execute(
+        "select r.* from resident_ratings r join calls c on c.id = r.call_id "
+        "where c.data_source = any(%s) and r.call_id = %s and r.source = %s",
+        [sources, call_id, RatingSource.CHECKIN]).fetchone()
+    feedback = feedback_of(call["mood"] if call else None, checkin,
+                           judge_average(reviews[0] if reviews else None))
+    feedback["pass"] = reviews[0]["pass"] if reviews else None
+    return {"tracks": call_tracks(turns, call["duration_s"] if call else None),
+            "scores": score_rows(reviews), "sentiment": sentiment_of(reviews),
+            "feedback": feedback,
             "models": call_models(conn, sources, call_id)}
 

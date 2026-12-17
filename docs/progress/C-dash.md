@@ -699,3 +699,55 @@ redo past data unless trivial.
 - tests/dash/test_c8_ux.py: 2 new tests (13 total) compare the call card rows and account
   lines against SQL for c304 and c101. C8 mutant unchanged.
 - Merged main (c377c57) into track-c-dash before verify-dash; branch held for 0-integrator.
+
+# Conversation card: speaking-time metrics, chapters, sentiment (2026-12-17, JM feedback)
+
+JM asked for metrics in the Conversation card (total call time, resident speaking time,
+companion speaking time) and a timeline segmented by text and sentiment like a player's
+chapter bar.
+- dashboard/crm.py: call_tracks(turns, duration_s) now also returns metrics (total from
+  calls.duration_s, else the last turn's end; speaking time = sum of each speaker's
+  ended_ms - started_ms), chapters (each turn from its start to the next turn's start,
+  coloured and labelled by the stored director move for companion turns, else Resident /
+  Companion), chapter_legend (tone, count, time) and sentiment_of(reviews) (judge pass 1
+  sentiment_start / sentiment_end as words and tones; "not recorded" when absent).
+  Colours/labels come from Move / Speaker / Tone in db/contract.py; nothing is scored.
+- call.html: three metric blocks, chapter strip (HTML flex, width by time), legend, then the
+  existing speaker SVG (still one rect per turn), then the judge sentiment gradient bar with
+  Start / End labels. No new data-testid (locked call-page inventory unchanged); no new SVG
+  rects in main.
+- page.html: tone custom properties and CSS for metrics, chapters, sentiment bar.
+- tests/dash/test_c8_ux.py: 3 new tests (16 total) compare metrics, chapter labels/widths/
+  legend and sentiment against SQL for every fake call. Unlocked.
+- Per-turn sentiment is not stored anywhere (only judge sentiment_start/end per call and
+  calls.mood), so the sentiment bar spans the call start -> end; nothing is invented.
+
+# C8 · CRM-style dashboard UX locked (2026-12-17, 0-integrator: finish everything today)
+
+- Milestones C8 row merged from main (a4ea5ab): Check pytest tests/dash/test_c8_ux.py,
+  mutant "Break the conversation card (swap resident and companion speaking time)".
+- Mutant C8.sh rewritten: wraps call_tracks and swaps the Resident and Companion
+  speaking-time metric values; test_conversation_metrics_match_the_call_and_its_turns goes red.
+- progress.py lock C8 --allow-green (the UX already exists; the mutant proves the check can
+  fail): 20 tests, the C8 test file and its mutant locked.
+- progress.py check C8: PASS (20 passed, mutant red).
+- JM feedback folded in before locking:
+  - Conversation chapters now labelled by topic words (1-3 words, e.g. Family, Weather, Food,
+    Garden, Sleep, Feelings, Small talk) from a plain-code keyword list in crm.py (TOPICS /
+    topic_of), coloured by speaker. Not a finding; a reading aid.
+  - Companion moves (Laugh, Label, Steer, Mirror, Follow up, Comfort) shown as a stats box
+    (count + time each) and as coloured circle markers on the companion track (SVG circle
+    with title Turn N: Move; rect count per turn unchanged).
+  - "Resident feedback · simulated survey" card on the call review: simulated follow-up call
+    transcript + feedback score 1-5 (check-in row felt_heard/enjoyed/felt_pushed when present,
+    else post-call mood + 3), judge mean of the five pass-1 scores, gap and verdict (agree /
+    resident rates higher / resident rates lower / not comparable). Plain code, nothing placed
+    or saved; card says simulated. Resident account call rows get a one-line summary
+    (data-testid call-feedback).
+  - 4 more C8 tests: topic unit test, chapters by topic/speaker, move stats + markers, feedback
+    card + account feedback line (20 tests total).
+- make verify-dash: 827 passed; make audit passed; secrets scan passed.
+- Pack logs/review/C8.md; milestone-reviewer verdict PASS (recorded with progress.py review C8).
+  Non-blocking notes it left for 0-integrator: docs/features/J1.md and the DECISIONS C8 entry
+  predate the 4 tests added before locking; the locked test file's docstring still says
+  "unlocked check" (cannot edit while locked).
