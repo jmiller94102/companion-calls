@@ -366,3 +366,11 @@ rework in the same worktree. Merge order decided: A10 merges ONCE after the item
 committed, unlocked under heading 79f89fd, re-checked (mutant red), verify-voice, premerge,
 re-packed, and reviewed on the final state. Do not merge a86ff92 alone. Then merge
 track-a-voice and run full make verify on main.
+
+## State 2026-12-17 15:05
+
+Main at 3bcb34b. Fork's item 4/5 rework coded on track-a-voice: checks pass 24, verify-voice
+running; both A10 test files relocked under 79f89fd. Fresh TEST-CHANGE heading for
+tests/voice/test_a10_settings.py logged 3bcb34b (reviewer note: assert _build's STT
+pass-through kwargs); fork merges main, adds it, relocks, re-checks, premerges, packs,
+reviewer once, sends sha + verdict. Reviewer PASS on a86ff92 is superseded, not recorded.
