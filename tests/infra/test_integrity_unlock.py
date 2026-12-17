@@ -98,12 +98,39 @@ def test_copy_repo_writes_a_filtered_env_with_no_live_key(tmp_path, monkeypatch)
     assert GQ + "=invented-groq-test-value" in kept
     for line in kept:
         name = line.partition("=")[0]
-        assert name in integrity.ENV_KEEP, f"unexpected line copied: {name}"
+        assert name in integrity.ENV_KEEP | integrity.ENV_KEYS, f"unexpected line copied: {name}"
     for dropped in ("DATABASE_URL", FW, GM, "SOME_LIVE_TOKEN"):
         assert dropped not in (dst / ".env").read_text()
     for value in ("invented-db-password", "invented-fireworks-live-value",
                   "invented-gemini-live-value", "invented-other-live-value"):
         assert value not in (dst / ".env").read_text()
+
+
+def test_copy_repo_takes_the_key_lines_from_env_tracks_when_main_holds_live_keys(tmp_path, monkeypatch):
+    repo = tmp_path / "src"
+    repo.mkdir()
+    (repo / "notes.txt").write_text("copied\n")
+    sh(repo, "git", "init", "-q", "-b", "main", ok=True)
+    (repo / ".env").write_text("\n".join([
+        "DATA_MODE=fake",
+        "FAKE_DB=companion_fake_0",
+        DG + "=invented-deepgram-live-value",
+        GQ + "=invented-groq-live-value",
+        "DATABASE_URL=postgresql://user:invented-db-password@localhost/companion",
+    ]) + "\n")
+    (repo / ".env.tracks").write_text("\n".join([
+        DG + "=invented-deepgram-test-value",
+        GQ + "=invented-groq-test-value",
+    ]) + "\n")
+    monkeypatch.chdir(repo)
+    dst = tmp_path / "mutant-copy"
+    integrity.copy_repo(str(dst))
+    kept = (dst / ".env").read_text()
+    assert "DATA_MODE=fake" in kept and "FAKE_DB=companion_fake_0" in kept
+    assert DG + "=invented-deepgram-test-value" in kept
+    assert GQ + "=invented-groq-test-value" in kept
+    for live in ("invented-deepgram-live-value", "invented-groq-live-value", "invented-db-password"):
+        assert live not in kept, f"a main .env value was copied into the mutant copy: {live}"
 
 
 def test_copy_repo_survives_an_env_with_nothing_to_keep(tmp_path, monkeypatch):
