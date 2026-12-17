@@ -336,3 +336,24 @@ Delegated TEST-CHANGEs tonight (morning report) add: sentinel FAKE_MODEL_CHECKS 
 (4ce8578/6d7f330), A3 fireworks assertion + sentinel providers.py (c377c57), sentinel A10
 coverage (03a57ec), A6 prompt fixture A10 item 5 (a2ef5b2), MILESTONES A10 (50c26d3/862db7d),
 sentinel gaps A10 (e642bf2/a83ad12).
+
+## State 2026-12-17 14:10
+
+Main at fe3ca3f. A10 review FAILED on track-a-voice (wiring not proven): TEST-CHANGE
+tests/voice/test_a10_settings.py logged on main (fe3ca3f, add-only: LONGEST_PAUSE_S into the
+analyzer stop_secs 0.9/2.5, and _build's STT/TTS from providers.make_stt/make_tts). A-voice
+merges main, unlocks, adds the two tests, relocks A10, re-checks, re-packs and re-requests
+review. A10 stays unmerged until review passes. Delegated TEST-CHANGEs (morning report) add:
+tests/voice/test_a10_settings.py wiring (fe3ca3f).
+
+## State 2026-12-17 14:35
+
+Main at 7c32c32. JM sent updated A10 item 4/5 decisions (pause markers + speech-prep step,
+ElevenLabs speed/stability/similarity): TEST-CHANGE tests/voice/test_a10_style.py +
+tests/voice/test_a10_settings.py + the milestones file logged 79f89fd; the A10 pass rule
+updated and relocked 7c32c32 (audit 175 files). A-voice merges main, unlocks both tests,
+applies, relocks A10, re-checks (mutant red), re-packs logs/review/A10.md, asks for review.
+Item 5 warm-reply example (a6_context_alpha_c101.json) ON HOLD for JM: natural + 129-char
+example = 1624 chars > A3's 1500 cap (3 turns); shorten vs raise cap vs skip. Do not log a
+new heading until JM decides. Delegated TEST-CHANGEs (morning report) add: A10 item 5
+(79f89fd, 7c32c32).
