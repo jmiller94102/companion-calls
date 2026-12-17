@@ -120,8 +120,9 @@
       "sha256": "8e5594b75ebef825a2b3b5909660623fb44be3691542599090b4130c67cc7747"
     },
     "tests/voice/test_a3_brain_offline.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_brain_offline.py tests/voice/test_a9_empathy.py \u00b7 make the locked A3 and A9 checks independent of the developer's .env (SPEAKING_STYLE)",
       "milestone": "A3",
-      "sha256": "a160d199b6565f8a9ab350e9d2e59442efb8deb59d885a047a92e41a367e884c"
+      "sha256": "471227bb9775754bd7024dc17af9b83955ff6e55ab444248b2564065a0bbd49d"
     },
     "tests/voice/test_a3_fireworks.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_fireworks.py tests/infra/test_secrets_sentinel.py \u00b7 A10 provider and pause settings: one added assertion and sentinel coverage for voice/providers.py",
@@ -166,8 +167,9 @@
       "sha256": "4489c42e381c457172e0122ab3d06f7387814e75feffa139946d35383c9d2549"
     },
     "tests/voice/test_a9_empathy.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_brain_offline.py tests/voice/test_a9_empathy.py \u00b7 make the locked A3 and A9 checks independent of the developer's .env (SPEAKING_STYLE)",
       "milestone": "A9",
-      "sha256": "e4fa40be12870a0b02d0d56a3a54aa4aad02a56c0d57029db748df20fc4997ac"
+      "sha256": "06535675aec7270292ad5ebf0b973bdfa825b5db1599db6feedc6434d649d128"
     },
     "tests/voice/test_a9_guardrail_alignment.py": {
       "milestone": "A10",
