@@ -65,6 +65,33 @@ def expected_warnings(who):
     return alerts + flags + hold + missed + quiet
 
 
+ROLES = ["Planner", "Director", "Judge", "Sim run", "Speech features version"]
+
+
+def expected_models(call):
+    """call -> role -> sorted models, from the rows themselves."""
+    queries = {
+        "Planner": "select distinct m.planner_model as model from missions m where m.call_id = %s",
+        "Director": "select distinct d.model as model from director_moves d where d.call_id = %s",
+        "Judge": "select distinct j.model as model from judge_reviews j where j.call_id = %s",
+        "Sim run": "select distinct s.model as model from calls c join sim_runs s "
+                   "on s.id = c.sim_run_id where c.id = %s",
+        "Speech features version": "select distinct m.features_version as model "
+                                   "from call_speech_metrics m where m.call_id = %s",
+    }
+    out = {}
+    for role in ROLES:
+        names = sorted({r["model"] for r in rows(queries[role], call) if r["model"]})
+        if names:
+            out[role] = names
+    return out
+
+
+def expected_models_line(call):
+    return " · ".join(f"{role}: {', '.join(models)}"
+                      for role, models in expected_models(call).items())
+
+
 def test_home_tiles_and_caseload_match_the_rows(page):
     client = app()
     get(page, client, "/")
@@ -243,3 +270,33 @@ def test_warning_cards_read_as_plain_reasons(page):
         assert w.get_attribute("href").startswith("/")
         if w.get_attribute("data-kind") == "flag":
             assert "not a diagnosis" in w.inner_text().lower()
+
+def test_call_review_lists_the_models_stored_for_the_call(page):
+    client = app()
+    for tail in ("c304", "c101"):
+        call = fid(tail)
+        get(page, client, f"/calls/{call}")
+        want = expected_models(call)
+        found = {}
+        for row in page.locator(".models-card .model-row").all():
+            role = row.locator("dt").inner_text().strip()
+            found[role] = [c.inner_text().strip() for c in row.locator("code").all()]
+        assert list(found) == ROLES
+        for role in ROLES:
+            assert found[role] == want.get(role, []), (tail, role)
+        assert page.locator(".models-card").count() == 1
+
+
+def test_account_call_rows_name_the_models_of_each_call(page):
+    client = app()
+    residents = rows("select id from residents where data_source = 'fake' order by first_name, id")
+    for r in residents:
+        get(page, client, f"/residents/{r['id']}")
+        for row in seen(page, "account-call"):
+            call = row.get_attribute("data-id")
+            line = row.get_by_test_id("call-models")
+            want = expected_models_line(call)
+            if want:
+                assert line.count() == 1 and line.inner_text().strip() == want, call
+            else:
+                assert line.count() == 0, call
