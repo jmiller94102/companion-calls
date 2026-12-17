@@ -268,3 +268,10 @@ Check: `pytest tests/dash/test_c6_live.py`
 Pass rule: `pytest tests/dash/test_c6_live.py`: runs under all 3 modes; the green LIVE banner shows only under `live`; zero `fa4e` ids on the live page
 
 Mutant: Show seed rows in live mode
+
+### C8 · CRM-style dashboard UX
+Check: `pytest tests/dash/test_c8_ux.py`
+
+Pass rule: `pytest tests/dash/test_c8_ux.py`: the caseload home, resident account, call review and left rail show every number compared with its database rows; the whole-page-locked routes keep their locked DOM; nothing loads from outside the app; the offline tests name no real key
+
+Mutant: Break the conversation card (swap resident and companion speaking time)
