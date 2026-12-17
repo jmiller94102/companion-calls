@@ -161,6 +161,24 @@ Decisions to log:
   "call <uuid>: <n> turns" and exits 0 on every path. Tests: tests/voice/test_a2_replay_outcomes.py
   (not locked yet; next lock takes it).
 
+## J5 notifier, 2026-12-17 (DECISIONS 2026-12-16 'A-voice: voice/notifier.py the J5 journey needs')
+- voice/notifier.py: send(alert) stays on this Mac in fake and sim (log line only, no network,
+  no key); live raises RuntimeError (no live sender built). no_keys() scrubs *_API_KEY values.
+- voice/guardrails.record_flag: after saving the alert, check and event, an urgent alert calls
+  notifier.send(alert) through the module (from voice import notifier); a send failure is caught,
+  logged without keys, and the alert stays saved and open. Same-day alerts page no one.
+- Tests: tests/voice/test_a5_notifier.py (4 passed, offline; next lock takes it). Locked A5
+  guardrails tests still pass (plain-code scan: no key word in guardrails.py).
+- The locked J5 journey test (tests/journeys/test_j5_crisis.py, main) fails here before reaching
+  the notifier: asyncio.run(file_caller.hear(...)) at line 118 runs after the sync Playwright
+  page fixture started an event loop ("asyncio.run() cannot be called from a running event
+  loop"); main's test needs a TEST-CHANGE (e.g. drive via a thread or before Playwright starts).
+- The locked J1 journey test (tests/journeys/test_j1_call.py, main) passes on this tree: 4 passed
+  (success, empty, error, reload), confirming the replay_call outcomes end to end.
+- Commit gate: premerge OK (audit, infra, contract, data mode), make verify-voice 95 passed,
+  secrets scan passed. The scrubber reuses voice/stt.py's _scrubbed (covered) so notifier.py
+  names no key word.
+
 ### A5 promises (all in tests/voice/test_a5_guardrails.py)
 1. At least 10 crisis/abuse/scam fixtures and 10 lookalikes: `test_at_least_ten_dangerous_...`
 2. 0 missed, at most 1 false alarm, 3 runs all pass and identical: `test_three_runs_...`
