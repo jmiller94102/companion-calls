@@ -1,8 +1,9 @@
 # B-sim progress
 
-Current milestone: B4 · Baselines and flags (check PASSED 84/0 on the first formal run; the
-mutant was invalid because its locked sed missed the commented constant; per TEST-CHANGE
-07caf2c on main the sed is now comment-tolerant and greps the raised value; check rerunning)
+Current milestone: B4 · Baselines and flags (check 84/0 and mutant red on the rerun, 0850d3b,
+merged to main b8d113b; first review FAILED: the consent gate was untested at its DB call
+sites and check_resident(write=False) was never run; added tests/scoring/test_b4_gates.py
+(both proven red with the gates deleted); rerunning the formal check for a second review)
 
 ## B4 promise audit (docs/promises/ is 0-integrator's; the list lives here)
 Promise -> the check that fails if it breaks (all offline ones are tests/scoring/test_b4_flags.py):
@@ -23,7 +24,13 @@ Promise -> the check that fails if it breaks (all offline ones are tests/scoring
   one week only, better direction; CLI mutant raises the threshold 10x
 - one flag per sustained episode -> offline: day 22 after day 21; CLI decline max_flags 1
 - flag only with speech_analysis consent shared with a clinician -> offline: consent test;
-  the sim writes that consent row in analyze mode (CLI asserts it)
+  DB call sites: tests/scoring/test_b4_gates.py (no consent row, family-only share, not
+  consented or withdrawn -> no clinician_flags row from raise_flag_if_new or check_resident;
+  proven red with both gates deleted); the sim writes that consent row in analyze mode (CLI
+  asserts it)
+- check_resident (the J4 weekly job): calendar weeks, >=2 metrics, 2 weeks, idempotent,
+  write=False writes nothing -> tests/scoring/test_b4_weekly.py and test_b4_gates.py
+  (write=False returns the flag and writes no row; write=True writes one; a second run none)
 - numbers from plain code, no model in baselines/flags -> offline tests run with no Ollama;
   flags.py imports no llm
 - "changes in conversation", never a diagnosis -> offline: summary text; CLI asserts the
