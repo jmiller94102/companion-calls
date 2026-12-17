@@ -180,10 +180,10 @@ Rule: no session runs any DB-touching pytest, seed, merge or hook-gate on any fa
 Enforced by: 0-integrator messages tracks to hold before starting 04; re-run 04 on quiet main
 
 ## 2026-12-17T17:26:13Z · 0-integrator · 04 · check failed
-Symptom: exit 1; E         make: *** [verify] Error 1
-Root cause: TODO
-Rule: TODO
-Enforced by: TODO
+Symptom: test_make_verify_passes_on_main failed: 1439 passed, 8 errors in make verify on quiet main (same 8 as the 16:45 run, so not a race); make: *** [verify] Error 1
+Root cause: the locked voice tests test_a5_guardrails.py, test_a5_notifier.py and test_a6_director.py hardcoded `DATA_MODE=fake db=companion_fake_a rows: ` in their conn fixtures; main's make verify runs with FAKE_DB=companion_fake_0, so setup failed for 8 tests on correct code (contract says fake uses this session's own FAKE_DB)
+Rule: a locked test must never hardcode another session's FAKE_DB; check the guard line against os.environ['FAKE_DB']; and when a verify fails, check first whether it fails on quiet main before blaming a race
+Enforced by: TEST-CHANGE 2026-12-17 (627b47e), A-voice fixed and merged f6a7572 (19 passed under both fake_a and fake_0); re-run 04 on quiet main
 
 ## 2026-12-17T17:33:00Z · 0-integrator · progress state clobbered by a running check
 Symptom: after review 05 and 08 printed DONE, the progress json showed them back in reviewing with the old review records (05 None, 08 the 06:22 pass).
