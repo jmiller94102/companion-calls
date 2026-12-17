@@ -94,3 +94,9 @@ Symptom: mutant exit 0, changed 0 non-test files; it must change the code under 
 Root cause: the locked sed anchored `^MIN_METRICS_MOVED = 3$` missed the line, which had a trailing comment
 Rule: before a formal check, dry-run the locked mutant's sed on a temp copy; keep mutated constants on a bare line
 Enforced by: scoring/flags.py:32 is bare `MIN_METRICS_MOVED = 3`; the sed was tried on a temp copy first
+
+## 2026-12-17T16:07:13Z · B-sim · B4 · review failed
+Symptom: scoring/flags.py:289,386 the consent gate (_clinician_consent) is only tested as a predicate in tests/scoring/test_b4_flags.py:193; deleting the check at either call site leaves the CLI check, test_b4_flags.py, test_b4_weekly.py and the J4 journey all green, yet the B4 promise audit claims 'flag only with speech_analysis consent shared with a clinician' is guarded by a check that would fail if bro
+Root cause: the consent gate was tested only as a predicate, never at the DB call sites that write; write=False was never run
+Rule: test every safety gate where it is used (delete it and the test must go red), not only its helper; run every promised branch
+Enforced by: tests/scoring/test_b4_gates.py: no/family-only/withdrawn consent writes no clinician_flags row at raise_flag_if_new or check_resident; write=False returns the flag and writes nothing
