@@ -227,3 +227,10 @@ track-b-sim, runs check 10 + mutate + review, then check 04.
 Delegated TEST-CHANGEs tonight (morning report): 07 mutant (4b91b08), 08 Charlie->Delta (1720bf2),
 09 signoff strip + hold banner (28709ad), 09 success banner (ad61e4a), conftest app-from-tree
 (a6ace94), C2 pages J4/J5 surfaces (80a6ca8), J5 test x3 (9b9ec19, 5ae9780), B4 mutant (07caf2c).
+
+## State 2026-12-17 08:10
+
+Main at b8d113b. 11 (J5) DONE; track-b-sim (B4 + check_resident) merged b8d113b; 10 (J4) check
+PASS 4/4 mutant red, review PASS recorded, DONE. B4: check 84/0 mutant red, B-sim's reviewer
+running (B-sim records its own verdict; told not to run verify or merge while 04 runs).
+Starting 04 re-check on quiet main (full verify + prove-red; prove-red includes B4 mutant ~8 min).
