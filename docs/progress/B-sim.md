@@ -1,6 +1,46 @@
 # B-sim progress
 
-Current milestone: B4 · Baselines and flags
+Current milestone: B4 · Baselines and flags (check PASSED 84/0 on the first formal run; the
+mutant was invalid because its locked sed missed the commented constant; per TEST-CHANGE
+07caf2c on main the sed is now comment-tolerant and greps the raised value; check rerunning)
+
+## B4 promise audit (docs/promises/ is 0-integrator's; the list lives here)
+Promise -> the check that fails if it breaks (all offline ones are tests/scoring/test_b4_flags.py):
+- decline persona flagged by day 21 on seeds 7,8,9 -> CLI --assert rule decline (min_flags,
+  flagged_by_day); offline: flags on day 21 and only day 21
+- stable persona 0 flags -> CLI stable max_flags 0; offline: 2 metrics, 1 week or the better
+  direction flag nothing
+- prints CHECK-RESULT: assertions=N failed=0, exits non-zero on a failed rule -> the check
+  command itself (run_check in integrity.py enforces the line)
+- baseline = first 10 good-quality calls, median + MAD (spread), n_calls, window dates ->
+  offline: first-ten-good-calls test, hand-computed median/MAD; CLI asserts the rows
+- poor-quality calls left out of baseline and windows -> offline: poor-quality test (incl. a
+  window with too few good calls, WINDOW_MIN_CALLS 4)
+- baselines written for the five metrics /trends draws -> offline: tracked set equals the five
+  and each is a real column; CLI asserts the row set
+- weekly 7-day median vs baseline, several metrics (>=3) moving the same (worse) way for two
+  weekly windows in a row -> offline: threshold edges (just past / not past), day 20 vs 21,
+  one week only, better direction; CLI mutant raises the threshold 10x
+- one flag per sustained episode -> offline: day 22 after day 21; CLI decline max_flags 1
+- flag only with speech_analysis consent shared with a clinician -> offline: consent test;
+  the sim writes that consent row in analyze mode (CLI asserts it)
+- numbers from plain code, no model in baselines/flags -> offline tests run with no Ollama;
+  flags.py imports no llm
+- "changes in conversation", never a diagnosis -> offline: summary text; CLI asserts the
+  summary carries "Research prototype, not a diagnosis"
+- excerpts quote her turns, traceable to call ids -> offline: signs test; CLI asserts every
+  quote equals that turn's text and the speaker is her
+- flag row fits the contract (status new, data_source stamped, jsonb) -> contract.insert
+  validation; CLI asserts status/source/weeks/metrics
+- metrics row per analysed call -> CLI one-row-per-call assertion (values are B3's locked tests)
+- sim stays local Ollama, seeded, temperature 0; entry point asserts data mode -> B1's locked
+  tests (no new entry point: sim.run gains flags only)
+- no key printed, logged or served -> none used; tests/infra/test_secrets_sentinel.py
+- never delete turns or hobby/preference facts; no persona/archetype field -> no such writes;
+  persona kinds are run parameters, not rows
+Standing: no key is ever printed, logged, committed or served (tests/infra/test_secrets_sentinel.py).
+Breaking on purpose offline (temp copy, pytest tests/scoring/test_b4_flags.py): planned with the
+rule edges above; the CLI's planted change is the decline persona, its control the stable one.
 Status: B3 DONE 2026-12-16. Under the 2026-12-16 TEST-CHANGE (main b1cc5a2) two boundary cases
 were added to tests/scoring/test_b3_metrics.py, add-only: the 3-to-10-day repeat window pinned
 one earlier call at a time (days 3 and 10 count 1, days 2 and 11 count 0), and a 4-word turn
