@@ -4,7 +4,7 @@
 {% if not alerts and not flags %}<p data-testid="empty">Nothing needs a person right now.</p>{% endif %}
 
 {% for a in alerts %}
-<section data-testid="alert" data-id="{{ a.id }}" data-level="{{ a.level }}" data-status="{{ a.status }}">
+<section class="card alert-card{{ ' is-urgent' if a.level == AlertLevel.URGENT }}" data-testid="alert" data-id="{{ a.id }}" data-level="{{ a.level }}" data-status="{{ a.status }}">
   <h2>{{ a.first_name or 'System' }}: {{ a.kind | replace('_', ' ') }} {{ sim(a) }}</h2>
   <p><span class="tag{% if a.level == AlertLevel.URGENT %} warn{% endif %}">{{ a.level | replace('_', ' ') }}</span>
      {{ a.status }} · {{ a.created_at | local(a.timezone) }}
@@ -30,7 +30,7 @@
 {% endfor %}
 
 {% for f in flags %}
-<section data-testid="clinician-flag" data-id="{{ f.id }}">
+<section class="card flag-card" data-testid="clinician-flag" data-id="{{ f.id }}">
   <h2>{{ f.first_name }}: changes in conversation {{ sim(f) }}</h2>
   <p>For a clinician to review. Research prototype, not a diagnosis. Raised {{ f.created_at | local(f.timezone) }}.</p>
   {% if f.summary %}<p>{{ f.summary }}</p>{% endif %}

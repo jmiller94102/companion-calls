@@ -17,7 +17,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from dashboard import actions, family, live, panels, queries, sim
+from dashboard import actions, crm, family, live, panels, queries, sim
 from db import contract
 
 BANNERS = {contract.DataSource.FAKE: "FAKE DATA", contract.DataSource.SIM: "SIMULATED",
@@ -40,28 +40,12 @@ templates.env.filters["local"] = local
 # Templates compare against the contract's enums, never against a retyped string.
 templates.env.globals.update({e.__name__: e for e in (
     contract.AlertLevel, contract.AlertStatus, contract.CallStatus, contract.CloseReason,
-    contract.DataSource, contract.FlagStatus, contract.Speaker)})
+    contract.DataSource, contract.FlagStatus, contract.Speaker, contract.UpdateMode)})
 
 
 def resident_rows(conn, sources):
     """One entry per resident; every number is counted here, in code."""
-    calls, alerts = queries.calls(conn, sources), queries.alerts(conn, sources)
-    flags = queries.new_flags(conn, sources)
-    updates = {u["resident_id"]: u for u in queries.family_updates(conn, sources)}
-    answers = {c["resident_id"]: c["checkin_answer"] for c in queries.checkins(conn, sources)}
-    pending = (contract.CallStatus.SCHEDULED, contract.CallStatus.IN_PROGRESS)
-    rows = []
-    for r in queries.residents(conn, sources):
-        mine = [c for c in calls if c["resident_id"] == r["id"]]
-        done = [c for c in mine if c["status"] == contract.CallStatus.COMPLETED]
-        rows.append({
-            "resident": r, "calls": mine, "answered": len(done),
-            "due": len([c for c in mine if c["status"] not in pending]),
-            "mood": next((c["mood"] for c in done if c["mood"] is not None), None),
-            "checkin": answers.get(r["id"]), "note": updates.get(r["id"]),
-            "new_flags": len([f for f in flags if f["resident_id"] == r["id"]]),
-            "open_alerts": len([a for a in alerts if a["resident_id"] == r["id"]])})
-    return rows
+    return crm.resident_rows(conn, sources)
 
 
 def create_app() -> FastAPI:
@@ -72,10 +56,13 @@ def create_app() -> FastAPI:
                          text=True, check=True).stdout.strip()  # read once, at start-up
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
-    def page(request, heading, template="page.html", status=200, **data):
+    def page(request, heading, template="page.html", status=200, shell="plain", **data):
+        path = request.url.path
+        active = "/residents" if path.startswith("/residents/") else path
         return templates.TemplateResponse(request, template, {
             "heading": heading, "mode": str(mode), "banner": BANNERS[mode],
-            "db": contract.db_name(url), **data}, status_code=status)
+            "db": contract.db_name(url), "shell": shell, "active": active, **data},
+            status_code=status)
 
     def sources():
         return contract.readable_sources(mode)
@@ -112,14 +99,17 @@ def create_app() -> FastAPI:
 
     @app.get("/")
     def home(request: Request):
-        return page(request, "Companion calls")
+        with contract.connect(url) as conn:
+            found = crm.overview(conn, sources())
+        return page(request, "Companion calls", "home.html", shell="app", **found)
 
     @app.get("/needs-a-person")
     def needs_a_person(request: Request):
         with contract.connect(url) as conn:
             alerts = queries.needs_alerts(conn, sources())
             flags = queries.new_flags(conn, sources())
-        return page(request, "Needs a person", "needs.html", alerts=alerts, flags=flags)
+        return page(request, "Needs a person", "needs.html", shell="app", alerts=alerts,
+                    flags=flags)
 
     @app.post("/alerts/{alert_id}/acknowledge")
     def acknowledge(request: Request, alert_id: uuid.UUID):
@@ -160,7 +150,16 @@ def create_app() -> FastAPI:
     def residents(request: Request):
         with contract.connect(url) as conn:
             rows = resident_rows(conn, sources())
-        return page(request, "Residents", "residents.html", rows=rows)
+        return page(request, "Residents", "residents.html", shell="app", rows=rows)
+
+    @app.get("/residents/{resident_id}")
+    def resident_account(request: Request, resident_id: uuid.UUID):
+        with contract.connect(url) as conn:
+            found = crm.account(conn, sources(), resident_id)
+        if not found:
+            raise HTTPException(404)
+        return page(request, found["account"]["name"], "account.html", shell="app",
+                    heading_testid="account-name", **found)
 
     @app.get("/calls/{call_id}")
     def call_detail(request: Request, call_id: uuid.UUID):
@@ -171,8 +170,9 @@ def create_app() -> FastAPI:
             turns = queries.turns(conn, sources(), call_id)
             reviews = queries.reviews(conn, sources(), call_id)
             marks = queries.marks(conn, sources(), call_id)
-        return page(request, "Call detail", "call.html", call=call, turns=turns,
-                    reviews=reviews, marks=marks)
+            visuals = crm.call_visuals(conn, sources(), call_id, reviews)
+        return page(request, "Call detail", "call.html", shell="app", call=call, turns=turns,
+                    reviews=reviews, marks=marks, visuals=visuals)
 
     return app
 

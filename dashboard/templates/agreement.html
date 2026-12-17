@@ -8,7 +8,7 @@
 {% if split %}<h2>{{ 'Simulated calls' if group.data_source == DataSource.SIM else 'Live calls' }} {{ sim(group) }}</h2>{% endif %}
 <p data-testid="compared">Compared: {{ group.calls }} call{{ '' if group.calls == 1 else 's' }}, {{ group.labelers }} labeler{{ '' if group.labelers == 1 else 's' }}.</p>
 {% for f in group.figures %}
-<section data-testid="agreement" data-id="{{ f.key }}">
+<section class="card" data-testid="agreement" data-id="{{ f.key }}">
   <div>{{ f.label }}: {% if not f.n %}no scores to compare.{% else %}kappa {{ f.kappa if f.kappa is not none else 'not defined (every score is the same)' }}, same score on {{ f.same }} of {{ f.n }} pair{{ '' if f.n == 1 else 's' }}.{% endif %}</div>
 </section>
 {% endfor %}

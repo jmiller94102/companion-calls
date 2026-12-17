@@ -1,14 +1,34 @@
 {% extends "page.html" %}
 {% from "macros.html" import sim %}
 {% block content %}
-<section data-testid="call-head">
+<p class="crumbs"><a href="/residents/{{ call.resident_id }}">← {{ call.first_name }}</a></p>
+<section class="card" data-testid="call-head">
   <h2>{{ call.first_name }}, {{ call.scheduled_at | local(call.timezone) }} {{ sim(call) }}</h2>
   <p>{{ call.status }}{% if call.end_reason %} · end reason: {{ call.end_reason | replace('_', ' ') }}{% endif %}{% if call.duration_s %} · {{ call.duration_s // 60 }} min {{ call.duration_s % 60 }} s{% endif %}</p>
   {% if call.summary %}<p>{{ call.summary }}</p>{% endif %}
 </section>
 
+{% if visuals.tracks %}
+<section class="card viz">
+  <h2>Conversation</h2>
+  <svg viewBox="0 0 {{ visuals.tracks.width }} {{ visuals.tracks.height }}" role="img" aria-label="Speaker timeline for this call">
+    {% for track in visuals.tracks.tracks %}
+    <line x1="10" x2="{{ visuals.tracks.width - 10 }}" y1="{{ track.segments[0].y + 9 if track.segments else 23 }}" y2="{{ track.segments[0].y + 9 if track.segments else 23 }}" stroke="#e3e3ea" stroke-width="1"/>
+    {% for seg in track.segments %}
+    <rect x="{{ seg.x }}" y="{{ seg.y }}" width="{{ seg.w }}" height="18" rx="5" fill="{{ '#4f46e5' if track.who == Speaker.RESIDENT else '#0f766e' }}"><title>Turn {{ seg.turn_no }}</title></rect>
+    {% endfor %}
+    {% endfor %}
+  </svg>
+  <p class="viz-legend">
+    <span><span class="swatch swatch-resident"></span>Resident</span>
+    <span><span class="swatch swatch-companion"></span>Companion</span>
+    {% if visuals.tracks.seconds %}<span>{{ visuals.tracks.seconds }} s of turns</span>{% endif %}
+  </p>
+</section>
+{% endif %}
+
 {% for m in marks if m.mark == 'alert' %}
-<section class="warn" data-testid="alert" data-id="{{ m.id }}" data-status="{{ m.status }}">
+<section class="card alert-card{{ ' is-urgent' if m.level == AlertLevel.URGENT }}" data-testid="alert" data-id="{{ m.id }}" data-status="{{ m.status }}">
   <p>Alert: {{ m.kind | replace('_', ' ') }}, {{ m.level | replace('_', ' ') }}, {{ m.status }}{% if m.turn_no %}, turn {{ m.turn_no }}{% endif %}</p>
 </section>
 {% endfor %}
@@ -22,8 +42,34 @@
 <p data-testid="story-retold">Story told again: {{ m.summary }} (told {{ m.times_told }} times: {{ m.told_on | join(', ') }})</p>
 {% endfor %}
 
+{% if visuals.scores %}
+<section class="card viz">
+  <h2>Judge scores</h2>
+  {% for s in visuals.scores %}
+  <div class="score-row"><span class="score-label">Pass {{ loop.index }} · {{ s.model }}</span><span class="sub">risk: {{ s.risk_level }}{% if s.needs_human %} · needs a person{% endif %}</span></div>
+  {% for row in s.rows %}
+  <div class="score-row">
+    <span class="score-label">{{ row.label }}</span>
+    <span class="stars" aria-hidden="true">{% for on in row.stars %}<svg class="{{ 'star-on' if on else 'star-off' }}" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8L10 1.8z"/></svg>{% endfor %}</span>
+    <span class="num">{{ row.value if row.value is not none else '—' }} of 5</span>
+  </div>
+  {% endfor %}
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="card viz models-card">
+  <h2>Models used</h2>
+  <dl class="models-list">
+  {% for m in visuals.models %}
+    <div class="model-row"><dt>{{ m.role }}</dt><dd>{% if m.models %}{% for name in m.models %}<code class="model-name">{{ name }}</code>{% endfor %}{% else %}<span class="sub">not recorded</span>{% endif %}</dd></div>
+  {% endfor %}
+  </dl>
+  <p class="sub">From the models stored on this call's rows. Voice and speech-to-text models are not stored per call.</p>
+</section>
+
 {% for review in reviews %}
-<section data-testid="review">
+<section class="card" data-testid="review">
   <p>Judge {{ review.model }} · risk: {{ review.risk_level }}{% if review.needs_human %} · needs a person{% endif %}</p>
   <ul>
   {% for name in ['empathy', 'listening', 'question_quality', 'move_fit', 'mission_progress'] %}
@@ -36,11 +82,11 @@
 
 {% if not turns %}<p data-testid="no-turns">There are no turns for this call.</p>{% endif %}
 {% for t in turns %}
-<div class="turn" data-testid="turn" data-turn="{{ t.turn_no }}" data-speaker="{{ t.speaker }}">
+<div class="turn {{ 'from-resident' if t.speaker == Speaker.RESIDENT else 'from-companion' }}" data-testid="turn" data-turn="{{ t.turn_no }}" data-speaker="{{ t.speaker }}">
   <div><b>{{ t.turn_no }}. {{ call.first_name if t.speaker == Speaker.RESIDENT else 'Companion' }}:</b>
     <span class="said" data-testid="turn-text">{{ t.text }}</span>
     {% if t.private %}<span class="tag" data-testid="private">private: never for family</span>{% endif %}</div>
-  {% if t.move %}<div class="move" data-testid="director-move" data-move="{{ t.move }}">Move: {{ t.move | replace('_', ' ') }}{% if t.move_reason %}. {{ t.move_reason }}{% endif %}</div>{% endif %}
+  {% if t.move %}<div class="move move-chip" data-testid="director-move" data-move="{{ t.move }}">Move: {{ t.move | replace('_', ' ') }}{% if t.move_reason %}. {{ t.move_reason }}{% endif %}</div>{% endif %}
   {% for m in marks if m.turn_no is defined and m.turn_no == t.turn_no %}
     {% if m.mark == 'guardrail' %}<div class="warn" data-testid="guardrail" data-guardrail="{{ m.guardrail }}">Guardrail {{ m.guardrail | replace('_', ' ') }}: {{ m.result }}</div>
     {% elif m.mark == 'memory_error' %}<div class="warn" data-testid="wrong-memory">Wrong memory: {{ m.claim }}</div>

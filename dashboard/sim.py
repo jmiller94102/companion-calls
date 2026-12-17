@@ -70,10 +70,10 @@ def add_routes(app, page, url, sources):
     def missions(request: Request):
         with contract.connect(url) as conn:
             found = mission_list(conn, sources())
-        return page(request, "Missions", "missions.html", missions=found)
+        return page(request, "Missions", "missions.html", shell="app", missions=found)
 
     @app.get("/agreement")
     def ratings_agreement(request: Request):
         with contract.connect(url) as conn:
             found = agreement(conn, sources())
-        return page(request, "Ratings agreement", "agreement.html", **found)
+        return page(request, "Ratings agreement", "agreement.html", shell="app", **found)
