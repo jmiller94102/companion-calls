@@ -112,3 +112,9 @@ Symptom: differs from the locked command
 Root cause: the progress state json still held the old 60-day B7 check text from before the TEST-CHANGE on main; the lock had the new 21-day command, so progress.py check saw a mismatch
 Rule: after merging a MILESTONES TEST-CHANGE, run progress.py init to reload the check text before progress.py check
 Enforced by: the check-command gate in progress.py check (state check text must equal the locked command)
+
+## 2026-12-17T23:23:47Z · B-sim · B7 · locked test changed
+Symptom: tests/dash/mutants/C8.sh: locked on main but the lock is gone here; tests/dash/test_c8_ux.py: locked on main but the lock is gone here
+Root cause: main moved again between my merge and the check (C8 merged with new locks), so against("main") saw locks missing here
+Rule: merge main and run progress.py check in the same minute while main is actively merging; re-check git log HEAD..main right before the check
+Enforced by: the tamper gate in progress.py check (integrity.against("main"))
