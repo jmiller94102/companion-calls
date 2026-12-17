@@ -206,6 +206,19 @@ def family_lines(conn, sources):
         [sources, Speaker.RESIDENT]).fetchall()
 
 
+def family_holds(conn, sources):
+    """Each resident's update status row (if any) and whether an urgent alert in the last 7 days
+    holds her. The reason and the lift form on the staff page read only this."""
+    return conn.execute(
+        "select r.id as resident_id, s.mode, s.set_by, s.reason_code, s.family_contacted_at, "
+        "exists (select 1 from alerts a where a.resident_id = r.id "
+        "and a.data_source = any(%s) and a.level = %s "
+        "and a.created_at > now() - interval '7 days' and a.created_at <= now()) as urgent_alert "
+        "from residents r left join family_update_status s on s.resident_id = r.id "
+        "where r.data_source = any(%s) order by r.id",
+        [sources, AlertLevel.URGENT, sources]).fetchall()
+
+
 def family_hidden(conn, sources):
     """Everything private or sensitive of each resident: none of it may reach her family."""
     memory = "".join(

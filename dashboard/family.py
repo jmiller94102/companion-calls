@@ -5,12 +5,15 @@ strictest of the stored status, the note's own mode and the contract's rule."""
 import datetime as dt
 import re
 import unicodedata
+import urllib.parse
+import uuid
 
-from fastapi import Request
+from fastapi import HTTPException, Request
+from fastapi.responses import RedirectResponse
 
-from dashboard import family_note, queries
+from dashboard import actions, family_note, queries
 from db import contract
-from db.contract import UpdateMode
+from db.contract import ReasonCode, SetBy, UpdateMode
 
 # A family note carries moments, never findings: any form of any of these withholds the whole note
 # (docs/family-update.md "What never goes in"). Unsure means withheld, so "fall" the season goes too.
@@ -213,6 +216,34 @@ def preview(mode, note, consented, recipients, lines, hidden):
             "email": email}
 
 
+def hold_reason(status):
+    """Why a hold holds, as the contract's ReasonCode and words, or None (J3 staff page).
+    Only the two reasons the contract names: staff set the hold, or an urgent alert raised in the
+    last 7 days holds her. Other stored holds show the held notice alone."""
+    if not status:
+        return None
+    if status["set_by"] == SetBy.STAFF and status["mode"] == UpdateMode.HOLD:
+        return {"code": str(ReasonCode.STAFF), "text": "Held by staff."}
+    if status["urgent_alert"]:
+        return {"code": str(ReasonCode.URGENT_ALERT),
+                "text": "Held: an urgent alert was raised in the last 7 days."}
+    return None
+
+
+def contact_time(text):
+    """A datetime-local value read as UTC; None if it is blank or not a datetime."""
+    text = (text or "").strip()
+    if not text:
+        return None
+    try:
+        when = dt.datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.UTC)
+    return when.astimezone(dt.UTC)
+
+
 def previews(conn, sources):
     """One entry per resident."""
     notes = {n["resident_id"]: n for n in queries.family_notes(conn, sources)}
@@ -220,6 +251,7 @@ def previews(conn, sources):
     names = {n["resident_id"]: n["name"] for n in queries.family_names(conn, sources)}
     recipients = queries.family_recipients(conn, sources)
     lines, hidden = queries.family_lines(conn, sources), queries.family_hidden(conn, sources)
+    holds = {h["resident_id"]: h for h in queries.family_holds(conn, sources)}
     found = []
     for r in queries.residents(conn, sources):
         who, note = r["id"], notes.get(r["id"])
@@ -229,13 +261,36 @@ def previews(conn, sources):
                         [p["name"] for p in recipients if p["resident_id"] == who],
                         [x for x in lines if x["resident_id"] == who],
                         [h["text"] for h in hidden if h["resident_id"] == who])
-        found.append(dict(shown, resident=r, family_name=names[who]))
+        reason = hold_reason(holds.get(who)) if mode == UpdateMode.HOLD else None
+        found.append(dict(shown, resident=r, family_name=names[who], reason=reason,
+                          refused=False))
     return found
 
 
 def add_routes(app, page, url, sources):
     @app.get("/family")
     def family(request: Request):
+        refused = request.query_params.get("lift-refused")
         with contract.connect(url) as conn:
             rows = previews(conn, sources())
+        for row in rows:
+            row["refused"] = refused is not None and refused == str(row["resident"]["id"])
         return page(request, "Family update preview", "family.html", rows=rows)
+
+    @app.post("/family/{resident_id}/lift-hold")
+    async def lift_hold(request: Request, resident_id: uuid.UUID):
+        origin = request.headers.get("origin")  # a form on someone else's page sends theirs
+        if origin and urllib.parse.urlsplit(origin).netloc != request.headers.get("host"):
+            raise HTTPException(403)
+        body = (await request.body()).decode("utf-8", "replace")
+        sent = urllib.parse.parse_qs(body, keep_blank_values=True).get(
+            "family_contacted_at", [""])[0]
+        with contract.connect(url) as conn:
+            known = {h["resident_id"]: h for h in queries.family_holds(conn, sources())}
+            if resident_id not in known:
+                raise HTTPException(404)
+            contacted = contact_time(sent) or known[resident_id]["family_contacted_at"]
+            if contacted is None:
+                return RedirectResponse(f"/family?lift-refused={resident_id}", status_code=303)
+            actions.lift_hold(conn, sources(), resident_id, contacted)
+        return RedirectResponse("/family", status_code=303)

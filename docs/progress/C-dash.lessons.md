@@ -1,4 +1,10 @@
 
+## 2026-12-16T23:50:00Z · C-dash · J3 staff surface · locked test blocks the new surface
+Symptom: locked tests/dash/test_c4_family.py fails 2 of 359 after adding the J3 hold reason and lift form: test_the_contract_rule_applies_to_her_and_only_her[urgent alert just now--hold] and [urgent alert closed, six days old--hold]. Its check_shown compares each /family section whole (lines, every test id) and asserts no form.
+Root cause: C4 locked the whole staff page before J3 existed; the J3 contract (docs/features/J3.md, DECISIONS 2026-12-16) adds [data-testid='family-reason'] and form[data-testid='lift-hold'] to a held section, so a resident held by a recent urgent alert must show both.
+Rule: a new surface on a page with a whole-page locked check needs its TEST-CHANGE requested before (or with) the code; render it only under the contract's exact conditions (the two ReasonCodes J3 names) so unrelated locked cases such as the seeded system hold stay green, and never weaken the surface to dodge the locked test.
+Enforced by: TEST-CHANGE requested for tests/dash/test_c4_family.py (expected() adds the reason line, form lines and tags; check_shown allows exactly the lift-hold form where tagged). New behaviour is covered by unlocked tests/dash/test_family_staff_surface.py (21 cases).
+
 ## 2026-12-14T06:15:16Z · C-dash · C2 · locked test changed
 Symptom: fixtures/golden/resident/fallback_01.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_02.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_03.wav: locked on main but the lock is gone here; fixtures/golden/resident/fallback_04.wav: locked on main but the lock is gone here; fixtures/golden/scripts/fallback.json: locked on main but the lock is gone here
 Root cause: not a changed test. main gained commit 6d17150 (five locked golden fixtures) after this branch's last merge, and `audit --against main` reads every lock main has that the branch lacks as "lock is gone".

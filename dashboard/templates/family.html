@@ -10,6 +10,7 @@
   <h2>{{ r.first_name }} {{ r.last_name or '' }} {{ sim(r) }}</h2>
   <p data-testid="family-mode">Family update mode: <span class="tag{% if row.held %} warn{% endif %}">{{ row.mode }}</span></p>
   {% if row.note %}<p data-testid="note-week">Note for the week of {{ row.note.week_of }}: {{ row.note.status.replace('_', ' ') }}.</p>{% endif %}
+  {% if row.reason %}<p data-testid="family-reason" data-reason="{{ row.reason.code }}">{{ row.reason.text }}</p>{% endif %}
   {% if row.why == 'held' %}<p data-testid="held">On hold. No email goes to the family until a care coordinator has spoken with them.</p>
   {% elif row.why == 'no-consent' %}<p data-testid="no-consent">No email: there is no consent to send a family update.</p>
   {% elif row.why == 'no-note' %}<p data-testid="no-note">No family note yet.</p>
@@ -17,6 +18,14 @@
   {% elif row.why == 'no-recipient' %}<p data-testid="no-recipient">No email: no family member is set to receive it.</p>
   {% elif row.why == 'withheld' %}<p data-testid="withheld">No email: the note failed a safety check and needs a person to look at it.</p>
   {% endif %}
+  {% if row.reason %}
+  <form data-testid="lift-hold" method="post" action="/family/{{ r.id }}/lift-hold">
+    <label>When did a care coordinator speak with the family? (UTC)
+      <input type="datetime-local" name="family_contacted_at"></label>
+    <button type="submit">Lift hold</button>
+  </form>
+  {% endif %}
+  {% if row.refused %}<p data-testid="lift-refused">A hold lifts only once a care coordinator has spoken with the family: record when you spoke with them.</p>{% endif %}
   {% if row.email %}
   <div data-testid="email">
     <p data-testid="email-to">To: {{ row.email.to | join(', ') }}</p>
