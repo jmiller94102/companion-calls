@@ -160,3 +160,9 @@ Symptom: test_success: 9 checks recorded, fewer than the locked 10
 Root cause: same draft defect in test_success: it records 9 checks then calls save(10); the draft's save counts were one higher than its record calls on both success and hold
 Rule: when fixing a draft's save(N) mismatch, count every record call first and add a meaningful assertion to reach N; never lower N
 Enforced by: TEST-CHANGE 2026-12-17 (mode-banner check added as test_success's 10th), relocked; re-run check 09
+
+## 2026-12-17T06:26:30Z · 0-integrator · 09 · review failed
+Symptom: journey hits app on 8000 started from main, not the tree; in mutate's temp copy doctor --expect-sha HEAD fails before tests, so mutant red is vacuous; fix conftest to start app from the tree on a free port
+Root cause: tests/journeys/conftest.py checked doctor against the PORT app (main's, or nothing) instead of starting an app from the tree; J1's own test already did it right, J2-J5 relied on the conftest
+Rule: a journey check must start the app from the tree under test on a free port (like test_j1_call._start_app); a mutant that is red only because doctor failed proves nothing
+Enforced by: TEST-CHANGE 2026-12-17 for tests/journeys/conftest.py (start app from tree on free port, stop at exit), relocked; re-run mutate and checks 08, 09; re-review 08 and 09
