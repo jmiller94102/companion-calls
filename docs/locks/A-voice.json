@@ -1,8 +1,9 @@
 {
   "files": {
     "tests/voice/budgets.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/budgets.py \u00b7 A3 latency budget raised to 2.5 s for the Fireworks brain (JM)",
       "milestone": "A3",
-      "sha256": "a0b9a8540fa2b9bf72552bd8dce110a3f7e030d0a4c61615aadffee9eaadb366"
+      "sha256": "25f68ff58306f6328b7a060a08d1c266b083e061ffa5a6d2c4a43018213dc823"
     },
     "tests/voice/fixtures/a5_guardrails.json": {
       "milestone": "A5",
