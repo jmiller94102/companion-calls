@@ -803,3 +803,12 @@ chapter bar.
 - Locked C8 20 passed, test_c2_pages 62 passed, enum scan passed, audit passed, secrets scan
   passed. Committed separately after ec6e752; full verify-dash to run after 0-integrator's
   merge of ec6e752.
+
+# Compact message bubbles (2026-12-17, JM request)
+
+- page.html only: .turn margin 4px, .msg padding 6px 12px 7px, radius 18px, .said line-height
+  1.3, move line 12px. The turn number and name (b inside .msg-meta) stay in the DOM for the
+  locked checks and screen readers but are visually hidden (clip box), so bubbles show only
+  the words (plus the move line on companion bubbles).
+- Locked test_c2_pages turn tests (3) and C8 (20) passed; audit passed; secrets scan passed.
+  No verify-dash run (0-integrator: main's full make verify covers it).
