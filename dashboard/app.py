@@ -17,7 +17,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from dashboard import actions, crm, family, live, panels, queries, sim
+from dashboard import actions, crm, demo_call, family, live, panels, queries, sim
 from db import contract
 
 BANNERS = {contract.DataSource.FAKE: "FAKE DATA", contract.DataSource.SIM: "SIMULATED",
@@ -103,6 +103,12 @@ def create_app() -> FastAPI:
             found = crm.overview(conn, sources())
         return page(request, "Companion calls", "home.html", shell="app", **found)
 
+    @app.get("/mission-feedback")
+    def mission_feedback(request: Request):
+        with contract.connect(url) as conn:
+            found = crm.mission_feedback(conn, sources())
+        return page(request, "Mission feedback", "mission_feedback.html", shell="app", **found)
+
     @app.get("/needs-a-person")
     def needs_a_person(request: Request):
         with contract.connect(url) as conn:
@@ -156,10 +162,30 @@ def create_app() -> FastAPI:
     def resident_account(request: Request, resident_id: uuid.UUID):
         with contract.connect(url) as conn:
             found = crm.account(conn, sources(), resident_id)
+            demo = demo_call.panel(conn, mode, resident_id)
         if not found:
             raise HTTPException(404)
         return page(request, found["account"]["name"], "account.html", shell="app",
-                    heading_testid="account-name", **found)
+                    heading_testid="account-name", demo=demo, **found)
+
+    @app.post("/residents/{resident_id}/demo-call")
+    async def start_demo_call(request: Request, resident_id: uuid.UUID):
+        origin = request.headers.get("origin")  # a form on someone else's page sends theirs
+        if origin and urllib.parse.urlsplit(origin).netloc != request.headers.get("host"):
+            raise HTTPException(403)
+        if not demo_call.allowed(mode):
+            raise HTTPException(404)
+        body = (await request.body()).decode("utf-8", "replace")
+        raw = urllib.parse.parse_qs(body, keep_blank_values=True).get("call_id", [""])[0]
+        try:
+            call_id = uuid.UUID(raw)
+        except ValueError:
+            raise HTTPException(400)
+        with contract.connect(url) as conn:
+            if not demo_call.live_call(conn, resident_id, call_id):
+                raise HTTPException(404)
+        demo_call.start(resident_id, call_id)
+        return RedirectResponse(f"/residents/{resident_id}#demo-call", status_code=303)
 
     @app.get("/calls/{call_id}")
     def call_detail(request: Request, call_id: uuid.UUID):

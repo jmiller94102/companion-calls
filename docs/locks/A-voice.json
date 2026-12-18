@@ -1,8 +1,9 @@
 {
   "files": {
     "tests/voice/budgets.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/budgets.py \u00b7 A3 latency budget raised to 2.5 s for the Fireworks brain (JM)",
       "milestone": "A3",
-      "sha256": "a0b9a8540fa2b9bf72552bd8dce110a3f7e030d0a4c61615aadffee9eaadb366"
+      "sha256": "25f68ff58306f6328b7a060a08d1c266b083e061ffa5a6d2c4a43018213dc823"
     },
     "tests/voice/fixtures/a5_guardrails.json": {
       "milestone": "A5",
@@ -94,9 +95,9 @@
       "sha256": "cfd02a6f44c0d3759d7e84b9102f1d6608e7a46958ac91fd6c2983aa78e27458"
     },
     "tests/voice/test_a10_settings.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py \u00b7 A10 reviewer note: assert the STT pass-through _build hands providers.make_stt",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
       "milestone": "A10",
-      "sha256": "ce0d4a31f407592e8e6d81fc6ae3f2df04ae0cbb78ce30597f4be7202a0587bb"
+      "sha256": "c86d60802a9f21e027f82aa189d0ce4e8447690abf18c6f65918e50e249a1833"
     },
     "tests/voice/test_a10_style.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",
@@ -120,14 +121,14 @@
       "sha256": "8e5594b75ebef825a2b3b5909660623fb44be3691542599090b4130c67cc7747"
     },
     "tests/voice/test_a3_brain_offline.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_brain_offline.py tests/voice/test_a9_empathy.py \u00b7 make the locked A3 and A9 checks independent of the developer's .env (SPEAKING_STYLE)",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
       "milestone": "A3",
-      "sha256": "471227bb9775754bd7024dc17af9b83955ff6e55ab444248b2564065a0bbd49d"
+      "sha256": "35d51ae0c974e76a292fab70544d5c2516d5ff0676a14d642ded7062ef64f53d"
     },
     "tests/voice/test_a3_fireworks.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_fireworks.py tests/infra/test_secrets_sentinel.py \u00b7 A10 provider and pause settings: one added assertion and sentinel coverage for voice/providers.py",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
       "milestone": "A4",
-      "sha256": "175dd097d0b9323a4d75c76a551e099fde6e5a17c1986dc3eb9ff2e243355bd0"
+      "sha256": "3fcf8b85630dc4a2d0eff6c04a630017ce562e6854028b29210c50be10c3cc44"
     },
     "tests/voice/test_a3_latency.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_latency.py \u00b7 stop at the second reply over budget",
@@ -135,18 +136,19 @@
       "sha256": "eb189195f7ee017f1dbbff3044a066a2e10f549a521418c6e277d82cdc149501"
     },
     "tests/voice/test_a3_pace.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
       "milestone": "A4",
-      "sha256": "51081284fb67800bbc28c4789183d68ea6d711efd289f28f1f47922d1336c6be"
+      "sha256": "98ce27ffa097dab4034afce8c4f3f7a93b991862de00ddf6ea5023ef5c4410e4"
     },
     "tests/voice/test_a4_skeleton.py": {
-      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a4_skeleton.py \u00b7 the recording may be Fireworks Nexus auto",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
       "milestone": "A4",
-      "sha256": "5d72a429adb07c976de5e5568f937b7ab169de0217a383d61b87d72588e614e8"
+      "sha256": "cac45877cc3b570bdc9f3890a35c68b9a7f0e5d5d09ea6ad86a2942e43ddde14"
     },
     "tests/voice/test_a5_guardrails.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py tests/voice/test_a5_notifier.py tests/voice/test_a6_director.py \u00b7 conn fixtures hardcode companion_fake_a instead of this session's FAKE_DB",
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
       "milestone": "A5",
-      "sha256": "9f5235a780e1ca9602856fb17b6bbb2e307ec18787cfc92b3b5591bd72f73b7b"
+      "sha256": "6643dd9e7016c34f18705aa6623e4ee7f3cd4c982822436a6ce6477a63470921"
     },
     "tests/voice/test_a5_notifier.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a5_guardrails.py tests/voice/test_a5_notifier.py tests/voice/test_a6_director.py \u00b7 conn fixtures hardcode companion_fake_a instead of this session's FAKE_DB",
