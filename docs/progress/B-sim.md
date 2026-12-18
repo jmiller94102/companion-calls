@@ -181,6 +181,33 @@ in the "on" run (`if missions:` -> `if False:` in sim/day.py).
   (the locked thresholds file is untouched); 84 calls ~45 min, mutant (on run first) 21 calls
   ~11 min, ~55-60 min in all. Code tweak after the relock: with --assert, --seeds may name
   any subset of the locked seeds; "both" runs on then off.
+- 23:25:55 UTC: TEST-CHANGE bd19b02 / MILESTONES 5f951ed merged; B7 relocked (fdfdf5a) with
+  `python -m sim.run --all --days 21 --seeds 7 --missions both --assert sim/thresholds.yaml`;
+  check running in the background (on run first, then off; 84 calls ~45 min, mutant ~11 min).
+  The relock also locked the four B5 test files under B7 by mistake; TEST-CHANGE heading
+  requested from 0-integrator so they can be unlocked before the recording and relocked under
+  B5.
+- 23:33 UTC: new order from 0-integrator — B7 killed 3 min in (a merge hook-gate resets all
+  fake DBs via seed.py --create-all, so a merge on main would kill it anyway), companion_fake_b
+  reset and clean. 0-integrator merges voice/dash and runs make verify on main; at 00:00 UTC
+  B5 recording, replay, lock, check, pack, reviewer, verify-sim, commit; then 0-integrator
+  says go and B7 relaunches (relock unchanged), then its pack, reviewer, premerge, commit.
+- 23:39:43 UTC B7 relaunched; 00:21:53 UTC PASS: CHECK-RESULT assertions=70 failed=0, mutant
+  red. Pack logs/review/B7.md, reviewer subagent launched.
+- 00:30 UTC B7 reviewer verdict PASS (minor notes only), progress.py review recorded, B7 DONE.
+  B7 premerge OK (284 passed).
+- B5 third recording: Groq's daily limit turned out to be a rolling 24 h window (22 of 48
+  recorded by 02:28 UTC); DECISIONS 3f37740 (TEST-CHANGE): fallback to gemini/gemini-3.5-flash-lite
+  (JM's choice; GEMINI_API_KEY in companion-sim/.env). litellm.drop_params = True in judge.py
+  and judge_record.py (gemini refuses temperature, groq keeps it). Full recording made 02:29 UTC
+  (48 replies, rubric sha edbc314d2cf5, rubric text untouched). judge.parse_output normalizes
+  Gemini's shape quirks: code fences, unquoted keys on their own line, a dict without "result"
+  whose one string value is the result, guardrails as a list of one-key dicts, an invented
+  guardrail name dropped, scalar evidence as a list. Test edits (TEST-CHANGE heading
+  3f37740): OTHER_FAMILY qwen or gemini, JUDGE_MODEL pinned to gemini/gemini-3.5-flash-lite in
+  the test module, docstring updated; thresholds unchanged.
+- B5 replay on the Gemini recording: 8 passed, 0 failed. kappa 0.6863; urgent recall 100%
+  (8 of 8); known-good 10/10; known-bad 14/14 (none under my severity).
 
 ## B4 promise audit (docs/promises/ is 0-integrator's; the list lives here)
 Promise -> the check that fails if it breaks (all offline ones are tests/scoring/test_b4_flags.py):
