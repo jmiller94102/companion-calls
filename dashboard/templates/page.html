@@ -383,15 +383,33 @@
   section { border-radius: 12px; padding: 18px 20px; margin: 12px 0; box-shadow: none; }
   body.shell-app main section:hover { box-shadow: none; }
   .bar { box-shadow: none; }
-  .rail { border-right: 1px solid var(--sep); color: var(--label); gap: 16px; padding: 16px 12px; }
-  .rail-brand { color: var(--label); font-size: 14px; font-weight: 650; }
+  /* rail: Sightline anatomy - the rail recedes (page grey), active item is a raised white
+     pill, one icon column, product name with workspace context in the header */
+  .rail { background: var(--bg); border-right: 1px solid var(--sep); color: var(--label);
+          gap: 14px; padding: 12px 10px; }
+  .rail-brand { color: var(--label); font-size: 14px; font-weight: 650; gap: 10px;
+                padding: 4px 6px; border-radius: 10px; align-items: center; }
   .rail-brand:hover { background: var(--rail-hover); }
-  .rail-brand svg { color: var(--accent); }
-  .rail-label { font-size: 11px; letter-spacing: 0.08em; color: var(--rail-muted); }
-  .rail a.rail-item { color: var(--label-2); font-size: 14px; padding: 7px 10px; border-radius: 8px; }
+  .rail-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent);
+               color: #ffffff; display: grid; place-items: center; flex: none; }
+  .rail-mark svg { width: 18px; height: 18px; color: #ffffff; }
+  .rail-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .rail-name { color: var(--label); font-size: 14px; font-weight: 650; }
+  .rail-sub { color: var(--label-2); font-size: 12px; font-weight: 500; margin-top: 2px;
+              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rail-label { font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+                text-transform: none; color: var(--rail-muted); padding: 8px 10px 4px; }
+  .rail a.rail-item { color: var(--label-2); font-size: 14px; font-weight: 500;
+                      padding: 7px 10px; border-radius: 9px; gap: 10px;
+                      border: 1px solid transparent; }
+  .rail a.rail-item svg { width: 18px; height: 18px; color: #9ca3af; stroke: currentColor;
+                          fill: none; stroke-width: 1.8; stroke-linecap: round;
+                          stroke-linejoin: round; }
   .rail a.rail-item:hover { background: var(--rail-hover); color: var(--label); }
-  .rail a.rail-item[aria-current="page"] { background: var(--rail-on); color: var(--accent-text);
-    box-shadow: none; }
+  .rail a.rail-item:hover svg { color: var(--label-2); }
+  .rail a.rail-item[aria-current="page"] { background: var(--cell); color: var(--label);
+    font-weight: 600; border-color: var(--sep); box-shadow: 0 1px 2px rgba(16, 16, 32, .06); }
+  .rail a.rail-item[aria-current="page"] svg { color: var(--accent); }
   .tiles { gap: 12px; margin: 18px 0 24px; }
   .tile { border-radius: 12px; padding: 16px 18px; box-shadow: none; }
   .tile-label { font-size: 13px; }
@@ -422,6 +440,17 @@
   .meter { height: 5px; }
   .meter > span { background: var(--accent); }
   .sentiment-bar { height: 10px; border-radius: 5px; }
+  /* messages: shadcn Bubble anatomy - 80% max width, start/end align, tail only on the
+     last bubble of a run from the same speaker, tight gap inside a run */
+  .turn { margin: 0; }
+  .turn + .turn { margin-top: 10px; }
+  .turn.from-resident + .turn.from-resident,
+  .turn.from-companion + .turn.from-companion { margin-top: 2px; }
+  .msg { max-width: min(80%, 620px); border-radius: 18px; }
+  .turn.from-resident .msg { border-bottom-left-radius: 18px; }
+  .turn.from-companion .msg { border-bottom-right-radius: 18px; }
+  .turn.from-resident:not(:has(+ .turn.from-resident)) .msg { border-bottom-left-radius: 6px; }
+  .turn.from-companion:not(:has(+ .turn.from-companion)) .msg { border-bottom-right-radius: 6px; }
   /* home: two columns like Sightline - caseload on the left, needs-attention feed on the right */
   .home-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px;
                align-items: start; }
@@ -444,7 +473,7 @@
             overflow-x: auto; padding: 8px 12px; gap: 8px; }
     .rail-label { display: none; }
     .rail-group { flex-direction: row; }
-    .rail-brand span { display: none; }
+    .rail-brand .rail-text { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
