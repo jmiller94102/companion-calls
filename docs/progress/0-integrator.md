@@ -611,3 +611,12 @@ try the network (local guard refuses); test_a10_settings fallback test sees DEEP
 from .env). Not product bugs. TEST-CHANGE c6515dc on main for the six files (env isolation,
 assertions unchanged); A-voice fork fixing, verify-voice with the six vars exported,
 premerge, sha; then I merge (no commits during merge!) and re-run full make verify.
+
+## State 2026-12-18 00:18 UTC
+
+track-a-voice MERGED cleanly at f00a8e1 (5de365e: env isolation for six voice test files,
+live_call loads .env itself). Full make verify on main running (background, ~13 min).
+Lesson recorded: no commits on main while merge-queue/hook-gate runs. Pending: B5 resumes
+00:25:40 UTC (35 requests) then replay numbers; B7 check ~00:25 + mutant ~00:36; C-dash
+launcher + timestamp commits (sha coming) to merge after verify; then B5 verify-sim + commit,
+merge track-b-sim, final make verify.
