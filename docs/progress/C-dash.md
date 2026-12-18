@@ -751,3 +751,99 @@ chapter bar.
   Non-blocking notes it left for 0-integrator: docs/features/J1.md and the DECISIONS C8 entry
   predate the 4 tests added before locking; the locked test file's docstring still says
   "unlocked check" (cannot edit while locked).
+
+# Call review turns as a phone-message thread (2026-12-17, JM request, after C8 lock)
+
+- call.html: each turn is a bubble: resident left, grey (var(--tag-bg), tail bottom-left);
+  companion right, blue (#2563eb, white text, tail bottom-right). The turn number and name
+  (b) sit as a small caption inside the bubble, the text below, and the stored Move line stays
+  inside the companion bubble; private tag, guardrail, wrong-memory and flag-quote marks stay
+  inside their turn's bubble. No test ids changed (turn, turn-text, director-move, etc.).
+- page.html: .turn is now a flex row (from-resident flex-start, from-companion flex-end),
+  .msg bubble, .msg-meta, .msg-body; dark mode uses the token colours for the resident bubble.
+- No C8 test file edit (it is locked); locked call-page checks and C8 82 passed before the
+  full verify-dash (827 passed).
+- Top bar dedupe (JM: remove duplicate toolbar when there is a side rail): _bar.html hides the
+  top nav on the app shell (workspace pages have the rail); _rail.html wraps its link groups
+  in the page's one nav element, so nav count stays 1 and the locked link tests (Trends,
+  Alerts from workspace pages) click the rail. Plain-shell whole pages (/trends, /alerts,
+  /family, errors) keep the top nav exactly as locked. C8 + c3 link tests pass (5 passed).
+
+# Missions: goals coming in, accomplished, labeled segments (2026-12-17, JM request)
+
+- crm.py: GOAL_LABELS / GOAL_TONES from GoalKind / GoalStatus; goal_segment (turns from the
+  steering move's turn, or the turn before the covered turn, up to covered_turn_no);
+  call_mission (this call's mission_goals: kind, text, why, status, covered turn, labeled
+  segment; counts total / covered / not_covered); mission_feedback (every covered goal in this
+  mode's sources grouped by goal text, each entry with resident, local time, call link and
+  labeled segment). Read only, source-filtered, contract enums only.
+- call.html: Mission card after the call head (own .mission-metric classes and no .viz class
+  so the locked C8 ".viz first" selector stays on the Conversation card; no data-testid).
+  Goals coming in / Covered (accomplished) X of N / Not covered, then each goal with kind tag,
+  text, why, status tag (covered green, rolled over amber, dropped/open grey), covered turn
+  and its labeled segment; link to /mission-feedback.
+- New GET /mission-feedback (app.py, mission_feedback.html, shell app): groups by goal text
+  with covered-call and resident counts, each covered call with its segment quotes; rail link
+  "Mission feedback" in Simulation.
+- Tests: locked C8 + rail + enum scan pass (13 passed).
+- verify-dash 827 passed; audit passed; secrets scan passed. Committed ec6e752 (mission feature).
+
+# Judge scores and resident feedback in one card (2026-12-17, JM request)
+
+- call.html: the separate "Judge scores" card and "Resident feedback" card are now one
+  feedback-card ("Judge scores and resident feedback"): comparison tiles (Resident feedback,
+  Judge pass 1, Comparison verdict - order kept for the locked C8 test), then an alignment
+  grid: Overall 0-10 (NPS-style, simulated; check-in answer yes/unsure/no -> 9/6/3, else mood
+  -2..2 -> 2/4/6/8/10), Resident check-in (felt heard / enjoyed / not pushed of 5, or mood),
+  Would she talk again? (Yes / Not sure / No). Then the judge star rows (star-on/star-off
+  classes and data-testid review untouched), then the simulated survey: the same 5
+  survey-lines (locked) followed by open-ended open-lines (speak again, tell me about your
+  conversation, enjoyed most, enjoyed least, thank you) kept as text for semantic analysis.
+- crm.py feedback_of: overall, again, checkin, mood, open lines. Plain code only.
+- Locked C8 20 passed, test_c2_pages 62 passed, enum scan passed, audit passed, secrets scan
+  passed. Committed separately after ec6e752; full verify-dash to run after 0-integrator's
+  merge of ec6e752.
+
+# Compact message bubbles (2026-12-17, JM request)
+
+- page.html only: .turn margin 4px, .msg padding 6px 12px 7px, radius 18px, .said line-height
+  1.3, move line 12px. The turn number and name (b inside .msg-meta) stay in the DOM for the
+  locked checks and screen readers but are visually hidden (clip box), so bubbles show only
+  the words (plus the move line on companion bubbles).
+- Locked test_c2_pages turn tests (3) and C8 (20) passed; audit passed; secrets scan passed.
+  No verify-dash run (0-integrator: main's full make verify covers it).
+
+# Bubble timestamps (2026-12-17, JM request)
+
+- Each turn bubble shows its stored start time as m:ss (turns.started_ms offset from the call
+  start), bottom-right in small type (white-ish on the blue companion bubbles). Times are real
+  stored offsets, not simulated; omitted when started_ms is null. crm.call_visuals returns
+  turn_times; call.html renders .msg-time; page.html styles it.
+- Locked tests (turn tests, C8, enum scan) passed; audit passed; secrets scan passed.
+
+# Timestamp third column + demo-call launcher (2026-12-17, JM; decision 7db21ff on main)
+
+- page.html / call.html: .msg-time moved outside the bubble (third column: right of resident
+  bubbles, left of companion bubbles via flex row-reverse); .turn margin 2px, .msg padding
+  4px 10px 5px radius 16px, .said 14px/1.25, move line 11px. No locked id changed.
+- Demo-call launcher (DECISIONS 7db21ff, A-voice OK to spawn voice.testing.live_call):
+  dashboard/demo_call.py: allowed(mode) only for DataSource.LIVE; panel(conn, mode,
+  resident_id) lists the resident's live calls only in live mode (plus running/error status);
+  live_call(conn, resident, call) true only when the call is the resident's and both rows are
+  data_source live; start() refuses outside live mode, reuses a running page, refuses when
+  port 8765 is taken on 127.0.0.1, spawns [venv python, -m voice.testing.live_call,
+  --resident, --call, --port] with cwd repo root and the dashboard env inherited (no key in
+  argv/logs), stderr to a temp file; a startup refusal's last stderr line is kept and shown
+  in the panel.
+  app.py: POST /residents/{resident_id}/demo-call with the origin check, 404 in fake/sim,
+  400 for a bad call id, 404 unless live_call(...), then start() and redirect to
+  /residents/{id}#demo-call. GET account passes demo=demo_call.panel(...).
+  account.html: "Demo call · live" panel (data-testid demo-call) with one form per live call;
+  hidden in fake/sim (panel and route absent).
+- Checked: locked C8 20, test_c2_pages 62, test_c2_banner, test_12_shell 12 (with venv on
+  PATH), enum scan; fake mode: panel absent, POST 404, start() spawns nothing; stubbed live
+  start: correct interpreter, cwd, argv, reuse; audit and secrets scan passed. No verify-dash
+  (0-integrator: main's full verify covers it).
+- Port change (DECISIONS d4b7c6c on main): the board server holds 8765, so the launcher
+  default port is now 8766 (URL http://127.0.0.1:8766/, --port 8766, refuses if 8766 is
+  taken); DEMO_CALL_PORT still overrides. Panel link follows demo.url.
