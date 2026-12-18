@@ -820,3 +820,30 @@ chapter bar.
   stored offsets, not simulated; omitted when started_ms is null. crm.call_visuals returns
   turn_times; call.html renders .msg-time; page.html styles it.
 - Locked tests (turn tests, C8, enum scan) passed; audit passed; secrets scan passed.
+
+# Timestamp third column + demo-call launcher (2026-12-17, JM; decision 7db21ff on main)
+
+- page.html / call.html: .msg-time moved outside the bubble (third column: right of resident
+  bubbles, left of companion bubbles via flex row-reverse); .turn margin 2px, .msg padding
+  4px 10px 5px radius 16px, .said 14px/1.25, move line 11px. No locked id changed.
+- Demo-call launcher (DECISIONS 7db21ff, A-voice OK to spawn voice.testing.live_call):
+  dashboard/demo_call.py: allowed(mode) only for DataSource.LIVE; panel(conn, mode,
+  resident_id) lists the resident's live calls only in live mode (plus running/error status);
+  live_call(conn, resident, call) true only when the call is the resident's and both rows are
+  data_source live; start() refuses outside live mode, reuses a running page, refuses when
+  port 8765 is taken on 127.0.0.1, spawns [venv python, -m voice.testing.live_call,
+  --resident, --call, --port] with cwd repo root and the dashboard env inherited (no key in
+  argv/logs), stderr to a temp file; a startup refusal's last stderr line is kept and shown
+  in the panel.
+  app.py: POST /residents/{resident_id}/demo-call with the origin check, 404 in fake/sim,
+  400 for a bad call id, 404 unless live_call(...), then start() and redirect to
+  /residents/{id}#demo-call. GET account passes demo=demo_call.panel(...).
+  account.html: "Demo call · live" panel (data-testid demo-call) with one form per live call;
+  hidden in fake/sim (panel and route absent).
+- Checked: locked C8 20, test_c2_pages 62, test_c2_banner, test_12_shell 12 (with venv on
+  PATH), enum scan; fake mode: panel absent, POST 404, start() spawns nothing; stubbed live
+  start: correct interpreter, cwd, argv, reuse; audit and secrets scan passed. No verify-dash
+  (0-integrator: main's full verify covers it).
+- Port change (DECISIONS d4b7c6c on main): the board server holds 8765, so the launcher
+  default port is now 8766 (URL http://127.0.0.1:8766/, --port 8766, refuses if 8766 is
+  taken); DEMO_CALL_PORT still overrides. Panel link follows demo.url.
