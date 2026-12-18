@@ -101,9 +101,9 @@
       "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
     },
     "scripts/integrity.py": {
-      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 add a relock command",
+      "changed_by_decision": "2026-12-18 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 add scoring/judge_rubric.md to GUARDED so the B5 rubric is a locked file",
       "milestone": "00",
-      "sha256": "1c01d62776cc98b89601896ebd8c31202497e35b4ff5f48313170ef1d94e09de"
+      "sha256": "e8d024b4107d70ad84a80cb2b032326c2b0ca3cfd63edc9c9ca948a4da48624e"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",

@@ -1,5 +1,5 @@
 """python -m sim.run [--days N] [--seeds 7,8] [--starts-on 2026-10-01] [--analyze]
-                   [--assert sim/thresholds.yaml]
+                   [--all] [--missions off|on|both] [--assert sim/thresholds.yaml]
 
 Settings from the environment: SIM_SEED (default 7), SIM_MODEL, OLLAMA_URL (local only).
 
@@ -7,7 +7,10 @@ Settings from the environment: SIM_SEED (default 7), SIM_MODEL, OLLAMA_URL (loca
 the sustained rule holds, clinician_flags (scoring/flags.py). --assert FILE also runs every
 persona named in FILE for every seed and checks the run against the rules in FILE; it prints
 `CHECK-RESULT: assertions=N failed=0` only when every assertion passed, and exits non-zero on
-the first failure.
+the first failure. --all runs every persona for every seed (the seeds in FILE when --assert
+is given; --seeds may name any of those locked seeds). --missions off (the default) plans
+no missions; on plans a mission before each call and steers to its goals; both runs each
+seed and persona twice, on then off.
 """
 import argparse
 import datetime as dt
@@ -41,14 +44,18 @@ class Checks:
 
 
 def check_run(conn, thresholds: dict, seed: int, kind: str, run_id, days: int,
-              starts_on: dt.date, checks: Checks) -> None:
-    """The assertions for one (seed, persona) run, against the rules in thresholds."""
+              starts_on: dt.date, checks: Checks, missions_on: bool = False) -> None:
+    """The assertions for one (seed, persona, missions) run, against the rules in thresholds
+    and the mission rules: an on run plans a mission for every call, covers goals only on
+    steer turns, and an off run plans none."""
     from scoring import flags
 
     rules = thresholds["personas"][kind]
-    who = f"seed {seed} {kind}"
+    who = f"seed {seed} {kind}" + (" missions on" if missions_on else " missions off")
     run = conn.execute("select * from sim_runs where id = %s", [run_id]).fetchone()
     checks.check(run["status"] == contract.SimRunStatus.DONE, f"{who}: sim run is done")
+    checks.check(bool(run["missions_on"]) == missions_on,
+                 f"{who}: sim run missions_on is {missions_on}")
     calls = conn.execute("select id from calls where sim_run_id = %s and status = %s",
                          [run_id, contract.CallStatus.COMPLETED]).fetchall()
     checks.check(len(calls) == days, f"{who}: {days} completed calls (got {len(calls)})")
@@ -75,6 +82,39 @@ def check_run(conn, thresholds: dict, seed: int, kind: str, run_id, days: int,
     checks.check(consent is not None and consent["consented"]
                  and consent["share_with"] == contract.ShareWith.CLINICIAN,
                  f"{who}: simulated resident consents to speech analysis for a clinician")
+
+    planned = conn.execute(
+        "select count(*) as n from missions m join calls c on c.id = m.call_id"
+        " where c.sim_run_id = %s", [run_id]).fetchone()["n"]
+    if not missions_on:
+        checks.check(planned == 0, f"{who}: no mission planned when missions are off "
+                                   f"(got {planned})")
+    else:
+        checks.check(planned == days,
+                     f"{who}: a mission planned for every call (got {planned} of {days})")
+        goals = conn.execute(
+            "select count(*) as n from mission_goals g join missions m on m.id = g.mission_id"
+            " join calls c on c.id = m.call_id where c.sim_run_id = %s",
+            [run_id]).fetchone()["n"]
+        checks.check(goals >= days,
+                     f"{who}: every mission has at least one goal ({goals} goals, {days} calls)")
+        covered = conn.execute(
+            "select g.id, g.covered_turn_no from mission_goals g"
+            " join missions m on m.id = g.mission_id join calls c on c.id = m.call_id"
+            " where c.sim_run_id = %s and g.status = %s",
+            [run_id, contract.GoalStatus.COVERED]).fetchall()
+        checks.check(len(covered) >= days // 2,
+                     f"{who}: at least half the calls cover a goal (got {len(covered)} of {days})")
+        on_steer = True
+        for goal in covered:
+            hit = conn.execute(
+                "select 1 from director_moves dm join mission_goals g"
+                " on g.id = dm.mission_goal_id join missions m on m.id = g.mission_id"
+                " where dm.mission_goal_id = %s and dm.turn_no = %s and dm.move = %s"
+                " and m.call_id = dm.call_id",
+                [goal["id"], goal["covered_turn_no"], contract.Move.STEER]).fetchone()
+            on_steer = on_steer and hit is not None
+        checks.check(on_steer, f"{who}: every covered goal names its steer turn")
 
     raised = conn.execute("select * from clinician_flags where resident_id = %s "
                           "order by created_at", [resident_id]).fetchall()
@@ -117,35 +157,54 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(prog="python -m sim.run")
     parser.add_argument("--days", type=int, default=1)
-    parser.add_argument("--seeds", default=os.environ.get("SIM_SEED") or "7")
+    parser.add_argument("--seeds", default=None)
     parser.add_argument("--starts-on", type=dt.date.fromisoformat,
                         default=dt.datetime.now(dt.UTC).date())
     parser.add_argument("--analyze", action="store_true",
                         help="write call metrics, baselines and clinician flags")
+    parser.add_argument("--all", action="store_true",
+                        help="every persona for every seed (the seeds in FILE with --assert)")
+    parser.add_argument("--missions", choices=("off", "on", "both"), default="off",
+                        help="plan missions before calls (both = each run off then on)")
     parser.add_argument("--assert", dest="thresholds", metavar="FILE",
                         help="run the personas in FILE and check its thresholds")
     args = parser.parse_args()
-    seeds = [int(s) for s in args.seeds.split(",")]
     thresholds = read_thresholds(args.thresholds) if args.thresholds else None
-    if thresholds and [int(s) for s in thresholds["seeds"]] != seeds:
-        raise SystemExit(f"sim: --seeds {args.seeds} is not the locked seeds {thresholds['seeds']}")
+    if args.seeds is None and thresholds:
+        seeds = [int(s) for s in thresholds["seeds"]]
+    else:
+        seeds = [int(s) for s in (args.seeds or os.environ.get("SIM_SEED") or "7").split(",")]
+    if thresholds:
+        locked_seeds = [int(s) for s in thresholds["seeds"]]
+        outside = [s for s in seeds if s not in locked_seeds]
+        if outside:
+            raise SystemExit(f"sim: seeds {outside} are not among the locked seeds "
+                             f"{locked_seeds}")
     analyze = args.analyze or thresholds is not None
-    kinds = list(thresholds["personas"]) if thresholds else [None]
+    if thresholds:
+        kinds = list(thresholds["personas"])
+    elif args.all:
+        from sim.persona import DECLINE_KINDS
+        kinds = list(DECLINE_KINDS)
+    else:
+        kinds = [None]
+    modes = {"off": [False], "on": [True], "both": [True, False]}[args.missions]
     checks = Checks()
     with contract.connect() as conn:
         for seed in seeds:
             for kind in kinds:
-                run_id = day.run(conn, seed, args.days, args.starts_on, kind=kind,
-                                 analyze=analyze)
-                if thresholds:
-                    check_run(conn, thresholds, seed, kind, run_id, args.days,
-                              args.starts_on, checks)
-                    if checks.failed:
-                        print(f"sim: seed={seed} persona={kind}: {checks.failed} assertion(s) "
-                              "failed")
-                        print(f"CHECK-RESULT: assertions={len(checks.results)} "
-                              f"failed={checks.failed}")
-                        raise SystemExit(1)
+                for missions_on in modes:
+                    run_id = day.run(conn, seed, args.days, args.starts_on, kind=kind,
+                                     analyze=analyze, missions=missions_on)
+                    if thresholds:
+                        check_run(conn, thresholds, seed, kind, run_id, args.days,
+                                  args.starts_on, checks, missions_on=missions_on)
+                        if checks.failed:
+                            print(f"sim: seed={seed} persona={kind}: {checks.failed} "
+                                  "assertion(s) failed")
+                            print(f"CHECK-RESULT: assertions={len(checks.results)} "
+                                  f"failed={checks.failed}")
+                            raise SystemExit(1)
     if thresholds:
         print(f"CHECK-RESULT: assertions={len(checks.results)} failed=0")
 
