@@ -847,3 +847,16 @@ chapter bar.
 - Port change (DECISIONS d4b7c6c on main): the board server holds 8765, so the launcher
   default port is now 8766 (URL http://127.0.0.1:8766/, --port 8766, refuses if 8766 is
   taken); DEMO_CALL_PORT still overrides. Panel link follows demo.url.
+- 2026-12-17 (JM ask: two-column home like Sightline; better trends graphs):
+  home.html: same elements and testids, now inside .home-cols: left column = tiles, caseload
+  table, More views; right column = sticky white panel with Needs attention feed (warning
+  cards in one column). page.html adds .home-cols/.home-main/.home-side rules (340px side,
+  collapses to one column under 1100px).
+  trends.html + panels.py: trend() adds "out": one bool per point, true when the raw value
+  is outside baseline median +/- spread (plain code, None-safe). Trend line indigo #4f46e5
+  2.5px round joins; baseline dashed #9ca3af 1.5px; dots outside the spread are amber
+  #b45309 r=4.5 with white ring, the rest indigo r=3. No new elements, text or testids;
+  no enum literals (stroke-width 0 instead of a none string).
+  Checked: test_c3_trends 33, test_c2_review enum scan, test_c8_ux 20, test_12_shell 12
+  all pass (45 + 97 earlier). Screenshots: /tmp/dash-ux-shots/home-2col.png, trends-2.png.
+  JM visual mock only; pending 0-integrator merge after commit.
