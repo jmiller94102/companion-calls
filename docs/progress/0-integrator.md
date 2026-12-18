@@ -628,3 +628,12 @@ feff89e (--no-ff; 6112289 timestamp column, c430fe7 launcher, a23b1cd port 8766)
 dashboard restarted on 8791 (200). Remaining: B-sim B5 recording resumes 00:40:25 UTC
 (35 requests), replay numbers, lock/check/pack/review, verify-sim, commit B7+B5 -> merge
 track-b-sim -> final full make verify.
+
+## State 2026-12-18 00:45 UTC
+
+Everything on main is merged and verified (last full verify 1533 passed at f00a8e1; track-c-dash
+merged feff89e, dashboard restarted on 8791). Waiting only on B-sim: B5 recording auto-resumes
+on the rolling Groq window (15/48 at 00:45; expect all 48 ~01:00-01:10 UTC), then replay numbers,
+lock B5, check, pack, reviewer, verify-sim, commits for B7+B5 -> I merge track-b-sim and run the
+final full make verify. Main .env is DATA_MODE=fake; the demo-call launcher panel is live-only
+(needs a live-mode dashboard to show; live resident Nora Fielding, live call from 06).
