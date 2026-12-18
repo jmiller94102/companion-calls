@@ -679,3 +679,12 @@ All milestones on main are DONE and merged: A-voice (A1-A10), B-sim (B1-B8, B7, 
 Nothing pushed. Morning report list of delegated TEST-CHANGEs is in the sections above plus
 B5 mutant 3387701 and scripts/integrity.py GUARDED 3387701/337108c; JM-decided B5 judge
 fallback (Gemini 3.5 Flash Lite) 3f37740.
+
+## State 2026-12-18 05:42 UTC — PROJECT DONE on main a6eff9b
+
+A6 re-reviewed on the current tree (first reviewer FAIL on stale proof after the item 6 fixture
+relock; re-ran check A6 6 passed, mutant red, second reviewer PASS; all ten A-voice cards done);
+track-a-voice docs merged ef40c9a. C-dash rail mock + bubble restyle (d7bcef7, JM approved,
+verify-dash 827 passed, premerge OK) merged at a6eff9b. Final full make verify on main a6eff9b:
+1544 passed, 191 deselected, 0 failed, exit 0 (15m23s); make audit passed (188 locked files);
+dashboard on 8791 healthy at a6eff9b fake. Nothing running, nothing pushed.
