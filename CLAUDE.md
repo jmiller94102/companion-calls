@@ -70,8 +70,9 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
 - Never push.
 
 ## Skills (.claude/skills/)
-write-check, fix-failing-check, capture-lesson, milestone-review, verify, promise-audit
-(promise-audit: before write-check, before any bug fix or refactor, and at each phase end).
+write-check, fix-failing-check, capture-lesson, milestone-review, verify, promise-audit, ux-review
+(promise-audit: before write-check, before any bug fix or refactor, and at each phase end;
+ux-review: before changing a dashboard screen's layout, navigation, colour or charts).
 
 ## Checks are locked (docs/HARNESS.md "The check standard and the audit")
 - Never edit, skip, delete or weaken a locked test, fixture, threshold or check command.
