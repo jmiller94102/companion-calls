@@ -192,6 +192,7 @@
     <div class="msg-body"><span class="said" data-testid="turn-text">{{ t.text }}</span>
       {% if t.private %}<span class="tag" data-testid="private">private: never for family</span>{% endif %}</div>
     {% if t.move %}<div class="move move-chip" data-testid="director-move" data-move="{{ t.move }}">Move: {{ t.move | replace('_', ' ') }}{% if t.move_reason %}. {{ t.move_reason }}{% endif %}</div>{% endif %}
+    {% if visuals.turn_times.get(t.turn_no) %}<div class="msg-time">{{ visuals.turn_times.get(t.turn_no) }}</div>{% endif %}
     {% for m in marks if m.turn_no is defined and m.turn_no == t.turn_no %}
       {% if m.mark == 'guardrail' %}<div class="warn" data-testid="guardrail" data-guardrail="{{ m.guardrail }}">Guardrail {{ m.guardrail | replace('_', ' ') }}: {{ m.result }}</div>
       {% elif m.mark == 'memory_error' %}<div class="warn" data-testid="wrong-memory">Wrong memory: {{ m.claim }}</div>
