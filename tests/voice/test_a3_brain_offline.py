@@ -225,12 +225,21 @@ def one_replay(monkeypatch):
     return outcome, sum(heard_back)
 
 
+def no_a10_env(monkeypatch):
+    # Independent of the developer's .env: the A10 settings are off for this check.
+    for name in ("SPEAKING_STYLE", "BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL",
+                 "FIREWORKS_REASONING_EFFORT", "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
+
+
 def test_a_replay_with_a_working_brain_is_a_sample(brain, monkeypatch):
+    no_a10_env(monkeypatch)
     (latency, result, _, seconds), _ = one_replay(monkeypatch)
     assert result.said.startswith("Oh, how lovely.") and 0 < latency < 10 and seconds > 0.5
 
 
 def test_a_replay_with_a_failing_brain_is_never_a_sample(brain, monkeypatch):
+    no_a10_env(monkeypatch)
     brain.script = [USED_UP]
     outcome, spoken = one_replay(monkeypatch)
     assert isinstance(outcome, pipeline.BrainFailed), "a fallback was returned as a reply"
