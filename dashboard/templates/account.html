@@ -135,4 +135,24 @@
   {% endfor %}
   {% endif %}
 </section>
+
+{% if demo and demo.allowed %}
+<section class="panel" id="demo-call" data-testid="demo-call">
+  <h2>Demo call · live</h2>
+  {% if demo.calls %}
+  <p class="sub">Starts A-voice's live_call microphone page at <a href="{{ demo.url }}">{{ demo.url }}</a> for one of this resident's live calls. It listens on this Mac only; the dashboard saves nothing.</p>
+  {% if demo.status.running %}<p class="sub">Running now at <a href="{{ demo.url }}">{{ demo.url }}</a>.</p>{% endif %}
+  {% if demo.status.error %}<p class="warn">Demo call did not start: {{ demo.status.error }}</p>{% endif %}
+  {% for c in demo.calls %}
+  <form method="post" action="/residents/{{ account.resident.id }}/demo-call" class="demo-row">
+    <input type="hidden" name="call_id" value="{{ c.id }}">
+    <span>{{ c.at }} · {{ c.status_words }}</span>
+    <button type="submit">Start demo call</button>
+  </form>
+  {% endfor %}
+  {% else %}
+  <p class="sub">No live call for this resident to attach a demo call to.</p>
+  {% endif %}
+</section>
+{% endif %}
 {% endblock %}
