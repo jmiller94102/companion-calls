@@ -644,3 +644,27 @@ JM: let the rolling-window recording finish; if the Groq judge is still blocked 
 move to a Fireworks-hosted model (Qwen via LiteLLM, different family from the brain). That
 would change the judge model in scoring/judge.py + rubric sha + re-recording: a decision and
 a TEST-CHANGE first, not done now.
+
+## State 2026-12-18 03:10 UTC — B5 done on Gemini 3.5 Flash Lite; track-b-sim merged; track-c-dash restyle merged
+
+B5: Groq qwen/qwen3.8-27b RPD (100 rolling) stalled the recording at 16/48; JM chose (2026-12-17
+night) Gemini 3.5 Flash Lite as the fallback judge (DECISIONS 3f37740: rubric untouched, sha
+edbc314d2cf5; OTHER_FAMILY qwen|gemini; JUDGE_MODEL pinned to gemini/gemini-3.5-flash-lite in the
+test module; default product judge stays Groq qwen). GEMINI_API_KEY pasted by JM into
+companion-sim/.env (never committed). Recording 48/48 at 02:36:50 UTC; replay green: kappa 0.686,
+urgent recall 100% (8/8), known-good 10/10, known-bad 14/14.
+B5 first review FAILED (mutant invalid, rubric not locked, judge_record missing
+assert_data_mode). Main-side fixes: TEST-CHANGE tests/scoring/mutants/B5.sh (new behavioural
+parse_output always-3 mutant) and TEST-CHANGE scripts/integrity.py (GUARDED adds
+scoring/judge_rubric.md; unlocked, edited, relocked) — both delegated, commits 3387701 + 337108c.
+Second review PASS; B5 committed 1541a00; track-b-sim MERGED at 675f217; full make verify on main
+675f217: 1544 passed, 0 failed (15m38s). C-dash Sightline-clean restyle (1833c8b, JM asked)
+MERGED at bc7a56b; full make verify on main bc7a56b: 1544 passed, 0 failed (15m37s).
+First track-c-dash merge attempt failed hook-gate: my own logs/verify-final.log (gitignored but
+scanned) held a pytest node id that looks like a Deepgram token; log moved to /tmp (lesson).
+Delegated TEST-CHANGEs (morning report) add: B5 mutant 3387701; scripts/integrity.py GUARDED
+3387701/337108c. JM-decided (not delegated): B5 judge fallback 3f37740.
+Open: C-dash 6041e71 (two-column home + /trends out-of-baseline dots, JM asked; waiting for JM's
+screenshot approval) -> C-dash merges main, verify-dash + premerge, sha -> merge-queue ->
+one more full make verify on final main. Main dashboard on 8791; board server holds 8765; demo
+launcher 8766.
