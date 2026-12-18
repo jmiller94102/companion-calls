@@ -860,3 +860,6 @@ chapter bar.
   Checked: test_c3_trends 33, test_c2_review enum scan, test_c8_ux 20, test_12_shell 12
   all pass (45 + 97 earlier). Screenshots: /tmp/dash-ux-shots/home-2col.png, trends-2.png.
   JM visual mock only; pending 0-integrator merge after commit.
+- 2026-12-17: merged main into track-c-dash (6d45dd0, hook-gate OK), scripts/premerge.sh OK
+  (291 passed, 21 deselected), make verify-dash 827 passed in 531.13s (whole-page locked
+  /trends tests included). Sha 6d45dd0 sent to 0-integrator; no further commits on branch.
