@@ -197,6 +197,11 @@ def main(argv=None):
     parser.add_argument("--name", default="there", help="name to use when there is no resident row")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args(argv)
+    from dotenv import load_dotenv
+    # Keys and DATA_MODE come from the repo's .env here, without overriding anything the
+    # parent process set: a launcher can spawn this with its own env inherited and never
+    # handles a key itself.
+    load_dotenv(contract.ROOT / ".env")
     contract.assert_data_mode()  # every entry point calls the guard first and logs its line
     context = None
     if args.resident and args.call:
