@@ -205,7 +205,6 @@ def test_unknown_provider_names_are_refused(monkeypatch):
     from voice import providers
     clean_env(monkeypatch)
     monkeypatch.setenv("STT_PROVIDER", "nope")
-    monkeypatch.setenv("STT_PROVIDER", "nope")
     with pytest.raises(ValueError, match="unknown STT_PROVIDER"):
         providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
     monkeypatch.setenv("TTS_PROVIDER", "nope")
@@ -278,3 +277,220 @@ def test_build_gets_its_stt_and_tts_from_the_provider_adapter(monkeypatch):
     assert calls["stt"]["settings_cls"] is pipeline.DeepgramSTTService.Settings
     processors = list(built._processors)
     assert stt in processors and tts in processors
+
+
+def test_setting_seconds_refuses_a_non_number_without_echoing_it(monkeypatch):
+    from voice import pipeline
+    clean_env(monkeypatch)
+    monkeypatch.setenv("LONGEST_PAUSE_S", "soon-ish")
+    with pytest.raises(ValueError) as caught:
+        pipeline._setting_seconds("LONGEST_PAUSE_S", pipeline.LONGEST_PAUSE_S)
+    message = str(caught.value)
+    assert "LONGEST_PAUSE_S" in message
+    assert "soon-ish" not in message
+
+
+def test_number_and_break_seconds_refuse_nan_and_inf(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    for bad in ("nan", "inf", "-inf"):
+        monkeypatch.setenv("ELEVENLABS_SPEED", bad)
+        with pytest.raises(ValueError, match="ELEVENLABS_SPEED"):
+            providers._number("ELEVENLABS_SPEED")
+        monkeypatch.delenv("ELEVENLABS_SPEED")
+        for name in ("ELEVENLABS_BREAK_S", "ELEVENLABS_LONG_BREAK_S"):
+            monkeypatch.setenv(name, bad)
+            with pytest.raises(ValueError, match=name):
+                providers._break_seconds(name, 0.4)
+            with pytest.raises(ValueError, match=name):
+                providers.break_times()
+            monkeypatch.delenv(name)
+
+
+class FailingDeepgram:
+    Settings = FakeSettings
+
+    def __init__(self, **kwargs):
+        raise RuntimeError("deepgram did not start")
+
+
+class FailingKokoro:
+    Settings = FakeSettings
+
+    def __init__(self, **kwargs):
+        raise RuntimeError("kokoro did not start")
+
+
+class LogRecorder:
+    def __init__(self):
+        self.lines = []
+
+    def warning(self, message, *args, **kwargs):
+        self.lines.append(str(message))
+
+
+def test_primary_stt_is_used_when_it_works(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("STT_PROVIDER", "deepgram")
+    stt = providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    assert isinstance(stt, FakeDeepgram)
+
+
+def test_a_failing_primary_stt_falls_back_to_elevenlabs_when_configured(monkeypatch):
+    from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("STT_PROVIDER", "deepgram")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    recorder = LogRecorder()
+    monkeypatch.setattr(providers, "logger", recorder)
+    stt = providers.make_stt(default_cls=FailingDeepgram, settings_cls=FakeSettings)
+    assert isinstance(stt, ElevenLabsRealtimeSTTService)
+    assert len(recorder.lines) == 1
+    assert "deepgram" in recorder.lines[0] and "elevenlabs" in recorder.lines[0]
+    assert "not-a-real-key" not in recorder.lines[0]
+
+
+def test_no_stt_fallback_when_the_elevenlabs_key_is_absent(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("STT_PROVIDER", "deepgram")
+    with pytest.raises(RuntimeError):
+        providers.make_stt(default_cls=FailingDeepgram, settings_cls=FakeSettings)
+
+
+def test_primary_tts_is_used_when_it_works(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "kokoro")
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert isinstance(tts, FakeKokoro)
+
+
+def test_a_failing_primary_tts_falls_back_to_elevenlabs_when_configured(monkeypatch):
+    from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "kokoro")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fakevoiceid123")
+    recorder = LogRecorder()
+    monkeypatch.setattr(providers, "logger", recorder)
+    tts = providers.make_tts(default_cls=FailingKokoro, voice="af_heart")
+    assert isinstance(tts, ElevenLabsTTSService)
+    assert len(recorder.lines) == 1
+    assert "kokoro" in recorder.lines[0] and "elevenlabs" in recorder.lines[0]
+    assert "not-a-real-key" not in recorder.lines[0]
+
+
+def test_no_tts_fallback_without_the_elevenlabs_voice_id(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "kokoro")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    with pytest.raises(RuntimeError):
+        providers.make_tts(default_cls=FailingKokoro, voice="af_heart")
+
+
+def test_a_failing_kokoro_warm_up_falls_back_to_elevenlabs_for_the_call(monkeypatch):
+    from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "kokoro")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fakevoiceid123")
+    monkeypatch.setattr(providers, "_fallback", {"stt": False, "tts": False})
+    recorder = LogRecorder()
+    monkeypatch.setattr(providers, "logger", recorder)
+    asyncio.run(providers.warm_up(FailingKokoro, "af_heart"))
+    assert providers._fallback["tts"] is True
+    assert len(recorder.lines) == 1
+    assert "kokoro" in recorder.lines[0] and "elevenlabs" in recorder.lines[0]
+    assert "not-a-real-key" not in recorder.lines[0]
+    tts = providers.make_tts(default_cls=FailingKokoro, voice="af_heart")
+    assert isinstance(tts, ElevenLabsTTSService)
+
+
+class FailingElevenLabs:
+    Settings = FakeSettings
+
+    def __init__(self, **kwargs):
+        raise RuntimeError("elevenlabs did not start")
+
+
+def test_a_failing_elevenlabs_tts_falls_back_to_kokoro(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("TTS_PROVIDER", "elevenlabs")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fakevoiceid123")
+    monkeypatch.setattr(providers, "ElevenLabsTTSService", FailingElevenLabs)
+    recorder = LogRecorder()
+    monkeypatch.setattr(providers, "logger", recorder)
+    # ElevenLabs cannot be built: kokoro is local and always there.
+    tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert isinstance(tts, FakeKokoro)
+    assert tts.kwargs["settings"].kwargs == {"voice": "af_heart"}
+    assert len(recorder.lines) == 1
+    assert "elevenlabs" in recorder.lines[0] and "kokoro" in recorder.lines[0]
+    assert "not-a-real-key" not in recorder.lines[0]
+    # A missing setting is refused naming it, never masked as a failover.
+    monkeypatch.delenv("ELEVENLABS_VOICE_ID")
+    with pytest.raises(ValueError, match="ELEVENLABS_VOICE_ID"):
+        providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+
+
+def test_a_failing_elevenlabs_stt_falls_back_to_deepgram_only_with_its_key(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv("STT_PROVIDER", "elevenlabs")
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setattr(providers, "ElevenLabsRealtimeSTTService", FailingElevenLabs)
+    # ElevenLabs cannot be built. Without a Deepgram key there is nothing to fall back to.
+    with pytest.raises(RuntimeError):
+        providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    monkeypatch.setenv("DEEPGRAM_API_KEY", "not-a-real-key")
+    recorder = LogRecorder()
+    monkeypatch.setattr(providers, "logger", recorder)
+    stt = providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    assert isinstance(stt, FakeDeepgram)
+    assert stt.kwargs["settings"].kwargs == {"model": "nova-3-general"}
+    assert stt.kwargs["api_key"] == "not-a-real-key"
+    assert len(recorder.lines) == 1
+    assert "elevenlabs" in recorder.lines[0] and "deepgram" in recorder.lines[0]
+    assert "not-a-real-key" not in recorder.lines[0]
+    # A missing setting is refused naming it, never masked as a failover.
+    monkeypatch.delenv(ELEVENLABS_KEY)
+    with pytest.raises(ValueError, match=ELEVENLABS_KEY):
+        providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+
+
+def test_an_unknown_provider_name_is_refused_even_when_elevenlabs_is_configured(monkeypatch):
+    from voice import providers
+    clean_env(monkeypatch)
+    monkeypatch.setenv(ELEVENLABS_KEY, "not-a-real-key")
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "fakevoiceid123")
+    monkeypatch.setenv("DEEPGRAM_API_KEY", "not-a-real-key")
+    recorder = LogRecorder()
+    monkeypatch.setattr(providers, "logger", recorder)
+    monkeypatch.setenv("STT_PROVIDER", "nope")
+    with pytest.raises(ValueError, match="unknown STT_PROVIDER"):
+        providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
+    monkeypatch.setenv("TTS_PROVIDER", "nope")
+    with pytest.raises(ValueError, match="unknown TTS_PROVIDER"):
+        providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
+    assert recorder.lines == []
+
+
+def test_pipeline_warm_up_calls_the_provider_warm_up(monkeypatch):
+    from voice import pipeline, providers
+    calls = []
+
+    async def fake_warm_up(default_cls, voice):
+        calls.append((default_cls, voice))
+
+    monkeypatch.setattr(providers, "warm_up", fake_warm_up)
+    monkeypatch.setattr(pipeline, "_warmed", False)
+    asyncio.run(pipeline._warm_up())
+    assert calls == [(pipeline.KokoroTTSService, pipeline.VOICE)]

@@ -18,6 +18,7 @@ import asyncio
 import collections
 import dataclasses
 import logging
+import math
 import os
 import sys
 import time
@@ -78,12 +79,16 @@ def _setting(name, default):
 
 
 def _setting_seconds(name, default):
-    """A positive number of seconds from a setting, or the default when unset or blank."""
+    """A positive number of seconds from a setting, or the default when unset or blank.
+    A bad value is refused naming the setting only, never echoing what was written."""
     raw = os.environ.get(name, "").strip()
     if not raw:
         return default
-    value = float(raw)
-    if value <= 0:
+    try:
+        value = float(raw)
+    except ValueError:
+        raise ValueError(f"{name} must be a number of seconds") from None
+    if not math.isfinite(value) or value <= 0:
         raise ValueError(f"{name} must be a positive number of seconds")
     return value
 # The voice and prompt come from voice/companion.yaml (docs/architecture-future.md F2).
