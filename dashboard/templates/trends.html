@@ -22,9 +22,9 @@
     {% if m.chart %}
     {% set c = m.chart %}
     <svg class="chart" data-testid="chart" viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-label="{{ m.label }}, values listed below">
-      {% if c.base is not none %}<line data-testid="baseline-line" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ c.base }}" y2="{{ c.base }}" stroke="#8e8e93" stroke-dasharray="4 4"/>{% endif %}
-      <polyline data-testid="trend-line" points="{% for x, y in c.dots %}{{ x }},{{ y }} {% endfor %}" fill="none" stroke="#4f46e5" stroke-width="2"/>
-      {% for x, y in c.dots %}<circle data-testid="dot" cx="{{ x }}" cy="{{ y }}" r="3" fill="#4f46e5"/>{% endfor %}
+      {% if c.base is not none %}<line data-testid="baseline-line" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ c.base }}" y2="{{ c.base }}" stroke="#9ca3af" stroke-dasharray="4 4" stroke-width="1.5"/>{% endif %}
+      <polyline data-testid="trend-line" points="{% for x, y in c.dots %}{{ x }},{{ y }} {% endfor %}" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      {% for xy in c.dots %}{% set outside = m.out[loop.index0] %}<circle data-testid="dot" cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="{{ 4.5 if outside else 3 }}" fill="{{ '#b45309' if outside else '#4f46e5' }}" stroke="#ffffff" stroke-width="{{ 1.5 if outside else 0 }}"/>{% endfor %}
     </svg>
     <ul class="points">
     {% for p in m.points %}

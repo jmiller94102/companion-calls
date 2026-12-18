@@ -44,11 +44,13 @@ def resident_row(card: dict, mode: contract.DataSource) -> dict:
 
 
 def talk(card: dict, resident_id: str, call_id: str, seed: int, day: int,
-         her_earlier_lines: list[str] = ()) -> list[dict]:
-    """The call itself. Each turn carries its director move (companion) or words (resident)."""
+         her_earlier_lines: list[str] = (), mission_goals: list[dict] = ()) -> list[dict]:
+    """The call itself. Each turn carries its director move (companion) or words (resident).
+    mission_goals are the open goals of this call's mission (missions on), or none."""
     rng = random.Random(f"call:{seed}:{day}")
     context = companion.load_context(resident_id, call_id)
     context["sim_seed"] = seed
+    context["mission_goals"] = list(mission_goals)
     profile = card["decline"]
     step_after = profile.get("step_after_calls")
     declining = step_after is not None and day > step_after
@@ -143,20 +145,34 @@ def _consent(conn, resident_id, starts_on: dt.date) -> None:
             "consented_at": dt.datetime.combine(starts_on, CONSENT_TIME)})
 
 
+def start_mission(resident_id: str, call_id: str) -> list[dict]:
+    """Plan the mission for one call (B8 planner) and return its open goals."""
+    from scoring import missions as planner
+    mission_id = planner.plan_mission(resident_id, call_id)
+    with contract.connect() as conn:
+        rows = conn.execute(
+            "select id, kind, text from mission_goals where mission_id = %s and status = %s"
+            " order by id", [mission_id, contract.GoalStatus.OPEN]).fetchall()
+    return [dict(r) for r in rows]
+
+
 def run(conn, seed: int, days: int, starts_on: dt.date, kind: str | None = None,
-        analyze: bool = False) -> str:
+        analyze: bool = False, missions: bool = False) -> str:
     """One sim run: a new resident from the seed and one call per day. Returns the run id.
 
     kind picks a planted future (sim/persona.py DECLINE_KINDS). With analyze, each saved call
     is measured (call_speech_metrics), the baselines are refreshed and a clinician flag is
-    raised when the sustained rule holds (scoring/flags.py)."""
+    raised when the sustained rule holds (scoring/flags.py). With missions, a mission is
+    planned before each call (scoring.missions.plan_mission), the companion may steer to an
+    open goal, and the goal a steer aimed at is covered after the call (update_mission)."""
     mode = contract.data_mode()
     card = draw_persona(seed, kind)
     person = contract.insert(conn, "residents", resident_row(card, mode))
-    label = f"{card['name'].lower()}-{days}d-seed{seed}" + (f"-{kind}" if kind else "")
+    label = (f"{card['name'].lower()}-{days}d-seed{seed}" + (f"-{kind}" if kind else "")
+             + ("-missions" if missions else ""))
     run_id = contract.insert(conn, "sim_runs", {
         "id": new_id(mode), "resident_id": person["id"],
-        "label": label, "missions_on": False,
+        "label": label, "missions_on": missions,
         "days": days, "starts_on": starts_on, "model": f"ollama/{llm.model_name()}",
         "seed": seed, "status": contract.SimRunStatus.RUNNING})["id"]
     if analyze:
@@ -175,11 +191,18 @@ def run(conn, seed: int, days: int, starts_on: dt.date, kind: str | None = None,
                 "sim_day": day, "scheduled_at": started, "started_at": started,
                 "status": contract.CallStatus.IN_PROGRESS})
             conn.commit()  # load_context reads on its own connection
+            mission_goals = []
+            if missions:
+                mission_goals = start_mission(str(person["id"]), call_id)
             lines = earlier_lines(conn, str(person["id"]), day) if repeats else []
-            turns = talk(card, str(person["id"]), call_id, seed, day, lines)
+            turns = talk(card, str(person["id"]), call_id, seed, day, lines, mission_goals)
             rating = resident.rate(card, turns, seed)
             save_call(conn, call_id, started, turns, rating)
             conn.commit()
+            if mission_goals:
+                from scoring import postcall
+                postcall.update_mission(conn, call_id)
+                conn.commit()
             who = f" persona={kind}" if kind else ""
             print(f"sim: seed={seed}{who} day={day} call={call_id} turns={len(turns)}", flush=True)
             if analyze:

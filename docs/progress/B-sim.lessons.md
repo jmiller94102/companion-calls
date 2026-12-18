@@ -100,3 +100,33 @@ Symptom: scoring/flags.py:289,386 the consent gate (_clinician_consent) is only 
 Root cause: the consent gate was tested only as a predicate, never at the DB call sites that write; write=False was never run
 Rule: test every safety gate where it is used (delete it and the test must go red), not only its helper; run every promised branch
 Enforced by: tests/scoring/test_b4_gates.py: no/family-only/withdrawn consent writes no clinician_flags row at raise_flag_if_new or check_resident; write=False returns the flag and writes nothing
+
+## 2026-12-17T23:11:26Z · B-sim · B7 · locked test changed
+Symptom: tests/infra/test_secrets_sentinel_gaps.py: differs from main with no TEST-CHANGE decision on main; tests/voice/fixtures/a6_context_alpha_c101.json: differs from main with no TEST-CHANGE decision on main; tests/voice/mutants/A10.sh: locked on main but the lock is gone here; tests/voice/mutants/A9.sh: locked on main but the lock is gone here; tests/voice/test_a10_settings.py: locked on main but the lock is gone here; tests/voice/test_a10_style.py: locked on main but the lock is gone here; tests/voice/test_a3_brain_offline.py: differs from main with no TEST-CHANGE decision on main; tests/voice/test_a9_empathy.py: locked on main but the lock is gone here; tests/voice/test_a9_guardrail_alignment.py: locked on main but the lock is gone here
+Root cause: ran progress.py check B7 on track-b-sim without merging main first; main had moved ahead (track-a-voice and track-c-dash merged), so integrity.against("main") saw main's newer locks and locked files as tampered
+Rule: git merge main --no-ff before locking, checking or premerge, every time main has moved
+Enforced by: the tamper gate in progress.py check (integrity.against("main")) and scripts/premerge.sh after git merge main
+
+## 2026-12-17T23:22:20Z · B-sim · B7 · check command changed or weakened
+Symptom: differs from the locked command
+Root cause: the progress state json still held the old 60-day B7 check text from before the TEST-CHANGE on main; the lock had the new 21-day command, so progress.py check saw a mismatch
+Rule: after merging a MILESTONES TEST-CHANGE, run progress.py init to reload the check text before progress.py check
+Enforced by: the check-command gate in progress.py check (state check text must equal the locked command)
+
+## 2026-12-17T23:23:47Z · B-sim · B7 · locked test changed
+Symptom: tests/dash/mutants/C8.sh: locked on main but the lock is gone here; tests/dash/test_c8_ux.py: locked on main but the lock is gone here
+Root cause: main moved again between my merge and the check (C8 merged with new locks), so against("main") saw locks missing here
+Rule: merge main and run progress.py check in the same minute while main is actively merging; re-check git log HEAD..main right before the check
+Enforced by: the tamper gate in progress.py check (integrity.against("main"))
+
+## 2026-12-17T23:27:00Z · B-sim · B7 · check failed
+Symptom: exit 1; psycopg.OperationalError: the connection is lost
+Root cause: I ran git merge main while the B7 sim.run was in flight; the merge hook-gate runs tests/contract/test_fake_dbs.py, which runs seed.py --create-all and resets all four fake databases including companion_fake_b, so the running sim lost its connection
+Rule: never run git merge, make verify-sim, seed.py or any hook-gate while a sim.run check is in flight on companion_fake_b; merge main before starting the check and hold merges until it ends
+Enforced by: the hook-gate itself (seed.py --create-all resets the fake DBs); the B7 check must be run right after the merge, with no merge during it
+
+## 2026-12-18T03:33:17Z · B-sim · B5 · review failed
+Symptom: 1) tests/scoring/mutants/B5.sh: the sed puts bare empathy=3 inside a dict literal (SyntaxError), so the check goes red on import failure; a working always-3 at that DB-write site would not turn this replayed check red at all. 2) scoring/judge_rubric.md is not in any lock file though the pass rule requires rubric in a locked file. 3) scoring/judge_record.py is a new entry point that connects to the
+Root cause: the B5 mutant edited a line the replayed check never runs (write_review) and produced a SyntaxError, so its red proved nothing; the rubric was never added to a lock file; the new recorder entry point skipped assert_data_mode()
+Rule: a mutant must break the behaviour the check exercises and still import cleanly (prove the red comes from an assertion); a pass rule that says locked file needs the file in a lock, not only a sha inside another locked file; every new entry point calls contract.assert_data_mode() first
+Enforced by: B5.sh will mutate judge.parse_output (the function the replay calls) to force all five scores to 3, with a grep guard; judge_record.record() calls contract.assert_data_mode() before anything else; rubric to be locked on main under docs/rubrics/ (0-integrator)

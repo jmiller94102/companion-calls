@@ -58,7 +58,10 @@ def trend(column, label, places, calls, baseline):
             "end": baseline["window_end_on"]},
         "points": [{"id": c["call_id"], "at": c["scheduled_at"], "data_source": c["data_source"],
                     "value": rounded(c[column], places)} for c in have],
-        "chart": chart([(c["scheduled_at"], c[column]) for c in have], median) if have else None}
+        "chart": chart([(c["scheduled_at"], c[column]) for c in have], median) if have else None,
+        # a dot outside the baseline median +/- spread is the one worth colouring
+        "out": [bool(median is not None and baseline.get("spread") is not None
+                     and abs(c[column] - median) > baseline["spread"]) for c in have]}
 
 
 def resident_trends(conn, sources):

@@ -611,3 +611,71 @@ try the network (local guard refuses); test_a10_settings fallback test sees DEEP
 from .env). Not product bugs. TEST-CHANGE c6515dc on main for the six files (env isolation,
 assertions unchanged); A-voice fork fixing, verify-voice with the six vars exported,
 premerge, sha; then I merge (no commits during merge!) and re-run full make verify.
+
+## State 2026-12-18 00:18 UTC
+
+track-a-voice MERGED cleanly at f00a8e1 (5de365e: env isolation for six voice test files,
+live_call loads .env itself). Full make verify on main running (background, ~13 min).
+Lesson recorded: no commits on main while merge-queue/hook-gate runs. Pending: B5 resumes
+00:25:40 UTC (35 requests) then replay numbers; B7 check ~00:25 + mutant ~00:36; C-dash
+launcher + timestamp commits (sha coming) to merge after verify; then B5 verify-sim + commit,
+merge track-b-sim, final make verify.
+
+## State 2026-12-18 00:34 UTC
+
+Full make verify on main: 1533 passed, 0 failed (15m16s). track-c-dash MERGED cleanly at
+feff89e (--no-ff; 6112289 timestamp column, c430fe7 launcher, a23b1cd port 8766). Main
+dashboard restarted on 8791 (200). Remaining: B-sim B5 recording resumes 00:40:25 UTC
+(35 requests), replay numbers, lock/check/pack/review, verify-sim, commit B7+B5 -> merge
+track-b-sim -> final full make verify.
+
+## State 2026-12-18 00:45 UTC
+
+Everything on main is merged and verified (last full verify 1533 passed at f00a8e1; track-c-dash
+merged feff89e, dashboard restarted on 8791). Waiting only on B-sim: B5 recording auto-resumes
+on the rolling Groq window (15/48 at 00:45; expect all 48 ~01:00-01:10 UTC), then replay numbers,
+lock B5, check, pack, reviewer, verify-sim, commits for B7+B5 -> I merge track-b-sim and run the
+final full make verify. Main .env is DATA_MODE=fake; the demo-call launcher panel is live-only
+(needs a live-mode dashboard to show; live resident Nora Fielding, live call from 06).
+
+## Note 2026-12-18 00:50 UTC — JM: let B5 finish; if Groq stays blocked, move the judge to Fireworks-hosted
+
+JM: let the rolling-window recording finish; if the Groq judge is still blocked when needed,
+move to a Fireworks-hosted model (Qwen via LiteLLM, different family from the brain). That
+would change the judge model in scoring/judge.py + rubric sha + re-recording: a decision and
+a TEST-CHANGE first, not done now.
+
+## State 2026-12-18 03:10 UTC — B5 done on Gemini 3.5 Flash Lite; track-b-sim merged; track-c-dash restyle merged
+
+B5: Groq qwen/qwen3.8-27b RPD (100 rolling) stalled the recording at 16/48; JM chose (2026-12-17
+night) Gemini 3.5 Flash Lite as the fallback judge (DECISIONS 3f37740: rubric untouched, sha
+edbc314d2cf5; OTHER_FAMILY qwen|gemini; JUDGE_MODEL pinned to gemini/gemini-3.5-flash-lite in the
+test module; default product judge stays Groq qwen). GEMINI_API_KEY pasted by JM into
+companion-sim/.env (never committed). Recording 48/48 at 02:36:50 UTC; replay green: kappa 0.686,
+urgent recall 100% (8/8), known-good 10/10, known-bad 14/14.
+B5 first review FAILED (mutant invalid, rubric not locked, judge_record missing
+assert_data_mode). Main-side fixes: TEST-CHANGE tests/scoring/mutants/B5.sh (new behavioural
+parse_output always-3 mutant) and TEST-CHANGE scripts/integrity.py (GUARDED adds
+scoring/judge_rubric.md; unlocked, edited, relocked) — both delegated, commits 3387701 + 337108c.
+Second review PASS; B5 committed 1541a00; track-b-sim MERGED at 675f217; full make verify on main
+675f217: 1544 passed, 0 failed (15m38s). C-dash Sightline-clean restyle (1833c8b, JM asked)
+MERGED at bc7a56b; full make verify on main bc7a56b: 1544 passed, 0 failed (15m37s).
+First track-c-dash merge attempt failed hook-gate: my own logs/verify-final.log (gitignored but
+scanned) held a pytest node id that looks like a Deepgram token; log moved to /tmp (lesson).
+Delegated TEST-CHANGEs (morning report) add: B5 mutant 3387701; scripts/integrity.py GUARDED
+3387701/337108c. JM-decided (not delegated): B5 judge fallback 3f37740.
+Open: C-dash 6041e71 (two-column home + /trends out-of-baseline dots, JM asked; waiting for JM's
+screenshot approval) -> C-dash merges main, verify-dash + premerge, sha -> merge-queue ->
+one more full make verify on final main. Main dashboard on 8791; board server holds 8765; demo
+launcher 8766.
+
+## State 2026-12-18 05:00 UTC — ALL DONE on main 71dc3f8
+
+track-c-dash 6d45dd0 (two-column Sightline home + /trends out-of-baseline dots; verify-dash
+827 passed, premerge OK) MERGED at 71dc3f8. Final full make verify on main 71dc3f8: 1544
+passed, 191 deselected, 0 failed, exit 0 (15m00s); make audit passed (188 locked files).
+All milestones on main are DONE and merged: A-voice (A1-A10), B-sim (B1-B8, B7, B5), C-dash
+(C1-C8 + restyle + home/trends), 0-integrator harness/journeys. Main dashboard on 8791.
+Nothing pushed. Morning report list of delegated TEST-CHANGEs is in the sections above plus
+B5 mutant 3387701 and scripts/integrity.py GUARDED 3387701/337108c; JM-decided B5 judge
+fallback (Gemini 3.5 Flash Lite) 3f37740.
