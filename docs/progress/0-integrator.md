@@ -620,3 +620,11 @@ Lesson recorded: no commits on main while merge-queue/hook-gate runs. Pending: B
 00:25:40 UTC (35 requests) then replay numbers; B7 check ~00:25 + mutant ~00:36; C-dash
 launcher + timestamp commits (sha coming) to merge after verify; then B5 verify-sim + commit,
 merge track-b-sim, final make verify.
+
+## State 2026-12-18 00:34 UTC
+
+Full make verify on main: 1533 passed, 0 failed (15m16s). track-c-dash MERGED cleanly at
+feff89e (--no-ff; 6112289 timestamp column, c430fe7 launcher, a23b1cd port 8766). Main
+dashboard restarted on 8791 (200). Remaining: B-sim B5 recording resumes 00:40:25 UTC
+(35 requests), replay numbers, lock/check/pack/review, verify-sim, commit B7+B5 -> merge
+track-b-sim -> final full make verify.
