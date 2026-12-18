@@ -422,6 +422,21 @@
   .meter { height: 5px; }
   .meter > span { background: var(--accent); }
   .sentiment-bar { height: 10px; border-radius: 5px; }
+  /* home: two columns like Sightline - caseload on the left, needs-attention feed on the right */
+  .home-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px;
+               align-items: start; }
+  .home-main { min-width: 0; }
+  .home-side { position: sticky; top: 72px; background: var(--cell); border: 1px solid var(--sep);
+               border-radius: 12px; padding: 14px 14px 6px; }
+  .home-side .section-title { margin: 4px 0 12px; font-size: 15px; }
+  .home-side .warn-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+  .home-side .warn-card { padding: 10px 12px; }
+  .home-side .calm, .home-side .calm { margin: 0 0 12px; }
+  .home-main .tiles { margin-top: 14px; }
+  @media (max-width: 1100px) {
+    .home-cols { grid-template-columns: 1fr; }
+    .home-side { position: static; }
+  }
 
   @media (max-width: 900px) {
     body.shell-app main { margin-left: 0; padding: 0 16px 40px; }
