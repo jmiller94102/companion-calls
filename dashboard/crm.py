@@ -693,8 +693,15 @@ def call_visuals(conn, sources, call_id, reviews):
     feedback = feedback_of(call["mood"] if call else None, checkin,
                            judge_average(reviews[0] if reviews else None))
     feedback["pass"] = reviews[0]["pass"] if reviews else None
+    # Each bubble's time: the turn's stored start offset from the call start, as m:ss.
+    turn_times = {}
+    for t in turns:
+        ms = t["started_ms"]
+        if ms is not None:
+            turn_times[t["turn_no"]] = f"{ms // 60000}:{(ms // 1000) % 60:02d}"
     return {"tracks": call_tracks(turns, call["duration_s"] if call else None),
             "scores": score_rows(reviews), "sentiment": sentiment_of(reviews),
             "feedback": feedback, "mission": call_mission(conn, sources, call_id),
+            "turn_times": turn_times,
             "models": call_models(conn, sources, call_id)}
 
