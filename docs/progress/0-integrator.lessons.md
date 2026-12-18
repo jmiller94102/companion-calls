@@ -196,3 +196,15 @@ Symptom: 06 review FAIL (2026-12-17): the check sets os.environ DATA_MODE=live a
 Root cause: the draft 06 check set DATA_MODE=live at module level; pytest imports every collected module, so the setting leaked into the whole make verify process (and the draft was written in a worktree that never ran make verify with it)
 Rule: a test that needs another data mode sets it inside its own tests only (monkeypatch fixture), never at module import; run make verify with a new check file in the tree before locking or reviewing it
 Enforced by: TEST-CHANGE 2026-12-17 for tests/integration/test_06_live_skeleton.py (autouse monkeypatch fixture), relocked with 06; re-run check 06, make verify, re-review
+
+## 2026-12-18T00:18:00Z · 0-integrator · merge commit swallowed by a concurrent commit on main
+Symptom: merge-queue track-a-voice and track-c-dash both ended "FAILED hook verify; aborted" with `fatal: update_ref failed for ref 'HEAD' ... is at <my commit> but expected <old head>`; my docs commits 8f6c53f and 7db21ff each contained the track's staged files (8 and 5 files).
+Root cause: I committed on main while merge-queue's `git merge --no-ff` was inside its hook-gate (changes staged in the index); my commit took the staged index and moved HEAD, so the merge's own commit could not update the ref and aborted. Content landed on main as a regular commit (tree identical, hook-gate passed on it), but no --no-ff merge commit.
+Rule: never run git add/commit on main while a merge-queue, hook-gate or git merge is running; do doc edits in the working tree and commit only after the merge-queue has exited (its "all done" or "FAILED" line).
+Enforced by: waiting for the merge-queue task notification before any commit on main; check `pgrep -fl "merge-queue|hook-gate"` first
+
+## 2026-12-18T03:05:00Z · 0-integrator · hook-gate failed on my own verify log inside the repo
+Symptom: merge-queue track-c-dash aborted: the secrets scan test test_this_folder_holds_no_key failed, "logs/verify-final.log:1781-1782: looks like a Deepgram token" — two pytest PASSED lines for parametrized tests in the sentinel gaps file whose ids carry a fake token string.
+Root cause: I redirected `make verify` output into logs/verify-final.log. logs/ is gitignored but secrets_scan.py scans the folder, not only git-tracked files, so any fake key shape printed in a test id in my log fails the gate.
+Rule: write verify/check logs outside the repo (/tmp), never into logs/ or anywhere under the repo root, and move any old log out before a hook-gate or audit run.
+Enforced by: logs moved to /tmp; the retry of merge-queue track-c-dash passed hook-gate (merged bc7a56b).

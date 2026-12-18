@@ -803,3 +803,63 @@ chapter bar.
 - Locked C8 20 passed, test_c2_pages 62 passed, enum scan passed, audit passed, secrets scan
   passed. Committed separately after ec6e752; full verify-dash to run after 0-integrator's
   merge of ec6e752.
+
+# Compact message bubbles (2026-12-17, JM request)
+
+- page.html only: .turn margin 4px, .msg padding 6px 12px 7px, radius 18px, .said line-height
+  1.3, move line 12px. The turn number and name (b inside .msg-meta) stay in the DOM for the
+  locked checks and screen readers but are visually hidden (clip box), so bubbles show only
+  the words (plus the move line on companion bubbles).
+- Locked test_c2_pages turn tests (3) and C8 (20) passed; audit passed; secrets scan passed.
+  No verify-dash run (0-integrator: main's full make verify covers it).
+
+# Bubble timestamps (2026-12-17, JM request)
+
+- Each turn bubble shows its stored start time as m:ss (turns.started_ms offset from the call
+  start), bottom-right in small type (white-ish on the blue companion bubbles). Times are real
+  stored offsets, not simulated; omitted when started_ms is null. crm.call_visuals returns
+  turn_times; call.html renders .msg-time; page.html styles it.
+- Locked tests (turn tests, C8, enum scan) passed; audit passed; secrets scan passed.
+
+# Timestamp third column + demo-call launcher (2026-12-17, JM; decision 7db21ff on main)
+
+- page.html / call.html: .msg-time moved outside the bubble (third column: right of resident
+  bubbles, left of companion bubbles via flex row-reverse); .turn margin 2px, .msg padding
+  4px 10px 5px radius 16px, .said 14px/1.25, move line 11px. No locked id changed.
+- Demo-call launcher (DECISIONS 7db21ff, A-voice OK to spawn voice.testing.live_call):
+  dashboard/demo_call.py: allowed(mode) only for DataSource.LIVE; panel(conn, mode,
+  resident_id) lists the resident's live calls only in live mode (plus running/error status);
+  live_call(conn, resident, call) true only when the call is the resident's and both rows are
+  data_source live; start() refuses outside live mode, reuses a running page, refuses when
+  port 8765 is taken on 127.0.0.1, spawns [venv python, -m voice.testing.live_call,
+  --resident, --call, --port] with cwd repo root and the dashboard env inherited (no key in
+  argv/logs), stderr to a temp file; a startup refusal's last stderr line is kept and shown
+  in the panel.
+  app.py: POST /residents/{resident_id}/demo-call with the origin check, 404 in fake/sim,
+  400 for a bad call id, 404 unless live_call(...), then start() and redirect to
+  /residents/{id}#demo-call. GET account passes demo=demo_call.panel(...).
+  account.html: "Demo call · live" panel (data-testid demo-call) with one form per live call;
+  hidden in fake/sim (panel and route absent).
+- Checked: locked C8 20, test_c2_pages 62, test_c2_banner, test_12_shell 12 (with venv on
+  PATH), enum scan; fake mode: panel absent, POST 404, start() spawns nothing; stubbed live
+  start: correct interpreter, cwd, argv, reuse; audit and secrets scan passed. No verify-dash
+  (0-integrator: main's full verify covers it).
+- Port change (DECISIONS d4b7c6c on main): the board server holds 8765, so the launcher
+  default port is now 8766 (URL http://127.0.0.1:8766/, --port 8766, refuses if 8766 is
+  taken); DEMO_CALL_PORT still overrides. Panel link follows demo.url.
+- 2026-12-17 (JM ask: two-column home like Sightline; better trends graphs):
+  home.html: same elements and testids, now inside .home-cols: left column = tiles, caseload
+  table, More views; right column = sticky white panel with Needs attention feed (warning
+  cards in one column). page.html adds .home-cols/.home-main/.home-side rules (340px side,
+  collapses to one column under 1100px).
+  trends.html + panels.py: trend() adds "out": one bool per point, true when the raw value
+  is outside baseline median +/- spread (plain code, None-safe). Trend line indigo #4f46e5
+  2.5px round joins; baseline dashed #9ca3af 1.5px; dots outside the spread are amber
+  #b45309 r=4.5 with white ring, the rest indigo r=3. No new elements, text or testids;
+  no enum literals (stroke-width 0 instead of a none string).
+  Checked: test_c3_trends 33, test_c2_review enum scan, test_c8_ux 20, test_12_shell 12
+  all pass (45 + 97 earlier). Screenshots: /tmp/dash-ux-shots/home-2col.png, trends-2.png.
+  JM visual mock only; pending 0-integrator merge after commit.
+- 2026-12-17: merged main into track-c-dash (6d45dd0, hook-gate OK), scripts/premerge.sh OK
+  (291 passed, 21 deselected), make verify-dash 827 passed in 531.13s (whole-page locked
+  /trends tests included). Sha 6d45dd0 sent to 0-integrator; no further commits on branch.
