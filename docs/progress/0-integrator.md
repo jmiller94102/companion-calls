@@ -668,3 +668,14 @@ Open: C-dash 6041e71 (two-column home + /trends out-of-baseline dots, JM asked; 
 screenshot approval) -> C-dash merges main, verify-dash + premerge, sha -> merge-queue ->
 one more full make verify on final main. Main dashboard on 8791; board server holds 8765; demo
 launcher 8766.
+
+## State 2026-12-18 05:00 UTC — ALL DONE on main 71dc3f8
+
+track-c-dash 6d45dd0 (two-column Sightline home + /trends out-of-baseline dots; verify-dash
+827 passed, premerge OK) MERGED at 71dc3f8. Final full make verify on main 71dc3f8: 1544
+passed, 191 deselected, 0 failed, exit 0 (15m00s); make audit passed (188 locked files).
+All milestones on main are DONE and merged: A-voice (A1-A10), B-sim (B1-B8, B7, B5), C-dash
+(C1-C8 + restyle + home/trends), 0-integrator harness/journeys. Main dashboard on 8791.
+Nothing pushed. Morning report list of delegated TEST-CHANGEs is in the sections above plus
+B5 mutant 3387701 and scripts/integrity.py GUARDED 3387701/337108c; JM-decided B5 judge
+fallback (Gemini 3.5 Flash Lite) 3f37740.
