@@ -637,3 +637,10 @@ on the rolling Groq window (15/48 at 00:45; expect all 48 ~01:00-01:10 UTC), the
 lock B5, check, pack, reviewer, verify-sim, commits for B7+B5 -> I merge track-b-sim and run the
 final full make verify. Main .env is DATA_MODE=fake; the demo-call launcher panel is live-only
 (needs a live-mode dashboard to show; live resident Nora Fielding, live call from 06).
+
+## Note 2026-12-18 00:50 UTC — JM: let B5 finish; if Groq stays blocked, move the judge to Fireworks-hosted
+
+JM: let the rolling-window recording finish; if the Groq judge is still blocked when needed,
+move to a Fireworks-hosted model (Qwen via LiteLLM, different family from the brain). That
+would change the judge model in scoring/judge.py + rubric sha + re-recording: a decision and
+a TEST-CHANGE first, not done now.
