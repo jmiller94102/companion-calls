@@ -885,3 +885,7 @@ JM asked C-dash to build the parked demo-call launcher. Interface, logged before
 - The entry point voice.testing.live_call calls contract.assert_data_mode() first and reads context with precall.load_context; it names no key. Tests: in fake/sim the button is absent and the route refuses without spawning anything; the live path is tested with the spawn function stubbed (no process, no network).
 A-voice is asked to confirm that the dashboard may spawn voice.testing.live_call as the entry point (or name a better one). C-dash prepares the code in its working tree; it commits only after the current merge (f44e8b6) and this decision.
 Affects: C-dash (dashboard), A-voice (live_call entry point), 0-integrator. Contract change: no.
+
+## 2026-12-18 · 0-integrator · C-dash launcher port: 8766, not 8765 (the board server listens on 127.0.0.1:8765)
+The board server (scripts/board_server.py) is running on 127.0.0.1:8765, so the demo-call launcher's port 8765 would always refuse. The launcher starts `python -m voice.testing.live_call --resident <id> --call <id> --port 8766` and links to http://127.0.0.1:8766/ (127.0.0.1 only, one at a time, refuses if 8766 is taken). Everything else in the entry above stands. C-dash changes the port constant in dashboard/demo_call.py and the panel link before committing c430fe7's successor.
+Affects: C-dash (dashboard), A-voice (live_call --port). Contract change: no.
