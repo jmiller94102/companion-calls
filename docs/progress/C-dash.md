@@ -844,3 +844,6 @@ chapter bar.
   PATH), enum scan; fake mode: panel absent, POST 404, start() spawns nothing; stubbed live
   start: correct interpreter, cwd, argv, reuse; audit and secrets scan passed. No verify-dash
   (0-integrator: main's full verify covers it).
+- Port change (DECISIONS d4b7c6c on main): the board server holds 8765, so the launcher
+  default port is now 8766 (URL http://127.0.0.1:8766/, --port 8766, refuses if 8766 is
+  taken); DEMO_CALL_PORT still overrides. Panel link follows demo.url.

@@ -18,7 +18,7 @@ import zoneinfo
 
 from db import contract
 
-PORT = int(os.environ.get("DEMO_CALL_PORT", "8765"))
+PORT = int(os.environ.get("DEMO_CALL_PORT", "8766"))
 URL = f"http://127.0.0.1:{PORT}/"
 _state = {"proc": None, "stderr": None, "error": None}
 
