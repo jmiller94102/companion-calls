@@ -67,7 +67,7 @@
     {% for track in visuals.tracks.tracks %}
     <line x1="10" x2="{{ visuals.tracks.width - 10 }}" y1="{{ track.segments[0].y + 9 if track.segments else 23 }}" y2="{{ track.segments[0].y + 9 if track.segments else 23 }}" stroke="#e3e3ea" stroke-width="1"/>
     {% for seg in track.segments %}
-    <rect x="{{ seg.x }}" y="{{ seg.y }}" width="{{ seg.w }}" height="18" rx="5" fill="{{ '#4f46e5' if track.who == Speaker.RESIDENT else '#0f766e' }}"><title>Turn {{ seg.turn_no }}</title></rect>
+    <rect x="{{ seg.x }}" y="{{ seg.y }}" width="{{ seg.w }}" height="18" rx="5" fill="{{ '#4f46e5' if track.who == Speaker.RESIDENT else '#475569' }}"><title>Turn {{ seg.turn_no }}</title></rect>
     {% endfor %}
     {% endfor %}
     {% for mk in visuals.tracks.markers %}
