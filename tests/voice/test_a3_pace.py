@@ -146,6 +146,10 @@ class ChattyEars(FrameProcessor):
 
 
 def test_words_heard_in_a_burst_cost_one_draft(brain, monkeypatch):
+    # Independent of the developer's .env: the A10 settings are off for this check.
+    for name in ("SPEAKING_STYLE", "BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL",
+                 "FIREWORKS_REASONING_EFFORT", "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(pipeline, "Deepgram", ChattyEars)
     audio, _ = locked.her_speech(locked.CLIPS[0])
     offline = types.SimpleNamespace(respond=lambda microphone, speaker: pipeline.respond(
