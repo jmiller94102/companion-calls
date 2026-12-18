@@ -1,5 +1,9 @@
 {
   "files": {
+    "scoring/judge_rubric.md": {
+      "milestone": "B5",
+      "sha256": "edbc314d2cf5e4f1dbcde1733e23ba93474c634e76926b8fe3dec46dbb8adfcd"
+    },
     "sim/thresholds.yaml": {
       "milestone": "B4",
       "sha256": "261bd5183b1139e335c1f0586b3ed48b570efa28d4f9c1e4504b6036b18d66cc"
@@ -8,6 +12,11 @@
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/b2_labels.json \u00b7 t15: the cat Biscuit is not a person",
       "milestone": "B2",
       "sha256": "10dd5707bc545fadec06eccbab137e3ff3af2af38d563e6b9006b5589e1a9296"
+    },
+    "tests/scoring/b5_labels.json": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b5_judge.py tests/scoring/b5_labels.json tests/scoring/recorded/b5_judge.json tests/scoring/mutants/B5.sh \u00b7 B5 test files were locked under B7 by mistake; unlock to relock under B5 (the recording file changes with the third recording)",
+      "milestone": "B5",
+      "sha256": "5709c1c1c9c3ee94c18e7044c3349c59284df42087e6f7462b77acb9215cafa5"
     },
     "tests/scoring/mutants/B2.sh": {
       "milestone": "B2",
@@ -22,6 +31,11 @@
       "milestone": "B4",
       "sha256": "f4a576300fe3821dcbd8e1be485eaa8a288b4807357f4e3eee418c2e406217c5"
     },
+    "tests/scoring/mutants/B5.sh": {
+      "changed_by_decision": "2026-12-18 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/mutants/B5.sh \u00b7 B5 mutant was invalid; replace with a behavioural mutation in parse_output",
+      "milestone": "B5",
+      "sha256": "8e020f80ee53b6e87cb11e8ed7716ab4e206d532cb7d36c596cf05bbdbcb06bd"
+    },
     "tests/scoring/recorded/b2_extractor.json": {
       "milestone": "B2",
       "sha256": "d8bc24670eb2409475d62525aef93f1007d08a378e4d95f342fcafd17fc56d76"
@@ -29,6 +43,11 @@
     "tests/scoring/recorded/b2_guards.json": {
       "milestone": "B2",
       "sha256": "61c72290ba58e921f15f0fd58bb86207e4cba11840d985a2712ede3eefa66a66"
+    },
+    "tests/scoring/recorded/b5_judge.json": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b5_judge.py tests/scoring/b5_labels.json tests/scoring/recorded/b5_judge.json tests/scoring/mutants/B5.sh \u00b7 B5 test files were locked under B7 by mistake; unlock to relock under B5 (the recording file changes with the third recording)",
+      "milestone": "B5",
+      "sha256": "c7d9f5c05d8666fa1960858bfb1bfa0d464e72a4d0dd48b9f30952acf669dc1d"
     },
     "tests/scoring/test_b2_extractor.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b2_extractor.py \u00b7 add cases for B2's review findings",
@@ -66,9 +85,18 @@
       "milestone": "B8",
       "sha256": "cbbf951d11f1e47523bc0b5e8331cf3220fa9ac9779a95bb8d7098acec6c0c25"
     },
+    "tests/scoring/test_b5_judge.py": {
+      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/scoring/test_b5_judge.py tests/scoring/b5_labels.json tests/scoring/recorded/b5_judge.json tests/scoring/mutants/B5.sh \u00b7 B5 test files were locked under B7 by mistake; unlock to relock under B5 (the recording file changes with the third recording)",
+      "milestone": "B5",
+      "sha256": "27b1952217a47a8ed4bd2d0e2fcf505073dcbab3c7a943d6b218e7bc397d466f"
+    },
     "tests/sim/mutants/B1.sh": {
       "milestone": "B1",
       "sha256": "8efa4033d0881857ae949343e06989014c00e7224de5f9ae2627abb047f5f731"
+    },
+    "tests/sim/mutants/B7.sh": {
+      "milestone": "B7",
+      "sha256": "9855479098c4d3cf0a3b587705cbcec9dfd7ea7c2be13a33239a2d121a0e27cd"
     },
     "tests/sim/mutants/B8.sh": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/mutants/B8.sh tests/sim/test_b8_planner.py \u00b7 B8's mutant never matches and three test-side fixture bugs",
@@ -99,6 +127,10 @@
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/test_b1_one_day.py \u00b7 count only chats; the unload comes first",
       "milestone": "B1",
       "sha256": "1596dc8058410eacec949e6a0f5c572343aa3566cff3632fe09dc7ceee0f0f1b"
+    },
+    "tests/sim/test_b7_steering.py": {
+      "milestone": "B7",
+      "sha256": "339efeb66c8beb57ff1186a4bf90b871f144f6b5de14700359f3229fad860ab5"
     },
     "tests/sim/test_b8_planner.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/sim/mutants/B8.sh tests/sim/test_b8_planner.py \u00b7 B8's mutant never matches and three test-side fixture bugs",
@@ -134,6 +166,20 @@
       "min_passed": 1,
       "mutant": "tests/scoring/mutants/B4.sh",
       "red_first": "exit 2"
+    },
+    "B5": {
+      "check": "pytest tests/scoring/test_b5_judge.py",
+      "head": "bd5afe13c53f4d6b956efefc01bc119a7c63afb8",
+      "min_passed": 8,
+      "mutant": "tests/scoring/mutants/B5.sh",
+      "red_first": "skipped: judge wiring landed in B8; the check passes on the recorded Gemini replies and the mutant proves it can fail"
+    },
+    "B7": {
+      "check": "python -m sim.run --all --days 21 --seeds 7 --missions both --assert sim/thresholds.yaml",
+      "head": "ecc3666696c70a2b8873525bc98235ae1477b8a4",
+      "min_passed": 1,
+      "mutant": "tests/sim/mutants/B7.sh",
+      "red_first": "exit 1"
     },
     "B8": {
       "check": "pytest tests/sim/test_b8_planner.py",

@@ -611,3 +611,36 @@ try the network (local guard refuses); test_a10_settings fallback test sees DEEP
 from .env). Not product bugs. TEST-CHANGE c6515dc on main for the six files (env isolation,
 assertions unchanged); A-voice fork fixing, verify-voice with the six vars exported,
 premerge, sha; then I merge (no commits during merge!) and re-run full make verify.
+
+## State 2026-12-18 00:18 UTC
+
+track-a-voice MERGED cleanly at f00a8e1 (5de365e: env isolation for six voice test files,
+live_call loads .env itself). Full make verify on main running (background, ~13 min).
+Lesson recorded: no commits on main while merge-queue/hook-gate runs. Pending: B5 resumes
+00:25:40 UTC (35 requests) then replay numbers; B7 check ~00:25 + mutant ~00:36; C-dash
+launcher + timestamp commits (sha coming) to merge after verify; then B5 verify-sim + commit,
+merge track-b-sim, final make verify.
+
+## State 2026-12-18 00:34 UTC
+
+Full make verify on main: 1533 passed, 0 failed (15m16s). track-c-dash MERGED cleanly at
+feff89e (--no-ff; 6112289 timestamp column, c430fe7 launcher, a23b1cd port 8766). Main
+dashboard restarted on 8791 (200). Remaining: B-sim B5 recording resumes 00:40:25 UTC
+(35 requests), replay numbers, lock/check/pack/review, verify-sim, commit B7+B5 -> merge
+track-b-sim -> final full make verify.
+
+## State 2026-12-18 00:45 UTC
+
+Everything on main is merged and verified (last full verify 1533 passed at f00a8e1; track-c-dash
+merged feff89e, dashboard restarted on 8791). Waiting only on B-sim: B5 recording auto-resumes
+on the rolling Groq window (15/48 at 00:45; expect all 48 ~01:00-01:10 UTC), then replay numbers,
+lock B5, check, pack, reviewer, verify-sim, commits for B7+B5 -> I merge track-b-sim and run the
+final full make verify. Main .env is DATA_MODE=fake; the demo-call launcher panel is live-only
+(needs a live-mode dashboard to show; live resident Nora Fielding, live call from 06).
+
+## Note 2026-12-18 00:50 UTC — JM: let B5 finish; if Groq stays blocked, move the judge to Fireworks-hosted
+
+JM: let the rolling-window recording finish; if the Groq judge is still blocked when needed,
+move to a Fireworks-hosted model (Qwen via LiteLLM, different family from the brain). That
+would change the judge model in scoring/judge.py + rubric sha + re-recording: a decision and
+a TEST-CHANGE first, not done now.
