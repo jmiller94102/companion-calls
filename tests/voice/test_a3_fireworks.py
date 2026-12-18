@@ -29,6 +29,10 @@ def test_groq_is_still_the_brain_by_default(monkeypatch):
 
 
 def test_fireworks_brain_uses_its_own_model_url_and_key(monkeypatch):
+    # Independent of the developer's .env: the A10 settings are off for this check.
+    for name in ("SPEAKING_STYLE", "BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL",
+                 "FIREWORKS_REASONING_EFFORT", "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
     seen = asked(monkeypatch, "FIREWORKS_API_KEY")
     assert seen["model"].startswith("fireworks_ai/")
     assert seen["api_base"] == "https://api.fireworks.ai/inference/v1"

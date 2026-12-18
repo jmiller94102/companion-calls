@@ -25,7 +25,8 @@ def clean_env(monkeypatch):
                  "LONGEST_PAUSE_S", "SPEAKING_STYLE", "STT_PROVIDER", "TTS_PROVIDER",
                  "ELEVENLABS_STT_MODEL", "ELEVENLABS_TTS_MODEL", "ELEVENLABS_VOICE_ID",
                  "ELEVENLABS_SPEED", "ELEVENLABS_STABILITY", "ELEVENLABS_SIMILARITY",
-                 "ELEVENLABS_BREAK_S", "ELEVENLABS_LONG_BREAK_S", ELEVENLABS_KEY):
+                 "ELEVENLABS_BREAK_S", "ELEVENLABS_LONG_BREAK_S", ELEVENLABS_KEY,
+                 "DEEPGRAM_API_KEY"):
         monkeypatch.delenv(name, raising=False)
 
 

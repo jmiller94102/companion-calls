@@ -123,7 +123,10 @@ def offline(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", connect)
     monkeypatch.setenv("A5_TEST_STT_TOKEN", "not-a-key-only-for-this-test")
     monkeypatch.setenv("A5_TEST_BRAIN_TOKEN", "not-a-key-only-for-this-test")
-    monkeypatch.delenv("BRAIN_PROVIDER", raising=False)
+    # Independent of the developer's .env: the A10 settings are off for this check.
+    for name in ("SPEAKING_STYLE", "BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL",
+                 "FIREWORKS_REASONING_EFFORT", "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(pipeline, "_pace", pipeline.Pace())
 
 
