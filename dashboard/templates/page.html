@@ -354,6 +354,75 @@
   .bubble-viz { display: block; width: 100%; max-width: 660px; height: auto; }
   .bubble-viz .bub.good { fill: #4f46e5; }
 
+  /* ---------- Sightline clean: neutral surfaces, light rail, one accent ---------- */
+  :root {
+    --bg: #f7f7f8; --cell: #ffffff; --label: #111827; --label-2: #6b7280;
+    --accent: #4f46e5; --accent-text: #4338ca; --accent-tint: #eef2ff; --accent-line: #e0e7ff;
+    --rail: #ffffff; --rail-muted: #9ca3af; --rail-hover: #f3f4f6; --rail-on: #eef2ff;
+    --sep: #e5e7eb; --tag-bg: #f1f2f4; --tag-ink: #374151;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05);
+    --tone-indigo: #4f46e5; --tone-teal: #475569; --tone-violet: #6d28d9;
+    --tone-blue: #1d4ed8; --tone-cyan: #0e7490; --tone-amber: #b45309;
+    --tone-pink: #be185d; --tone-green: #15803d; --tone-deep-green: #166534;
+    --tone-red: #b91c1c; --tone-grey: #9ca3af;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b0d; --cell: #141417; --label: #f5f5f7; --label-2: #a1a1aa;
+      --accent: #818cf8; --accent-text: #a5b4fc; --accent-tint: #1e1b4b; --accent-line: #312e81;
+      --rail: #101013; --rail-muted: #6b7280; --rail-hover: #1c1c21; --rail-on: #1e1b4b;
+      --sep: #26262b; --tag-bg: #1f1f24; --tag-ink: #d4d4d8;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+      --tone-teal: #64748b;
+    }
+  }
+  body { font-size: 14px; }
+  h1 { font-size: 26px; font-weight: 650; letter-spacing: -0.025em; margin: 22px 0 4px; }
+  h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; }
+  h3 { font-size: 13px; font-weight: 600; letter-spacing: 0; }
+  section { border-radius: 12px; padding: 18px 20px; margin: 12px 0; box-shadow: none; }
+  body.shell-app main section:hover { box-shadow: none; }
+  .bar { box-shadow: none; }
+  .rail { border-right: 1px solid var(--sep); color: var(--label); gap: 16px; padding: 16px 12px; }
+  .rail-brand { color: var(--label); font-size: 14px; font-weight: 650; }
+  .rail-brand:hover { background: var(--rail-hover); }
+  .rail-brand svg { color: var(--accent); }
+  .rail-label { font-size: 11px; letter-spacing: 0.08em; color: var(--rail-muted); }
+  .rail a.rail-item { color: var(--label-2); font-size: 14px; padding: 7px 10px; border-radius: 8px; }
+  .rail a.rail-item:hover { background: var(--rail-hover); color: var(--label); }
+  .rail a.rail-item[aria-current="page"] { background: var(--rail-on); color: var(--accent-text);
+    box-shadow: none; }
+  .tiles { gap: 12px; margin: 18px 0 24px; }
+  .tile { border-radius: 12px; padding: 16px 18px; box-shadow: none; }
+  .tile-label { font-size: 13px; }
+  .tile-num { font-size: 30px; letter-spacing: -0.03em; }
+  .table-wrap { border-radius: 12px; box-shadow: none; }
+  .caseload th { font-size: 11px; letter-spacing: 0.06em; padding: 10px 14px; }
+  .caseload td { padding: 12px 14px; }
+  .link-card { border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .link-card:hover { transform: none; box-shadow: none; }
+  .warn-card { border-radius: 10px; padding: 12px 14px; }
+  .warn-title { font-size: 14px; }
+  .conv-metric, .mission-metric, .align-col, .moves-box, .goal-segment { border-radius: 10px; }
+  .conv-metric-value, .mission-metric-value { font-size: 19px; }
+  .chapters { height: 26px; border-radius: 6px; gap: 2px; }
+  .chapter span { font-size: 11px; }
+  .turn.from-companion .msg { background: var(--accent); }
+  .swatch-companion { background: #475569; }
+  .survey-line, .open-line { border-radius: 10px; }
+  .goal-status, .count { border-radius: 6px; }
+  .tag { border-radius: 6px; }
+  .banner { border-radius: 999px; }
+  button { border-radius: 8px; min-height: 34px; padding: 7px 14px; }
+  .tabs a { border-radius: 8px 8px 0 0; padding: 9px 12px; }
+  .bub.idle { fill: var(--cell); stroke: #9ca3af; }
+  .stars .star-on { color: #f59e0b; }
+  .stars .star-off { color: var(--sep); }
+  .chart { border-radius: 8px; }
+  .meter { height: 5px; }
+  .meter > span { background: var(--accent); }
+  .sentiment-bar { height: 10px; border-radius: 5px; }
+
   @media (max-width: 900px) {
     body.shell-app main { margin-left: 0; padding: 0 16px 40px; }
     .rail { position: static; width: auto; flex-direction: row; align-items: center;
