@@ -600,3 +600,14 @@ hook-gate passed on it. git reset --hard to redo the --no-ff was denied; left as
 Main dashboard restarted on 8791 (200). Full make verify on main running (background).
 Next: B5 recording 00:00 UTC; B7 done ~00:36 UTC; B5 verify-sim + commit; merge track-b-sim;
 final make verify.
+
+## State 2026-12-17 15:52 PST
+
+Full make verify on main after the merges: 1524 passed, 9 failed — all offline voice tests
+that assumed the old .env defaults (BRAIN_PROVIDER=fireworks bypasses fake brains in
+test_a3_brain_offline/test_a3_pace; FIREWORKS_BRAIN_MODEL changes the model in
+test_a3_fireworks; TTS_PROVIDER=elevenlabs makes offline test_a4_skeleton/test_a5_guardrails
+try the network (local guard refuses); test_a10_settings fallback test sees DEEPGRAM_API_KEY
+from .env). Not product bugs. TEST-CHANGE c6515dc on main for the six files (env isolation,
+assertions unchanged); A-voice fork fixing, verify-voice with the six vars exported,
+premerge, sha; then I merge (no commits during merge!) and re-run full make verify.
