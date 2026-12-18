@@ -1,6 +1,20 @@
 # B-sim progress
 
-Current milestone: B8 DONE 2026-12-17 (check `pytest tests/sim/test_b8_planner.py` 6 passed,
+Current milestone: none open. B-sim milestones done: B3, B4, B8, B7, B5 (2026-12-17/18).
+B7 DONE 2026-12-17 (shortened to 21 days / seed 7 by TEST-CHANGE bd19b02): check
+`python -m sim.run --all --days 21 --seeds 7 --missions both --assert sim/thresholds.yaml`
+PASS 70 assertions, 0 failed; mutant red; review PASS; premerge OK. Code: sim/day.py
+start_mission + missions on/off, sim/companion.py steering, sim/run.py --missions;
+tests/sim/test_b7_steering.py (locked, 3), tests/sim/mutants/B7.sh.
+B5 DONE 2026-12-18 (judge against labels): check `pytest tests/scoring/test_b5_judge.py -k b5`
+8 passed, 3 runs; recorded 48 replies with gemini/gemini-3.5-flash-lite (TEST-CHANGE 3f37740),
+rubric b5-v1 sha edbc314d2cf5; weighted kappa 0.686, urgent recall 100% (8/8), known-good
+10/10, known-bad 14/14; mutant red (always-3 scores, behavioral); 2nd review PASS (1st failed:
+mutant not behavioral, rubric unlocked, judge_record missing assert_data_mode — all fixed).
+Code: scoring/judge.py memory store + parse repairs, scoring/judge_record.py,
+scoring/judge_rubric.md (locked), tests/scoring/b5_labels.json (b5-v3),
+tests/scoring/recorded/b5_judge.json, tests/scoring/mutants/B5.sh.
+B8 DONE 2026-12-17 (check `pytest tests/sim/test_b8_planner.py` 6 passed,
 mutant red; review PASS, no problems found; locked then edited once under TEST-CHANGE dafdc14:
 the mutant's sed indentation and three test-side fixture bugs). Code: scoring/missions.py
 plan_mission, scoring/postcall.py process_call, scoring/judge.py judge_call/write_review.
@@ -208,6 +222,13 @@ in the "on" run (`if missions:` -> `if False:` in sim/day.py).
   the test module, docstring updated; thresholds unchanged.
 - B5 replay on the Gemini recording: 8 passed, 0 failed. kappa 0.6863; urgent recall 100%
   (8 of 8); known-good 10/10; known-bad 14/14 (none under my severity).
+- B5 first review FAILED (recorded, lesson filled): mutant was a SyntaxError at write_review
+  and would not have turned the replayed check red; rubric not in a lock file; judge_record
+  lacked assert_data_mode. Fixed: new B5.sh mutates parse_output to force all five scores
+  to 3 (behavioral: kappa and three-runs assertions fail, 6 passed) under TEST-CHANGE on
+  main; GUARDED now includes scoring/judge_rubric.md and lock B5 locked it under B5;
+  judge_record calls contract.assert_data_mode(). Re-locked, check B5 PASS (8 passed, mutant
+  red), second review running.
 
 ## B4 promise audit (docs/promises/ is 0-integrator's; the list lives here)
 Promise -> the check that fails if it breaks (all offline ones are tests/scoring/test_b4_flags.py):

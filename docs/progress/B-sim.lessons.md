@@ -124,3 +124,9 @@ Symptom: exit 1; psycopg.OperationalError: the connection is lost
 Root cause: I ran git merge main while the B7 sim.run was in flight; the merge hook-gate runs tests/contract/test_fake_dbs.py, which runs seed.py --create-all and resets all four fake databases including companion_fake_b, so the running sim lost its connection
 Rule: never run git merge, make verify-sim, seed.py or any hook-gate while a sim.run check is in flight on companion_fake_b; merge main before starting the check and hold merges until it ends
 Enforced by: the hook-gate itself (seed.py --create-all resets the fake DBs); the B7 check must be run right after the merge, with no merge during it
+
+## 2026-12-18T03:33:17Z · B-sim · B5 · review failed
+Symptom: 1) tests/scoring/mutants/B5.sh: the sed puts bare empathy=3 inside a dict literal (SyntaxError), so the check goes red on import failure; a working always-3 at that DB-write site would not turn this replayed check red at all. 2) scoring/judge_rubric.md is not in any lock file though the pass rule requires rubric in a locked file. 3) scoring/judge_record.py is a new entry point that connects to the
+Root cause: the B5 mutant edited a line the replayed check never runs (write_review) and produced a SyntaxError, so its red proved nothing; the rubric was never added to a lock file; the new recorder entry point skipped assert_data_mode()
+Rule: a mutant must break the behaviour the check exercises and still import cleanly (prove the red comes from an assertion); a pass rule that says locked file needs the file in a lock, not only a sha inside another locked file; every new entry point calls contract.assert_data_mode() first
+Enforced by: B5.sh will mutate judge.parse_output (the function the replay calls) to force all five scores to 3, with a grep guard; judge_record.record() calls contract.assert_data_mode() before anything else; rubric to be locked on main under docs/rubrics/ (0-integrator)
