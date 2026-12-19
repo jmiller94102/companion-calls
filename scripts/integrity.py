@@ -25,9 +25,10 @@ EDITS = {
 }
 # Files that are locked once they exist: the tests, what they compare against, and the gate.
 GUARDED = ["tests/**", "fixtures/**", "sim/thresholds.yaml", "docs/rubrics/**",
-           "scoring/judge_rubric.md",
+           "scoring/judge_rubric.md", "dashboard/web/src/test/**",
            "docs/MILESTONES.md", "pytest.ini", "conftest.py", "Makefile",
-           "scripts/integrity.py", "scripts/progress.py", ".claude/hooks/**"]
+           "scripts/integrity.py", "scripts/progress.py", "scripts/check_run.py",
+           ".claude/hooks/**"]
 # Check commands may not contain anything that hides a failure or narrows the run.
 BAD_CHECK = [r"\|\|", r";\s*(true|exit\s+0|:)\b", r"\s-k\s", r"--deselect", r"--lf\b",
              r"--last-failed", r"-p\s+no:", r"--co\b", r"--collect-only", r"\bset \+e\b",
