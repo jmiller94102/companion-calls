@@ -797,3 +797,46 @@ Taking the handoff from the redesign orchestrator (redesign/HANDOFF-to-0-integra
   the default TTS going forward.
 - Verified in a clean copy of the tree without those held files (companion.yaml at HEAD):
   pytest tests -q --ignore=tests/journeys -m "not slow and not live" result recorded below.
+
+## 2026-12-19 09:30 UTC — track-a-voice and track-c-dash merged; C9–C14 done; make verify green
+
+- Handoff committed on main (162a459): make verify 1594 passed (run 3), after the baseline
+  fixes (enum literals, health_concern on the live DB, probe scripts removed, sentinel key
+  literals, .env leak TEST-CHANGEs, fake DBs reset).
+- track-a-voice merged as e58afb1 (hook-gate OK; premerge 284 passed). Brief language line
+  moved from brief() to pipeline Brain._write so the locked A9 brief length holds; A11 test
+  rewritten under TEST-CHANGE. Post-merge make verify run 4: 1598 passed, exit 0.
+- TEST-CHANGE scripts/integrity.py (46155be, relocked 0644d38): GUARDED now includes
+  dashboard/web/src/test/** and scripts/check_run.py, so the Quiet Ledger vitest tests are
+  lockable and the audit can catch a weakened web check.
+- track-c-dash merged as b3489e6 after fixing the merge for main: enum literals in
+  dashboard/portfolio.py + demo_session.py come from db/contract.py; "Test Resident" and
+  "fa4e0000" removed from dashboard/ (web tests, fixtures, comments, DataModeBanner now
+  "Sample Resident", ids fa4e0001...), v2_static rebuilt, stale vitest cache cleared; desk
+  tests reset the fake DB in teardown.
+- C9–C14 on track-c-dash, all locked with --allow-green (redesign built before lock; the
+  mutant is the proof), checked and reviewed by milestone-reviewer subagents:
+  C9 57 pytest, mutant portfolio data_source filter, PASS; C10 260 vitest + build, mutant
+  motion.ts reduced-motion, PASS; C11 49 pytest after the check also runs
+  tests/dash/test_live_call_proxy.py, mutant missed_streak, PASS on the third review;
+  C12 23 vitest, mutant ResidentPage open=null, PASS; C13 124 (54 pytest + 70 vitest),
+  mutant mission_board_block waiting=0, PASS; C14 30 vitest, mutant readDockPref false,
+  PASS.
+- C11 review fixes on main: DECISIONS entries (demo-call free-port fallback on 127.0.0.1,
+  TEST-CHANGE for the 3 desk live/sim tests to take the fresh fixture, TEST-CHANGE for the
+  C11 check, feature map); docs/features/J1.md and J2.md updated (rewritten from the
+  components after the second review); docs/MILESTONES.md C11 check relocked (0942034).
+- Main verify run 5 on b3489e6: 1763 passed, 3 failed — all main-only: the C2 enum retype
+  scan on portfolio.py SQL (fixed: contract.AlertStatus / SimRunStatus in the SQL),
+  test_portfolio_api hardcoded companion_fake_c, test_live_call_proxy launcher-root
+  inequality true only in a worktree. Fixed in 493611e and 49f02ff (TEST-CHANGE heading for
+  the two tests, relocked in docs/locks/C-dash.json). tests/dash on main: 995 passed.
+- Final make verify on main (49f02ff): 1766 passed, 191 deselected, 0 failed, exit 0
+  (log /tmp/verify-main-6.log).
+- Not done / open: voice-tone-plan-a is cleared to put tests/voice/test_kokoro_settings.py
+  back (one-line ELEVENLABS_KEY_NAME fix) and flip .env TTS_PROVIDER to kokoro as JM asked;
+  scripts/voice_kokoro_probe.py stays untracked. A-voice's new voice tests (A11, prosody,
+  pair openers, live session, mutants L1–L3) are guarded but not yet in docs/locks/A-voice.json
+  — A-voice locks them with its next milestone. scripts/check_run.py is guarded but not yet
+  locked (the next 0-integrator lock on main locks it). The redesign's fresh-app verify
+  skill run (doctor.py, evidence folders) was not run by 0-integrator.
