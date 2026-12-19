@@ -6,9 +6,9 @@
       "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
     },
     "docs/MILESTONES.md": {
-      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE docs/MILESTONES.md \u00b7 add milestones C9\u2013C14 (Quiet Ledger redesign: community API, frontend, demo call, journey wiring, desks, call surfaces)",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE docs/MILESTONES.md \u00b7 C11 check also runs tests/dash/test_live_call_proxy.py (spawn safety must be in the locked check)",
       "milestone": "00",
-      "sha256": "834d9c0c5821c6ce6bef32096de4d67c815158c2cc378518d20bdd154d694a0b"
+      "sha256": "398e1c0762391aee1f2d122932e568bf9afb01d5d59f7c0891c5557fd344b528"
     },
     "fixtures/dash/planted_cases.json": {
       "milestone": "02",
