@@ -863,3 +863,23 @@ chapter bar.
 - 2026-12-17: merged main into track-c-dash (6d45dd0, hook-gate OK), scripts/premerge.sh OK
   (291 passed, 21 deselected), make verify-dash 827 passed in 531.13s (whole-page locked
   /trends tests included). Sha 6d45dd0 sent to 0-integrator; no further commits on branch.
+- 2026-12-19 (0-integrator on track-c-dash): Quiet Ledger redesign landed on track-c-dash
+  (1323b3c, e0554c8) and merged with main (0ada9cf, 454e1ec, then main merges for the C11
+  fixes). Hook-gate fixes in the merge: enum literals in dashboard/portfolio.py and
+  demo_session.py now come from db/contract.py; "Test Resident"/"fa4e0000" removed from
+  dashboard/ (web tests, fixtures, comments, DataModeBanner says "Sample Resident fixtures",
+  ids fa4e0001...), dashboard/v2_static rebuilt, stale vitest cache cleared; the desk tests
+  reset the fake DB in teardown.
+- 2026-12-19: main's scripts/integrity.py GUARDED now includes dashboard/web/src/test/** and
+  scripts/check_run.py (TEST-CHANGE on main), so the C-dash lock records the web tests.
+  C9-C14 locked with --allow-green (redesign built before lock; the mutant is the proof):
+  C9 PASS 57 (mutant portfolio data_source filter red) review PASS; C10 PASS 260 + build
+  (mutant motion.ts reduced-motion red) review PASS; C11 PASS 49 after the check also runs
+  tests/dash/test_live_call_proxy.py (TEST-CHANGE on main; mutant missed_streak red); C12
+  PASS 23 (mutant ResidentPage open=null red) review PASS; C13 PASS 124 (54 pytest + 70
+  web; mutant mission_board_block waiting=0 red) review PASS; C14 PASS 30 (mutant
+  readDockPref false red) review PASS. C11 review fixes: DECISIONS entries (free-port
+  fallback, TEST-CHANGEs, feature map), docs/features/J1.md and J2.md updated on main, the
+  three desk live/sim tests take the fresh fixture (TEST-CHANGE on main). Lessons in
+  docs/progress/C-dash.lessons.md (stale state check, overlay left by sibling tests,
+  feature-map sentences from memory).
