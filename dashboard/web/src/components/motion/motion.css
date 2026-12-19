@@ -1,0 +1,129 @@
+/*
+ * Shared motion kit (redesign/03-visual-direction.md §2.4): two easing curves (ease-ui,
+ * ease-card), durations 120 / 200 / 420 / 700 ms, transform + opacity only (plus
+ * stroke-dashoffset / width for draws and grows), load-triggered, never scroll-triggered.
+ * Every rule here is gated by the `m-*` class, which the components only add when the
+ * visitor has not asked for reduced motion; the media query below is a second guard.
+ */
+
+/* Entrance rise: translateY 8px + opacity, 420 ms ease-card, stagger 40 ms (cap 6). */
+.m-rise {
+  animation: m-rise-in var(--dur-reveal, 420ms) var(--ease-card, cubic-bezier(0.32, 0.72, 0, 1)) backwards;
+  animation-delay: var(--m-delay, 0ms);
+}
+@keyframes m-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade only: opacity 0 → 1, 420 ms ease-card. */
+.m-fade {
+  animation: m-fade-in var(--dur-reveal, 420ms) var(--ease-card, cubic-bezier(0.32, 0.72, 0, 1)) backwards;
+  animation-delay: var(--m-delay, 0ms);
+}
+@keyframes m-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide in: translateY 6px + opacity, 200 ms ease-ui (confirmation chips, openers). */
+.m-slide {
+  animation: m-slide-in var(--dur-std, 200ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards;
+  animation-delay: var(--m-delay, 0ms);
+}
+@keyframes m-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cross-fade for filter / tab content changes: 160 ms ease-ui. */
+.m-crossfade {
+  animation: m-fade-in var(--dur-micro, 160ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards;
+}
+
+/* Soft expand on open: grid rows 0fr → 1fr + opacity, 200 ms ease-ui, no layout jump. */
+.m-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.m-collapse-inner {
+  min-height: 0;
+}
+.m-collapse--anim {
+  animation: m-expand var(--dur-std, 200ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1)) backwards;
+}
+.m-collapse--anim > .m-collapse-inner {
+  overflow: hidden;
+}
+@keyframes m-expand {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* Ring / donut sweep container (RingSweep). */
+.m-ring {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.m-ring-svg {
+  display: block;
+  overflow: visible;
+}
+.m-ring-seg.is-clickable {
+  cursor: pointer;
+}
+.m-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Chart baseline band fade-in (Recharts ReferenceArea). */
+.m-band {
+  opacity: 0;
+  transition: opacity var(--dur-reveal, 420ms) var(--ease-card, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.m-band.is-in {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-rise,
+  .m-fade,
+  .m-slide,
+  .m-crossfade,
+  .m-collapse--anim {
+    animation: none !important;
+  }
+  .m-band {
+    opacity: 1;
+    transition: none;
+  }
+}

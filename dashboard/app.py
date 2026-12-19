@@ -13,11 +13,13 @@ import psycopg
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from dashboard import actions, crm, demo_call, family, live, panels, queries, sim
+from dashboard import (actions, api_v2, crm, demo_call, demo_session, family, live,
+                       live_call_proxy, panels, portfolio, queries, sim)
 from db import contract
 
 BANNERS = {contract.DataSource.FAKE: "FAKE DATA", contract.DataSource.SIM: "SIMULATED",
@@ -48,6 +50,30 @@ def resident_rows(conn, sources):
     return crm.resident_rows(conn, sources)
 
 
+V2_STATIC = pathlib.Path(__file__).parent / "v2_static"
+
+
+def add_v2_routes(app: FastAPI) -> None:
+    """Serve the redesigned React dashboard at /app/ from the built static files in
+    dashboard/v2_static (source in dashboard/web). Additive: existing pages stay at /."""
+    index = V2_STATIC / "index.html"
+    assets = V2_STATIC / "assets"
+    if not index.exists():
+        return
+    root = V2_STATIC.resolve()
+    if assets.is_dir():
+        app.mount("/app/assets", StaticFiles(directory=assets), name="v2-assets")
+
+    @app.get("/app", include_in_schema=False)
+    @app.get("/app/{path:path}", include_in_schema=False)
+    def v2_app(path: str = ""):
+        if path:
+            candidate = (root / path).resolve()
+            if candidate.is_file() and root in candidate.parents:
+                return FileResponse(candidate)
+        return FileResponse(index)  # client-side routes (/app/residents/...) all boot the app
+
+
 def create_app() -> FastAPI:
     contract.assert_data_mode()  # first: refuse to start on the wrong database
     mode = contract.data_mode()
@@ -68,6 +94,11 @@ def create_app() -> FastAPI:
         return contract.readable_sources(mode)
 
     def refused(request, status, words):
+        if request.url.path.startswith("/api/"):
+            # the JSON API answers a refusal in JSON, still naming the data mode
+            return JSONResponse(status_code=status, content={
+                "error": words[0].lower().replace(" ", "_"), "detail": words[1],
+                "data_mode": str(mode), "sources": list(sources())})
         return page(request, words[0], "error.html", status, message=words[1])
 
     @app.exception_handler(StarletteHTTPException)
@@ -91,6 +122,11 @@ def create_app() -> FastAPI:
     family.add_routes(app, page, url, sources)
     sim.add_routes(app, page, url, sources)
     live.add_routes(app, page, url, sources)
+    api_v2.add_routes(app, url, sources, mode)  # read-only JSON for the redesigned frontend
+    live_call_proxy.add_routes(app, mode, BANNERS[mode])  # GET /call, /app/call, WS /ws
+    add_v2_routes(app)  # redesigned React dashboard at /app/
+    portfolio.add_routes(app, url, sources, mode)  # /api/v2/portfolio: the All Residents view
+    demo_session.add_routes(app, url, sources, mode)  # /api/v2/demo/*: the "Call again" demo
 
     @app.get("/health")
     def health():
