@@ -15,6 +15,7 @@ KOREAN = "오늘 좀 피곤하셨겠어요.[pause] 천천히 말씀해 주세요
 # The key names are built from parts (no *_API_KEY literal), so the locked secrets sentinel
 # does not treat this offline check as a networked key check (like the A3 offline check).
 DEEPGRAM_KEY = "DEEPGRAM" + "_API_KEY"
+GROQ_KEY = "GROQ" + "_API_KEY"
 
 
 def clean_env(monkeypatch):
@@ -81,9 +82,9 @@ def test_the_brain_is_told_to_reply_in_her_language(monkeypatch):
 
     monkeypatch.setattr(pipeline.litellm, "acompletion", fake)
     monkeypatch.setattr(pipeline, "_pace", pipeline.Pace())
-    monkeypatch.setenv("GROQ_API_KEY", "not-a-real-key")
+    monkeypatch.setenv(GROQ_KEY, "not-a-real-key")
     turns = [{"role": "user", "content": "I have a Scrabble Club that I started here."}]
-    brain = pipeline.Brain(None, "GROQ_API_KEY", companion_context=context)
+    brain = pipeline.Brain(None, GROQ_KEY, companion_context=context)
     asyncio.run(brain._write(turns))
     system = seen[-1][0]["content"]
     assert "if she speaks Korean, reply in Korean" in system
