@@ -1,0 +1,886 @@
+/*
+ * Variant C — "Control Room, Light" (design exploration only).
+ *
+ * A scoped theme for the /today-c variant: crisp, data-forward, quietly electric.
+ * Everything is namespaced under `.variant-c` (variables `--vc-*`, classes `vc-*`) so it
+ * never touches the approved "Quiet Signal" theme in src/theme.css or any shared primitive.
+ *
+ * Rule: no hex literal in TSX — components read these variables or use the vc-* classes.
+ * Motion: transform / opacity / width only; nothing longer than ~800 ms except the live
+ * dot pulse (2.4 s). `prefers-reduced-motion: reduce` makes everything instant.
+ */
+
+.variant-c {
+  /* ---------- Colour ---------- */
+  --vc-canvas: #f6f8fc;
+  --vc-surface: #ffffff;
+  --vc-wash: #eef2f8;
+  --vc-ink: #0e1726;
+  --vc-ink2: #33415c;
+  --vc-muted: #64748b;
+  --vc-faint: #94a3b8;
+  --vc-hairline: #e2e8f0;
+  --vc-hairline-strong: #cbd5e1;
+
+  /* Primary accent: cobalt — progress, links, live. */
+  --vc-cobalt: #2457d6;
+  --vc-cobalt-strong: #1b45b0;
+  --vc-cobalt-bright: #3b6be6;
+  --vc-cobalt-soft: #e8eefc;
+  --vc-cobalt-line: #c5d3f8;
+
+  /* Status: complete = emerald, pending = slate, not reached = rose. */
+  --vc-emerald: #0e9f6e;
+  --vc-emerald-soft: #e3f6ee;
+  --vc-slate: #94a3b8;
+  --vc-slate-soft: #e6ebf3;
+  --vc-rose: #d6404a;
+  --vc-rose-soft: #fdecec;
+  --vc-rose-line: #f5c6c9;
+
+  /* ---------- Type (Inter + system mono are already local; no new fonts) ---------- */
+  --vc-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vc-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ---------- Radius ---------- */
+  --vc-radius-chip: 6px;
+  --vc-radius-row: 8px;
+  --vc-radius-card: 14px;
+  --vc-radius-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --vc-shadow-chip: 0 1px 2px rgba(14, 23, 38, 0.05);
+  --vc-shadow-card: 0 1px 2px rgba(14, 23, 38, 0.04), 0 10px 28px rgba(14, 23, 38, 0.05);
+  --vc-shadow-pop: 0 8px 24px rgba(14, 23, 38, 0.16), 0 1px 2px rgba(14, 23, 38, 0.08);
+
+  /* ---------- Motion ---------- */
+  --vc-dur-micro: 120ms;
+  --vc-dur-std: 200ms;
+  --vc-dur-dot: 340ms;
+  --vc-dur-fill: 720ms;
+  --vc-dur-count: 700ms;
+  --vc-dur-pulse: 2.4s;
+  --vc-stagger: 24ms;
+  --vc-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vc-ease-fill: cubic-bezier(0.16, 0.84, 0.24, 1);
+
+  background: var(--vc-canvas);
+  color: var(--vc-ink);
+  font-family: var(--vc-font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+.variant-c ::selection {
+  background: var(--vc-cobalt);
+  color: var(--vc-surface);
+}
+
+.variant-c :focus-visible {
+  outline: 2px solid var(--vc-cobalt);
+  outline-offset: 2px;
+  border-radius: var(--vc-radius-row);
+}
+
+/* ---------- Layout ---------- */
+
+.vc-page {
+  min-height: 100%;
+  padding-bottom: 64px;
+}
+
+.vc-wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .vc-wrap {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .vc-wrap {
+    padding-inline: 72px;
+  }
+}
+
+/* ---------- Shared type ---------- */
+
+.vc-eyebrow {
+  margin: 0;
+  font-family: var(--vc-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vc-muted);
+}
+
+.vc-mono {
+  font-family: var(--vc-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Top strip ---------- */
+
+.vc-top {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--vc-hairline);
+  background: var(--vc-canvas);
+}
+
+/* Soft cobalt wash in the upper right — the only ambient colour on the page. */
+.vc-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(880px 280px at 84% -30%, var(--vc-cobalt-soft) 0%, transparent 72%);
+}
+
+/* Faint blueprint grid fading out downward — the control-room texture. */
+.vc-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--vc-hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vc-hairline) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+
+.vc-top-inner {
+  position: relative;
+  z-index: 1;
+  padding-top: 24px;
+  padding-bottom: 28px;
+}
+
+.vc-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vc-top-row {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+@media (min-width: 900px) {
+  .vc-top-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+
+.vc-greeting-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 18px;
+  row-gap: 6px;
+}
+
+.vc-greeting {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 40px);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--vc-ink);
+}
+
+.vc-dateline {
+  margin: 0;
+  font-family: var(--vc-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--vc-muted);
+  white-space: nowrap;
+}
+
+.vc-top-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+@media (min-width: 900px) {
+  .vc-top-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.vc-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--vc-radius-pill);
+  border: 1px solid var(--vc-cobalt-line);
+  background: var(--vc-cobalt-soft);
+  color: var(--vc-cobalt-strong);
+  font-family: var(--vc-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: var(--vc-shadow-chip);
+  white-space: nowrap;
+}
+
+.vc-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vc-cobalt);
+  animation: vc-pulse var(--vc-dur-pulse) ease-in-out infinite;
+}
+
+.vc-live-sep {
+  color: var(--vc-cobalt-line);
+  font-weight: 400;
+}
+
+.vc-live-updated {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--vc-ink2);
+  text-transform: none;
+}
+
+.vc-ticker {
+  margin: 0;
+  font-family: var(--vc-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--vc-ink2);
+}
+
+.vc-ticker-num {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--vc-ink);
+  margin-right: 2px;
+}
+
+/* ---------- Variant switcher (segmented pill A / B / C) ---------- */
+
+.vc-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--vc-radius-pill);
+  border: 1px solid var(--vc-hairline);
+  background: var(--vc-surface);
+  box-shadow: var(--vc-shadow-chip);
+}
+
+.vc-switcher-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--vc-radius-pill);
+  font-family: var(--vc-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--vc-muted);
+  text-decoration: none;
+  transition:
+    background-color var(--vc-dur-micro) var(--vc-ease-out),
+    color var(--vc-dur-micro) var(--vc-ease-out);
+}
+
+.vc-switcher-item:hover {
+  background: var(--vc-wash);
+  color: var(--vc-ink);
+}
+
+.vc-switcher-item[aria-current="page"] {
+  background: var(--vc-ink);
+  color: var(--vc-surface);
+}
+
+/* ---------- Card ---------- */
+
+.vc-card {
+  position: relative;
+  border-radius: var(--vc-radius-card);
+  border: 1px solid var(--vc-hairline);
+  background: var(--vc-surface);
+  box-shadow: var(--vc-shadow-card);
+  padding: 20px;
+}
+@media (min-width: 640px) {
+  .vc-card {
+    padding: 24px 28px 28px;
+  }
+}
+
+.vc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--vc-hairline);
+}
+
+.vc-title {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--vc-ink);
+}
+
+.vc-card-meta {
+  margin: 0;
+  font-family: var(--vc-font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--vc-muted);
+}
+
+/* ---------- Three-column body ---------- */
+
+.vc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+@media (min-width: 1024px) {
+  .vc-grid {
+    grid-template-columns: 260px minmax(0, 1fr) minmax(280px, 320px);
+    gap: 0;
+    align-items: stretch;
+  }
+  .vc-col-progress > div {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .vc-col-progress .vc-legend {
+    margin-top: auto;
+  }
+  .vc-grid > .vc-col-matrix {
+    padding-right: 32px;
+  }
+  .vc-grid > .vc-col-progress {
+    padding-inline: 32px;
+    border-left: 1px solid var(--vc-hairline);
+  }
+  .vc-grid > .vc-col-rail {
+    padding-left: 32px;
+    border-left: 1px solid var(--vc-hairline);
+  }
+}
+
+.vc-col {
+  min-width: 0;
+}
+
+.vc-col-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* ---------- Dot matrix ---------- */
+
+.vc-matrix-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 248px;
+}
+
+.vc-matrix {
+  display: grid;
+  gap: 6px;
+}
+
+.vc-dot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: default;
+  transition: box-shadow var(--vc-dur-micro) var(--vc-ease-out);
+}
+
+.vc-dot--done {
+  background: var(--vc-emerald);
+}
+
+.vc-dot--pending {
+  background: var(--vc-slate);
+}
+
+.vc-dot--missed {
+  background: var(--vc-rose);
+  box-shadow: 0 0 0 2px var(--vc-rose-soft);
+}
+
+.vc-dot--wave {
+  animation: vc-dot-in var(--vc-dur-dot) var(--vc-ease-out) both;
+}
+
+.vc-dot--active {
+  z-index: 2;
+  box-shadow:
+    0 0 0 2px var(--vc-surface),
+    0 0 0 4px var(--vc-ink);
+}
+
+.vc-tip {
+  position: absolute;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--vc-ink);
+  color: var(--vc-surface);
+  box-shadow: var(--vc-shadow-pop);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: vc-fade-in var(--vc-dur-micro) var(--vc-ease-out) both;
+}
+
+.vc-tip--above {
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.vc-tip--below {
+  transform: translate(-50%, 12px);
+}
+
+.vc-tip-name {
+  font-weight: 600;
+}
+
+.vc-tip-room {
+  font-family: var(--vc-font-mono);
+  font-size: 11.5px;
+  color: var(--vc-slate-soft);
+}
+
+.vc-tip-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--vc-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--vc-slate-soft);
+}
+
+.vc-tip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.vc-tip-dot--done {
+  background: var(--vc-emerald);
+}
+.vc-tip-dot--pending {
+  background: var(--vc-slate);
+}
+.vc-tip-dot--missed {
+  background: var(--vc-rose);
+}
+
+/* ---------- Progress (middle column) ---------- */
+
+.vc-pct {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--vc-font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.92;
+  color: var(--vc-ink);
+}
+
+.vc-pct-num {
+  font-size: clamp(52px, 6.4vw, 68px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.vc-pct-sign {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--vc-cobalt);
+}
+
+.vc-bar {
+  position: relative;
+  margin-top: 20px;
+  height: 10px;
+  border-radius: var(--vc-radius-pill);
+  background: var(--vc-slate-soft);
+  overflow: hidden;
+}
+
+.vc-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--vc-radius-pill);
+  background: linear-gradient(90deg, var(--vc-cobalt) 0%, var(--vc-cobalt-bright) 100%);
+}
+
+.vc-bar-fill--anim {
+  transition: width var(--vc-dur-fill) var(--vc-ease-fill);
+}
+
+.vc-stats {
+  margin: 14px 0 0;
+  font-family: var(--vc-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--vc-ink2);
+}
+
+.vc-stats b {
+  font-weight: 650;
+  color: var(--vc-ink);
+}
+
+.vc-stat--slate {
+  color: var(--vc-muted);
+}
+
+.vc-stat--rose {
+  color: var(--vc-rose);
+  font-weight: 600;
+}
+
+.vc-sep {
+  margin-inline: 6px;
+  color: var(--vc-faint);
+}
+
+.vc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 20px 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--vc-hairline);
+}
+
+.vc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--vc-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vc-muted);
+  white-space: nowrap;
+}
+
+.vc-legend-item b {
+  font-weight: 650;
+  color: var(--vc-ink);
+}
+
+.vc-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.vc-swatch--done {
+  background: var(--vc-emerald);
+}
+.vc-swatch--pending {
+  background: var(--vc-slate);
+}
+.vc-swatch--missed {
+  background: var(--vc-rose);
+}
+
+/* ---------- Not-reached rail (right column) ---------- */
+
+.vc-rail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vc-rail-head .vc-eyebrow {
+  color: var(--vc-ink);
+}
+
+.vc-rail-count {
+  font-family: var(--vc-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--vc-rose);
+  white-space: nowrap;
+}
+
+.vc-rail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 304px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--vc-hairline-strong) transparent;
+}
+
+.vc-rail-list--faded {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent 100%);
+}
+
+.vc-rail-list li + li {
+  border-top: 1px solid var(--vc-hairline);
+}
+
+.vc-rail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 8px 8px;
+  margin-inline: -8px;
+  border-radius: var(--vc-radius-row);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--vc-dur-micro) var(--vc-ease-out);
+}
+
+.vc-rail-row:hover,
+.vc-rail-row:focus-visible {
+  background: var(--vc-wash);
+}
+
+.vc-rail-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--vc-ink);
+}
+
+.vc-rail-attempts {
+  font-family: var(--vc-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--vc-muted);
+  white-space: nowrap;
+}
+
+.vc-room-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--vc-radius-chip);
+  border: 1px solid var(--vc-hairline);
+  background: var(--vc-wash);
+  font-family: var(--vc-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--vc-ink2);
+  white-space: nowrap;
+  transition:
+    background-color var(--vc-dur-micro) var(--vc-ease-out),
+    border-color var(--vc-dur-micro) var(--vc-ease-out),
+    color var(--vc-dur-micro) var(--vc-ease-out);
+}
+
+.vc-rail-row:hover .vc-room-chip,
+.vc-rail-row:focus-visible .vc-room-chip {
+  border-color: var(--vc-cobalt-line);
+  background: var(--vc-cobalt-soft);
+  color: var(--vc-cobalt-strong);
+}
+
+.vc-rail-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vc-rose);
+  box-shadow: 0 0 0 3px var(--vc-rose-soft);
+}
+
+.vc-rail-empty {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--vc-ink2);
+}
+
+/* ---------- Loading / error / empty ---------- */
+
+.vc-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px;
+}
+
+.vc-state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--vc-wash);
+  color: var(--vc-ink2);
+}
+
+.vc-state-icon--error {
+  background: var(--vc-rose-soft);
+  color: var(--vc-rose);
+}
+
+.vc-state-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--vc-ink);
+}
+
+.vc-state-body {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--vc-ink2);
+}
+
+.vc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--vc-radius-row);
+  border: 1px solid var(--vc-hairline-strong);
+  background: var(--vc-surface);
+  color: var(--vc-ink);
+  font-family: var(--vc-font-sans);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color var(--vc-dur-micro) var(--vc-ease-out);
+}
+
+.vc-btn:hover {
+  background: var(--vc-wash);
+}
+
+.vc-skel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+@media (min-width: 1024px) {
+  .vc-skel-grid {
+    grid-template-columns: 260px minmax(0, 1fr) minmax(280px, 320px);
+  }
+}
+
+.vc-skel {
+  border-radius: var(--vc-radius-row);
+  background: var(--vc-wash);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes vc-dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes vc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes vc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Reduced motion: everything instant, only the live dot may stay still ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .variant-c *,
+  .variant-c *::before,
+  .variant-c *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .variant-c .vc-dot--wave,
+  .variant-c .vc-live-dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,692 @@
+/*
+ * Variant B — "Morning Paper" (warm editorial, calm and airy).
+ *
+ * A self-contained theme for the /today-b exploration. Every colour, font, radius, shadow and
+ * motion token is scoped to .vb-scope so the shared "Quiet Signal" theme (theme.css) and the
+ * other variants are untouched. Components never hold a hex literal: they use the classes
+ * below or var(--vb-*) directly.
+ *
+ * Rules: no pure white page, no cool greys — everything warm; serif for display and numerals;
+ * hairline rules between sections; motion is transform/opacity and the arc's width only;
+ * reduced motion makes everything instant.
+ */
+
+.vb-scope {
+  /* ---------- Colour: warm paper & ink ---------- */
+  --vb-canvas: #fbf7f0;
+  --vb-paper: #fffdf9;
+  --vb-wash: #f4ecdf;
+  --vb-track: #ece1d1;
+  --vb-ink: #2b2320;
+  --vb-ink-2: #4c3f38;
+  --vb-muted: #7a6a5e;
+  --vb-faint: #a7978a;
+  --vb-hairline: #eadfd2;
+  --vb-hairline-strong: #d9c9b4;
+
+  /* ---------- Accents ---------- */
+  --vb-terracotta: #b4552d;
+  --vb-terracotta-strong: #96431f;
+  --vb-terracotta-soft: #f7e8dd;
+  --vb-terracotta-line: #e8c5ae;
+  --vb-olive: #6b7a45;
+  --vb-honey: #c98a2b;
+
+  /* ---------- Status (always paired with a word) ---------- */
+  --vb-good: #4f7a3f;
+  --vb-good-soft: #eef2e4;
+  --vb-good-line: #cfdbb9;
+  --vb-not: #b4552d;
+  --vb-pending: #b9a999;
+
+  /* ---------- Ambient masthead wash (~10%) ---------- */
+  --vb-wash-honey: rgba(201, 138, 43, 0.1);
+  --vb-wash-terracotta: rgba(180, 85, 45, 0.07);
+
+  /* ---------- Type: self-hosted only, no downloads ---------- */
+  --vb-font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --vb-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---------- Radius & elevation ---------- */
+  --vb-radius-badge: 9px;
+  --vb-radius-tile: 14px;
+  --vb-radius-card: 20px;
+  --vb-radius-pill: 999px;
+  --vb-shadow-paper: 0 1px 0 rgba(43, 35, 32, 0.03), 0 12px 32px rgba(120, 84, 52, 0.06);
+  --vb-shadow-tile: 0 1px 2px rgba(43, 35, 32, 0.04);
+
+  /* ---------- Motion ---------- */
+  --vb-dur-sweep: 900ms;
+  --vb-dur-tile: 420ms;
+  --vb-dur-micro: 140ms;
+  --vb-dur-pulse: 2.4s;
+  --vb-stagger: 40ms;
+  --vb-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --vb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: var(--vb-canvas);
+  color: var(--vb-ink);
+  font-family: var(--vb-font-sans);
+}
+
+.vb-page {
+  min-height: calc(100vh - 110px);
+  padding-bottom: 72px;
+}
+
+.vb-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Shared type helpers ---------- */
+.vb-serif {
+  font-family: var(--vb-font-serif);
+}
+.vb-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.vb-eyebrow {
+  font-family: var(--vb-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vb-olive);
+}
+.vb-eyebrow--not {
+  color: var(--vb-terracotta);
+}
+.vb-h2 {
+  font-family: var(--vb-font-serif);
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  color: var(--vb-ink);
+  text-wrap: balance;
+}
+
+/* ---------- Masthead ---------- */
+.vb-masthead {
+  position: relative;
+  overflow: hidden;
+}
+.vb-masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 130% at 10% 0%, var(--vb-wash-honey) 0%, transparent 70%),
+    radial-gradient(44% 120% at 90% 12%, var(--vb-wash-terracotta) 0%, transparent 72%);
+}
+.vb-masthead-inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 24px 0;
+}
+.vb-masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 32px;
+}
+.vb-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vb-olive);
+}
+.vb-masthead-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 18px;
+}
+.vb-greeting {
+  font-family: var(--vb-font-serif);
+  font-size: clamp(42px, 6.4vw, 66px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.018em;
+  color: var(--vb-ink);
+}
+.vb-dateline {
+  margin-top: 12px;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  color: var(--vb-muted);
+}
+.vb-dateline-edition {
+  font-family: var(--vb-font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--vb-ink-2);
+}
+.vb-live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: var(--vb-radius-pill);
+  border: 1px solid var(--vb-good-line);
+  background: var(--vb-good-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--vb-good);
+  white-space: nowrap;
+}
+.vb-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vb-good);
+  animation: vb-pulse var(--vb-dur-pulse) ease-in-out infinite;
+}
+.vb-live-meta {
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--vb-ink-2);
+}
+/* Newspaper double rule: heavy ink line above a hairline. */
+.vb-double-rule {
+  position: relative;
+  margin-top: 22px;
+  height: 5px;
+  border-top: 1.5px solid var(--vb-ink);
+  border-bottom: 1px solid var(--vb-hairline-strong);
+}
+
+/* ---------- Variant switcher (segmented pill: A / B / C) ---------- */
+.vb-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--vb-radius-pill);
+  border: 1px solid var(--vb-hairline-strong);
+  background: var(--vb-paper);
+  box-shadow: var(--vb-shadow-tile);
+}
+.vb-seg-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--vb-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--vb-muted);
+  transition:
+    background-color var(--vb-dur-micro) var(--vb-ease),
+    color var(--vb-dur-micro) var(--vb-ease);
+}
+.vb-seg-item:hover {
+  background: var(--vb-wash);
+  color: var(--vb-ink);
+}
+.vb-seg-item.is-active {
+  background: var(--vb-ink);
+  color: var(--vb-paper);
+}
+
+/* ---------- Day arc (morning check-in) ---------- */
+.vb-checkin {
+  padding: 30px 0 36px;
+  border-bottom: 1px solid var(--vb-hairline);
+}
+.vb-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.vb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: var(--vb-radius-pill);
+  border: 1px solid var(--vb-hairline);
+  background: var(--vb-paper);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--vb-ink-2);
+  white-space: nowrap;
+}
+.vb-chip strong {
+  font-weight: 600;
+  color: var(--vb-ink);
+}
+.vb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.vb-dot--good {
+  background: var(--vb-good);
+}
+.vb-dot--pending {
+  background: var(--vb-pending);
+}
+.vb-dot--not {
+  background: var(--vb-not);
+}
+
+.vb-counter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-top: 18px;
+}
+.vb-counter {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--vb-font-serif);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--vb-ink);
+}
+.vb-hero-num {
+  font-size: clamp(68px, 8.6vw, 96px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.vb-hero-of {
+  margin-left: 12px;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 500;
+  color: var(--vb-muted);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.vb-counter-caption {
+  font-size: 13.5px;
+  color: var(--vb-muted);
+}
+
+/* The arc: tick marks (completed calls), the thick rounded track and its terracotta fill. */
+.vb-arc-region {
+  position: relative;
+  margin-top: 18px;
+  padding-top: 28px;
+}
+.vb-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 14px;
+  pointer-events: none;
+}
+.vb-tick {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--vb-olive);
+  opacity: 0.55;
+}
+.vb-arc {
+  position: relative;
+  height: 18px;
+  border-radius: var(--vb-radius-pill);
+  background: var(--vb-track);
+}
+.vb-arc-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--vb-radius-pill);
+  background: var(--vb-terracotta);
+}
+.vb-sweep {
+  transition: width var(--vb-dur-sweep) var(--vb-ease-out);
+}
+.vb-hours {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--vb-muted);
+  font-variant-numeric: tabular-nums;
+}
+.vb-arc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--vb-muted);
+}
+.vb-arc-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--vb-font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--vb-ink-2);
+}
+.vb-arc-pending strong {
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vb-ink);
+}
+
+/* ---------- Not reached: editorial header + two-column tiles ---------- */
+.vb-not-reached {
+  padding-top: 34px;
+}
+.vb-nr-head {
+  display: grid;
+  gap: 14px 40px;
+  align-items: end;
+}
+@media (min-width: 960px) {
+  .vb-nr-head {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+.vb-nr-title {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+.vb-nr-count {
+  font-family: var(--vb-font-serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--vb-muted);
+  font-variant-numeric: tabular-nums;
+}
+.vb-note {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--vb-terracotta);
+  font-family: var(--vb-font-serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--vb-ink-2);
+}
+.vb-note strong {
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--vb-ink);
+}
+
+.vb-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 620px) {
+  .vb-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+  }
+}
+.vb-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px 13px 13px;
+  border-radius: var(--vb-radius-tile);
+  border: 1px solid var(--vb-hairline);
+  background: var(--vb-paper);
+  box-shadow: var(--vb-shadow-tile);
+  color: var(--vb-ink);
+  text-decoration: none;
+  transition:
+    border-color var(--vb-dur-micro) var(--vb-ease),
+    transform var(--vb-dur-micro) var(--vb-ease);
+}
+.vb-tile:hover {
+  border-color: var(--vb-terracotta-line);
+  transform: translateY(-1px);
+}
+.vb-room {
+  flex: none;
+  min-width: 58px;
+  padding: 8px 8px;
+  text-align: center;
+  font-family: var(--vb-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--vb-ink);
+  background: var(--vb-wash);
+  border: 1px solid var(--vb-hairline);
+  border-radius: var(--vb-radius-badge);
+  font-variant-numeric: tabular-nums;
+}
+.vb-tile-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vb-tile-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--vb-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vb-tile-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--vb-muted);
+  font-variant-numeric: tabular-nums;
+}
+.vb-tile-meta .vb-dot {
+  width: 6px;
+  height: 6px;
+}
+.vb-tile-arrow {
+  flex: none;
+  font-family: var(--vb-font-serif);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--vb-faint);
+}
+
+.vb-expander {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 8px 18px;
+  border-radius: var(--vb-radius-pill);
+  border: 1px solid var(--vb-hairline-strong);
+  background: transparent;
+  font-family: var(--vb-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vb-terracotta-strong);
+  transition:
+    background-color var(--vb-dur-micro) var(--vb-ease),
+    border-color var(--vb-dur-micro) var(--vb-ease);
+}
+.vb-expander:hover {
+  background: var(--vb-terracotta-soft);
+  border-color: var(--vb-terracotta-line);
+}
+.vb-expander-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--vb-muted);
+}
+.vb-nr-empty {
+  margin-top: 20px;
+  font-family: var(--vb-font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--vb-ink-2);
+}
+
+/* ---------- States: loading, error, empty (warm paper, no pulsing) ---------- */
+.vb-state {
+  margin-top: 30px;
+  padding: 26px 28px;
+  border-radius: var(--vb-radius-card);
+  border: 1px solid var(--vb-hairline);
+  background: var(--vb-paper);
+  box-shadow: var(--vb-shadow-paper);
+}
+.vb-state-title {
+  font-family: var(--vb-font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--vb-ink);
+}
+.vb-state-body {
+  margin-top: 8px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--vb-ink-2);
+}
+.vb-skeleton {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vb-skeleton span {
+  display: block;
+  height: 14px;
+  border-radius: var(--vb-radius-pill);
+  background: var(--vb-track);
+}
+.vb-skeleton span:first-child {
+  width: 38%;
+  height: 56px;
+  border-radius: var(--vb-radius-tile);
+}
+.vb-skeleton span:nth-child(2) {
+  width: 100%;
+  height: 18px;
+}
+.vb-skeleton span:nth-child(3) {
+  width: 72%;
+}
+.vb-retry {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--vb-radius-pill);
+  border: 1px solid var(--vb-terracotta);
+  background: var(--vb-terracotta);
+  font-family: var(--vb-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vb-paper);
+  transition: background-color var(--vb-dur-micro) var(--vb-ease);
+}
+.vb-retry:hover {
+  background: var(--vb-terracotta-strong);
+}
+
+/* ---------- Motion: arc sweep, tile rise with stagger, live dot pulse ---------- */
+@keyframes vb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.vb-rise {
+  animation: vb-rise var(--vb-dur-tile) var(--vb-ease-out) both;
+}
+@keyframes vb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 619px) {
+  .vb-container,
+  .vb-masthead-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .vb-tick {
+    width: 1.5px;
+  }
+  .vb-hours {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Reduced motion: everything instant, only the live dot stops ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vb-scope {
+    --vb-dur-sweep: 0ms;
+    --vb-dur-tile: 0ms;
+    --vb-dur-micro: 0ms;
+    --vb-dur-pulse: 0ms;
+    --vb-stagger: 0ms;
+  }
+  .vb-rise,
+  .vb-live-dot {
+    animation: none;
+  }
+  .vb-sweep,
+  .vb-tile,
+  .vb-expander,
+  .vb-seg-item,
+  .vb-retry {
+    transition: none;
+  }
+}

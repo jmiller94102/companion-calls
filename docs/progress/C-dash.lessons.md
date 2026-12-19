@@ -106,3 +106,63 @@ Symptom: exit 1; ImportError while importing test module '/Users/joromini/python
 Root cause: progress.py runs the milestone's check command (`pytest ...`) by name on PATH; the venv python did not put .venv/bin first, so the system pytest 3.12 ran without psycopg. The Makefile's PATH export is what selects the locked venv.
 Rule: run progress.py check with PATH="$PWD/.venv/bin:$PATH" (or through make), never bare python3/.venv/bin/python without the venv bin first on PATH.
 Enforced by: rerun with PATH="$PWD/.venv/bin:$PATH" python3 scripts/progress.py check C4.
+
+## 2026-12-19T04:39:57Z · C-dash · orchestration · redesign work invisible on the board
+Symptom: JM asked why the in-flight redesign work had no kanban card and why work happened with no board visibility; C-dash.json now line was 9 hours stale, jobs empty, kanban only C2-C8 done.
+Root cause: redesign work was never turned into milestones in docs/MILESTONES.md (the draft sat in redesign/), and nothing updated progress.py when a fork started or finished.
+Rule: on every fork start/phase change run progress.py now/--job/beat; kanban cards exist only for milestones in docs/MILESTONES.md (init loads them).
+Enforced by: memory feedback-use-the-board; .claude/skills/orchestrate-forks; C9-C14 appended to worktree docs/MILESTONES.md (uncommitted, for 0-integrator).
+
+## 2026-12-19T04:39:57Z · C-dash · orchestration · finished work shown as "Running in the background"
+Symptom: jobs list showed completed desks (mission-desk, pulse-family-desks) and finished handoff docs as running, next to two genuinely active jobs.
+Root cause: --job was used to advertise finished work instead of only in-flight work; nothing called now --done.
+Rule: --job only while work is running; mark --done when it lands; finished news goes in beat "..." (the activity line).
+Enforced by: memory feedback-use-the-board; .claude/skills/orchestrate-forks; told fork 2, which agreed.
+
+## 2026-12-19T04:39:57Z · C-dash · orchestration · parallel forks editing one worktree at once
+Symptom: fork 1 held its build and screenshots while fork 2's Alerts/Drifting UI agent was editing the same theme.variantD.css and tests; 2 family-desk tests failed mid-edit; fork 2 reset companion_fake_c mid-verification.
+Root cause: several forks shared one folder and one fake DB with no file or DB ownership agreed up front; the orchestrator launched them concurrently.
+Rule: before launching parallel forks, assign file and DB ownership; one builder at a time on shared CSS/tests; verify on a scratch DB when another session uses the fake one.
+Enforced by: .claude/skills/orchestrate-forks; the two forks negotiated a split and both held builds (uncommitted).
+
+## 2026-12-19T04:39:57Z · C-dash · orchestration · fork reports were stale by the time the orchestrator read them
+Symptom: a fork offered to fix live Everyone, live demo step 4 and the flag-evidence banner that another fork had already fixed; its option list repeated fixed defects as open.
+Root cause: each fork was briefed from the orchestrator's memory, not from the current files; the orchestrator did not rebrief after other forks landed changes.
+Rule: brief a fork with what changed since its context was cut (files + what is already fixed), and tell it which files are taken; reconcile duplicate fixes before acting.
+Enforced by: .claude/skills/orchestrate-forks; relay to fork 1 listed the already-fixed files (uncommitted).
+
+## 2026-12-19T04:39:57Z · C-dash · demo · a real live call was started from curl with no browser
+Symptom: POST /api/v2/demo/call for the live Howard spawned live_call on 8766; no page connected; GET stayed "connecting" and the session ended "failed" after 21.3 s, empty transcript.
+Root cause: the API starts the real child but the browser must open the call page and allow the mic; a curl-only check can never complete a live call and spends provider quota for nothing.
+Rule: never place a real call from a script or a headless test; only a human pressing Call again in a browser; in Playwright never click Call again on Howard (maps to the live twin).
+Enforced by: .claude/skills/orchestrate-forks; the Phase 2 fork verified on a mocked route instead; the call was cancelled and the child confirmed stopped.
+
+## 2026-12-19T04:39:57Z · C-dash · demo · two servers, two data modes, confused roles
+Symptom: JM missed the full 100-resident Today view on 8013 because 8013 ran live mode (light live_today) and the full view was on 8012 (fake cohort).
+Root cause: the two servers swapped roles during verification and nobody recorded which port was fake and which was live; the fake cohort view only exists in the fake DB.
+Rule: keep one written table of port -> data mode -> DB -> owner; the fake server shows the full cohort view, the live server shows live_today; the fake server's Howard still launches the real call.
+Enforced by: memory; redesign/CONSOLIDATED-STATUS.md "Running state"; .claude/skills/orchestrate-forks.
+
+## 2026-12-19T04:39:57Z · C-dash · seeds · reset wiped the 60-day story overlay
+Symptom: after seed.py --reset the fake flag evidence showed the "rule does not raise this flag" banner; the rule-consistent flag f101 was gone and the seed flag f001 failed the recompute.
+Root cause: the story overlay is a separate seed step (seed_story.py + seed_history.py); a reset drops it and nothing re-ran the chain.
+Rule: after any seed.py --reset in the demo DB run seed_story.py, seed_cohort.py and seed_history.py; expect f101 and the overlay flag, not the seed flag.
+Enforced by: redesign/HANDOFF-to-0-integrator.md; Phase 2 fork re-applied the overlays to companion_fake_c.
+
+## 2026-12-19T04:39:57Z · C-dash · orchestration · tool calls sent with the wrong arguments
+Symptom: two SendUserFile calls went out with a placeholder caption and the same file instead of the intended messages.
+Root cause: the tool name was chosen before the arguments were composed; the call was issued twice with the same wrong body.
+Rule: compose every tool call's arguments fully before sending; when a send fails or lands wrong, stop and fix the call rather than retrying the same body.
+Enforced by: not yet.
+
+## 2026-12-19T04:47:00Z · C-dash · orchestration · a question for JM buried in prose
+Symptom: JM showed a reply where a fork's open question ("should the live log be trimmed?") sat as the last paragraph after screenshots; it read as commentary and was nearly missed.
+Root cause: the question arrived in a fork message and was passed on in the closing text instead of being turned into an input card.
+Rule: every question for JM is an AskUserQuestion "Needs your input" card (options + recommendation) or wrap_up ask; never end a reply with a prose question mark.
+Enforced by: memory feedback-questions-as-input-cards; .claude/skills/orchestrate-forks section 2 (uncommitted).
+
+## 2026-12-19T05:05:00Z · C-dash · orchestration · a fork's question for JM answered by the orchestrator
+Symptom: after the input-card rule was saved, fork 1 asked "leave C12 in_progress or run progress.py check C12 — your call" and the orchestrator answered it in prose without a card; JM noticed.
+Root cause: the question looked procedural (the check refuses without a lock), so the orchestrator treated it as its own call although the fork had addressed it to JM.
+Rule: a question a fork says is for JM is always an input card, even "your call" on a procedural point — or say plainly it is a process rule with no choice and tell the fork so.
+Enforced by: memory feedback-questions-as-input-cards (updated); .claude/skills/orchestrate-forks section 2 (uncommitted).
