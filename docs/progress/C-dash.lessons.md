@@ -166,3 +166,9 @@ Symptom: after the input-card rule was saved, fork 1 asked "leave C12 in_progres
 Root cause: the question looked procedural (the check refuses without a lock), so the orchestrator treated it as its own call although the fork had addressed it to JM.
 Rule: a question a fork says is for JM is always an input card, even "your call" on a procedural point — or say plainly it is a process rule with no choice and tell the fork so.
 Enforced by: memory feedback-questions-as-input-cards (updated); .claude/skills/orchestrate-forks section 2 (uncommitted).
+
+## 2026-12-19T06:57:57Z · C-dash · C10 · check command changed or weakened
+Symptom: differs from the locked command
+Root cause: C-dash.json still held the draft check strings from the redesign brief; progress.py lock recorded the new check_run.py command from docs/MILESTONES.md, but the state file was never re-inited, so check compared the stale state check with the locked one.
+Rule: after main changes a milestone's Check line (or before the first lock after merging main), run progress.py init to refresh the state file from docs/MILESTONES.md, then lock and check.
+Enforced by: progress.py init keeps columns and recorded verdicts; the mismatch check in cmd_check stops a stale state file before any code runs.
