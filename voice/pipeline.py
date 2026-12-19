@@ -604,7 +604,8 @@ class Brain(FrameProcessor):
             if move is not None and move.latency_ms is None:
                 move = move.model_copy(update={"latency_ms": round((time.monotonic() - picked_at) * 1000)})
             self._pending_move = move
-            system = system + "\n\n" + brief_mod.brief(self._companion_context, turns, move.move)
+            system = (system + "\n\n" + brief_mod.brief(self._companion_context, turns, move.move)
+                      + "\n\n" + brief_mod.REPLY_IN_HER_LANGUAGE)
         asked = await OpenAILLMAdapter().get_llm_invocation_params(
             LLMContext(messages), system_instruction=system, convert_developer_to_user=False)
         if self._key_name != FIREWORKS_KEY_NAME:
