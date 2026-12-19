@@ -61,17 +61,35 @@ def test_the_real_deepgram_service_sends_multilingual_and_filler_words(monkeypat
     assert kwargs["request_options"]["additional_query_parameters"]["filler_words"] == "true"
 
 
-def test_the_brain_is_told_to_reply_in_her_language():
+def test_the_brain_is_told_to_reply_in_her_language(monkeypatch):
+    import asyncio
     from voice import brief, pipeline
-    # The instruction rides in the brief (appended to the system message with a companion
-    # context); voice/companion.yaml is pinned verbatim by the locked A6 context fixture.
+    # The instruction rides in the system message after the brief when a companion context is
+    # present: voice/companion.yaml is pinned verbatim by the locked A6 context fixture, and the
+    # locked A9 check needs the 600-character brief itself to keep her people, recent story and
+    # one intention, which the line would push out.
     config = yaml.safe_load((ROOT / "voice/companion.yaml").read_text())
     assert pipeline.PROMPT == config["prompt"]
     context = json.loads((ROOT / "tests/voice/fixtures/a6_context_alpha_c101.json").read_text())
-    text = brief.brief(context, [], "follow_up")
-    assert "if she speaks Korean, reply in Korean" in text
-    assert "match her mix" in text
-    assert len(text) <= brief.MAX_CHARS
+    assert len(brief.brief(context, [], "follow_up")) <= brief.MAX_CHARS
+    seen = []
+
+    async def fake(**kwargs):
+        seen.append(kwargs["messages"])
+        message = type("M", (), {"content": "That sounds nice."})
+        return type("R", (), {"choices": [type("C", (), {"message": message})]})
+
+    monkeypatch.setattr(pipeline.litellm, "acompletion", fake)
+    monkeypatch.setattr(pipeline, "_pace", pipeline.Pace())
+    monkeypatch.setenv("GROQ_API_KEY", "not-a-real-key")
+    turns = [{"role": "user", "content": "I have a Scrabble Club that I started here."}]
+    brain = pipeline.Brain(None, "GROQ_API_KEY", companion_context=context)
+    asyncio.run(brain._write(turns))
+    system = seen[-1][0]["content"]
+    assert "if she speaks Korean, reply in Korean" in system
+    assert "match her mix" in system
+    assert system.endswith(brief.REPLY_IN_HER_LANGUAGE)
+    assert len(system) < 2000  # the locked A9 cap
     # Without a context the request is the prompt alone and stays under the locked A3 cap.
     messages = [{"role": "system", "content": pipeline.PROMPT},
                 {"role": "user", "content": "I have a Scrabble Club that I started here."}]

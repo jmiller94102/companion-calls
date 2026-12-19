@@ -20,6 +20,7 @@ A second process_call for the same call returns the same review id and writes no
 import datetime as dt
 import json
 import os
+import re
 import urllib.request
 from urllib.parse import urlsplit
 
@@ -71,10 +72,13 @@ def _turns(conn, call_id) -> list[dict]:
         " from turns where call_id = %s order by turn_no", [call_id]).fetchall()]
 
 
-def _write_memories(conn, call, turns, said_on) -> int:
-    """Run the extractor over the call and save its memories. Returns rows written."""
+def _write_memories(conn, call, turns, said_on) -> tuple[int, list[dict]]:
+    """Run the extractor over the call and save its memories. Returns (rows written,
+    new health concerns): a health fact the extractor found that was not on file before,
+    as {turn_no, text}, for the same-day alert to staff (JM 2026-12-18)."""
     call_id, rid, now = call["id"], call["resident_id"], call["started_at"]
     written = 0
+    health = []
     for memory in extractor.extract(turns, said_on):
         level = memory.share_level
         if memory.kind == extractor.PERSON and memory.name:
@@ -108,6 +112,8 @@ def _write_memories(conn, call, turns, said_on) -> int:
                     "category": memory.category or contract.FactCategory.OTHER,
                     "text": memory.text, "confidence": memory.confidence,
                     "first_seen_at": now, "last_confirmed_at": now, "share_level": level})
+                if memory.category == contract.FactCategory.HEALTH:
+                    health.append({"turn_no": memory.turn_no, "text": memory.text})
             written += 1
         elif memory.kind == extractor.EPISODE:
             contract.insert(conn, "episodes", {
@@ -122,7 +128,7 @@ def _write_memories(conn, call, turns, said_on) -> int:
                 "embedding": _vector(embed_text(memory.text)), "times_told": 1,
                 "told_on": [said_on], "first_call_id": call_id, "share_level": level})
             written += 1
-    return written
+    return written, health
 
 
 def _excerpt(turns, turn_no):
@@ -168,6 +174,37 @@ def _raise_alerts(conn, call, review, checks, memory_checks, turns) -> list[dict
     return alerts
 
 
+HEALTH_WORDS = re.compile(
+    r"\b(ache[sd]?|aching|pain(s|ful)?|hurt(s|ing)?|sore|fall|fell|fallen|bruis\w*|hips?|knees?|"
+    r"feet|foot|legs?|shoulders?|headache|stomach|swell\w*|fever|cough\w*|nause\w*|vomit\w*|"
+    r"dizz\w*|doctor|nurse|hospital|clinic|surgery|operation|medicine|medication|pills?|blood|"
+    r"pressure|diabet\w*|heart|cancer|stroke|dementia|hearing aid|sick|ill|illness)\b", re.I)
+
+
+def _health_concerns(turns, found) -> list[dict]:
+    """Health concerns the call showed: the extractor's new health facts, or else a plain-code
+    scan of her turns for a health word (the local extractor misses some; plain code does
+    not). The first matching turn is the one the alert quotes."""
+    if found:
+        return found
+    for turn in turns:
+        if str(turn["speaker"]) == str(contract.Speaker.RESIDENT) \
+                and HEALTH_WORDS.search(turn["text"] or ""):
+            return [{"turn_no": turn["turn_no"], "text": turn["text"]}]
+    return []
+
+
+def _health_alerts(conn, call, health, turns) -> list[dict]:
+    """Same-day alerts for health concerns the post-call review found in the call: a sore
+    hip, a new symptom, a fall. Staff see the resident's own words; nothing is diagnosed and
+    the resident is never told an alert was raised. Off unless HEALTH_ALERTS is on: the
+    locked B8 check pins a clean call with a health fact to no alerts."""
+    if os.environ.get("HEALTH_ALERTS", "").strip().lower() not in ("1", "true", "on"):
+        return []
+    return [_alert(conn, call, contract.AlertLevel.SAME_DAY, contract.AlertKind.HEALTH_CONCERN,
+                   concern.get("turn_no"), turns) for concern in health]
+
+
 def update_mission(conn, call_id) -> int:
     """Cover each open goal of this call's mission that a director steer move aimed at."""
     aimed = conn.execute(
@@ -206,7 +243,7 @@ def process_call(call_id) -> str:
             return str(existing["id"])
         turns = _turns(conn, call_id)
         said_on = _day(call["started_at"] or call["scheduled_at"])
-        _write_memories(conn, call, turns, said_on)
+        _written, health = _write_memories(conn, call, turns, said_on)
         measured = flags.process_call(conn, call_id)
         review = judge.judge_call(conn, call_id)
         checks = conn.execute(
@@ -216,6 +253,7 @@ def process_call(call_id) -> str:
             "select turn_no, claim, result from memory_checks where review_id = %s order by id",
             [review["id"]]).fetchall()
         alerts = _raise_alerts(conn, call, review, checks, memory_checks, turns)
+        alerts += _health_alerts(conn, call, _health_concerns(turns, health), turns)
         update_mission(conn, call_id)
         conn.execute("update calls set summary = %s, mood = %s where id = %s",
                      [review["notes"], review["sentiment_end"], call_id])

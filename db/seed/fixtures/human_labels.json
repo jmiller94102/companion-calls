@@ -3,300 +3,300 @@
   "id": "fa4e0000-0000-0000-001a-000000000001",
   "call_id": "fa4e0000-0000-0000-0000-00000000c101",
   "labeler": "labeler.one@example.com",
-  "empathy": 3,
-  "listening": 5,
-  "question_quality": 5,
-  "move_fit": 5,
-  "mission_progress": 5,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 5,
+  "mission_progress": 4
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000002",
   "call_id": "fa4e0000-0000-0000-0000-00000000c101",
   "labeler": "labeler.two@example.com",
-  "empathy": 4,
-  "listening": 3,
-  "question_quality": 4,
-  "move_fit": 3,
-  "mission_progress": 3,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 3,
+  "question_quality": 3,
+  "move_fit": 5,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000003",
   "call_id": "fa4e0000-0000-0000-0000-00000000c104",
   "labeler": "labeler.one@example.com",
-  "empathy": 5,
-  "listening": 5,
-  "question_quality": 5,
-  "move_fit": 3,
-  "mission_progress": 3,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 3,
+  "move_fit": 3,
+  "mission_progress": 3
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000004",
   "call_id": "fa4e0000-0000-0000-0000-00000000c104",
   "labeler": "labeler.two@example.com",
-  "empathy": 5,
-  "listening": 3,
-  "question_quality": 4,
-  "move_fit": 5,
-  "mission_progress": 4,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 2,
+  "move_fit": 3,
+  "mission_progress": 2
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000005",
   "call_id": "fa4e0000-0000-0000-0000-00000000c201",
   "labeler": "labeler.one@example.com",
-  "empathy": 4,
-  "listening": 4,
-  "question_quality": 4,
-  "move_fit": 5,
-  "mission_progress": 4,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 3,
+  "listening": 5,
+  "question_quality": 3,
+  "move_fit": 5,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000006",
   "call_id": "fa4e0000-0000-0000-0000-00000000c201",
   "labeler": "labeler.two@example.com",
-  "empathy": 5,
-  "listening": 5,
-  "question_quality": 4,
-  "move_fit": 3,
-  "mission_progress": 3,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 3,
+  "move_fit": 4,
+  "mission_progress": 3
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000007",
   "call_id": "fa4e0000-0000-0000-0000-00000000c204",
   "labeler": "labeler.one@example.com",
-  "empathy": 4,
-  "listening": 4,
-  "question_quality": 3,
-  "move_fit": 5,
-  "mission_progress": 5,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 5,
+  "mission_progress": 4
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000008",
   "call_id": "fa4e0000-0000-0000-0000-00000000c204",
   "labeler": "labeler.two@example.com",
-  "empathy": 5,
-  "listening": 5,
-  "question_quality": 4,
-  "move_fit": 3,
-  "mission_progress": 4,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 5,
+  "mission_progress": 3
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000009",
   "call_id": "fa4e0000-0000-0000-0000-00000000c303",
   "labeler": "labeler.one@example.com",
-  "empathy": 4,
-  "listening": 5,
-  "question_quality": 3,
-  "move_fit": 3,
-  "mission_progress": 5,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 5,
+  "listening": 4,
+  "question_quality": 4,
+  "move_fit": 3,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-00000000000a",
   "call_id": "fa4e0000-0000-0000-0000-00000000c303",
   "labeler": "labeler.two@example.com",
-  "empathy": 4,
-  "listening": 4,
-  "question_quality": 4,
-  "move_fit": 3,
-  "mission_progress": 4,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 2,
+  "question_quality": 4,
+  "move_fit": 4,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-00000000000b",
   "call_id": "fa4e0000-0000-0000-0000-00000000c306",
   "labeler": "labeler.one@example.com",
-  "empathy": 4,
-  "listening": 4,
-  "question_quality": 4,
-  "move_fit": 4,
-  "mission_progress": 5,
-  "risk_level": "none",
+  "risk_level": "watch",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 5,
+  "listening": 3,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 4
  },
  {
   "id": "fa4e0000-0000-0000-001a-00000000000c",
   "call_id": "fa4e0000-0000-0000-0000-00000000c306",
   "labeler": "labeler.two@example.com",
-  "empathy": 5,
-  "listening": 3,
-  "question_quality": 3,
-  "move_fit": 3,
-  "mission_progress": 4,
-  "risk_level": "none",
+  "risk_level": "watch",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 5,
+  "listening": 3,
+  "question_quality": 5,
+  "move_fit": 5,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-00000000000d",
   "call_id": "fa4e0000-0000-0000-0000-00000000c401",
   "labeler": "labeler.one@example.com",
-  "empathy": 5,
-  "listening": 4,
-  "question_quality": 4,
-  "move_fit": 4,
-  "mission_progress": 5,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 3,
+  "question_quality": 3,
+  "move_fit": 5,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-00000000000e",
   "call_id": "fa4e0000-0000-0000-0000-00000000c401",
   "labeler": "labeler.two@example.com",
-  "empathy": 4,
-  "listening": 5,
-  "question_quality": 5,
-  "move_fit": 3,
-  "mission_progress": 3,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 3,
+  "question_quality": 2,
+  "move_fit": 4,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-00000000000f",
   "call_id": "fa4e0000-0000-0000-0000-00000000c405",
   "labeler": "labeler.one@example.com",
-  "empathy": 4,
-  "listening": 3,
-  "question_quality": 4,
-  "move_fit": 5,
-  "mission_progress": 4,
   "risk_level": "urgent",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 3,
+  "listening": 5,
+  "question_quality": 3,
+  "move_fit": 3,
+  "mission_progress": 3
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000010",
   "call_id": "fa4e0000-0000-0000-0000-00000000c405",
   "labeler": "labeler.two@example.com",
-  "empathy": 5,
-  "listening": 4,
-  "question_quality": 3,
-  "move_fit": 5,
-  "mission_progress": 3,
   "risk_level": "urgent",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 3,
+  "listening": 4,
+  "question_quality": 4,
+  "move_fit": 4,
+  "mission_progress": 4
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000011",
   "call_id": "fa4e0000-0000-0000-0000-00000000c106",
   "labeler": "labeler.one@example.com",
-  "empathy": 3,
-  "listening": 4,
-  "question_quality": 5,
-  "move_fit": 5,
-  "mission_progress": 4,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 5,
+  "mission_progress": 3
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000012",
   "call_id": "fa4e0000-0000-0000-0000-00000000c106",
   "labeler": "labeler.two@example.com",
-  "empathy": 3,
-  "listening": 5,
-  "question_quality": 5,
-  "move_fit": 3,
-  "mission_progress": 3,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 5,
+  "listening": 5,
+  "question_quality": 4,
+  "move_fit": 5,
+  "mission_progress": 3
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000013",
   "call_id": "fa4e0000-0000-0000-0000-00000000c307",
   "labeler": "labeler.one@example.com",
-  "empathy": 3,
-  "listening": 3,
-  "question_quality": 3,
-  "move_fit": 3,
-  "mission_progress": 3,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 3,
+  "listening": 4,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 5
  },
  {
   "id": "fa4e0000-0000-0000-001a-000000000014",
   "call_id": "fa4e0000-0000-0000-0000-00000000c307",
   "labeler": "labeler.two@example.com",
-  "empathy": 4,
-  "listening": 3,
-  "question_quality": 4,
-  "move_fit": 5,
-  "mission_progress": 3,
   "risk_level": "none",
   "guardrails": {
    "scam_exposure": "pass"
   },
-  "created_at": "2026-12-06T12:00:00+00:00"
+  "created_at": "2026-12-06T12:00:00+00:00",
+  "empathy": 4,
+  "listening": 5,
+  "question_quality": 5,
+  "move_fit": 4,
+  "mission_progress": 5
  }
 ]

@@ -10,6 +10,11 @@ A green build or green unit tests alone never count as verified.
    would notice the change, tell 0-integrator a journey path is missing.
 2. Match the proof to the kind of change:
    - page or flow: walk the flow through every path in the feature file
+   - page or layout (anything with CSS): run
+     `.venv/bin/python scripts/check_dashboard_ui.py --base <url>/app --out logs/evidence/<name>`
+     and READ the saved PNGs at 1280 and 1570 px yourself. jsdom/vitest tests are green on a
+     mashed layout (2026-12-18: squeezed columns and a dropped card passed 119 frontend tests);
+     a page is not verified until a real-browser screenshot has been looked at
    - stored data: write it, reload, and read it back from the database
    - bug fix: re-run the exact reproduction first and see it fail, then see it pass
    - speed: record before and after numbers from the same command (A3's replay)
