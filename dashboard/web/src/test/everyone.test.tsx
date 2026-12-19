@@ -5,8 +5,8 @@ import albert from "./fixtures/portfolio-resident-albert.json";
 import sidney from "./fixtures/portfolio-resident-sidney.json";
 import { mockApi, renderApp } from "./helpers";
 
-const SIDNEY = "fa4e0000-0000-0000-0000-b06000000000";
-const ALBERT = "fa4e0000-0000-0000-0000-b01800000000";
+const SIDNEY = "fa4e0001-0000-0000-0000-b06000000000";
+const ALBERT = "fa4e0001-0000-0000-0000-b01800000000";
 
 afterEach(() => {
   vi.unstubAllGlobals();

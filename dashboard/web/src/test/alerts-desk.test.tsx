@@ -481,7 +481,7 @@ describe("Alerts desk — what happened next", () => {
     // A falling-sentiment alert starts with a synthetic "<resident_id>:falling_sentiment" id and
     // becomes a real uuid row once a person acts on it. The desk must follow item.id.
     const derivedId = `${BERNICE.resident_id}:falling_sentiment`;
-    const uuidId = "fa4e0000-0000-0000-0000-fa11bacc0001";
+    const uuidId = "fa4e0001-0000-0000-0000-fa11bacc0001";
     const board: AlertsBoard = clone(BOARD);
     const derived = board.items.find((i) => i.kind === "falling_sentiment")!;
     derived.id = derivedId;

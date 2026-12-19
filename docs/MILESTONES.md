@@ -275,3 +275,51 @@ Check: `pytest tests/dash/test_c8_ux.py`
 Pass rule: `pytest tests/dash/test_c8_ux.py`: the caseload home, resident account, call review and left rail show every number compared with its database rows; the whole-page-locked routes keep their locked DOM; nothing loads from outside the app; the offline tests name no real key
 
 Mutant: Break the conversation card (swap resident and companion speaking time)
+
+### C9 · Community dashboard API (portfolio, today, attention, value, panels, history)
+
+Check: `pytest tests/dash/test_v2_api.py tests/dash/test_portfolio_api.py tests/dash/test_today_api.py tests/dash/test_value_api.py tests/dash/test_attention_api.py tests/dash/test_panels_api.py tests/dash/test_history_seed.py`
+
+Pass rule: `pytest tests/dash/test_v2_api.py tests/dash/test_portfolio_api.py tests/dash/test_today_api.py tests/dash/test_value_api.py tests/dash/test_attention_api.py tests/dash/test_panels_api.py tests/dash/test_history_seed.py`: all pass. Fake mode: 100-resident cohort, 10 per floor; `today` adds up (completed + pending + not_reached = scheduled) and each resident's weekly completed calls equal `cohort_weeks.calls_answered`; `attention_counts` sum to 100 with one pill per resident (not_reached > not_feeling_well > feeling_down > memory_slip > off_routine > doing_fine); κ ≥ 0.6 computed by `dashboard.sim.kappa`; Charlie's flag raised by `scoring.flags.check_resident` with both triggering metrics past the 2×MAD band; `value`/`noi`/`alerts`/`drifting`/`missions`/`pulse`/`family` derived in plain code, held family notes never carry text; live and sim modes return every cohort block null/empty (no fake leakage); the four seed steps (`seed.py --reset`, `seed_story.py`, `seed_cohort.py`, `seed_history.py`) are fake-only and deterministic
+
+Mutant: Let a live-mode portfolio response include cohort rows (drop the data-mode filter in `dashboard/portfolio.py` `_read`)
+
+### C10 · Community dashboard frontend — Quiet Ledger (Today, own pages, restyled tabs, motion kit)
+
+Check: `python3 scripts/check_run.py --web-all --build`
+
+Pass rule: all vitest files in `dashboard/web` pass and the production build (`tsc -b && vite build`) succeeds; the check prints `CHECK-RESULT: assertions=N failed=0` with N at least the locked count. `/today` renders the slim Today (value band, Morning check-in, five "Elsewhere this week" tiles — not the six full panels); `/alerts`, `/drifting`, `/missions`, `/pulse`, `/family`, `/value` each render their panel; nav highlights the active tab and the "More ▾" menu holds Proof, Analytics, Pilot household, Sim & dev; motion kit renders final state instantly under `prefers-reduced-motion`; no hex literals in components outside the theme files; built assets load nothing from outside the app; family hold rule holds in the UI (a held note's text never renders)
+
+Mutant: Remove the reduced-motion fallback in the motion kit (`dashboard/web/src/lib/motion.ts` reports reduced motion as false)
+
+### C11 · Demo call loop — Call again, call toast, transcript, cohort update, mission report
+
+Check: `pytest tests/dash/test_demo_call_api.py`
+
+Pass rule: `pytest tests/dash/test_demo_call_api.py`: a simulated call for a cohort resident completes idempotently; the cohort writer moves him from missed to completed (today.completed 76→77, not_reached_count 10→9, his missed_streak exception removed, attention pill not_reached → doing_fine, doing_fine 83→84, weeks updated) and leaves alerts/drifting unchanged; his mission moves to done with last pct 100; a `report` pulse item is inserted whose quote is a verbatim resident turn; report generation uses local Ollama and falls back to plain code on failure (never Groq); live mode writes no fake rows; the simulated greeting uses the called resident's first name; the transcript page `/calls/:callId` renders the full transcript and report
+
+Mutant: Skip deleting the resident's `missed_streak` exception row on completion (`dashboard/demo_session.py`)
+
+### C12 · Journey wiring Phase 2 — one home, one nav, no dead ends, live parity
+
+Check: `python3 scripts/check_run.py --web src/test/journey-wiring.test.tsx`
+
+Pass rule: the check prints `CHECK-RESULT: assertions=N failed=0` with N at least the locked count. `/` opens Today; Story is at `/story`; the guided demo is a 7-step visitor journey through the real pages; the two resident pages share one template and keep `?open=transcript&call_id`, `?open=memory` and `?open=alerts`; alerts-legacy is merged into `/alerts` (live shows the alerts panel then "Clinician flags" only, per JM; `/alerts-legacy` redirects); the Today Missions tile reads the mission-board summary; `/sim` shows the mode banner and overlay card; transcript links to Pulse, Missions and the resident; the completed call toast opens the resident; no quiet-page row is a dead end. Known gap accepted by JM: the 5 seeded event/meal Pulse topics have no respondent ids and keep the Address action
+
+Mutant: Drop the `?open=transcript` deep link from the unified resident page (`dashboard/web/src/pages/ResidentPage.tsx`)
+
+### C13 · Desks — Missions, Pulse, Family, Alerts, Drifting
+
+Check: `python3 scripts/check_run.py --tests tests/dash/test_missions_api.py tests/dash/test_pulse_family_api.py tests/dash/test_alerts_drifting_api.py --web src/test/missions-desk.test.tsx src/test/pulse-desk.test.tsx src/test/family-desk.test.tsx src/test/alerts-desk.test.tsx src/test/drifting-desk.test.tsx`
+
+Pass rule: the check prints `CHECK-RESULT: assertions=N failed=0` with N at least the locked count. `GET /api/v2/mission-board`, `pulse-board` (`PATCH /api/v2/pulse`), `family-board`, `alerts-board` and `drifting-board` pass their tests; the Mission desk (rail + workspace, "Heard back 1 of 7 / Still waiting 6", per-filter Select all / Clear on Floor X, create / edit / extend / mark done / reopen) and the Pulse, Family, Alerts and Drifting desks render and act; live mode shows honest empty states and disables writes
+
+Mutant: Drop the waiting count from the mission board (`dashboard/portfolio.py` `mission_board_block` reports waiting 0)
+
+### C14 · Call surfaces — taller card and dock-to-side
+
+Check: `python3 scripts/check_run.py --web src/test/call-toast.test.tsx src/test/real-call-overlay.test.tsx`
+
+Pass rule: the check prints `CHECK-RESULT: assertions=N failed=0` with N at least the locked count. The floating call toast (440px, up to `min(78vh, 720px)`) and the real-call overlay (560px, up to `min(88vh, 900px)`, dim backdrop) are taller while a call is active and their threads scroll; the dock button (`vd-call-dock` / `vd-real-dock`, `aria-pressed`) snaps either to a full-height right sidebar (480px / 520px), the overlay's backdrop becomes transparent and clickable through, `aria-modal` is true floating and false docked; the choice persists in localStorage `vd-call-dock`; the dock button is hidden under 640px; no real call is placed by any test
+
+Mutant: Ignore the stored `vd-call-dock` value on mount (`dashboard/web/src/components/variants/d/CallToast.tsx` always starts floating)

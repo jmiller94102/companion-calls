@@ -341,7 +341,7 @@ describe("Mission desk — composer", () => {
   it("validates, shows the live draft and preview, POSTs a new mission and selects it", async () => {
     let posted: { url: string; body: unknown } | null = null;
     const created: MissionBoardMission = {
-      key: "fa4e0000-0000-0000-0000-c09900000000",
+      key: "fa4e0001-0000-0000-0000-c09900000000",
       title: "Feedback on the holiday concert",
       kind: "feedback",
       given_by: "Wellness director",

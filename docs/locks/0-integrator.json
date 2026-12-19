@@ -6,9 +6,9 @@
       "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
     },
     "docs/MILESTONES.md": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE docs/MILESTONES.md \u00b7 B7 shortened to 21 days, one seed (JM: no 60-day run)",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE docs/MILESTONES.md \u00b7 add milestones C9\u2013C14 (Quiet Ledger redesign: community API, frontend, demo call, journey wiring, desks, call surfaces)",
       "milestone": "00",
-      "sha256": "e458b5dc6172e557e75515857293c5fbe424a73756d46b5e7b7df730056c6ea3"
+      "sha256": "834d9c0c5821c6ce6bef32096de4d67c815158c2cc378518d20bdd154d694a0b"
     },
     "fixtures/dash/planted_cases.json": {
       "milestone": "02",
@@ -256,9 +256,9 @@
       "sha256": "f4e03c5303f6be5752a6e7b09a96b9d4dd94bf62696b72cf1e7dfda67d3b7666"
     },
     "tests/infra/test_00_connections.py": {
-      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_00_connections.py \u00b7 brain model is now openai/gpt-oss-20b; the judge must not be gpt-oss either",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_00_connections.py tests/voice/test_a10_settings.py \u00b7 offline checks must not depend on the developer's .env (the new voice settings leaked in at import)",
       "milestone": "00",
-      "sha256": "86624e6c59d60b37728a819bbcc90fde5a8dca85d6911840273d70984c421431"
+      "sha256": "82210be9bf7b08c7b52fc333d57a7957cfd41595bc37a74c400df1057abaae75"
     },
     "tests/infra/test_00_deps.py": {
       "milestone": "00",

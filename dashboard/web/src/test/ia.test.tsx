@@ -20,9 +20,9 @@ const TODAY = {
   not_reached_count: 10,
   not_reached: [],
   calls: [
-    { resident_id: "r1", name: "Albert Test Resident", room: "101", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:00:00", status: "completed", duration_min: 7 },
-    { resident_id: "r2", name: "Berta Test Resident", room: "102", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:10:00", status: "completed", duration_min: 6 },
-    { resident_id: "r3", name: "Cora Test Resident", room: "201", floor: 2, floor_label: "Floor 2", scheduled_at: "2026-12-06T09:00:00", status: "pending", duration_min: null },
+    { resident_id: "r1", name: "Albert Sample Resident", room: "101", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:00:00", status: "completed", duration_min: 7 },
+    { resident_id: "r2", name: "Berta Sample Resident", room: "102", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:10:00", status: "completed", duration_min: 6 },
+    { resident_id: "r3", name: "Cora Sample Resident", room: "201", floor: 2, floor_label: "Floor 2", scheduled_at: "2026-12-06T09:00:00", status: "pending", duration_min: null },
   ],
 };
 
@@ -49,7 +49,7 @@ const ALERTS = {
     {
       id: "al-u1",
       resident_id: "r1",
-      name: "Albert Test Resident",
+      name: "Albert Sample Resident",
       room: "101",
       floor: 1,
       floor_label: "Floor 1",
@@ -64,7 +64,7 @@ const ALERTS = {
     {
       id: "al-u2",
       resident_id: "r3",
-      name: "Cora Test Resident",
+      name: "Cora Sample Resident",
       room: "201",
       floor: 2,
       floor_label: "Floor 2",
@@ -81,7 +81,7 @@ const ALERTS = {
     {
       id: "al-s1",
       resident_id: "r2",
-      name: "Berta Test Resident",
+      name: "Berta Sample Resident",
       room: "102",
       floor: 1,
       floor_label: "Floor 1",
@@ -100,7 +100,7 @@ const ALERTS = {
 const DRIFTING = [
   {
     resident_id: "r2",
-    name: "Berta Test Resident",
+    name: "Berta Sample Resident",
     room: "102",
     floor: 1,
     floor_label: "Floor 1",
@@ -116,7 +116,7 @@ const DRIFTING = [
   },
   {
     resident_id: "r4",
-    name: "Dora Test Resident",
+    name: "Dora Sample Resident",
     room: "202",
     floor: 2,
     floor_label: "Floor 2",
@@ -136,7 +136,7 @@ const MISSIONS = [
   {
     id: "m1",
     resident_id: "r1",
-    name: "Albert Test Resident",
+    name: "Albert Sample Resident",
     room: "101",
     floor: 1,
     floor_label: "Floor 1",
@@ -154,7 +154,7 @@ const MISSIONS = [
   {
     id: "m2",
     resident_id: "r2",
-    name: "Berta Test Resident",
+    name: "Berta Sample Resident",
     room: "102",
     floor: 1,
     floor_label: "Floor 1",
@@ -172,7 +172,7 @@ const MISSIONS = [
   {
     id: "m3",
     resident_id: "r3",
-    name: "Cora Test Resident",
+    name: "Cora Sample Resident",
     room: "201",
     floor: 2,
     floor_label: "Floor 2",
@@ -201,8 +201,8 @@ const FAMILY = {
   week: { start: "2026-11-30", end: "2026-12-06" },
   counts: { sent: 68, draft: 22, held: 10 },
   items: [
-    { resident_id: "r1", name: "Albert Test Resident", room: "101", floor: 1, floor_label: "Floor 1", share_mode: "normal", status: "sent", note: "Albert laughed about teaching his grandson to fish." },
-    { resident_id: "r2", name: "Berta Test Resident", room: "102", floor: 1, floor_label: "Floor 1", share_mode: "hold", status: "held", note: "SECRET-HELD-NOTE-TEXT" },
+    { resident_id: "r1", name: "Albert Sample Resident", room: "101", floor: 1, floor_label: "Floor 1", share_mode: "normal", status: "sent", note: "Albert laughed about teaching his grandson to fish." },
+    { resident_id: "r2", name: "Berta Sample Resident", room: "102", floor: 1, floor_label: "Floor 1", share_mode: "hold", status: "held", note: "SECRET-HELD-NOTE-TEXT" },
   ],
 };
 
@@ -390,7 +390,7 @@ describe("Information architecture — deeper pages", () => {
     expect(within(log).getByTestId("ledger-alerts-counts")).toHaveTextContent("1 clinician flag");
     const flagLink = within(log).getByRole("link", { name: /See how it was caught/i });
     expect(flagLink).toHaveAttribute("href", `/flags/${alertsLog.flags[0]!.flag_id}`);
-    expect(within(log).getAllByRole("link", { name: "Charlie Test Resident" })[0]).toHaveAttribute(
+    expect(within(log).getAllByRole("link", { name: "Charlie Sample Resident" })[0]).toHaveAttribute(
       "href",
       `/residents/${alertsLog.flags[0]!.resident_id}`,
     );

@@ -1,0 +1,6302 @@
+[
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 6.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:00:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:00:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 6.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:01:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:01:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:01:00+00:00",
+  "status": "completed",
+  "duration_min": 6.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:01:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:01:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:01:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:01:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:54:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:54:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:54:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:54:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:54:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:54:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:54:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:14:00+00:00",
+  "status": "completed",
+  "duration_min": 8.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:14:00+00:00",
+  "status": "completed",
+  "duration_min": 7.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:14:00+00:00",
+  "status": "completed",
+  "duration_min": 8.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:14:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:14:00+00:00",
+  "status": "completed",
+  "duration_min": 8.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:14:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:14:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 10.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 12.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:00:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:00:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 5.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 5.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:49:00+00:00",
+  "status": "completed",
+  "duration_min": 4.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:49:00+00:00",
+  "status": "completed",
+  "duration_min": 4.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T19:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T19:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 7.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 7.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T19:18:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:38:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:38:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:38:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:38:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:41:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:41:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:41:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:41:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:41:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:41:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:41:00+00:00",
+  "status": "completed",
+  "duration_min": 6.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 8.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 8.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T19:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T19:26:00+00:00",
+  "status": "completed",
+  "duration_min": 6.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T19:26:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T19:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T19:26:00+00:00",
+  "status": "completed",
+  "duration_min": 6.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T19:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T19:26:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 9.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 9.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:18:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 12.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 11.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 10.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:18:00+00:00",
+  "status": "completed",
+  "duration_min": 10.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:07:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:07:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:07:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:07:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:07:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:07:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:07:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 9.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 10.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:25:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 10.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 11.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:48:00+00:00",
+  "status": "completed",
+  "duration_min": 6.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:48:00+00:00",
+  "status": "completed",
+  "duration_min": 6.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:48:00+00:00",
+  "status": "completed",
+  "duration_min": 5.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:48:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 4.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 4.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 4.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 4.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:13:00+00:00",
+  "status": "completed",
+  "duration_min": 9.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:13:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:13:00+00:00",
+  "status": "completed",
+  "duration_min": 11.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:13:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:13:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:13:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:13:00+00:00",
+  "status": "completed",
+  "duration_min": 9.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:54:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:54:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:54:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:54:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:54:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:54:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:54:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 8.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 10.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 10.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:38:00+00:00",
+  "status": "completed",
+  "duration_min": 10.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:23:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:23:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:23:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:23:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:23:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:23:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:23:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:33:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:33:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:33:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:33:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:33:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:33:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:33:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:19:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:19:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:19:00+00:00",
+  "status": "completed",
+  "duration_min": 10.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:19:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:19:00+00:00",
+  "status": "completed",
+  "duration_min": 10.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:19:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:19:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:48:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:48:00+00:00",
+  "status": "completed",
+  "duration_min": 7.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:48:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:48:00+00:00",
+  "status": "completed",
+  "duration_min": 7.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:48:00+00:00",
+  "status": "completed",
+  "duration_min": 7.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:48:00+00:00",
+  "status": "completed",
+  "duration_min": 6.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:40:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:40:00+00:00",
+  "status": "completed",
+  "duration_min": 9.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:40:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:40:00+00:00",
+  "status": "completed",
+  "duration_min": 11.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:40:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:40:00+00:00",
+  "status": "completed",
+  "duration_min": 11.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:40:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:23:00+00:00",
+  "status": "completed",
+  "duration_min": 11.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:23:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:23:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:23:00+00:00",
+  "status": "completed",
+  "duration_min": 11.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:23:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:23:00+00:00",
+  "status": "completed",
+  "duration_min": 11.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:23:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:17:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:17:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:17:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:17:00+00:00",
+  "status": "completed",
+  "duration_min": 4.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:17:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:17:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:17:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:01:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:01:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:01:00+00:00",
+  "status": "completed",
+  "duration_min": 10.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:01:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:01:00+00:00",
+  "status": "completed",
+  "duration_min": 9.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:01:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:01:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:57:00+00:00",
+  "status": "completed",
+  "duration_min": 9.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:57:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:57:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:57:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:57:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:57:00+00:00",
+  "status": "completed",
+  "duration_min": 8.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:57:00+00:00",
+  "status": "completed",
+  "duration_min": 10.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:27:00+00:00",
+  "status": "completed",
+  "duration_min": 8.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:27:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:27:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:27:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:27:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:53:00+00:00",
+  "status": "completed",
+  "duration_min": 11.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:53:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:53:00+00:00",
+  "status": "completed",
+  "duration_min": 11.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:53:00+00:00",
+  "status": "completed",
+  "duration_min": 11.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:53:00+00:00",
+  "status": "completed",
+  "duration_min": 11.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:53:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:53:00+00:00",
+  "status": "completed",
+  "duration_min": 11.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:27:00+00:00",
+  "status": "completed",
+  "duration_min": 7.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T19:04:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:20:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:20:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:20:00+00:00",
+  "status": "completed",
+  "duration_min": 11.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:20:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:20:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:20:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:20:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 7.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 6.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 6.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T19:18:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T19:18:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:48:00+00:00",
+  "status": "completed",
+  "duration_min": 6.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:48:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:48:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:32:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 8.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:32:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 7.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 7.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 8.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:32:00+00:00",
+  "status": "completed",
+  "duration_min": 7.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 7.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 9.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:09:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 10.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:51:00+00:00",
+  "status": "completed",
+  "duration_min": 6.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:51:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:51:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:51:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:51:00+00:00",
+  "status": "completed",
+  "duration_min": 6.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:51:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:51:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:06:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:06:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:06:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:06:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:06:00+00:00",
+  "status": "completed",
+  "duration_min": 7.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:06:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:06:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 6.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 6.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 6.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:14:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:14:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:14:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:14:00+00:00",
+  "status": "completed",
+  "duration_min": 6.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:14:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:14:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:14:00+00:00",
+  "status": "completed",
+  "duration_min": 6.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:25:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:25:00+00:00",
+  "status": "completed",
+  "duration_min": 5.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:25:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:25:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:25:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:25:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:25:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:45:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:45:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:45:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:45:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:45:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:09:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 5.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 7.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 5.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 6.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 6.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:43:00+00:00",
+  "status": "completed",
+  "duration_min": 6.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:27:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:27:00+00:00",
+  "status": "completed",
+  "duration_min": 4.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:56:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:56:00+00:00",
+  "status": "completed",
+  "duration_min": 8.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:56:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:56:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:56:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:56:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:56:00+00:00",
+  "status": "completed",
+  "duration_min": 7.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:50:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:50:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:50:00+00:00",
+  "status": "completed",
+  "duration_min": 10.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:50:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:50:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:50:00+00:00",
+  "status": "completed",
+  "duration_min": 9.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:50:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:42:00+00:00",
+  "status": "completed",
+  "duration_min": 4.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:49:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:49:00+00:00",
+  "status": "completed",
+  "duration_min": 5.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:20:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:20:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:20:00+00:00",
+  "status": "completed",
+  "duration_min": 8.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:20:00+00:00",
+  "status": "completed",
+  "duration_min": 7.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:20:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:20:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:20:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:15:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:15:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:15:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:15:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:15:00+00:00",
+  "status": "completed",
+  "duration_min": 8.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:15:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:15:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T19:12:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T19:12:00+00:00",
+  "status": "completed",
+  "duration_min": 5.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T19:12:00+00:00",
+  "status": "completed",
+  "duration_min": 4.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T19:12:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T19:12:00+00:00",
+  "status": "completed",
+  "duration_min": 5.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T19:12:00+00:00",
+  "status": "completed",
+  "duration_min": 5.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T19:12:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:30:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:30:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:30:00+00:00",
+  "status": "completed",
+  "duration_min": 4.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:30:00+00:00",
+  "status": "completed",
+  "duration_min": 4.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:30:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:30:00+00:00",
+  "status": "completed",
+  "duration_min": 5.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:30:00+00:00",
+  "status": "completed",
+  "duration_min": 5.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:08:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:08:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:08:00+00:00",
+  "status": "completed",
+  "duration_min": 8.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:08:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:08:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:08:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:06:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:06:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:06:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:06:00+00:00",
+  "status": "completed",
+  "duration_min": 9.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:06:00+00:00",
+  "status": "completed",
+  "duration_min": 11.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:06:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:06:00+00:00",
+  "status": "completed",
+  "duration_min": 11.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:45:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:33:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 9.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 8.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:33:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:11:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:11:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:11:00+00:00",
+  "status": "completed",
+  "duration_min": 11.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:11:00+00:00",
+  "status": "completed",
+  "duration_min": 9.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:11:00+00:00",
+  "status": "completed",
+  "duration_min": 11.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:11:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:11:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:40:00+00:00",
+  "status": "completed",
+  "duration_min": 7.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:40:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:40:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:40:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:40:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:40:00+00:00",
+  "status": "completed",
+  "duration_min": 6.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:40:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:53:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:53:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:53:00+00:00",
+  "status": "completed",
+  "duration_min": 6.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:53:00+00:00",
+  "status": "completed",
+  "duration_min": 6.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:53:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:53:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:53:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:42:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:42:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:42:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:42:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:42:00+00:00",
+  "status": "completed",
+  "duration_min": 7.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:42:00+00:00",
+  "status": "completed",
+  "duration_min": 7.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:22:00+00:00",
+  "status": "completed",
+  "duration_min": 10.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:22:00+00:00",
+  "status": "completed",
+  "duration_min": 11.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:22:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:22:00+00:00",
+  "status": "completed",
+  "duration_min": 10.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:22:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:22:00+00:00",
+  "status": "completed",
+  "duration_min": 10.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:22:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:43:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:43:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:43:00+00:00",
+  "status": "completed",
+  "duration_min": 7.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:43:00+00:00",
+  "status": "completed",
+  "duration_min": 7.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:43:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:43:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:43:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 9.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:05:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 9.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:05:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 10.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:26:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:26:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:47:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:47:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:47:00+00:00",
+  "status": "completed",
+  "duration_min": 7.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:47:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:47:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:47:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:47:00+00:00",
+  "status": "completed",
+  "duration_min": 7.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 7.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 7.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:05:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:05:00+00:00",
+  "status": "completed",
+  "duration_min": 6.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:44:00+00:00",
+  "status": "completed",
+  "duration_min": 8.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:44:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:44:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:44:00+00:00",
+  "status": "completed",
+  "duration_min": 8.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:44:00+00:00",
+  "status": "completed",
+  "duration_min": 9.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:44:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:44:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:29:00+00:00",
+  "status": "completed",
+  "duration_min": 5.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:29:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:29:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:29:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:29:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:29:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:29:00+00:00",
+  "status": "completed",
+  "duration_min": 4.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:10:00+00:00",
+  "status": "completed",
+  "duration_min": 5.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:10:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:10:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:10:00+00:00",
+  "status": "completed",
+  "duration_min": 6.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:10:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:10:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:37:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 5.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:37:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:37:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:04:00+00:00",
+  "status": "completed",
+  "duration_min": 6.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:04:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:04:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:04:00+00:00",
+  "status": "completed",
+  "duration_min": 7.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:04:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:04:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:04:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:35:00+00:00",
+  "status": "completed",
+  "duration_min": 9.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:35:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:35:00+00:00",
+  "status": "completed",
+  "duration_min": 9.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:35:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:35:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:35:00+00:00",
+  "status": "completed",
+  "duration_min": 11.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:35:00+00:00",
+  "status": "completed",
+  "duration_min": 10.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:07:00+00:00",
+  "status": "completed",
+  "duration_min": 8.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:07:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:07:00+00:00",
+  "status": "completed",
+  "duration_min": 9.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:07:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:07:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:07:00+00:00",
+  "status": "completed",
+  "duration_min": 9.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:07:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:03:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:03:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:03:00+00:00",
+  "status": "completed",
+  "duration_min": 6.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:03:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:03:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:03:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:03:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:36:00+00:00",
+  "status": "completed",
+  "duration_min": 8.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:36:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:36:00+00:00",
+  "status": "completed",
+  "duration_min": 9.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:36:00+00:00",
+  "status": "completed",
+  "duration_min": 8.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:36:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:36:00+00:00",
+  "status": "completed",
+  "duration_min": 10.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:36:00+00:00",
+  "status": "completed",
+  "duration_min": 10.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 9.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 9.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T19:04:00+00:00",
+  "status": "completed",
+  "duration_min": 9.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T19:04:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:30:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:30:00+00:00",
+  "status": "completed",
+  "duration_min": 6.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:30:00+00:00",
+  "status": "completed",
+  "duration_min": 6.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:30:00+00:00",
+  "status": "completed",
+  "duration_min": 5.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:30:00+00:00",
+  "status": "completed",
+  "duration_min": 5.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:30:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:30:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 6.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:37:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 6.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 5.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:37:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:37:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 7.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 7.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 8.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:25:00+00:00",
+  "status": "completed",
+  "duration_min": 8.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:05:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:05:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:05:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:05:00+00:00",
+  "status": "completed",
+  "duration_min": 8.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:05:00+00:00",
+  "status": "completed",
+  "duration_min": 8.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:05:00+00:00",
+  "status": "completed",
+  "duration_min": 8.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:05:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:39:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:39:00+00:00",
+  "status": "completed",
+  "duration_min": 6.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:39:00+00:00",
+  "status": "completed",
+  "duration_min": 5.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:39:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:39:00+00:00",
+  "status": "completed",
+  "duration_min": 7.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:39:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:39:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:00:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:00:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:00:00+00:00",
+  "status": "completed",
+  "duration_min": 5.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:00:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:00:00+00:00",
+  "status": "completed",
+  "duration_min": 5.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:00:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 3,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:00:00+00:00",
+  "status": "completed",
+  "duration_min": 5.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T18:38:00+00:00",
+  "status": "completed",
+  "duration_min": 8.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T18:38:00+00:00",
+  "status": "completed",
+  "duration_min": 7.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T18:38:00+00:00",
+  "status": "completed",
+  "duration_min": 6.6,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T18:38:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T18:38:00+00:00",
+  "status": "completed",
+  "duration_min": 6.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T18:38:00+00:00",
+  "status": "completed",
+  "duration_min": 8.0,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T18:38:00+00:00",
+  "status": "pending",
+  "duration_min": null,
+  "attempts": 0,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:13:00+00:00",
+  "status": "completed",
+  "duration_min": 9.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:13:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:13:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:13:00+00:00",
+  "status": "completed",
+  "duration_min": 9.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:13:00+00:00",
+  "status": "completed",
+  "duration_min": 8.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:13:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:13:00+00:00",
+  "status": "completed",
+  "duration_min": 8.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T17:39:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T17:39:00+00:00",
+  "status": "completed",
+  "duration_min": 7.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T17:39:00+00:00",
+  "status": "completed",
+  "duration_min": 7.9,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T17:39:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T17:39:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T17:39:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T17:39:00+00:00",
+  "status": "completed",
+  "duration_min": 8.2,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:20:00+00:00",
+  "status": "completed",
+  "duration_min": 2.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:20:00+00:00",
+  "status": "missed",
+  "duration_min": null,
+  "attempts": 2,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:20:00+00:00",
+  "status": "completed",
+  "duration_min": 2.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:20:00+00:00",
+  "status": "completed",
+  "duration_min": 2.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:20:00+00:00",
+  "status": "completed",
+  "duration_min": 2.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:20:00+00:00",
+  "status": "completed",
+  "duration_min": 2.5,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:20:00+00:00",
+  "status": "completed",
+  "duration_min": 2.4,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "call_date": "2026-11-30",
+  "scheduled_at": "2026-11-30T16:52:00+00:00",
+  "status": "completed",
+  "duration_min": 10.7,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "call_date": "2026-12-01",
+  "scheduled_at": "2026-12-01T16:52:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "call_date": "2026-12-02",
+  "scheduled_at": "2026-12-02T16:52:00+00:00",
+  "status": "completed",
+  "duration_min": 9.8,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "call_date": "2026-12-03",
+  "scheduled_at": "2026-12-03T16:52:00+00:00",
+  "status": "completed",
+  "duration_min": 9.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "call_date": "2026-12-04",
+  "scheduled_at": "2026-12-04T16:52:00+00:00",
+  "status": "completed",
+  "duration_min": 10.3,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "call_date": "2026-12-05",
+  "scheduled_at": "2026-12-05T16:52:00+00:00",
+  "status": "completed",
+  "duration_min": 10.1,
+  "attempts": 1,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "call_date": "2026-12-06",
+  "scheduled_at": "2026-12-06T16:52:00+00:00",
+  "status": "completed",
+  "duration_min": 9.7,
+  "attempts": 1,
+  "data_source": "fake"
+ }
+]

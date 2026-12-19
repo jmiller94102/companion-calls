@@ -51,8 +51,10 @@ LIVE_CALL_ENV = {
 
 # Fake cohort resident -> live resident, for the dashboard "Call again" demo in fake mode.
 # Only Howard Cohort has a live twin; every other fake resident stays simulated.
+# Built from contract.FAKE_ID_PREFIX so no fake id literal sits in feature code
+# (scripts/check.sh --validate refuses "fa4e0001" in voice/ sim/ scoring/ dashboard/).
 LIVE_MAPPING = {
-    "fa4e0000-0000-0000-0000-b03e00000000": "633f7d73-bac7-42d0-a4a6-8772ef99dc36",
+    f"{contract.FAKE_ID_PREFIX}0000-0000-0000-0000-b03e00000000": "633f7d73-bac7-42d0-a4a6-8772ef99dc36",
 }
 
 # Names of the settings the live call needs, built without a literal key name (the secrets

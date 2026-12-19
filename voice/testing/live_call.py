@@ -25,20 +25,74 @@ from fastapi.responses import HTMLResponse
 from db import contract
 from voice import companion as companion_config
 from voice import pipeline
+from voice.testing import tts_tap
 
 RATE = pipeline.SAMPLE_RATE  # 16000 Hz mono int16 in
 MAX_CHUNK = RATE // 50  # 20 ms, the pipeline's chunk
+# A phone call starts with the caller saying hello: the companion's opening line, said before
+# she has spoken. The brain writes every reply after it.
+OPENING = "Hi, this is Elise, your AI companion. Is this still a good time for a short chat?"
 
 PAGE = """<!doctype html>
 <meta charset="utf-8"><title>Companion live call</title>
-<style>body{font-family:system-ui;margin:2rem;max-width:40rem}button{font-size:1.1rem;padding:.5rem 1rem}</style>
+<style>
+body{font-family:system-ui;margin:2rem;max-width:40rem}
+button{font-size:1.1rem;padding:.5rem 1rem}
+.meter{display:flex;align-items:center;gap:.6rem;margin:.4rem 0}
+.meter label{width:6.5rem;color:#555}
+.bar{position:relative;flex:1;height:16px;background:#eee;border-radius:8px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#4a90d9;border-radius:8px}
+.bar.speak i{background:#2e9e5b}
+.meter span{width:10rem;font-size:.9rem;color:#333}
+#status{margin-top:.9rem;font-weight:600}
+#diag{color:#777;font-size:.85rem;white-space:pre-wrap}
+</style>
 <h2>Companion live call</h2>
-<p><button id="go">Start call</button> <button id="stop" disabled>Stop</button></p>
+<p><button id="go">Start call</button> <button id="stop" disabled>Stop</button> <button id="tone">Test speaker</button></p>
+<div class="meter"><label>You</label><div class="bar" id="micbar"><i></i></div><span id="micstate">mic off</span></div>
+<div class="meter"><label>Companion</label><div class="bar" id="spkbar"><i></i></div><span id="spkstate">quiet</span></div>
+<p style="margin:.4rem 0;font-size:.9rem;color:#555">Noise gate <input id="gate" type="range" min="0" max="5" step="0.1" value="1.0" style="vertical-align:middle"> <span id="gateval">1.0%</span> &nbsp;<small>sounds quieter than this are not sent: raise it for a noisy room</small></p>
 <p id="status">idle</p>
+<p id="diag"></p>
 <script>
 let ws, ctx, mic, proc, playAt = 0, running = false;
-const status = document.getElementById('status');
-function say(t){ status.textContent = t; }
+let micLevel = 0, spkLevel = 0, chunks = 0, nbytes = 0, heardUntil = 0, speakingUntil = 0;
+let gate = 0.010, gateOpenUntil = 0;  // noise gate: mic level below this is sent as silence
+let sources = [];  // scheduled audio: {src, gain, f, rate, start, end}
+const statusEl = document.getElementById('status');
+const diagEl = document.getElementById('diag');
+const micBar = document.querySelector('#micbar i'), spkBar = document.querySelector('#spkbar i');
+const micState = document.getElementById('micstate'), spkState = document.getElementById('spkstate');
+function say(t){ statusEl.textContent = t; }
+function now(){ return ctx ? ctx.currentTime : 0; }
+function newCtx(){
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx.onstatechange = () => {
+      if (ctx.state === 'running' && sources.length){
+        // audio was held while the context was suspended: drop the stale backlog
+        for (const s of sources){ try { s.src.stop(); } catch (e) {} }
+        sources = []; playAt = 0; speakingUntil = 0;
+      }
+    };
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+document.addEventListener('click', () => { if (ctx && ctx.state === 'suspended') ctx.resume(); });
+const gateEl = document.getElementById('gate'), gateVal = document.getElementById('gateval');
+gateEl.oninput = () => { gate = parseFloat(gateEl.value) / 100; gateVal.textContent = parseFloat(gateEl.value).toFixed(1) + '%'; };
+document.getElementById('tone').onclick = () => {
+  try {
+    const c = newCtx();
+    const n = Math.round(c.sampleRate * 0.4);
+    const b = c.createBuffer(1, n, c.sampleRate);
+    const f = b.getChannelData(0);
+    for (let i = 0; i < n; i++) f[i] = 0.2 * Math.sin(2 * Math.PI * 660 * i / c.sampleRate) * (1 - i / n);
+    const src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start();
+    say('test tone played: if you did not hear it, check the Mac output device and volume');
+  } catch (err) { say('test tone failed: ' + err.message); }
+};
 function downsample(buf, from, to){
   const ratio = from / to, n = Math.floor(buf.length / ratio), out = new Int16Array(n);
   for (let i = 0; i < n; i++){
@@ -50,39 +104,126 @@ function downsample(buf, from, to){
   return out;
 }
 function play(dv){
-  const rate = dv.getUint32(0, true);
-  const n = (dv.byteLength - 4) / 2;
-  const f = new Float32Array(n);
-  for (let i = 0; i < n; i++) f[i] = dv.getInt16(4 + i * 2, true) / 32768;
-  const b = ctx.createBuffer(1, n, rate);
-  b.copyToChannel(f, 0);
-  const src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination);
-  playAt = Math.max(playAt, ctx.currentTime);
-  src.start(playAt); playAt += b.duration;
+  try {
+    const rate = dv.getUint32(0, true);
+    const n = (dv.byteLength - 4) / 2;
+    if (!ctx || !n) return;
+    const f = new Float32Array(n);
+    let sum = 0;
+    for (let i = 0; i < n; i++){ f[i] = dv.getInt16(4 + i * 2, true) / 32768; sum += f[i] * f[i]; }
+    spkLevel = Math.sqrt(sum / n);
+    const b = ctx.createBuffer(1, n, rate);
+    b.copyToChannel(f, 0);
+    const src = ctx.createBufferSource(); src.buffer = b;
+    const g = ctx.createGain(); src.connect(g); g.connect(ctx.destination);
+    playAt = Math.max(playAt, ctx.currentTime);
+    src.start(playAt);
+    const entry = {src, gain: g, f, rate, start: playAt, end: playAt + b.duration};
+    sources.push(entry);
+    src.onended = () => { sources = sources.filter(x => x !== entry); };
+    playAt = entry.end;
+    speakingUntil = playAt;
+    chunks += 1; nbytes += dv.byteLength - 4;
+  } catch (err) { say('audio playback error: ' + err.message); }
 }
+// The start of the next quiet stretch (two 10 ms windows well below speech level) in the
+// audio already queued, searched from `from` up to `limit`: the gap after the word being said.
+function nextGap(from, limit){
+  const win = 0.01;
+  let quiet = 0;
+  for (let tt = from; tt + win <= limit; tt += win){
+    let sum = 0, n = 0;
+    for (const s of sources){
+      if (tt + win <= s.start || tt >= s.end) continue;
+      const i0 = Math.max(0, Math.floor((tt - s.start) * s.rate));
+      const i1 = Math.min(s.f.length, Math.floor((tt + win - s.start) * s.rate));
+      for (let i = i0; i < i1; i++){ sum += s.f[i] * s.f[i]; n++; }
+    }
+    if (!n) continue;
+    if (Math.sqrt(sum / n) < 0.015) { quiet += 1; if (quiet >= 2) return tt - win; }
+    else quiet = 0;
+  }
+  return limit;
+}
+function flushPlayback(){
+  if (!ctx || !sources.length){ sources = []; playAt = 0; speakingUntil = 0; spkLevel = 0; return; }
+  const t = ctx.currentTime;
+  // Let the word being said finish: stop at the next quiet gap within 0.5 s (with a 20 ms
+  // fade so it never clicks), or fade out at 0.5 s if there is no gap.
+  const stopAt = Math.max(t + 0.02, nextGap(t, Math.min(playAt, t + 0.5)));
+  for (const s of sources){
+    try {
+      s.gain.gain.setValueAtTime(1, Math.max(t, stopAt - 0.02));
+      s.gain.gain.linearRampToValueAtTime(0, stopAt);
+      s.src.stop(stopAt);
+    } catch (e) {}
+  }
+  sources = [];
+  playAt = stopAt; speakingUntil = stopAt; spkLevel = 0;
+}
+function frame(){
+  const t = now();
+  const m = running ? Math.min(1, micLevel * 12) : 0;
+  const s = t < speakingUntil ? Math.min(1, spkLevel * 12) : 0;
+  micBar.style.width = (m * 100).toFixed(0) + '%';
+  spkBar.style.width = (s * 100).toFixed(0) + '%';
+  micBar.parentElement.classList.toggle('speak', running && t < heardUntil);
+  spkBar.parentElement.classList.toggle('speak', t < speakingUntil);
+  micState.textContent = !running ? 'mic off' : (t < heardUntil ? 'hearing you' : 'listening...');
+  spkState.textContent = t < speakingUntil ? 'companion speaking' : 'quiet';
+  const backlog = ctx ? Math.max(0, playAt - ctx.currentTime) : 0;
+  diagEl.textContent = 'mic level ' + (micLevel * 100).toFixed(1) + '%'
+    + ' | gate ' + (gate * 100).toFixed(1) + '%: ' + (running ? (t < gateOpenUntil ? 'open' : 'closed') : '-')
+    + ' | audio received: ' + chunks + ' chunks, ' + Math.round(nbytes / 1024) + ' KB'
+    + ' | audio state: ' + (ctx ? ctx.state : 'no audio yet')
+    + ' | queued: ' + backlog.toFixed(1) + ' s';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 async function start(){
+  document.getElementById('go').disabled = true;
+  say('asking for the microphone...');
+  const c = newCtx();  // inside the click, so the browser lets audio play
+  let stream;
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no mediaDevices here (needs http://127.0.0.1 or https)');
+    stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true}});
+  } catch (err) {
+    document.getElementById('go').disabled = false;
+    say('microphone unavailable: ' + err.name + ' ' + err.message);
+    return;
+  }
+  if (c.state === 'suspended') { try { await c.resume(); } catch (e) {} }
+  const src = c.createMediaStreamSource(stream);
+  proc = c.createScriptProcessor(4096, 1, 1);
+  const from = c.sampleRate;
   ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
   ws.binaryType = 'arraybuffer';
-  ws.onopen = async () => {
-    ctx = new AudioContext();
-    const stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true}});
-    const src = ctx.createMediaStreamSource(stream);
-    proc = ctx.createScriptProcessor(4096, 1, 1);
-    const from = ctx.sampleRate;
+  ws.onopen = () => {
     proc.onaudioprocess = (e) => {
-      if (ws.readyState !== 1) return;
       const data = e.inputBuffer.getChannelData(0);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
+      micLevel = Math.sqrt(sum / data.length);
+      if (micLevel >= gate) gateOpenUntil = now() + 0.35;
+      const open = now() < gateOpenUntil;
+      if (open) heardUntil = now() + 0.35;
+      if (ws.readyState !== 1) return;
       const pcm = downsample(data, from, 16000);
+      if (!open) pcm.fill(0);  // background noise below the gate: silence, not sound
       ws.send(pcm.buffer);
     };
-    src.connect(proc); proc.connect(ctx.destination);
-    running = true; document.getElementById('go').disabled = true;
+    src.connect(proc); proc.connect(c.destination);
+    running = true;
     document.getElementById('stop').disabled = false;
-    say('connected: speak normally, then pause when you finish');
+    say('connected: the companion speaks first, then answer when you hear it');
   };
-  ws.onmessage = (e) => { if (e.data instanceof ArrayBuffer) play(new DataView(e.data)); };
-  ws.onclose = () => { say('call ended'); };
-  ws.onerror = () => { say('connection error (is the server running?)'); };
+  ws.onmessage = (e) => {
+    if (e.data instanceof ArrayBuffer) play(new DataView(e.data));
+    else if (e.data === 'flush') flushPlayback();  // she spoke over the companion
+  };
+  ws.onclose = () => { running = false; document.getElementById('go').disabled = false; document.getElementById('stop').disabled = true; say('call ended'); };
+  ws.onerror = () => { running = false; document.getElementById('go').disabled = false; say('connection error (is the server running?)'); };
 }
 function stop(){
   if (proc) proc.disconnect();
@@ -128,7 +269,13 @@ class _Mic:
         return chunk
 
 
-def make_app(context=None):
+def make_app(context=None, session_factory=None, postcall=True, tap=None):
+    """The page and its socket. `session_factory` (a callable returning a voice.session
+    CallSession) is given only for a live call with a resident and call row: with it, every
+    finished turn and director move is saved as it happens, the call's row is closed when the
+    call ends, and the post-call job (scoring/postcall.py) runs. Without it nothing is saved.
+    `tap` (voice/testing/tts_tap.py Tap) is set only when VOICE_CONSISTENCY_LOG is on:
+    it records each sentence's text and audio for scripts/voice_consistency.py."""
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     ctx = context if context is not None else empty_context()
 
@@ -139,10 +286,14 @@ def make_app(context=None):
     @app.websocket("/ws")
     async def talk(ws: WebSocket):
         await ws.accept()
+        if tap is not None:
+            tap.begin()
         chunks = asyncio.Queue()
         stop = asyncio.Event()
+        ended_by_user = False
 
         async def reader():
+            nonlocal ended_by_user
             try:
                 while True:
                     message = await ws.receive()
@@ -151,12 +302,26 @@ def make_app(context=None):
                     if message.get("bytes") is not None:
                         await chunks.put(message["bytes"])
                     elif message.get("text") == "end":
+                        ended_by_user = True
                         break
             except WebSocketDisconnect:
                 pass
             finally:
                 stop.set()
                 await chunks.put(None)
+
+        session, log = None, None
+        if session_factory is not None:
+            try:
+                session = session_factory()
+                log = pipeline.CallLog(on_turn=session.on_turn, on_move=session.on_move,
+                                       on_update=session.on_update,
+                                       first_turn=session.next_turn_no)
+            except Exception as error:
+                print(f"live_call: this call will not be saved: "
+                      f"{pipeline._scrubbed(f'{type(error).__name__}: {error}')}",
+                      file=sys.stderr, flush=True)
+                session, log = None, None
 
         microphone = _Mic(chunks)
 
@@ -166,11 +331,20 @@ def make_app(context=None):
             except Exception:
                 stop.set()
 
+        def interrupt():
+            """She spoke over the companion: tell the page to drop the audio it has queued."""
+            try:
+                asyncio.get_running_loop().create_task(ws.send_text("flush"))
+            except Exception:
+                pass
+
         task = asyncio.create_task(reader())
         reply = None
         try:
-            reply = await pipeline.respond(microphone, speaker, companion_context=ctx,
-                                           stop=stop)
+            reply = await pipeline.respond(
+                microphone, speaker, companion_context=ctx, stop=stop, log=log,
+                on_flag=session.on_flag if session is not None else None, opening=OPENING,
+                on_interrupt=interrupt)
         except pipeline.BrainFailed as failed:
             reply = failed.reply
         except Exception as error:  # never send a key to the page: scrubbed message only
@@ -186,8 +360,46 @@ def make_app(context=None):
         if reply is not None:
             print("heard:", reply.heard, flush=True)
             print("said:", reply.said, flush=True)
+        if tap is not None:
+            saved = tap.save()
+            if saved:
+                print(f"live_call: voice consistency saved {saved[0]} "
+                      f"({len(tap.sentences)} sentences)", flush=True)
+        if session is not None:
+            await _finish_call(session, log, ended_by_user, postcall)
 
     return app
+
+
+async def _finish_call(session, log, ended_by_user, postcall):
+    """Close the call's row, print what was saved, then run the post-call job off the loop."""
+    turns = log.turns if log is not None else []
+    if turns:
+        status = contract.CallStatus.COMPLETED
+        end_reason = contract.EndReason.GOODBYE if ended_by_user else contract.EndReason.LINE_DROP
+    else:
+        status, end_reason = contract.CallStatus.DROPPED, contract.EndReason.LINE_DROP
+    try:
+        duration = session.end(log, status=status, end_reason=end_reason)
+        print(f"live_call: saved call {session.call_id}: {len(turns)} turns,"
+              f" {len(log.moves)} director moves, {duration} s, {status}/{end_reason}",
+              flush=True)
+    except Exception as error:
+        print(f"live_call: call end not saved: "
+              f"{pipeline._scrubbed(f'{type(error).__name__}: {error}')}",
+              file=sys.stderr, flush=True)
+        return
+    finally:
+        session.close()
+    if not (postcall and turns):
+        return
+    try:
+        review_id = await asyncio.to_thread(session.process)
+        print(f"live_call: post-call done: judge review {review_id}", flush=True)
+    except Exception as error:
+        print(f"live_call: post-call job failed: "
+              f"{pipeline._scrubbed(f'{type(error).__name__}: {error}')}",
+              file=sys.stderr, flush=True)
 
 
 def main(argv=None):
@@ -196,6 +408,8 @@ def main(argv=None):
     parser.add_argument("--call", default=None, help="call id for load_context")
     parser.add_argument("--name", default="there", help="name to use when there is no resident row")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--no-postcall", action="store_true",
+                        help="save the call but skip the post-call job (judge, memories)")
     args = parser.parse_args(argv)
     from dotenv import load_dotenv
     # Keys and DATA_MODE come from the repo's .env here, without overriding anything the
@@ -203,15 +417,25 @@ def main(argv=None):
     # handles a key itself.
     load_dotenv(contract.ROOT / ".env")
     contract.assert_data_mode()  # every entry point calls the guard first and logs its line
-    context = None
+    session_factory = None
     if args.resident and args.call:
         from voice import precall
         context = precall.load_context(args.resident, args.call)
+        if contract.data_mode() == contract.DataSource.LIVE:
+            from voice.session import CallSession
+            session_factory = lambda: CallSession(args.resident, args.call)  # noqa: E731
     else:
         context = empty_context(args.name)
+    tap = None
+    if tts_tap.enabled():
+        tap = tts_tap.Tap(call_id=args.call, resident_id=args.resident)
+        tts_tap.install(pipeline, tap)
+        print(f"live_call: voice consistency tap on -> {tap.directory}", flush=True)
     import uvicorn
     print(f"live_call: open http://127.0.0.1:{args.port}/ in this Mac's browser", flush=True)
-    uvicorn.run(make_app(context), host="127.0.0.1", port=args.port, log_level="warning")
+    uvicorn.run(make_app(context, session_factory=session_factory, postcall=not args.no_postcall,
+                         tap=tap),
+                host="127.0.0.1", port=args.port, log_level="warning")
 
 
 if __name__ == "__main__":

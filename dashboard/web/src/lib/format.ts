@@ -65,7 +65,7 @@ export function fmtDuration(seconds: number | null | undefined): string {
   return rem === 0 ? `${h} h` : `${h} h ${rem} min`;
 }
 
-/** "Charlie Test Resident" → "Charlie". */
+/** "Charlie Sample Resident" → "Charlie". */
 export function shortName(full: string | null | undefined): string {
   if (!full) return DASH;
   return full.split(/\s+/)[0];

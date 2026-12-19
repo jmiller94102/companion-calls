@@ -208,3 +208,28 @@ Symptom: merge-queue track-c-dash aborted: the secrets scan test test_this_folde
 Root cause: I redirected `make verify` output into logs/verify-final.log. logs/ is gitignored but secrets_scan.py scans the folder, not only git-tracked files, so any fake key shape printed in a test id in my log fails the gate.
 Rule: write verify/check logs outside the repo (/tmp), never into logs/ or anywhere under the repo root, and move any old log out before a hook-gate or audit run.
 Enforced by: logs moved to /tmp; the retry of merge-queue track-c-dash passed hook-gate (merged bc7a56b).
+
+## 2026-12-18T23:50:00Z · 0-integrator · dashboard layout broke and unit tests stayed green
+Symptom: the redesigned Story page (live :8013/app) showed the right column squeezed into
+slivers with the Clinician flag card dropped to the bottom-left; the redesign session's 15 files,
+119 vitest tests passed on that build, and my API checks passed too. JM saw it first.
+Root cause: jsdom unit tests and JSON API checks cannot see layout; I verified the data path
+and the bundle strings, not the rendered pixels, and called it verified.
+Rule: after any UI change or rebuild run scripts/check_dashboard_ui.py (1280 + 1570 px: overflow,
+squeezed cards, console errors, screenshots) and look at the PNGs; green unit tests never count.
+Enforced by: .claude/skills/verify/SKILL.md step 2 (page or layout) + scripts/check_dashboard_ui.py;
+evidence in logs/evidence/demo-dashboard-2026-12-18/ui-check/
+
+## 2026-12-19T02:40:00Z · 0-integrator · the companion called the resident "Howard" in the third person
+- What happened: after the Nora → Howard rename, live calls from 17:21 local had the brain say
+  "how Howard's knee and hips have been bothering him" and "Howard is someone I've been told
+  about". The resident asked "who is Howard?". Post-call raised wrong_memory and guardrail_fail
+  alerts on Howard Cohort.
+- Why: voice/brief.py rendered "About Howard: Knee and hips have been hurting." The prompt is
+  all "her/she" and Howard is a male name, so the brain resolved "Howard" as another person in
+  her life. Before the rename "About Nora:" matched "her" and was read as the resident.
+- Fix: the facts line now reads `About {name}: her own facts (that's her on this call — say
+  "you"): ...` (keeps the locked A9 "About {name}:" prefix; brief still under 600 chars with
+  the intention line).
+- Lesson: renaming a resident is not a string replace. After any rename, render the real brief
+  and read it as the brain would; "About {name}:" is ambiguous unless it says the name is her.

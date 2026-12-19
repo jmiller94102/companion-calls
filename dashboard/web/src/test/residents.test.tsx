@@ -8,9 +8,9 @@ import residentCharlie from "./fixtures/resident-charlie.json";
 import residents from "./fixtures/residents.json";
 import { mockApi, renderApp } from "./helpers";
 
-const CHARLIE = "fa4e0000-0000-0000-0000-00000000a003";
-const ALPHA = "fa4e0000-0000-0000-0000-00000000a001";
-const FLAG = "fa4e0000-0000-0000-0000-00000000f101";
+const CHARLIE = "fa4e0001-0000-0000-0000-00000000a003";
+const ALPHA = "fa4e0001-0000-0000-0000-00000000a001";
+const FLAG = "fa4e0001-0000-0000-0000-00000000f101";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -25,9 +25,9 @@ describe("Residents", () => {
     });
     renderApp("/residents");
     expect(await screen.findByRole("heading", { name: /The pilot household: four residents, sixty days/i })).toBeInTheDocument();
-    expect(await screen.findByRole("link", { name: "Open Charlie Test Resident" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Open Charlie Test Resident" })).toHaveAttribute("href", `/residents/${CHARLIE}`);
-    expect(screen.getByRole("link", { name: "Open Alpha Test Resident" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Open Charlie Sample Resident" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open Charlie Sample Resident" })).toHaveAttribute("href", `/residents/${CHARLIE}`);
+    expect(screen.getByRole("link", { name: "Open Alpha Sample Resident" })).toBeInTheDocument();
     expect(screen.getAllByText("Last 7 days · call rhythm").length).toBe(4);
     await waitFor(() => expect(screen.getAllByRole("img", { name: /Last 7 days:/ }).length).toBeGreaterThanOrEqual(1));
   });
@@ -107,12 +107,12 @@ describe("Residents", () => {
 
   it("shows a not-found error state for an unknown resident", async () => {
     mockApi({
-      "/api/v2/residents/fa4e0000-0000-0000-0000-00000000ffff": {
+      "/api/v2/residents/fa4e0001-0000-0000-0000-00000000ffff": {
         status: 404,
         body: { error: "not_found", detail: "There is no such record in this data mode.", data_mode: "fake", sources: ["fake"] },
       },
     });
-    renderApp("/residents/fa4e0000-0000-0000-0000-00000000ffff");
+    renderApp("/residents/fa4e0001-0000-0000-0000-00000000ffff");
     expect(await screen.findByText("Resident not found")).toBeInTheDocument();
     expect(screen.getByTestId("data-mode-banner")).toHaveTextContent("FAKE DATA");
   });

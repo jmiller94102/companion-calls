@@ -345,7 +345,7 @@ def ws_echo():
                 else:
                     await ws.send("echo:" + message)
         except Exception:
-            pass
+            return
 
     async def main():
         from websockets.asyncio.server import serve
@@ -362,7 +362,7 @@ def ws_echo():
         try:
             loop.run_until_complete(main())
         except BaseException:
-            pass
+            return
 
     threading.Thread(target=run, daemon=True).start()
     assert ready.wait(5)
