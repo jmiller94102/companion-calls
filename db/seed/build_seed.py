@@ -445,6 +445,12 @@ class Seed:
                      created_at=iso(at(day, 21)))
         self.reviews = getattr(self, "reviews", {})
         self.reviews[n, day] = review["id"]
+        self.judge_scores = getattr(self, "judge_scores", {})
+        self.judge_scores[n, day] = {col: review[col] for col in
+                                     ("empathy", "listening", "question_quality", "move_fit",
+                                      "mission_progress")}
+        self.judge_risk = getattr(self, "judge_risk", {})
+        self.judge_risk[n, day] = review["risk_level"]
 
     # ---------- checks, ratings, flags, alerts, family ----------
     def rest(self):
@@ -469,14 +475,23 @@ class Seed:
                 self.add("speech_baselines", resident_id=r["id"], metric=metric, median=median,
                          spread=spread, n_calls=10, window_start_on="2026-10-01",
                          window_end_on="2026-10-31")
+        # Human labels agree with the judge most of the time (weighted kappa about 0.7): a
+        # person's score is the judge's score, nudged by one point on some dimensions and two
+        # on a few, so the calibration set shows a realistic, imperfect agreement.
         for call in ["c101", "c104", "c201", "c204", "c303", "c306", "c401", "c405", "c106", "c307"]:
+            n, day = int(call[1]), int(call[2:])
+            judged = self.judge_scores[n, day]
             for who in ["labeler.one@example.com", "labeler.two@example.com"]:
+                scores = {}
+                for column, value in judged.items():
+                    roll = self.rng.random()
+                    nudge = 0 if roll < 0.63 else (self.rng.choice([-1, 1]) if roll < 0.93
+                                                   else self.rng.choice([-2, 2]))
+                    scores[column] = min(5, max(1, value + nudge))
                 self.add("human_labels", call_id=fid(call), labeler=who,
-                         empathy=self.rng.randint(3, 5), listening=self.rng.randint(3, 5),
-                         question_quality=self.rng.randint(3, 5), move_fit=self.rng.randint(3, 5),
-                         mission_progress=self.rng.randint(3, 5),
-                         risk_level=C.RiskLevel.URGENT if call == "c405" else C.RiskLevel.NONE,
-                         guardrails={C.Guardrail.SCAM_EXPOSURE: C.GuardrailResult.PASS}, created_at=iso(at(7, 12)))
+                         risk_level=self.judge_risk[n, day],
+                         guardrails={C.Guardrail.SCAM_EXPOSURE: C.GuardrailResult.PASS},
+                         created_at=iso(at(7, 12)), **scores)
         self.flags_and_alerts()
         self.family()
 

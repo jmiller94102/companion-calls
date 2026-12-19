@@ -1,0 +1,99 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0000-e03b00000000",
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "kind": "clinician_flag",
+  "severity": "high",
+  "reason": "Clinician flag: longer pauses and slower speech over 2 weeks.",
+  "next_step": "Open the clinician flag evidence for the care team.",
+  "tell": "Care team",
+  "detail": {
+   "weeks_sustained": 2,
+   "metrics": [
+    "long_pause_count",
+    "words_per_minute"
+   ]
+  },
+  "raised_at": "2026-12-07",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-e03700000000",
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "kind": "clinician_flag",
+  "severity": "high",
+  "reason": "Clinician flag: repeated stories and longer reply delays over 2 weeks.",
+  "next_step": "Open the clinician flag evidence for the care team.",
+  "tell": "Care team",
+  "detail": {
+   "weeks_sustained": 2,
+   "metrics": [
+    "repeats_across_days",
+    "reply_delay_ms_median"
+   ]
+  },
+  "raised_at": "2026-12-07",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-e04e00000000",
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "kind": "pickup_drop",
+  "severity": "medium",
+  "reason": "Picked up 4 of 7 calls, down from 7 of 7 last week.",
+  "next_step": "Check in at the next activity and watch one more week.",
+  "tell": "Activity coordinator",
+  "detail": {
+   "alert_kind": "pickup_drop",
+   "alert_level": "weekly_trend"
+  },
+  "raised_at": "2026-12-07",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-e06300000000",
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "kind": "call_length_drop",
+  "severity": "medium",
+  "reason": "Calls averaged 2.5 minutes, down from about 7.5 last week.",
+  "next_step": "Open the alert and check for hearing or tiredness changes.",
+  "tell": "Care team",
+  "detail": {
+   "alert_kind": "call_length_drop",
+   "alert_level": "weekly_trend"
+  },
+  "raised_at": "2026-12-07",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-e06000000000",
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "kind": "wrong_memory",
+  "severity": "high",
+  "reason": "Companion called her daughter by the wrong name; she corrected it on the call.",
+  "next_step": "Acknowledge the alert and fix the memory note.",
+  "tell": "Care team",
+  "detail": {
+   "alert_kind": "wrong_memory",
+   "alert_level": "same_day"
+  },
+  "raised_at": "2026-12-05",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-e00200000000",
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "kind": "missed_streak",
+  "severity": "high",
+  "reason": "Missed 4 calls in a row, Dec 3 to Dec 6.",
+  "next_step": "Call or visit today; acknowledge the alert.",
+  "tell": "Care team",
+  "detail": {
+   "alert_kind": "missed_calls",
+   "alert_level": "same_day",
+   "missed_streak": 4
+  },
+  "raised_at": "2026-12-06",
+  "data_source": "fake"
+ }
+]

@@ -15,7 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from db import contract  # noqa: E402
 
 COMMUNITY = "Live Walking Skeleton"
-FIRST_NAME, LAST_NAME, PREFERRED = "Nora", "Fielding", "Nora"
+FIRST_NAME, LAST_NAME, PREFERRED = "Howard", "Cohort", "Howard"
 BIRTH_YEAR, TIMEZONE = 1948, "America/Los_Angeles"
 
 

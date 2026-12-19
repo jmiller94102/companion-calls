@@ -1,0 +1,87 @@
+[
+ {
+  "id": "fa4e0000-0000-0000-0000-d00100000000",
+  "type": "meal",
+  "title": "Sunday roast lunch",
+  "summary": "Warm plates and second helpings; a few asked for less salt in the gravy.",
+  "responses": 24,
+  "sentiment": "positive",
+  "themes": [
+   "food",
+   "second helpings",
+   "company"
+  ],
+  "quote": "The roast potatoes tasted like Sunday at home.",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-d00200000000",
+  "type": "event",
+  "title": "Sunday hymn sing",
+  "summary": "A full room sang along to old favourites; residents asked to do it every month.",
+  "responses": 18,
+  "sentiment": "positive",
+  "themes": [
+   "music",
+   "singing along",
+   "monthly request"
+  ],
+  "quote": "I remembered every word of 'Amazing Grace'.",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-d00300000000",
+  "type": "event",
+  "title": "Chair yoga",
+  "summary": "Most enjoyed the slow stretches; a few found the 9 a.m. start a little early.",
+  "responses": 12,
+  "sentiment": "mixed",
+  "themes": [
+   "slow stretches",
+   "morning timing",
+   "breathing"
+  ],
+  "quote": "My shoulders felt looser afterward \u2014 could we start a little later?",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-d00400000000",
+  "type": "meal",
+  "title": "New dining menu \u2014 soup of the day",
+  "summary": "The vegetable barley soup was a hit; the split pea drew mixed reviews.",
+  "responses": 27,
+  "sentiment": "mixed",
+  "themes": [
+   "soup of the day",
+   "portion size",
+   "new flavours"
+  ],
+  "quote": "The barley soup was lovely \u2014 please keep it on the list.",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "id": "fa4e0000-0000-0000-0000-d00500000000",
+  "type": "event",
+  "title": "Movie matinee",
+  "summary": "Residents liked the film, but several said the volume was too loud.",
+  "responses": 11,
+  "sentiment": "negative",
+  "themes": [
+   "film choice",
+   "volume",
+   "seating"
+  ],
+  "quote": "Good picture, but I could hardly hear the quiet parts.",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "data_source": "fake"
+ }
+]

@@ -18,9 +18,26 @@ SETTING = "SPEAKING_STYLE"
 
 # Trimmed with the shortened warm-reply example so the whole request stays under the
 # 1500-character cap with SPEAKING_STYLE=natural on (JM chose "shorten it", 2026-12-17).
+# JM 2026-12-18: "not alone" — a lone "Oh," or "Mm," as the whole first sentence is a
+# bright pitch spike of its own, so the soft sound is folded into a sentence instead.
+# The full rule (never open with a standalone acknowledgement) is voice/brief.py OPENER,
+# which has the room to say it; this line only fits the compressed reminder.
 NATURAL = (
-    'Short spoken sentences with contractions. [pause] where a person would pause, '
-    '[long pause] after something heavy; at most two pauses, one "mm" or "oh".'
+    'Short spoken sentences, contractions. [pause] where a person would pause; '
+    '[long pause] after something heavy; at most two pauses, one "mm" or "oh", not alone.'
+)
+
+# A quieter style for a live call: pauses only now and then, and no filler sounds to start
+# replies with (JM 2026-12-18: the natural line's 'one "mm" or "oh"' had the brain say "Mm,"
+# at the start of nearly every reply, which the voice sounds like "um").
+GENTLE = (
+    'Speak like a warm blanket: softly, warmly, unhurried, with the low, gentle, curious voice '
+    'of a late-night radio host. Short spoken sentences with contractions. [pause] where a '
+    'person would pause, at most one per reply. When you sense a feeling, label it softly: '
+    '"It sounds like...", "It feels like...". Mirror her last few words to invite her to say '
+    'more, and wonder aloud ("I wonder...") instead of asking direct questions every turn. '
+    'Reply in the language she speaks; in Korean use natural, correct Korean spacing and warm, '
+    'everyday words. Do not start a reply with "um", "uh", "mm" or "hmm"; use one only rarely.'
 )
 
 OFF = ("", "off", "plain", "default")
@@ -35,7 +52,9 @@ def style_line():
         return ""
     if value == "natural":
         return NATURAL
-    raise ValueError(f"unknown {SETTING}: {value!r} (use natural, or leave it unset)")
+    if value == "gentle":
+        return GENTLE
+    raise ValueError(f"unknown {SETTING}: {value!r} (use natural, gentle, or leave it unset)")
 
 
 def _tidy(text):

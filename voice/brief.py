@@ -28,6 +28,13 @@ MAX_PEOPLE = 3
 HEADER = "What you remember is below."
 HEADER_WITH_INTENTION = ("What you remember and one thing you might gently bring up are "
                          "below. If she does not pick it up, let it go.")
+# JM 2026-12-18: the brain kept opening replies with a standalone "Oh," or "That's alright.",
+# which the voice reads as a bright pitch spike on its own. Fold the acknowledgement into
+# the sentence that follows instead. (The speaking-style line, voice/style.py NATURAL, only
+# has room for "not alone"; this is the full rule. It sits after her name line so that on
+# a very long memory block the drop loop sheds it before her facts.)
+OPENER = ('Never open with a lone "Oh," "Mm," "Hmm," "Well," "Ah," "I see." or '
+          '"That\'s alright." — fold it into the sentence that follows.')
 
 
 def _plain(value):
@@ -68,11 +75,20 @@ def _last_resident_text(turns):
     return ""
 
 
+def _last_companion_text(turns):
+    for turn in reversed(turns):
+        if str(turn.get("speaker")) == str(contract.Speaker.COMPANION):
+            return str(turn.get("text", ""))
+    return ""
+
+
 def _intention(context, turns, move):
     if move is not None and str(move) in NO_INTENTION_MOVES:
         return None
     if len(re.findall(r"[a-z']+", _last_resident_text(turns).lower())) > LONG_TURN_WORDS:
         return None
+    if _last_companion_text(turns).rstrip().endswith("?"):
+        return None  # one question at a time: the last reply already asked one
     nudge = missions.next_nudge(context, turns)
     return nudge["text"] if nudge else None
 
@@ -88,7 +104,13 @@ def brief(context, turns=(), move=None) -> str:
     lines = [HEADER_WITH_INTENTION if text else HEADER]
     facts = _facts(memory)
     if facts:
-        lines.append(f"About {name}: " + "; ".join(facts) + ".")
+        # JM 2026-12-18: with "About Howard: Knee and hips have been hurting" the brain began
+        # speaking of Howard as a third person in her life ("how Howard's knee has been
+        # bothering him"), and the resident asked "who is Howard?". Say plainly that the name
+        # is the person on the call. The "About {name}:" prefix stays: a locked A9 check pins it.
+        lines.append(f"About {name}: her own facts (that's her on this call — say \"you\"): "
+                     + "; ".join(facts) + ".")
+    lines.append(OPENER)
     people = _people(memory)
     if people:
         lines.append("People: " + ", ".join(people) + ".")

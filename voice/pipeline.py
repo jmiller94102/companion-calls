@@ -22,6 +22,7 @@ import math
 import os
 import sys
 import time
+import uuid
 
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")  # no download at import
 os.environ.setdefault("LITELLM_MODE", "PRODUCTION")  # or litellm reads .env at import
@@ -33,7 +34,8 @@ from pipecat.audio.turn.smart_turn.base_smart_turn import SmartTurnParams
 from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
 from pipecat.audio.vad.silero import SileroVADAnalyzer
 from pipecat.audio.vad.vad_analyzer import VADParams
-from pipecat.frames.frames import (DataFrame, EndFrame, InputAudioRawFrame, InterruptionFrame,
+from pipecat.frames.frames import (DataFrame, EndFrame, InputAudioRawFrame,
+                                   InterimTranscriptionFrame, InterruptionFrame,
                                    LLMContextFrame, LLMFullResponseEndFrame,
                                    LLMFullResponseStartFrame, LLMTextFrame, SystemFrame,
                                    TranscriptionFrame, TTSAudioRawFrame, TTSTextFrame,
@@ -167,6 +169,181 @@ class Confirmed(SystemFrame):
     number: int
 
 
+@dataclasses.dataclass
+class TurnEnded(SystemFrame):
+    """Her turn has ended and the brain is writing the reply (a thinking sound may cover the gap)."""
+
+    pass
+
+
+THINK_DELAY_S = 0.6  # how long the reply may take before a soft thinking sound covers the gap
+BARGE_WAIT_S = 1.2  # how long after a noise blip real words still count as a barge-in
+CLIP_EVERY_S = 35.0  # at most one spoken thinking sound ("Hmm." / "Let me think.") in this many seconds: sparingly
+
+
+PAUSE_MS = 250  # a gap between two of her words over this counts as a pause (CONTRACT.md)
+LONG_PAUSE_MS = 2000  # over this counts as a long pause
+FILLERS = ("um", "uh")
+DIRECTOR_MODEL = "plain-rules-v1"  # the director is plain code, no model (voice/director.py)
+
+
+class CallLog:
+    """What one live call said and did, in contract shape, for voice/session.py to save.
+
+    turns: turns-table rows (without call_id) in order, her turns and the companion's. Her turn
+    carries the words Deepgram heard (with their times), confidence, filler and pause counts,
+    and reply_delay_ms: the companion's end to her first word (CONTRACT.md, as replay_call.py
+    computes it; None on her first turn); the companion's carries when its audio began and
+    ended and whether she spoke over it.
+    moves: director_moves rows (without call_id), one per companion reply that had a move.
+    on_turn(row) and on_move(row) are called as each one is finished, when given.
+    on_update(row) is called when a saved turn changes after it was written (interrupted).
+    Times are whole milliseconds from the call's start."""
+
+    def __init__(self, on_turn=None, on_move=None, start=None, first_turn=1, on_update=None):
+        self.start = time.monotonic() if start is None else start
+        self.turns = []
+        self.moves = []
+        self.on_turn = on_turn
+        self.on_move = on_move
+        self.on_update = on_update  # callable(row) when a saved turn is marked interrupted
+        self._next_turn = first_turn  # a call resumed after a reconnect continues its numbering
+        self._her_started = None  # monotonic time her current turn began
+        self._her_words = []  # Deepgram words heard since then
+        self._comp = None  # the companion reply being spoken
+        self._last_comp = None  # (row, monotonic time its voice stops playing)
+
+    def _turn_no(self) -> int:
+        number, self._next_turn = self._next_turn, self._next_turn + 1
+        return number
+
+    def ms(self, when=None) -> int:
+        return max(0, round(((time.monotonic() if when is None else when) - self.start) * 1000))
+
+    # ----- her side -----
+    def her_started(self, when=None):
+        """Her voice was heard: a turn is under way."""
+        if self._her_started is None:
+            self._her_started = time.monotonic() if when is None else when
+
+    def add_words(self, words):
+        """Words from one Deepgram result, in the turns.words shape, while her turn is open."""
+        self._her_words.extend(words)
+
+    def her_turn(self, text: str, when=None):
+        """Her finished turn with the clean text of the whole turn."""
+        ended = time.monotonic() if when is None else when
+        started = self._her_started if self._her_started is not None else ended
+        words, self._her_words, self._her_started = self._her_words, [], None
+        gaps = [b["start_ms"] - a["end_ms"] for a, b in zip(words, words[1:])]
+        started_ms = self.ms(started)
+        ended_ms = self.ms(ended)
+        if words:  # Deepgram's word times are from the start of the stream: the call's start
+            started_ms = min(started_ms, max(0, words[0]["start_ms"]))
+            ended_ms = max(ended_ms, words[-1]["end_ms"])
+        previous = self.turns[-1] if self.turns else None
+        # CONTRACT.md: reply_delay_ms is the companion's end to her first word (her reply delay),
+        # the same number replay_call.py and scoring/metrics.py compute from saved turns.
+        delay = None
+        if words and previous is not None \
+                and previous["speaker"] == str(contract.Speaker.COMPANION):
+            delay = max(0, words[0]["start_ms"] - previous["ended_ms"])
+        row = {
+            "turn_no": self._turn_no(),
+            "speaker": str(contract.Speaker.RESIDENT),
+            "text": text,
+            "started_ms": started_ms,
+            "ended_ms": max(ended_ms, started_ms),
+            "words": words or None,
+            "asr_confidence": (sum(w["conf"] for w in words) / len(words)) if words else None,
+            "filler_count": sum(1 for w in words if w["filler"]) if words else None,
+            "pause_count": sum(g > PAUSE_MS for g in gaps) if words else None,
+            "long_pause_count": sum(g > LONG_PAUSE_MS for g in gaps) if words else None,
+            "reply_delay_ms": delay,
+            "interrupted": False,
+            "private": False,
+        }
+        self.turns.append(row)
+        if callable(self.on_turn):
+            self.on_turn(row)
+        return row
+
+    # ----- the companion's side -----
+    def reply_text(self, text: str):
+        """The companion's confirmed reply, in clean words (no [pause] markers)."""
+        comp = self._comp
+        if comp is None:
+            comp = self._comp = {"text": "", "started": None, "audio_ms": 0.0, "interrupted": False}
+        comp["text"] = style_mod.clean(text)
+
+    def reply_end(self):
+        """The companion's reply is over: its last audio has gone to the speaker."""
+        self._finish_comp()
+
+    def audio(self, nbytes: int, sample_rate: int, when=None):
+        """A chunk of the companion's voice (16-bit mono PCM) is on its way to the speaker."""
+        now = time.monotonic() if when is None else when
+        comp = self._comp
+        if comp is None:
+            comp = self._comp = {"text": "", "started": None, "audio_ms": 0.0, "interrupted": False}
+        if comp["started"] is None:
+            comp["started"] = now
+        comp["audio_ms"] += nbytes / (2 * sample_rate) * 1000
+
+    def her_speaking(self, when=None):
+        """She started speaking: if the companion's voice is still playing, it is talked over."""
+        now = time.monotonic() if when is None else when
+        comp = self._comp
+        if comp is not None and comp["started"] is not None:
+            if now < comp["started"] + comp["audio_ms"] / 1000:
+                comp["interrupted"] = True
+            return
+        last = self._last_comp  # the reply is complete, but its voice may still be playing
+        if last is not None:
+            row, playback_end = last
+            if now < playback_end:
+                row["interrupted"] = True
+                if callable(self.on_update):
+                    self.on_update(row)
+            self._last_comp = None
+
+    def _finish_comp(self):
+        comp, self._comp = self._comp, None
+        if comp is None or comp["started"] is None:
+            return None
+        started = self.ms(comp["started"])
+        row = {
+            "turn_no": self._turn_no(),
+            "speaker": str(contract.Speaker.COMPANION),
+            "text": comp["text"],
+            "started_ms": started,
+            "ended_ms": started + round(comp["audio_ms"]),
+            "interrupted": comp["interrupted"],
+            "private": False,
+        }
+        self.turns.append(row)
+        if comp["started"] is not None:
+            self._last_comp = (row, comp["started"] + comp["audio_ms"] / 1000)
+        if callable(self.on_turn):
+            self.on_turn(row)
+        return row
+
+    def close(self, moves=()):
+        """The call is over: finish the companion's last turn and note the director's moves."""
+        self._finish_comp()
+        replies = [t for t in self.turns if t["speaker"] == str(contract.Speaker.COMPANION)]
+        for move, turn in zip(moves or (), replies):
+            if move is None:  # a guardrail script: no move
+                continue
+            row = {"turn_no": turn["turn_no"], "move": str(move.move), "reason": move.reason,
+                   "mission_goal_id": (uuid.UUID(str(move.mission_goal_id))
+                                       if move.mission_goal_id else None),
+                   "model": DIRECTOR_MODEL, "latency_ms": move.latency_ms}
+            self.moves.append(row)
+            if callable(self.on_move):
+                self.on_move(row)
+
+
 class Pace:
     """Counts this process's brain requests and says when more may be sent."""
 
@@ -230,12 +407,14 @@ class Brain(FrameProcessor):
     the fixed script is pushed instead of asking the brain (never improvising), and `on_flag`
     is awaited with (finding, turn_no, quote, script) so the caller can save the alert."""
 
-    def __init__(self, context, key_name="GROQ_API_KEY", on_flag=None, companion_context=None):
+    def __init__(self, context, key_name="GROQ_API_KEY", on_flag=None, companion_context=None,
+                 log=None):
         super().__init__()
         self._context = context
         self._key_name = key_name
         self._on_flag = on_flag
         self._companion_context = companion_context  # load_context dict, or None (no brief)
+        self._log = log  # CallLog for a saved call, or None
         self._moves = []  # DirectorMove of each finished reply, in order (for the brief)
         self._pending_move = None  # the move of the reply being written
         self._drafted = None  # the words the current draft answers
@@ -264,6 +443,8 @@ class Brain(FrameProcessor):
             self._turn = text
             self._turns += 1
             self._her_turns += 1
+            if self._log is not None:
+                self._log.her_turn(text)
             finding = guardrails.detect(text)
             drafted, self._drafted = self._drafted, None
             if finding is not None:
@@ -279,10 +460,13 @@ class Brain(FrameProcessor):
             else:
                 await self._start(text, messages, turn_over=True)
                 self._drafted = None
+            await self.push_frame(TurnEnded())  # the reply is being written: a soft sound may cover it
         else:
             # She is speaking again, so what is being written answers only part of her turn.
             if isinstance(frame, (InterruptionFrame, VADUserStartedSpeakingFrame)):
                 self._turn = ""
+                if self._log is not None and isinstance(frame, VADUserStartedSpeakingFrame):
+                    self._log.her_started()
                 await self._drop()
             await self.push_frame(frame, direction)
 
@@ -334,9 +518,12 @@ class Brain(FrameProcessor):
                 return
             self._drafts += 1
         her_turn_is_over = number == self._ended
+        asked_at = time.monotonic()
         text, why = await self._ask(messages, tries=2 if her_turn_is_over else 1)
         if text is None and not her_turn_is_over and number == self._ended:
             text, why = await self._ask(messages, tries=2)  # her turn ended during the draft
+        if her_turn_is_over:
+            logger.warning(f"timing: brain {int((time.monotonic() - asked_at) * 1000)} ms")
         if text is None:
             logger.warning(f"brain failed: {why}")
             if number != self._ended:
@@ -412,7 +599,10 @@ class Brain(FrameProcessor):
             # plain code (voice/director.py, voice/missions.py, voice/brief.py). Without a
             # companion_context (unit tests, A3's request check) the request is PROMPT alone.
             turns = self._as_turns(messages)
+            picked_at = time.monotonic()
             move = director_mod.pick_move(self._companion_context, turns)
+            if move is not None and move.latency_ms is None:
+                move = move.model_copy(update={"latency_ms": round((time.monotonic() - picked_at) * 1000)})
             self._pending_move = move
             system = system + "\n\n" + brief_mod.brief(self._companion_context, turns, move.move)
         asked = await OpenAILLMAdapter().get_llm_invocation_params(
@@ -476,20 +666,60 @@ class Deepgram(DeepgramSTTService):
                 "request_options": {"additional_query_parameters": {"filler_words": "true"}}}
 
 
+def _words_from_result(result):
+    """The words of one Deepgram result in the turns.words shape (empty if it has none).
+    The live service hands over its SDK message object; a saved reply is a plain dict."""
+    if result is None:
+        return []
+    try:
+        if isinstance(result, dict):
+            items = result["channel"]["alternatives"][0]["words"] or []
+        else:
+            items = result.channel.alternatives[0].words or []
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return []
+    words = []
+    for item in items:
+        try:
+            if isinstance(item, dict):
+                raw = str(item.get("word", ""))
+                written = str(item.get("punctuated_word") or raw)
+                start, end = float(item["start"]), float(item["end"])
+                conf = float(item.get("confidence", 0.0) or 0.0)
+            else:
+                raw = str(getattr(item, "word", "") or "")
+                written = str(getattr(item, "punctuated_word", None) or raw)
+                start, end = float(item.start), float(item.end)
+                conf = float(getattr(item, "confidence", 0.0) or 0.0)
+            words.append({
+                "word": written.strip('.,!?;:"'),
+                "start_ms": round(start * 1000),
+                "end_ms": round(end * 1000),
+                "conf": conf,
+                "filler": raw.lower() in FILLERS,
+            })
+        except (AttributeError, KeyError, TypeError, ValueError):
+            continue
+    return words
+
+
 class Ears(FrameProcessor):
     """Keeps what speech-to-text heard and reports each pause in her turn."""
 
-    def __init__(self):
+    def __init__(self, log=None):
         super().__init__()
         self.heard = []
         self._turn = []  # transcripts since her turn began
         self._paused = False
+        self._log = log  # CallLog for a saved call, or None
 
     async def process_frame(self, frame, direction):
         await super().process_frame(frame, direction)
         if isinstance(frame, TranscriptionFrame):
             self.heard.append(frame.text)
             self._turn.append(frame.text)
+            if self._log is not None:
+                self._log.add_words(_words_from_result(getattr(frame, "result", None)))
         elif isinstance(frame, VADUserStartedSpeakingFrame):
             self._paused = False
         elif isinstance(frame, VADUserStoppedSpeakingFrame):
@@ -507,27 +737,48 @@ class Ears(FrameProcessor):
 class Mouth(FrameProcessor):
     """Hands the companion's audio to the speaker and notes when a reply is over."""
 
-    def __init__(self, speaker):
+    def __init__(self, speaker, on_interrupt=None):
         super().__init__()
         self._speaker = speaker
+        self._on_interrupt = on_interrupt  # called when she speaks over the companion's voice
+        self._barge_until = 0.0  # a barge-in is only real once speech-to-text hears words
         self._words = []
         self.said = ""
         self.answered = False
         self.she_speaks = False
         self.quiet_since = 0.0
+        self._reply_at = None  # when the reply was ready for the voice (timing line)
+        self._audio_logged = True
+        self._speaking_until = 0.0  # when the audio handed to the speaker runs out
 
     async def process_frame(self, frame, direction):
         await super().process_frame(frame, direction)
         now = asyncio.get_running_loop().time
         if isinstance(frame, TTSAudioRawFrame):
+            if not self._audio_logged and self._reply_at is not None:
+                self._audio_logged = True
+                logger.warning(
+                    f"timing: first audio {int((now() - self._reply_at) * 1000)} ms after reply")
             await self._speaker(frame.audio, frame.sample_rate)
             self.quiet_since = now()
+            seconds = len(frame.audio) / (2 * frame.sample_rate)
+            self._speaking_until = max(now(), self._speaking_until) + seconds
         elif isinstance(frame, VADUserStartedSpeakingFrame):
             self.she_speaks, self.answered = True, False
+            if now() < self._speaking_until:  # maybe a barge-in: wait for real words, not noise
+                self._barge_until = now() + BARGE_WAIT_S
+        elif isinstance(frame, (InterimTranscriptionFrame, TranscriptionFrame)):
+            text = str(getattr(frame, "text", "") or "").strip()
+            if text and now() < self._speaking_until and now() <= self._barge_until:
+                # she is saying words over the companion's voice: stop the companion's audio
+                self._speaking_until, self._barge_until = 0.0, 0.0
+                if self._on_interrupt is not None:
+                    self._on_interrupt()
         elif isinstance(frame, VADUserStoppedSpeakingFrame):
-            self.she_speaks, self.quiet_since = False, now()
+            self.she_speaks, self.quiet_since, self._barge_until = False, now(), 0.0
         elif isinstance(frame, Drafted):
             self._words, self.answered = [], False
+            self._reply_at, self._audio_logged = now(), False
         elif isinstance(frame, TTSTextFrame):
             # The transcript and the assistant context get clean text: no [pause] markers
             # (voice/style.py), whatever pause form the voice was sent (voice/providers.py).
@@ -544,6 +795,97 @@ class Mouth(FrameProcessor):
                 and asyncio.get_running_loop().time() - self.quiet_since >= ANSWERED_S)
 
 
+class Recorder(FrameProcessor):
+    """Notes the companion's confirmed reply and its voice into a CallLog (voice/session.py).
+
+    Sits after Gate, so only a confirmed reply reaches it: the text the voice was sent (as
+    TTSTextFrames, put back into clean words), the audio chunks, and when she speaks over it."""
+
+    def __init__(self, log):
+        super().__init__()
+        self._log = log
+        self._pieces = []  # the current reply's spoken text so far
+
+    async def process_frame(self, frame, direction):
+        await super().process_frame(frame, direction)
+        if isinstance(frame, TTSTextFrame):
+            self._pieces.append(frame.text)
+        elif isinstance(frame, LLMFullResponseEndFrame):
+            self._log.reply_text(" ".join(self._pieces))
+            self._pieces = []
+            self._log.reply_end()
+        elif isinstance(frame, TTSAudioRawFrame):
+            self._log.audio(len(frame.audio), frame.sample_rate)
+        elif isinstance(frame, VADUserStartedSpeakingFrame):
+            self._log.her_speaking()
+        await self.push_frame(frame, direction)
+
+
+class Thinker(FrameProcessor):
+    """A spoken "Hmm." / "Let me think." / "Well," in the companion's voice when the reply is slow.
+
+    Her turn ends (TurnEnded): if the reply has not started within THINK_DELAY_S, one
+    pre-rendered clip is played into the call (a TTSAudioRawFrame stream, so the speaker and
+    the call log treat it as the start of the companion's turn). The moment the real reply
+    arrives, or she starts speaking, the clip stops. Clips rotate, so it is not the same sound
+    every turn. With no clips it does nothing."""
+
+    def __init__(self, clips):
+        super().__init__()
+        self._think_clips = list(clips or [])  # [(pcm bytes 16-bit mono, sample rate)]
+        self._clip_i = 0
+        self._think_timer = None
+        self._think_playing = None
+        self._think_stop = False
+        self._last_clip_at = None
+
+    async def process_frame(self, frame, direction):
+        await super().process_frame(frame, direction)
+        if isinstance(frame, TurnEnded):
+            quiet = self._last_clip_at is None or time.monotonic() - self._last_clip_at >= CLIP_EVERY_S
+            if (self._think_clips and quiet and self._think_timer is None
+                    and self._think_playing is None):
+                self._think_stop = False
+                self._think_timer = asyncio.create_task(self._wait_and_play())
+            return  # not passed on: the rest of the pipeline has no use for it
+        if isinstance(frame, (Drafted, TTSTextFrame, TTSAudioRawFrame)):
+            self._cancel_timer()
+            if isinstance(frame, TTSAudioRawFrame):
+                self._think_stop = True  # the real voice is here: stop any thinking clip
+        elif isinstance(frame, (VADUserStartedSpeakingFrame, InterruptionFrame)):
+            self._cancel_timer()
+            self._think_stop = True
+        await self.push_frame(frame, direction)
+
+    def _cancel_timer(self):
+        timer, self._think_timer = self._think_timer, None
+        if timer is not None and not timer.done():
+            timer.cancel()
+
+    async def _wait_and_play(self):
+        try:
+            await asyncio.sleep(THINK_DELAY_S)
+        except asyncio.CancelledError:
+            return
+        self._think_timer = None
+        self._last_clip_at = time.monotonic()
+        pcm, rate = self._think_clips[self._clip_i % len(self._think_clips)]
+        self._clip_i += 1
+        self._think_playing = asyncio.current_task()
+        step = max(2, rate // 25) * 2  # 40 ms of 16-bit mono
+        try:
+            for start in range(0, len(pcm), step):
+                if self._think_stop:
+                    break
+                await self.push_frame(TTSAudioRawFrame(
+                    audio=pcm[start:start + step], sample_rate=rate, num_channels=1))
+                await asyncio.sleep(0.005)
+        except asyncio.CancelledError:
+            pass
+        finally:
+            self._think_playing = None
+
+
 def flag_writer(conn, call_id, resident_id):
     """An on_flag for Brain that saves each live flag in the database (voice/guardrails.py)."""
     async def on_flag(finding, turn_no, quote, companion_said):
@@ -552,7 +894,8 @@ def flag_writer(conn, call_id, resident_id):
     return on_flag
 
 
-def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_context=None):
+def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_context=None,
+           log=None, clips=None, on_interrupt=None):
     """The processors in order, and the three that remember what happened."""
     stt = providers.make_stt(default_cls=Deepgram, settings_cls=DeepgramSTTService.Settings,
                              key_name=stt_key_name, sample_rate=SAMPLE_RATE)
@@ -564,29 +907,47 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_contex
         vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=PAUSE_S)),
         user_turn_strategies=UserTurnStrategies(
             stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=turn)])))
-    ears, mouth = Ears(), Mouth(speaker)
+    ears, mouth = Ears(log), Mouth(speaker, on_interrupt)
     voice = providers.make_tts(default_cls=KokoroTTSService, voice=VOICE)
-    brain = Brain(context, brain_key_name, on_flag, companion_context=companion_context)
-    pipeline = Pipeline([stt, ears, heard_by, brain, voice, Gate(), mouth, spoken_by])
+    brain = Brain(context, brain_key_name, on_flag, companion_context=companion_context, log=log)
+    chain = [stt, ears, heard_by, brain, voice, Gate()]
+    if clips:
+        chain.append(Thinker(clips))
+    if log is not None:
+        chain.append(Recorder(log))
+    chain += [mouth, spoken_by]
+    pipeline = Pipeline(chain)
     return pipeline, ears, brain, mouth
 
 
 async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
                   brain_key_name="GROQ_API_KEY", on_flag=None, companion_context=None,
-                  stop=None):
+                  stop=None, log=None, opening=None, on_interrupt=None):
     """Listens until she has had her answer. Takes the keys' names, never their values.
     `on_flag` is awaited when the live guardrails fire, to save the alert and event.
     `companion_context` is a load_context dict: with it the brain sends the prompt plus her
     memory brief and at most one gentle intention (voice/brief.py); without it, the prompt alone.
     `stop` is an asyncio.Event for a multi-turn call (voice/testing/live_call.py): when given,
-    the loop keeps listening until it is set instead of returning after her first answer."""
+    the loop keeps listening until it is set instead of returning after her first answer.
+    `log` is a CallLog: with it, each finished turn and the director's moves are recorded in
+    contract shape (voice/session.py saves them).
+    `opening` is a line the companion says first, before she has spoken (a phone call starts
+    with the caller greeting); it is spoken as an assistant turn with no director move.
+    `on_interrupt` is called (no arguments) when she starts speaking while the companion's
+    voice is still playing, so the speaker can drop what it has queued."""
     _quiet_logs()
     if os.environ.get("BRAIN_PROVIDER") == "fireworks":
         brain_key_name = FIREWORKS_KEY_NAME
     await _warm_up()  # both before listening, so neither is a silence after her words
     await _pace.wait()
+    clips = None
+    if stop is not None:  # a live multi-turn call: soft thinking sounds for the slow gaps
+        try:
+            clips = await providers.thinking_clips()
+        except Exception as error:
+            logger.warning(f"thinking sounds off: {_scrubbed(f'{type(error).__name__}: {error}')}")
     pipeline, ears, brain, mouth = _build(speaker, stt_key_name, brain_key_name, on_flag,
-                                          companion_context)
+                                          companion_context, log, clips, on_interrupt)
     worker = PipelineWorker(pipeline, enable_rtvi=False,
                             params=PipelineParams(audio_in_sample_rate=SAMPLE_RATE))
     started, errors = asyncio.Event(), []
@@ -607,7 +968,20 @@ async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
 
     runner = WorkerRunner(handle_sigint=False)
     await runner.add_workers(worker)
+    if log is not None:
+        log.start = time.monotonic()  # the call's zero: listening starts now
     running, feeding = asyncio.create_task(runner.run()), asyncio.create_task(feed())
+
+    async def greet():
+        await started.wait()
+        await asyncio.sleep(0.15)  # let the audio path settle before the first word
+        await worker.queue_frame(LLMFullResponseStartFrame())
+        await worker.queue_frame(LLMTextFrame(opening))
+        await worker.queue_frame(LLMFullResponseEndFrame())
+
+    greeting = asyncio.create_task(greet()) if opening else None
+    if opening and brain._companion_context is not None:
+        brain._moves.append(None)  # the opening line has no director move
     try:
         while not (errors or (mouth.done() if stop is None else stop.is_set())):
             if running.done() or feeding.done():
@@ -615,8 +989,12 @@ async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
             await asyncio.sleep(0.05)
     finally:
         feeding.cancel()
+        if greeting is not None:
+            greeting.cancel()
         await worker.cancel()
         await asyncio.gather(running, feeding, return_exceptions=True)
+        if log is not None:
+            log.close(brain._moves)
     if errors:
         raise PipelineError(errors[0])
     reply = Reply(heard=" ".join(ears.heard), said=mouth.said)
