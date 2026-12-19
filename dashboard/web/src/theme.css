@@ -1,0 +1,242 @@
+/*
+ * "Quiet Signal" — the ONE theme file (redesign/03-visual-direction.md §2).
+ *
+ * Every colour, radius, shadow, spacing and motion token lives here as a CSS custom
+ * property and is mapped into Tailwind v4 through @theme, so utilities such as
+ * bg-canvas, bg-surface, text-ink, text-muted, border-line, bg-signal, rounded-card,
+ * shadow-card, duration-std and ease-ui all come from these tokens.
+ *
+ * No component or chart may hold a hex literal: components use the Tailwind utilities
+ * generated from this file, and SVG/Recharts props read the JS mirror in src/lib/theme.ts.
+ */
+
+@theme {
+  /* ---------- Colour (§2.1) ---------- */
+
+  /* Paper & ink — neutral by default. */
+  --color-canvas: #f4f6f3;
+  --color-surface: #ffffff;
+  --color-wash: #eef1ed;
+  --color-sunken: #e9ede8;
+  --color-ink: #16211f;
+  --color-ink2: #3b4744;
+  --color-muted: #66726e;
+  --color-faint: #96a19d;
+  --color-line: #e2e7e2;
+  --color-line-strong: #c9d2cc;
+
+  /* Calm sage-teal accent — data, progress, links. The only non-status accent. */
+  --color-signal: #2e6f63;
+  --color-signal-strong: #245a50;
+  --color-signal-soft: #e3efeb;
+  --color-signal-line: #b8d6cd;
+  --color-chart-2: #7fa391;
+  --color-chart-3: #d6c29a;
+  --color-chart-4: #8b9aa3;
+
+  /* Status colours — semantic and exclusive; always paired with a word. */
+  --color-urgent: #c2410c;
+  --color-urgent-strong: #a8370a;
+  --color-urgent-soft: #fceee6;
+  --color-urgent-line: #f2c3a8;
+  --color-drift: #a9650f;
+  --color-drift-soft: #faf0df;
+  --color-drift-line: #ebd2a9;
+  --color-good: #2c8a5e;
+  --color-good-soft: #e6f3eb;
+  --color-good-line: #b9ddc9;
+  --color-neutral-status: #5f6f7a;
+
+  /* Data-mode banner (dark ink bar, FAKE badge stays). */
+  --color-banner: #16211f;
+  --color-sim: #f59e0b;
+  --color-live: #4ade80;
+
+  /* Ambient ribbon stops (the one decorative element, top strip only). */
+  --color-sand: #f6e7cf;
+  --color-periwinkle: #e4e8f4;
+
+  /* Sequential 1–5 score ramp for charts (light → dark = low → high). */
+  --color-ramp-1: #e2e7e2;
+  --color-ramp-2: #c9d2cc;
+  --color-ramp-3: #96a19d;
+  --color-ramp-4: #3b4744;
+  --color-ramp-5: #16211f;
+
+  /* Legacy names kept as aliases so existing screens keep working during migration. */
+  --color-paper: var(--color-canvas);
+  --color-accent: var(--color-urgent);
+  --color-accentsoft: var(--color-urgent-soft);
+  --color-accentline: var(--color-urgent-line);
+  --color-band: var(--color-sunken);
+  /* "Worth celebrating" warm tint — legacy until the celebration cards are restyled. */
+  --color-warm: #fbf5e9;
+  --color-warmline: #eddfc2;
+
+  /* ---------- Type (§2.2) — self-hosted, no new downloads ---------- */
+  --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ---------- Radius (§2.3) ---------- */
+  --radius-tile: 12px;
+  --radius-collapse: 12px;
+  --radius-card: 16px;
+  --radius-feature: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- Elevation (§2.3) — hairline first, shadow only as a whisper ---------- */
+  --shadow-xs: 0 1px 2px rgba(22, 33, 31, 0.04);
+  --shadow-card: 0 1px 2px rgba(22, 33, 31, 0.04), 0 8px 24px rgba(22, 33, 31, 0.05);
+  --shadow-live-signal: 0 4px 16px rgba(46, 111, 99, 0.16);
+  --shadow-live-urgent: 0 4px 16px rgba(194, 65, 12, 0.16);
+
+  /* ---------- Spacing (§2.3) — 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-gutter: 32px;
+  --space-gutter-tablet: 24px;
+  --space-gutter-mobile: 16px;
+  --space-card: 24px;
+  --space-grid: 16px;
+  --space-section: 28px;
+
+  /* Spacing utilities: p-gutter, gap-grid, p-card, py-section … */
+  --spacing-gutter: 32px;
+  --spacing-card: 24px;
+  --spacing-grid: 16px;
+  --spacing-section: 28px;
+
+  /* ---------- Motion (§2.4) — two curves, data-triggered only ---------- */
+  --dur-micro: 120ms;
+  --dur-std: 200ms;
+  --dur-reveal: 420ms;
+  --dur-count: 700ms;
+  --dur-ambient: 32s;
+  --dur-pulse: 2.4s;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-card: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Named animations (animate-* utilities). */
+  --animate-live-dot: live-dot var(--dur-pulse) ease-in-out infinite;
+  --animate-ambient: ambient-drift var(--dur-ambient) ease-in-out infinite;
+  --animate-card-in: reveal-up var(--dur-reveal) var(--ease-card) both;
+}
+
+/* Durations: Tailwind v4 has no theme namespace for duration-*, so expose them as utilities
+   wired to the tokens above (duration-micro | duration-std | duration-reveal | duration-count). */
+@utility duration-micro {
+  --tw-duration: var(--dur-micro);
+  transition-duration: var(--dur-micro);
+}
+@utility duration-std {
+  --tw-duration: var(--dur-std);
+  transition-duration: var(--dur-std);
+}
+@utility duration-reveal {
+  --tw-duration: var(--dur-reveal);
+  transition-duration: var(--dur-reveal);
+}
+@utility duration-count {
+  --tw-duration: var(--dur-count);
+  transition-duration: var(--dur-count);
+}
+
+/* ---------- Keyframes ---------- */
+
+/* Cards slide in once on first load (translateY 12px + opacity). */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Only a live dot pulses (2.4 s, opacity 1 → 0.6). */
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+/* Ambient ribbon drift — transform only, 32 s. */
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+/* ---------- Legacy motion utilities (Story landing + guided demo, unchanged) ---------- */
+.animate-reveal {
+  animation: reveal-up 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-step {
+  animation: reveal-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-overlay-in {
+  animation: reveal-up 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-overlay-out {
+  animation: fade-out 160ms cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+/* ---------- Reduced motion (§2.4 rule 6): all durations zero, gradient static ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-std: 0ms;
+    --dur-reveal: 0ms;
+    --dur-count: 0ms;
+    --dur-ambient: 0ms;
+    --dur-pulse: 0ms;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .animate-ambient,
+  .animate-live-dot {
+    animation: none;
+  }
+}

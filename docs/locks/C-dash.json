@@ -1,5 +1,181 @@
 {
   "files": {
+    "dashboard/web/src/test/alerts-desk.test.tsx": {
+      "milestone": "C10",
+      "sha256": "3939d02af0c0c94f8f51607c5fdd552b8238cb5ce72d007c969b804f20599851"
+    },
+    "dashboard/web/src/test/call-toast.test.tsx": {
+      "milestone": "C10",
+      "sha256": "708a06142e324d4ab2fc3750b1dc7d439c2dd96f5baa34ad944473d6dcd2bfb8"
+    },
+    "dashboard/web/src/test/drifting-desk.test.tsx": {
+      "milestone": "C10",
+      "sha256": "2bb1f08c87593b5ecb7219cc5936e015abffd58cae6c185610ef461ca11aa4dc"
+    },
+    "dashboard/web/src/test/everyone.test.tsx": {
+      "milestone": "C10",
+      "sha256": "8a1b1dce4d9aa1458eeb40a0121d536d5fc93ab21499035a34c18ee913eb0b6e"
+    },
+    "dashboard/web/src/test/family-desk.test.tsx": {
+      "milestone": "C10",
+      "sha256": "5e0a1a404f2ee29b75a79b2c9df617f7cab8d776c44464032c44ff6cb4fe3a47"
+    },
+    "dashboard/web/src/test/fixtures/alerts-board.json": {
+      "milestone": "C10",
+      "sha256": "372db2bb794c11855a753bd7d1a71bd3d237171441b4617d437c5418ed1ca99c"
+    },
+    "dashboard/web/src/test/fixtures/alerts.json": {
+      "milestone": "C10",
+      "sha256": "18d64f4f7cf993cba167fd50eb8e95a1a669c5455fb2f7351fee7e74bfdc9c49"
+    },
+    "dashboard/web/src/test/fixtures/analytics.json": {
+      "milestone": "C10",
+      "sha256": "75c84b5f8c0cacbe5fb4ab38b5dec502c1ff998a3c5c2068588392d1070d6063"
+    },
+    "dashboard/web/src/test/fixtures/drifting-board.json": {
+      "milestone": "C10",
+      "sha256": "a69ba5be68b5a7f6fd7084e109bff9e3b5a4c9591f2863835d03282fcc0b8528"
+    },
+    "dashboard/web/src/test/fixtures/evidence.json": {
+      "milestone": "C10",
+      "sha256": "dff2e63d941b3b7e52a85fc69bd51e5d14f941d3333fc03d14be2b8c08f6de1d"
+    },
+    "dashboard/web/src/test/fixtures/family-board.json": {
+      "milestone": "C10",
+      "sha256": "1350d758da08dbb1badefccf2a1e4c5781d8c88f61361600caab9e3d8765837b"
+    },
+    "dashboard/web/src/test/fixtures/mission-board.json": {
+      "milestone": "C10",
+      "sha256": "b08b637f1828039c4c8aad27f07c95ecce0d5b019e22c5998977062ec593bc7e"
+    },
+    "dashboard/web/src/test/fixtures/portfolio-resident-albert.json": {
+      "milestone": "C10",
+      "sha256": "1ddea8ed6731ea50b0cb0ad384dbb93afa88726df6900dd850dd65de4a1111d1"
+    },
+    "dashboard/web/src/test/fixtures/portfolio-resident-sidney.json": {
+      "milestone": "C10",
+      "sha256": "4d1bf0d29906a004aaf3b9bb7dba700320f0dc5851c5f0b3f53bbe41c92eb554"
+    },
+    "dashboard/web/src/test/fixtures/portfolio.json": {
+      "milestone": "C10",
+      "sha256": "30ddcb96d4ea95fe1c05a62c91623eda4c5062533478945c08c0f466446ba837"
+    },
+    "dashboard/web/src/test/fixtures/pulse-board.json": {
+      "milestone": "C10",
+      "sha256": "ee92d8006095c8dcd8924e543ed99c6ca88789db6c1b7604deee235d6e178671"
+    },
+    "dashboard/web/src/test/fixtures/resident-alpha.json": {
+      "milestone": "C10",
+      "sha256": "6091dfe3b4ea18498fbb25c3e79fa648bca7ba5fa2ba49d7f0edb74002e46425"
+    },
+    "dashboard/web/src/test/fixtures/resident-charlie.json": {
+      "milestone": "C10",
+      "sha256": "8c4048f0345c38ec193b2fb13031564f4c6f8b780f5b8853b5634a9fe30b1398"
+    },
+    "dashboard/web/src/test/fixtures/residents.json": {
+      "milestone": "C10",
+      "sha256": "8ad5fcca4fde94521b4134849ca0c2691a2b5c7a0bb49a217d6a609dd817d1da"
+    },
+    "dashboard/web/src/test/fixtures/story.json": {
+      "milestone": "C10",
+      "sha256": "d1856aeaf5808c47fdda2225153091b54c1aa69b25cf70a2ced4a1d0f94c4c02"
+    },
+    "dashboard/web/src/test/guided-demo.test.tsx": {
+      "milestone": "C10",
+      "sha256": "c3fdfab2812468c7d0140184cd667470d9c7e8d8acbefd5124ca1cf217a92082"
+    },
+    "dashboard/web/src/test/helpers.tsx": {
+      "milestone": "C10",
+      "sha256": "3267ee5bd1acb6ab68fa1e3a1e1b96e66304c7d85e81c48e1172d87d80df892e"
+    },
+    "dashboard/web/src/test/ia.test.tsx": {
+      "milestone": "C10",
+      "sha256": "b7829e0be06ef4aae16999cb5a49066e0faf0246e4ef211cb765a31b3c7f3a07"
+    },
+    "dashboard/web/src/test/journey-wiring.test.tsx": {
+      "milestone": "C10",
+      "sha256": "7ba680daf6c9a95bdbf77a5ab7272e4ad400320a3cf5b50acdc84e492f979341"
+    },
+    "dashboard/web/src/test/ledger.test.tsx": {
+      "milestone": "C10",
+      "sha256": "3b47a6c830755bd5bbdc554d48f4eb11fc7d6f7218e0f39617b3ba57774fd82e"
+    },
+    "dashboard/web/src/test/live-alerts.test.tsx": {
+      "milestone": "C10",
+      "sha256": "3422f2b90bae0f60cf4b1ccb12ef88d8cd01e68223fc25055bbcac548f0e1228"
+    },
+    "dashboard/web/src/test/missions-desk.test.tsx": {
+      "milestone": "C10",
+      "sha256": "c00f78b4499318267f6eef74538fdc273c5412dbaaa4928b421bdb072bcb206a"
+    },
+    "dashboard/web/src/test/motion-kit.test.tsx": {
+      "milestone": "C10",
+      "sha256": "c48dbc85b1a34f518f3d6e4e131f33d65c3f80fce6d4e744c2016415abd4a889"
+    },
+    "dashboard/web/src/test/pulse-desk.test.tsx": {
+      "milestone": "C10",
+      "sha256": "5c8e3f02221fefb43ca305486128519fe7317f30bd96b8050150d949c3868426"
+    },
+    "dashboard/web/src/test/real-call-overlay.test.tsx": {
+      "milestone": "C10",
+      "sha256": "d51d1fcc3fca60a4778a8b5e6da7432fa5dc8ab53495af8dd4b375bebfa5f10e"
+    },
+    "dashboard/web/src/test/residents.test.tsx": {
+      "milestone": "C10",
+      "sha256": "602188fa86c2894d7faea4a2c94e4175dff547b04d09c58967f2af2b4de5949b"
+    },
+    "dashboard/web/src/test/rhythm.test.tsx": {
+      "milestone": "C10",
+      "sha256": "c2c162457f2c9965972ff1c107652fac926e49d95f51599827ab093e8944929d"
+    },
+    "dashboard/web/src/test/setup.ts": {
+      "milestone": "C10",
+      "sha256": "978fa86e47f45096681b2ccf0bc19c095be223e05920bdff8a072c8b65398f4e"
+    },
+    "dashboard/web/src/test/story.test.tsx": {
+      "milestone": "C10",
+      "sha256": "2bf8bc33c4159062d4531055fb0a81bd8e52966abc449b33bfac72641a08b0ac"
+    },
+    "dashboard/web/src/test/today-variant-b.test.tsx": {
+      "milestone": "C10",
+      "sha256": "567d9afac88cb838e648fffc83edc8783438bdc3c83233c316445c0d43ee078a"
+    },
+    "dashboard/web/src/test/today-variant-c.test.tsx": {
+      "milestone": "C10",
+      "sha256": "e03669f23005043cbbca29849446111d967edc793e8def5ced75824e78a1374f"
+    },
+    "dashboard/web/src/test/today-variant-d-panels.test.tsx": {
+      "milestone": "C10",
+      "sha256": "c2023ab0afc2b4c89b2a0a4fa698fac01ec335ec1cf39e5628520d08d894b564"
+    },
+    "dashboard/web/src/test/today-variant-d.test.tsx": {
+      "milestone": "C10",
+      "sha256": "22ddfa441ae4ec4b5d60983940005acf5c247659d9fa03019c8a6b3ae5d38c3a"
+    },
+    "dashboard/web/src/test/today.test.tsx": {
+      "milestone": "C10",
+      "sha256": "49ae21e6e11b9c478441bd6e30210bb9d057355d7a8d2e482ab52a866080bd4e"
+    },
+    "tests/dash/mutants/C10.sh": {
+      "milestone": "C10",
+      "sha256": "16d30d634c9b8497272437f173532765ac1137d8cece563abe010711f78dfc13"
+    },
+    "tests/dash/mutants/C11.sh": {
+      "milestone": "C10",
+      "sha256": "440683e66f1df66297b3497f5f9a693f2d20c16549b353bc2e1092f26672a064"
+    },
+    "tests/dash/mutants/C12.sh": {
+      "milestone": "C10",
+      "sha256": "a1fc61e13b6e1d2adb9e54ce2618f4f03e8eca422d6ce5be862083ded5adc8a4"
+    },
+    "tests/dash/mutants/C13.sh": {
+      "milestone": "C10",
+      "sha256": "8e23a0e57e04e385dc2cc0e758fdbc30ee84806b482b8513735c8848e01bb5f2"
+    },
+    "tests/dash/mutants/C14.sh": {
+      "milestone": "C10",
+      "sha256": "79a72c5e3a0a6475d431ccad05350fe1323dc6b25b763542f4f48a7bfe2d9d5e"
+    },
     "tests/dash/mutants/C2.sh": {
       "milestone": "C2",
       "sha256": "5a3590552c83de251539e19b8fd63caa313a0391a55041ddf710f42322f8437b"
@@ -44,6 +220,19 @@
     "tests/dash/mutants/C8.sh": {
       "milestone": "C8",
       "sha256": "5af12a7651524991302c045f279d579b8c2d64e5103c511c5dbf9f370271d1dd"
+    },
+    "tests/dash/mutants/C9.sh": {
+      "milestone": "C10",
+      "sha256": "5358fc7c372102346fe6206eb32a7d763214efd51c3de46364be8d2ec55c7567"
+    },
+    "tests/dash/test_alerts_drifting_api.py": {
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_missions_api.py tests/dash/test_pulse_family_api.py tests/dash/test_alerts_drifting_api.py \u00b7 the live/sim mode tests need the cohort overlay seeded before they run",
+      "milestone": "C10",
+      "sha256": "355aaa09b0f8b867f092d396b84ac81949d4f8cf018b7ca69e270ff442c3ec28"
+    },
+    "tests/dash/test_attention_api.py": {
+      "milestone": "C10",
+      "sha256": "c1903f37dfa686b52587a1e0e34b7d48c5e2babbf5938b7653cbad50647a0a67"
     },
     "tests/dash/test_c2_banner.py": {
       "milestone": "C3",
@@ -90,6 +279,52 @@
       "milestone": "C8",
       "sha256": "5b5a240bfa1473b819497dbc7c25a3f926f53643b383cbbcee606bbfbd4e4851"
     },
+    "tests/dash/test_demo_call_api.py": {
+      "milestone": "C10",
+      "sha256": "9ba24e832407e6e51a27b699e69a3f8397c15a55fcc8ef8706eaec9173339cf8"
+    },
+    "tests/dash/test_history_seed.py": {
+      "milestone": "C10",
+      "sha256": "282aab8edc103763764ec7d24230d87061770e9bd98a152ab50d5d3818297864"
+    },
+    "tests/dash/test_live_call_proxy.py": {
+      "milestone": "C10",
+      "sha256": "e7a0d634e1937c4a78318b747c44e89b894d36c2a13eab6eaa4537e5e7ce5c9c"
+    },
+    "tests/dash/test_live_today_api.py": {
+      "milestone": "C10",
+      "sha256": "5a91666f8d75181557eaa3f3bbd6aadececbc504dc6c261dbcf273aba4098cc6"
+    },
+    "tests/dash/test_missions_api.py": {
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_missions_api.py tests/dash/test_pulse_family_api.py tests/dash/test_alerts_drifting_api.py \u00b7 the live/sim mode tests need the cohort overlay seeded before they run",
+      "milestone": "C10",
+      "sha256": "a2afcd8f3c8a9db37891861fcfeb7570fab20b8b23e6ab9d6faaaa4d0843e236"
+    },
+    "tests/dash/test_panels_api.py": {
+      "milestone": "C10",
+      "sha256": "8718a29d4e2ba63de130eac854b2d929b69e01c2f57bcb236a0c11073eb2d53b"
+    },
+    "tests/dash/test_portfolio_api.py": {
+      "milestone": "C10",
+      "sha256": "0b0e48a99fa055d4119a8aea0a92f13c333a1cbd3bb0a5c60a2823366a094c4b"
+    },
+    "tests/dash/test_pulse_family_api.py": {
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_missions_api.py tests/dash/test_pulse_family_api.py tests/dash/test_alerts_drifting_api.py \u00b7 the live/sim mode tests need the cohort overlay seeded before they run",
+      "milestone": "C10",
+      "sha256": "3002508f8ffde53f33f4233f0f4609a6110428fa4a4777f75f77acac37e13f2c"
+    },
+    "tests/dash/test_today_api.py": {
+      "milestone": "C10",
+      "sha256": "880b5e4b7e99b9ff9978280b4d81da6d449296433ec3531a42fe2c21c45df54a"
+    },
+    "tests/dash/test_v2_api.py": {
+      "milestone": "C10",
+      "sha256": "826cb0f72117a20822d249925bbf6b3e8dd61832959f9548c0cce7d04418455b"
+    },
+    "tests/dash/test_value_api.py": {
+      "milestone": "C10",
+      "sha256": "d8b8ca0acb9e4c9dc94a33c41cd7fd3e0d0ea78da9a6bfbacb804cdd76f0da7c"
+    },
     "tests/dash/verify_c4.py": {
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py tests/dash/mutants/C4_sweep.py tests/dash/verify_c4.py \u00b7 C4's privacy fix lands: fold in the review cases and fix the stale guard scripts",
       "milestone": "C4",
@@ -101,6 +336,41 @@
     }
   },
   "milestones": {
+    "C10": {
+      "check": "python3 scripts/check_run.py --web-all --build",
+      "head": "454e1ec5a9a38ff3c5d1effc1d789a39d2783510",
+      "min_passed": 1,
+      "mutant": "tests/dash/mutants/C10.sh",
+      "red_first": "exit 1"
+    },
+    "C11": {
+      "check": "pytest tests/dash/test_demo_call_api.py tests/dash/test_live_call_proxy.py",
+      "head": "da0410f6f7d018dada377c1d045519e67264447b",
+      "min_passed": 49,
+      "mutant": "tests/dash/mutants/C11.sh",
+      "red_first": "skipped: C11 check now also runs tests/dash/test_live_call_proxy.py (TEST-CHANGE on main); code built before lock, mutant is the proof"
+    },
+    "C12": {
+      "check": "python3 scripts/check_run.py --web src/test/journey-wiring.test.tsx",
+      "head": "0ada9cf1eea5644e0c2a07bd27edab1ac325843a",
+      "min_passed": 1,
+      "mutant": "tests/dash/mutants/C12.sh",
+      "red_first": "skipped: Journey wiring built before 0-integrator locked it; the mutant is the proof"
+    },
+    "C13": {
+      "check": "python3 scripts/check_run.py --tests tests/dash/test_missions_api.py tests/dash/test_pulse_family_api.py tests/dash/test_alerts_drifting_api.py --web src/test/missions-desk.test.tsx src/test/pulse-desk.test.tsx src/test/family-desk.test.tsx src/test/alerts-desk.test.tsx src/test/drifting-desk.test.tsx",
+      "head": "454e1ec5a9a38ff3c5d1effc1d789a39d2783510",
+      "min_passed": 1,
+      "mutant": "tests/dash/mutants/C13.sh",
+      "red_first": "exit 1"
+    },
+    "C14": {
+      "check": "python3 scripts/check_run.py --web src/test/call-toast.test.tsx src/test/real-call-overlay.test.tsx",
+      "head": "0ada9cf1eea5644e0c2a07bd27edab1ac325843a",
+      "min_passed": 1,
+      "mutant": "tests/dash/mutants/C14.sh",
+      "red_first": "skipped: Call surfaces built before 0-integrator locked it; the mutant is the proof"
+    },
     "C2": {
       "check": "pytest tests/dash/test_c2_pages.py",
       "head": "db5405119ba6adaca1031a15d70374fa2a45dbe9",
@@ -149,6 +419,13 @@
       "min_passed": 20,
       "mutant": "tests/dash/mutants/C8.sh",
       "red_first": "skipped: C8 checks the existing CRM dashboard UX (already built while unlocked); the swap-speaking-time mutant proves the check can fail"
+    },
+    "C9": {
+      "check": "pytest tests/dash/test_v2_api.py tests/dash/test_portfolio_api.py tests/dash/test_today_api.py tests/dash/test_value_api.py tests/dash/test_attention_api.py tests/dash/test_panels_api.py tests/dash/test_history_seed.py",
+      "head": "454e1ec5a9a38ff3c5d1effc1d789a39d2783510",
+      "min_passed": 57,
+      "mutant": "tests/dash/mutants/C9.sh",
+      "red_first": "skipped: C9 API built before 0-integrator locked it; the mutant is the proof"
     }
   },
   "session": "C-dash"
