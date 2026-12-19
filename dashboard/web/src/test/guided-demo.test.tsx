@@ -21,9 +21,9 @@ import residents from "./fixtures/residents.json";
 import story from "./fixtures/story.json";
 import { mockApi, renderApp } from "./helpers";
 
-const ALPHA = "fa4e0000-0000-0000-0000-00000000a001";
-const FLAG = "fa4e0000-0000-0000-0000-00000000f101";
-const SIDNEY = "fa4e0000-0000-0000-0000-b06000000000";
+const ALPHA = "fa4e0001-0000-0000-0000-00000000a001";
+const FLAG = "fa4e0001-0000-0000-0000-00000000f101";
+const SIDNEY = "fa4e0001-0000-0000-0000-b06000000000";
 
 // The community portfolio with one person on "Needs attention today" (step 3's target).
 const WITH_ATTENTION = {

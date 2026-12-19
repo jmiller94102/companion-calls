@@ -23,9 +23,9 @@ import { mockApi, renderApp } from "./helpers";
  * (called resident's first name) is backend behaviour and is checked by
  * tests/dash/test_demo_call_api.py::test_simulated_script_greets_the_called_resident_by_name. */
 
-const ALBERT_ID = "fa4e0000-0000-0000-0000-b01800000000";
-const ALPHA_ID = "fa4e0000-0000-0000-0000-00000000a001";
-const CHARLIE_ID = "fa4e0000-0000-0000-0000-00000000a003";
+const ALBERT_ID = "fa4e0001-0000-0000-0000-b01800000000";
+const ALPHA_ID = "fa4e0001-0000-0000-0000-00000000a001";
+const CHARLIE_ID = "fa4e0001-0000-0000-0000-00000000a003";
 
 /* Phase 2 journey wiring: pages that read no data of their own still get the mode banner
  * and the story-overlay card; the transcript links onward; the shell footer drops the
@@ -42,7 +42,7 @@ const CALL = {
   data_mode: "fake",
   state: "completed",
   elapsed_s: 372,
-  resident: { id: "fa4e0000-0000-0000-0000-b00b00000000", name: "Helen Cohort", room: "G-204", floor: 1, floor_label: "Floor 1" },
+  resident: { id: "fa4e0001-0000-0000-0000-b00b00000000", name: "Helen Cohort", room: "G-204", floor: 1, floor_label: "Floor 1" },
   noise_filter: { enabled: true, level: "open", label: "Noise gate on" },
   levels: [],
   transcript: [
@@ -107,8 +107,8 @@ describe("Journey wiring", () => {
   });
 
   it("a cohort resident page links to Today as well as back to Everyone", async () => {
-    mockApi({ "/api/v2/portfolio/fa4e0000-0000-0000-0000-00000000b018": { body: portfolioResidentAlbert } });
-    renderApp("/everyone/fa4e0000-0000-0000-0000-00000000b018");
+    mockApi({ "/api/v2/portfolio/fa4e0001-0000-0000-0000-00000000b018": { body: portfolioResidentAlbert } });
+    renderApp("/everyone/fa4e0001-0000-0000-0000-00000000b018");
     await screen.findByTestId("ledger-cohort-resident-page");
     await waitFor(() => expect(screen.getByTestId("cohort-resident-today-link")).toHaveAttribute("href", "/today"));
     expect(screen.getByTestId("cohort-resident-today-link")).toBeInTheDocument();
@@ -403,10 +403,10 @@ describe("Journey wiring — no quiet-page row is a dead end", () => {
     const base = pulseBoard.pulse_board.items[0]!;
     const report = {
       ...base,
-      id: "fa4e0000-0000-0000-0000-d00900000000",
+      id: "fa4e0001-0000-0000-0000-d00900000000",
       type: "report",
       title: "Feedback on the Fireworks Nexus Buildathon",
-      mission_id: "fa4e0000-0000-0000-0000-c00a00000000",
+      mission_id: "fa4e0001-0000-0000-0000-c00a00000000",
       resident_id: ALBERT_ID,
     };
     const board = { ...pulseBoard, pulse_board: { ...pulseBoard.pulse_board, items: [report, ...pulseBoard.pulse_board.items] } };

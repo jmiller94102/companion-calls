@@ -18,10 +18,10 @@ const TODAY = {
   not_reached_count: 0,
   not_reached: [],
   calls: [
-    { resident_id: "r1", name: "Albert Test Resident", room: "101", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:00:00", status: "completed", duration_min: 7 },
-    { resident_id: "r2", name: "Berta Test Resident", room: "102", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:10:00", status: "completed", duration_min: 6 },
-    { resident_id: "r3", name: "Cora Test Resident", room: "201", floor: 2, floor_label: "Floor 2", scheduled_at: "2026-12-06T09:00:00", status: "completed", duration_min: 8 },
-    { resident_id: "r4", name: "Dora Test Resident", room: "202", floor: 2, floor_label: "Floor 2", scheduled_at: "2026-12-06T10:00:00", status: "pending", duration_min: null },
+    { resident_id: "r1", name: "Albert Sample Resident", room: "101", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:00:00", status: "completed", duration_min: 7 },
+    { resident_id: "r2", name: "Berta Sample Resident", room: "102", floor: 1, floor_label: "Floor 1", scheduled_at: "2026-12-06T08:10:00", status: "completed", duration_min: 6 },
+    { resident_id: "r3", name: "Cora Sample Resident", room: "201", floor: 2, floor_label: "Floor 2", scheduled_at: "2026-12-06T09:00:00", status: "completed", duration_min: 8 },
+    { resident_id: "r4", name: "Dora Sample Resident", room: "202", floor: 2, floor_label: "Floor 2", scheduled_at: "2026-12-06T10:00:00", status: "pending", duration_min: null },
   ],
 };
 
@@ -32,7 +32,7 @@ const ALERTS = {
     {
       id: "al-u1",
       resident_id: "r1",
-      name: "Albert Test Resident",
+      name: "Albert Sample Resident",
       room: "101",
       floor: 1,
       floor_label: "Floor 1",
@@ -47,7 +47,7 @@ const ALERTS = {
     {
       id: "al-u2",
       resident_id: "r3",
-      name: "Cora Test Resident",
+      name: "Cora Sample Resident",
       room: "201",
       floor: 2,
       floor_label: "Floor 2",
@@ -64,7 +64,7 @@ const ALERTS = {
     {
       id: "al-s1",
       resident_id: "r2",
-      name: "Berta Test Resident",
+      name: "Berta Sample Resident",
       room: "102",
       floor: 1,
       floor_label: "Floor 1",
@@ -79,7 +79,7 @@ const ALERTS = {
     {
       id: "al-s2",
       resident_id: "r4",
-      name: "Dora Test Resident",
+      name: "Dora Sample Resident",
       room: "202",
       floor: 2,
       floor_label: "Floor 2",
@@ -94,7 +94,7 @@ const ALERTS = {
     {
       id: "al-s3",
       resident_id: "r1",
-      name: "Albert Test Resident",
+      name: "Albert Sample Resident",
       room: "101",
       floor: 1,
       floor_label: "Floor 1",
@@ -113,7 +113,7 @@ const ALERTS = {
 const DRIFTING = [
   {
     resident_id: "r2",
-    name: "Berta Test Resident",
+    name: "Berta Sample Resident",
     room: "102",
     floor: 1,
     floor_label: "Floor 1",
@@ -131,7 +131,7 @@ const DRIFTING = [
   },
   {
     resident_id: "r4",
-    name: "Dora Test Resident",
+    name: "Dora Sample Resident",
     room: "202",
     floor: 2,
     floor_label: "Floor 2",
@@ -149,7 +149,7 @@ const DRIFTING = [
   },
   {
     resident_id: "r3",
-    name: "Cora Test Resident",
+    name: "Cora Sample Resident",
     room: "201",
     floor: 2,
     floor_label: "Floor 2",
@@ -171,7 +171,7 @@ const MISSIONS = [
   {
     id: "m1",
     resident_id: "r1",
-    name: "Albert Test Resident",
+    name: "Albert Sample Resident",
     room: "101",
     floor: 1,
     floor_label: "Floor 1",
@@ -194,7 +194,7 @@ const MISSIONS = [
   {
     id: "m2",
     resident_id: "r2",
-    name: "Berta Test Resident",
+    name: "Berta Sample Resident",
     room: "102",
     floor: 1,
     floor_label: "Floor 1",
@@ -217,7 +217,7 @@ const MISSIONS = [
   {
     id: "m3",
     resident_id: "r3",
-    name: "Cora Test Resident",
+    name: "Cora Sample Resident",
     room: "201",
     floor: 2,
     floor_label: "Floor 2",
@@ -281,7 +281,7 @@ const FAMILY = {
   items: [
     {
       resident_id: "r1",
-      name: "Albert Test Resident",
+      name: "Albert Sample Resident",
       room: "101",
       floor: 1,
       floor_label: "Floor 1",
@@ -291,7 +291,7 @@ const FAMILY = {
     },
     {
       resident_id: "r2",
-      name: "Berta Test Resident",
+      name: "Berta Sample Resident",
       room: "102",
       floor: 1,
       floor_label: "Floor 1",
@@ -301,7 +301,7 @@ const FAMILY = {
     },
     {
       resident_id: "r3",
-      name: "Cora Test Resident",
+      name: "Cora Sample Resident",
       room: "201",
       floor: 2,
       floor_label: "Floor 2",
@@ -312,7 +312,7 @@ const FAMILY = {
     {
       // A held row that (wrongly) carries note text must still never show it.
       resident_id: "r4",
-      name: "Dora Test Resident",
+      name: "Dora Sample Resident",
       room: "202",
       floor: 2,
       floor_label: "Floor 2",

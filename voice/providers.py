@@ -1,6 +1,7 @@
 """Hearing and speaking providers behind two settings (JM 2026-12-17).
 
-    STT_PROVIDER   deepgram (default: nova-3-general, filler words on, today's exact settings)
+    STT_PROVIDER   deepgram (default: nova-3 multilingual, language=multi with an English and
+                   Korean hint, filler words on)
                    elevenlabs (Scribe realtime; model ELEVENLABS_STT_MODEL, default scribe_v2_realtime)
     TTS_PROVIDER   kokoro (default: the voice in voice/companion.yaml)
                    elevenlabs (Flash; model ELEVENLABS_TTS_MODEL, default eleven_flash_v2_5;
@@ -28,8 +29,15 @@ ElevenLabs likewise; ElevenLabs TTS -> kokoro (local, always there); ElevenLabs 
 deepgram only when the Deepgram key is set. A bad or missing setting and an unknown provider
 name are refused with ValueError naming the setting, never masked as a failover. When the
 configured provider works nothing changes. Mid-call failover is out of scope."""
+import base64
+import dataclasses
+import json
 import math
 import os
+import pathlib
+import re
+
+import httpx
 
 from loguru import logger
 from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
@@ -44,6 +52,17 @@ ELEVENLABS_TTS_RATE = 24000
 ELEVENLABS_BREAK_S = 0.4  # a [pause]: one breath
 ELEVENLABS_LONG_BREAK_S = 0.9  # a [long pause]: after something heavy
 ELEVENLABS_LONGEST_BREAK_S = 3.0  # ElevenLabs' own limit per break tag
+# Deepgram Nova-3 multilingual (JM 2026-12-18): she may speak Korean or mix English and Korean.
+# Deepgram wants model "nova-3" (not nova-3-general) with language "multi"; the hint only
+# biases language detection and is ignored by Deepgram unless both of those are set.
+# The defaults are the multilingual settings; DEEPGRAM_MODEL, STT_LANGUAGE and
+# STT_LANGUAGE_HINT still override them from the environment.
+DEEPGRAM_MODEL = "nova-3"
+DEEPGRAM_LANGUAGE = "multi"
+DEEPGRAM_LANGUAGE_HINT = ("en", "ko")
+# Kokoro's voice (af_heart, en-us) cannot speak Korean: say a short English line instead of
+# sending Hangul to synthesis. ElevenLabs Flash speaks Korean, so it is never touched.
+KOKORO_NO_KOREAN = "I'm sorry, I can't speak Korean out loud yet."
 
 
 class _SettingError(ValueError):
@@ -93,10 +112,20 @@ def break_times():
             _break_seconds("ELEVENLABS_LONG_BREAK_S", ELEVENLABS_LONG_BREAK_S))
 
 
+def _has_hangul(text):
+    """Any Hangul syllable or jamo: Korean text Kokoro's English voice cannot say."""
+    return any("\uac00" <= ch <= "\ud7af" or "\u1100" <= ch <= "\u11ff"
+               or "\u3130" <= ch <= "\u318f" for ch in text)
+
+
 def prepare_speech(text):
     """The speech-prep step: the reply as the voice should get it, markers turned into the
-    voice's own pause for TTS_PROVIDER. Text without markers comes back unchanged."""
+    voice's own pause for TTS_PROVIDER. Text without markers comes back unchanged.
+    When the voice is Kokoro (by setting or by failover from ElevenLabs) and the text has
+    Hangul, a short English line is spoken instead; the transcript keeps the reply."""
     name = tts_provider()
+    if (name == "kokoro" or _fallback["tts"]) and _has_hangul(text):
+        return KOKORO_NO_KOREAN
     if name == "elevenlabs":
         pause, long_pause = break_times()
         return style_mod.with_breaks(text, pause, long_pause)
@@ -105,9 +134,121 @@ def prepare_speech(text):
     return style_mod.strip_markers(text)
 
 
+_LEADING_BREAK = re.compile(r"^(?:\s*<break\s+time=\"[^\"]+\"\s*/>)+\s*", re.IGNORECASE)
+
+
+THINKING_LINES = ("Hmm.", "Let me think.", "Well,")  # no "Mm.": the voice says it like "um"
+THINKING_CACHE = pathlib.Path(__file__).resolve().parents[1] / "logs" / "thinking_clips.json"
+
+
+# Synthesized breath clips (filtered noise) were removed 2026-12-18: JM heard them as a
+# strange "whoosh" at the start of a call and every ~20 s. Only real spoken thinking sounds
+# (THINKING_LINES, in the ElevenLabs voice) play now.
+
+
+async def thinking_clips(key_name=ELEVENLABS_KEY_NAME):
+    """Short thinking sounds ("Hmm.", "Let me think.", "Well,") in the ElevenLabs voice,
+    as [(pcm_16bit_mono, sample_rate)], for the gap while the brain writes the reply. Empty
+    when the voice is not ElevenLabs or its settings are missing. Cached in
+    logs/thinking_clips.json, keyed by voice, model, rate and the voice settings, so clips
+    are made once and match the reply voice (ELEVENLABS_STABILITY, STYLE, SIMILARITY, SPEED)."""
+    if tts_provider() != "elevenlabs":
+        return []
+    key = os.environ.get(key_name, "").strip()
+    voice = _setting("ELEVENLABS_VOICE_ID")
+    model = _setting("ELEVENLABS_TTS_MODEL", ELEVENLABS_TTS_MODEL)
+    if not key or not voice:
+        return []
+    try:
+        saved = json.loads(THINKING_CACHE.read_text())
+    except (OSError, ValueError):
+        saved = {}
+    settings = _elevenlabs_voice_settings()
+    stamp = f"{voice}|{model}|{ELEVENLABS_TTS_RATE}|" + ",".join(
+        f"{k}={v}" for k, v in sorted(settings.items()))
+    clips, changed = [], False
+    for text in THINKING_LINES:
+        entry = (saved.get(stamp) or {}).get(text)
+        if entry:
+            clips.append((base64.b64decode(entry), ELEVENLABS_TTS_RATE))
+            continue
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                response = await client.post(
+                    f"https://api.elevenlabs.io/v1/text-to-speech/{voice}",
+                    params={"output_format": f"pcm_{ELEVENLABS_TTS_RATE}"},
+                    headers={"xi-api-key": key, "Content-Type": "application/json"},
+                    json={"text": text, "model_id": model,
+                          **({"voice_settings": settings} if settings else {})})
+            pcm = response.content if response.status_code == 200 else b""
+        except Exception:
+            pcm = b""
+        if len(pcm) < 2000:  # nothing usable (an error body or an empty take): skip this line
+            continue
+        clips.append((pcm, ELEVENLABS_TTS_RATE))
+        # Wrapped at 32 characters: one long base64 line of quiet audio can contain a 40-hex
+        # run, which the secrets scan refuses as a Deepgram-token shape. b64decode skips "\n".
+        b64 = base64.b64encode(pcm).decode()
+        saved.setdefault(stamp, {})[text] = "\n".join(b64[i:i + 32] for i in range(0, len(b64), 32))
+        changed = True
+    if changed:
+        try:
+            THINKING_CACHE.parent.mkdir(parents=True, exist_ok=True)
+            THINKING_CACHE.write_text(json.dumps(saved))
+        except OSError:
+            pass
+    return clips
+
+
+# ELEVENLABS_PAUSE_STYLE: "breaks" (default: <break time="0.4s" /> tags, as tested) or
+# "punctuation" ([pause] reads as a comma, [long pause] as a period). ElevenLabs Flash read
+# the break tags aloud in live calls (JM 2026-12-18: "it said break time"), so the live call
+# runs with "punctuation": the pauses come from the punctuation, and nothing is ever spoken.
+def pause_style():
+    value = _setting("ELEVENLABS_PAUSE_STYLE", "breaks").lower()
+    if value not in ("breaks", "punctuation"):
+        raise _SettingError("ELEVENLABS_PAUSE_STYLE must be breaks or punctuation")
+    return value
+
+
+# A reply in a second language is spoken word by word, with a small pause after each word,
+# and a little more slowly: JM 2026-12-18 asked for a non-native speaker's second language
+# to be much slower, each word broken up, with no pause words read out.
+SECOND_SCRIPT = re.compile(r"[\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff\u0e00-\u0e7f\u0400-\u04ff]")
+
+
+def _broken_up_for_second_language(text):
+    """The words of a second-language reply separated by commas, so the voice says each one
+    slowly with a short gap: '안녕하세요, 만나서, 반가워요.' Text in Latin script is unchanged."""
+    if not SECOND_SCRIPT.search(text):
+        return text
+    out = []
+    for sentence in re.split(r"(?<=[.!?。！？])\s+", text.strip()):
+        words = [w.strip(" ,;:") for w in sentence.split() if w.strip(" ,;:")]
+        if not words:
+            continue
+        joined = ", ".join(words)
+        if not re.search(r"[.!?。！？]$", joined):
+            joined += "."
+        out.append(joined)
+    return " ".join(out)
+
+
 async def _speech_transform(text, text_type):
-    """Pipecat text transform: runs just before synthesis, after the reply is aggregated."""
-    return prepare_speech(text)
+    """Pipecat text transform: runs just before synthesis, after the reply is aggregated.
+    Pipecat aggregates the reply into sentences before this runs, so a [pause] right after a
+    full stop opens the next chunk as a break tag. ElevenLabs Flash reads a tag that opens a
+    chunk aloud ("break time 0.4"), so a leading tag is dropped: the gap between two sentences
+    is already a pause. With ELEVENLABS_PAUSE_STYLE=punctuation the markers become commas and
+    periods instead of tags, so no tag can be spoken. A second-language reply is broken up
+    word by word with commas."""
+    if tts_provider() == "elevenlabs" and pause_style() == "punctuation":
+        out = style_mod.clean(text)
+    else:
+        out = prepare_speech(text)
+        if tts_provider() == "elevenlabs":
+            out = _LEADING_BREAK.sub("", out)
+    return _broken_up_for_second_language(out)
 
 
 def _attach_speech_prep(service):
@@ -143,13 +284,45 @@ def _log_failover(kind, primary, fallback, error):
 
 
 def _deepgram_stt(default_cls, settings_cls, key_name, sample_rate):
+    # Language settings (JM 2026-12-18: the companion should hear and speak Korean):
+    # DEEPGRAM_MODEL (default nova-3), STT_LANGUAGE (default multi for code-switching between
+    # languages), STT_LANGUAGE_HINT (comma list, default en,ko; only with language=multi on
+    # nova-3). The multilingual defaults are the A10 settings pin.
+    options = {"model": _setting("DEEPGRAM_MODEL", DEEPGRAM_MODEL)}
+    language = _setting("STT_LANGUAGE", DEEPGRAM_LANGUAGE)
+    if language:
+        options["language"] = language
+    raw_hints = _setting("STT_LANGUAGE_HINT", ",".join(DEEPGRAM_LANGUAGE_HINT))
+    hints = [h.strip() for h in raw_hints.split(",") if h.strip()]
+    if hints:
+        options["language_hint"] = hints
     return default_cls(api_key=os.environ.get(key_name, "").strip(),
                        sample_rate=sample_rate,
-                       settings=settings_cls(model="nova-3-general"))
+                       settings=settings_cls(**options))
+
+
+def kokoro_voice(voice=""):
+    """The Kokoro voice: KOKORO_VOICE from .env when set, else the voice in
+    voice/companion.yaml (af_heart) that the pipeline passes in. JM 2026-12-18: the backup
+    voice is switched from .env alone, like the ElevenLabs settings."""
+    return _setting("KOKORO_VOICE", voice or "")
+
+
+def kokoro_speed():
+    """KOKORO_SPEED from .env (0.5–2.0, Kokoro's range), or None for Kokoro's own 1.0.
+    Unset stays out of the settings dict, so the default settings stay {"voice": ...}."""
+    speed = _number("KOKORO_SPEED")
+    if speed is not None and not 0.5 <= speed <= 2.0:
+        raise _SettingError("KOKORO_SPEED must be between 0.5 and 2.0")
+    return speed
 
 
 def _kokoro_tts(default_cls, voice):
-    return _attach_speech_prep(default_cls(settings=default_cls.Settings(voice=voice)))
+    settings = {"voice": kokoro_voice(voice)}
+    speed = kokoro_speed()
+    if speed is not None:
+        settings["speed"] = speed
+    return _attach_speech_prep(default_cls(settings=default_cls.Settings(**settings)))
 
 
 def _elevenlabs_stt(sample_rate):
@@ -159,16 +332,178 @@ def _elevenlabs_stt(sample_rate):
             model=_setting("ELEVENLABS_STT_MODEL", ELEVENLABS_STT_MODEL)))
 
 
+def _elevenlabs_voice_settings():
+    """The voice settings shared by replies and thinking clips, from the same .env settings;
+    unset stays out of the dict (Pipecat's / ElevenLabs' own default)."""
+    values = {"stability": _number("ELEVENLABS_STABILITY"), "style": _number("ELEVENLABS_STYLE"),
+              "similarity_boost": _number("ELEVENLABS_SIMILARITY"), "speed": _number("ELEVENLABS_SPEED")}
+    return {k: v for k, v in values.items() if v is not None}
+
+
+def cross_turn():
+    """Whether each reply's context init carries the previous reply as previous_text:
+    ELEVENLABS_CROSS_TURN=1 (true/on) turns it on; unset or off is today's behaviour."""
+    return _setting("ELEVENLABS_CROSS_TURN", "").lower() in ("1", "true", "on")
+
+
+def pair_openers():
+    """Whether a reply's short first sentence waits for the sentence that follows so the two
+    are spoken as one ElevenLabs request (ELEVENLABS_PAIR_OPENERS=1): a lone "That's alright."
+    is read as a bright pitch spike of its own, and pairing it with the sentence after it
+    keeps the reading level. Unset or off is today's behaviour."""
+    return _setting("ELEVENLABS_PAIR_OPENERS", "").lower() in ("1", "true", "on")
+
+
+OPENER_MAX_WORDS = 5   # a reply's first sentence up to this many words ...
+OPENER_MAX_CHARS = 30  # ... or this many characters, ending . ! or , counts as a short opener
+
+
+def _is_short_opener(text):
+    """A first sentence that stands alone: short, and ending in a period, bang or comma
+    ("Oh," "That's alright." "Good morning!"). Anything longer opens the reply itself."""
+    words = " ".join(str(text).split())
+    return bool(words) and words[-1] in ".!," and (
+        len(words.split()) <= OPENER_MAX_WORDS or len(words) <= OPENER_MAX_CHARS)
+
+
+CROSS_TURN_MAX_CHARS = 300  # how much of the last reply is carried as prosody context
+
+
+def _carry_tail(text, limit=CROSS_TURN_MAX_CHARS):
+    """The last `limit` characters of a reply, trimmed at the front to a word boundary."""
+    text = " ".join(str(text).split())
+    if len(text) <= limit:
+        return text
+    cut = text[-limit:]
+    space = cut.find(" ")
+    return cut[space + 1:] if 0 <= space < limit - 1 else cut
+
+
+def _stitched_elevenlabs(base):
+    """A subclass of `base` that keeps the voice's reading level steady.
+
+    Two things, each behind its own .env setting:
+
+    ELEVENLABS_CROSS_TURN=1 — each reply's context init carries the previous reply as
+    previous_text. Pipecat's websocket ElevenLabs service opens a new context for every
+    reply and sends no prosody context, so the model restarts its reading each turn and the
+    pitch resets across turns (JM's 2026-12-18 call: one reply 4.8 st above the rest).
+    `previous_text` on the context init is ElevenLabs' request stitching; the websocket
+    multi-stream-input accepts it for eleven_multilingual_v2 (scripts/voice_stitch_probe.py:
+    three paired takes, the reply's median pitch shifted every time it was sent). Only the
+    tail of the last completed reply is kept (CROSS_TURN_MAX_CHARS), and an interrupted reply
+    is not carried over.
+
+    ELEVENLABS_PAIR_OPENERS=1 — a reply's short first sentence (a lone "That's alright."
+    or "Oh, I see.") is held until the sentence that follows aggregates, and the two go out
+    as one TTS request ("That's alright. I sat by the window..."), which reads level instead
+    of spiking. The hold happens in _handle_aggregated_text, before Pipecat opens the audio
+    context, so no half-spoken turn is left waiting; the reply's end (and any interruption)
+    flushes the held opener alone, so nothing is ever dropped. Only the first sentence of a
+    reply is held, and only in the LLM turn path — TTSSpeakFrame utterances (thinking clips)
+    pass straight through.
+
+    `base` is passed in so tests that swap providers.ElevenLabsTTSService still replace it."""
+
+    class _StitchedElevenLabsTTS(base):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self._turn_texts = {}      # context_id -> the sentences sent in that reply
+            self._previous_reply = ""  # the tail of the last completed reply
+            self._held_opener = {}     # context_id -> first sentence waiting to pair
+
+        async def _send_text(self, text, context_id):
+            if context_id:
+                self._turn_texts.setdefault(context_id, []).append(str(text))
+            await super()._send_text(text, context_id)
+
+        async def _send_context_init(self, context_id):
+            # the parent's message, plus the previous reply as prosody context
+            self._context_init_sent.add(context_id)
+            msg = {"text": " ", "context_id": context_id}
+            if self._voice_settings:
+                msg["voice_settings"] = self._voice_settings
+            if self._pronunciation_dictionary_locators:
+                msg["pronunciation_dictionary_locators"] = [
+                    locator.model_dump() for locator in self._pronunciation_dictionary_locators
+                ]
+            if cross_turn() and self._previous_reply:
+                msg["previous_text"] = self._previous_reply
+            await self._get_websocket().send(json.dumps(msg))
+
+        async def _handle_aggregated_text(self, src_frame, context_id=None):
+            # The reply's first sentence: hold a short opener, or pair a held one with the
+            # sentence that follows. Anything else (a later sentence, an explicit context,
+            # an utterance with no turn context) goes straight to the parent.
+            if (not pair_openers() or context_id is not None
+                    or self._expression_formatter is not None):
+                return await super()._handle_aggregated_text(src_frame, context_id)
+            turn = self._turn_context_id
+            if not turn or src_frame.text_type in self._skip_text_types:
+                return await super()._handle_aggregated_text(src_frame, context_id)
+            if turn in self._held_opener:
+                held = self._held_opener.pop(turn)
+                combined = dataclasses.replace(
+                    src_frame,
+                    text=f"{held.text.rstrip()} {src_frame.text.lstrip()}",
+                    raw_text=f"{(held.raw_text or held.text).rstrip()} "
+                             f"{(src_frame.raw_text or src_frame.text).lstrip()}")
+                return await super()._handle_aggregated_text(combined, context_id)
+            if not self._turn_texts.get(turn) and _is_short_opener(src_frame.text):
+                self._held_opener[turn] = src_frame  # held; nothing spoken yet
+                return
+            return await super()._handle_aggregated_text(src_frame, context_id)
+
+        async def _handle_llm_response_end(self, frame, direction):
+            context_id = self._turn_context_id
+            if context_id and context_id in self._held_opener:
+                # The reply is ending with an opener still held. Flush the aggregator first
+                # so an unfinished final sentence still pairs with it, then speak whatever
+                # is still held (the opener alone if the reply was just that) before the
+                # parent ends the turn. Nothing is dropped either way.
+                remaining = await self._text_aggregator.flush()
+                if remaining:
+                    await self._handle_aggregated_text(self._aggregated_text_frame(remaining))
+                held = self._held_opener.pop(context_id, None)
+                if held is not None:
+                    await super()._handle_aggregated_text(held, context_id)
+            await super()._handle_llm_response_end(frame, direction)
+
+        async def _handle_interruption(self, frame, direction):
+            self._held_opener.clear()  # a held opener is never spoken into the next reply
+            await super()._handle_interruption(frame, direction)
+
+        async def on_turn_context_completed(self):
+            context_id = self._turn_context_id
+            texts = self._turn_texts.pop(context_id, []) if context_id else []
+            if context_id:
+                self._held_opener.pop(context_id, None)
+            if texts and cross_turn():
+                self._previous_reply = _carry_tail(" ".join(texts))
+            await super().on_turn_context_completed()
+
+        async def on_audio_context_interrupted(self, context_id):
+            self._turn_texts.pop(context_id, None)
+            self._held_opener.pop(context_id, None)
+            await super().on_audio_context_interrupted(context_id)
+
+    return _StitchedElevenLabsTTS
+
+
 def _elevenlabs_tts(sample_rate):
     voice_id = _setting("ELEVENLABS_VOICE_ID")
     if not voice_id:
         raise _SettingError("ELEVENLABS_VOICE_ID is not set in .env")
-    service = ElevenLabsTTSService(
+    settings_cls = ElevenLabsTTSService.Settings
+    service_cls = (_stitched_elevenlabs(ElevenLabsTTSService)
+                   if cross_turn() or pair_openers() else ElevenLabsTTSService)
+    service = service_cls(
         api_key=_key(ELEVENLABS_KEY_NAME), sample_rate=sample_rate,
-        settings=ElevenLabsTTSService.Settings(
+        settings=settings_cls(
             model=_setting("ELEVENLABS_TTS_MODEL", ELEVENLABS_TTS_MODEL), voice=voice_id,
             speed=_number("ELEVENLABS_SPEED"), stability=_number("ELEVENLABS_STABILITY"),
-            similarity_boost=_number("ELEVENLABS_SIMILARITY")))
+            similarity_boost=_number("ELEVENLABS_SIMILARITY"),
+            style=_number("ELEVENLABS_STYLE")))
     return _attach_speech_prep(service)
 
 
@@ -241,9 +576,11 @@ async def warm_up(default_cls, voice):
     if tts_provider() != "kokoro":
         return
     try:
-        service = default_cls(settings=default_cls.Settings(voice=voice))
-        async for _ in service._kokoro.create_stream("Hello.", voice=voice, lang="en-us",
-                                                     speed=1.0):
+        voice_id = kokoro_voice(voice)
+        speed = kokoro_speed() or 1.0
+        service = default_cls(settings=default_cls.Settings(voice=voice_id, speed=speed))
+        async for _ in service._kokoro.create_stream("Hello.", voice=voice_id, lang="en-us",
+                                                     speed=speed):
             pass
     except Exception as error:
         if not _elevenlabs_ready(tts=True):

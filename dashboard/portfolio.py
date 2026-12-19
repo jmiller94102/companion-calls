@@ -156,7 +156,7 @@ ALERT_NOTE_MAX = 300
 DRIFT_MIN_PCT = 20.0
 DRIFT_CAP = 8
 # Drifting desk follow-up states, in board order.
-DRIFT_STATUSES = ("open", "watching", "checked_in", "dismissed")
+DRIFT_STATUSES = (contract.AlertStatus.OPEN, "watching", "checked_in", contract.FlagStatus.DISMISSED)
 DRIFT_RANK = {s: n for n, s in enumerate(DRIFT_STATUSES)}
 DRIFT_NOTE_MAX = 300
 MISSION_TREND_STEP = 5           # pct points between the last two weeks: +-5 or more = up/down
@@ -690,7 +690,7 @@ def alerts_block(people, as_of_day):
             if not is_urgent and i["kind"] not in SOFT_ALERT_KINDS:
                 continue
             status = _alert_status(i)
-            if status == "closed":
+            if status == contract.AlertStatus.CLOSED:
                 continue
             c = _alert_row_parts(r, i, as_of_dt)
             row = {
@@ -751,24 +751,24 @@ def alerts_board_block(people, raw_rows, as_of_day):
             if _alert_kind(i["kind"]):
                 add(r, i, raw_by_id.get(i["id"]))
     for raw in raw_rows:
-        if raw.get("status") == "closed" and _alert_kind(raw["kind"]) \
+        if raw.get("status") == contract.AlertStatus.CLOSED and _alert_kind(raw["kind"]) \
                 and str(raw["id"]) not in seen:
             r = residents_by_id.get(str(raw["resident_id"]))
             if r is not None:
                 add(r, raw, raw)
-    open_urgent = sorted([a for a in items if a["status"] == "open" and a["urgent"]],
+    open_urgent = sorted([a for a in items if a["status"] == contract.AlertStatus.OPEN and a["urgent"]],
                          key=lambda a: (a["paged_at"], a["name"], a["resident_id"]))
-    open_soft = sorted([a for a in items if a["status"] == "open" and not a["urgent"]],
+    open_soft = sorted([a for a in items if a["status"] == contract.AlertStatus.OPEN and not a["urgent"]],
                        key=lambda a: (SEVERITY_RANK.get(a["severity"], 9),
                                       KIND_RANK.get(a["kind"], 9), a["name"], a["resident_id"]))
-    acknowledged = sorted([a for a in items if a["status"] == "acknowledged"],
+    acknowledged = sorted([a for a in items if a["status"] == contract.AlertStatus.ACKNOWLEDGED],
                           key=lambda a: (a["name"], a["resident_id"]))
     acknowledged.sort(key=lambda a: a["acknowledged_at"] or "", reverse=True)
-    closed = sorted([a for a in items if a["status"] == "closed"],
+    closed = sorted([a for a in items if a["status"] == contract.AlertStatus.CLOSED],
                     key=lambda a: (a["name"], a["resident_id"]))
     closed.sort(key=lambda a: a["closed_at"] or "", reverse=True)
     open_items = open_urgent + open_soft
-    not_closed = [a for a in items if a["status"] != "closed"]
+    not_closed = [a for a in items if a["status"] != contract.AlertStatus.CLOSED]
     first = open_items[0] if open_items else None
     return {
         "items": open_items + acknowledged + closed,
@@ -912,12 +912,12 @@ def drifting_board_block(candidates, followups):
     for c in candidates:
         f = followups.get(c["resident_id"])
         updated = f.get("updated_at") if f is not None else None
-        items.append(dict(c, status=(f["status"] if f is not None else None) or "open",
+        items.append(dict(c, status=(f["status"] if f is not None else None) or contract.AlertStatus.OPEN,
                           note=(f.get("note") if f is not None else None),
                           updated_at=updated.isoformat() if updated is not None else None))
     items.sort(key=lambda a: (DRIFT_RANK.get(a["status"], 9), a["delta_pct"], a["name"],
                               a["resident_id"]))
-    live = [a for a in items if a["status"] != "dismissed"]
+    live = [a for a in items if a["status"] != contract.FlagStatus.DISMISSED]
     pool = live or items
     biggest = (min(pool, key=lambda a: (a["delta_pct"], a["name"], a["resident_id"]))
                if pool else None)
@@ -927,10 +927,10 @@ def drifting_board_block(candidates, followups):
             "drifting": len(live),
             "down": sum(1 for a in live if a["direction"] == "down"),
             "up": sum(1 for a in live if a["direction"] == "up"),
-            "open": sum(1 for a in items if a["status"] == "open"),
+            "open": sum(1 for a in items if a["status"] == contract.AlertStatus.OPEN),
             "watching": sum(1 for a in items if a["status"] == "watching"),
             "checked_in": sum(1 for a in items if a["status"] == "checked_in"),
-            "dismissed": sum(1 for a in items if a["status"] == "dismissed"),
+            "dismissed": sum(1 for a in items if a["status"] == contract.FlagStatus.DISMISSED),
             "biggest_drop_name": biggest["name"] if biggest else None,
             "biggest_drop_pct": biggest["delta_pct"] if biggest else None,
             "biggest_drop_resident_id": biggest["resident_id"] if biggest else None,
@@ -979,7 +979,7 @@ def missions_block(rows, residents_by_id, as_of_day):
 
 # A mission is the unit of attention (title + kind + given_by); its residents are rows inside it.
 # Answered / waiting is the honest health metric; the per-resident weekly pct stays a detail.
-MISSION_KINDS = ("feedback", "recovery", "welcome", "social", "family", "community", "activity")
+MISSION_KINDS = ("feedback", "recovery", "welcome", contract.GoalKind.SOCIAL, contract.FactCategory.FAMILY, "community", "activity")
 MISSION_GIVERS = ("Wellness director", "Activity coordinator", "Care team")
 MISSION_TITLE_MAX = 120
 MISSION_NOTE_MAX = 400
@@ -1016,11 +1016,11 @@ def mission_board_block(rows, residents_by_id, pulse_rows, as_of_day):
             r = residents_by_id.get(m["resident_id"])
             if r is None:
                 continue
-            done = str(m["status"]).lower() == "done"
+            done = str(m["status"]).lower() == contract.SimRunStatus.DONE
             members.append({
                 "resident_id": str(r["resident_id"]), "name": _name(r), "room": r["room"],
                 "floor": r["floor"], "floor_label": r["floor_label"], "note": m["note"],
-                "status": "done" if done else "active",
+                "status": contract.SimRunStatus.DONE if done else "active",
                 "ends_on": m["ends_on"].isoformat(),
                 "days_left": max(0, (m["ends_on"] - as_of_day).days),
                 "progress": [{"week_start": str(p["week_start"]), "pct": int(p["pct"])}
@@ -1055,7 +1055,7 @@ def mission_board_block(rows, residents_by_id, pulse_rows, as_of_day):
             "key": key, "title": title, "kind": kind, "given_by": given_by,
             "note": grp[0]["note"],
             "starts_on": starts.isoformat(), "ends_on": ends.isoformat(),
-            "status": "done" if not waiting else "active",
+            "status": contract.SimRunStatus.DONE if not waiting else "active",
             "residents_total": len(waiting) + len(answered),
             "answered": len(answered), "waiting": len(waiting),
             "first_closes_on": first["ends_on"] if first else None,
@@ -1065,7 +1065,7 @@ def mission_board_block(rows, residents_by_id, pulse_rows, as_of_day):
             "residents": waiting + answered,
             "reports": mine_reports,
             "_days": first["days_left"] if first else None})
-    missions.sort(key=lambda m: (m["status"] == "done", m["first_closes_on"] is None,
+    missions.sort(key=lambda m: (m["status"] == contract.SimRunStatus.DONE, m["first_closes_on"] is None,
                                  m["first_closes_on"] or "", m["title"], m["key"]))
     soon = sorted([m for m in missions if m["status"] == "active" and m["due_soon"]],
                   key=lambda m: (m["_days"], m["title"], m["key"]))
@@ -1074,7 +1074,7 @@ def mission_board_block(rows, residents_by_id, pulse_rows, as_of_day):
     answered_total = sum(m["answered"] for m in missions)
     summary = {
         "active": sum(1 for m in missions if m["status"] == "active"),
-        "done": sum(1 for m in missions if m["status"] == "done"),
+        "done": sum(1 for m in missions if m["status"] == contract.SimRunStatus.DONE),
         "residents_on_mission": len({x["resident_id"] for m in missions
                                      for x in m["residents"]}),
         "residents_total": len(residents_by_id),
@@ -1408,7 +1408,7 @@ def _family_board(conn, sources):
 
 def _is_quiet_draft(f):
     """A family note waiting for a person: quiet share mode, draft status, a note to send."""
-    return (f["status"] == "draft" and f["share_mode"] == UpdateMode.QUIET
+    return (f["status"] == contract.UpdateStatus.DRAFT and f["share_mode"] == UpdateMode.QUIET
             and f["note"] is not None)
 
 
@@ -1689,7 +1689,7 @@ def portfolio(conn, sources, mode, url):
     by_id = {r["resident_id"]: r for r in residents}
     out["alerts"] = alerts_block(people, week_end)
     followups = _drift_followups(conn, sources)
-    dismissed = {rid for rid, f in followups.items() if f["status"] == "dismissed"}
+    dismissed = {rid for rid, f in followups.items() if f["status"] == contract.FlagStatus.DISMISSED}
     out["drifting"] = drifting_block(people, dismissed)
     out["missions"] = missions_block(_panel(conn, "cohort_missions", sources), by_id, week_end)
     out["pulse"] = pulse_block(_panel(conn, "cohort_pulse", sources))
@@ -2073,7 +2073,7 @@ def add_routes(app, url, sources, mode):
                     "update cohort_family_notes set share_mode = %s, status = %s "
                     "where resident_id = %s and data_source = any(%s)",
                     [UpdateMode.NORMAL, UpdateStatus.SENT, rid, sources()])
-            elif op == "hold":
+            elif op == contract.UpdateMode.HOLD:
                 if not _is_quiet_draft(row):
                     return mission_error(400, "bad_request", "Only a draft can be held.")
                 conn.execute(
@@ -2153,7 +2153,7 @@ def add_routes(app, url, sources, mode):
                 aid = row["id"]
             status = row.get("status") or str(AlertStatus.OPEN)
             if op == "acknowledge":
-                if status != "open":
+                if status != contract.AlertStatus.OPEN:
                     return mission_error(400, "bad_request",
                                          "Only an open alert can be acknowledged.")
                 by = body.get("by") or ALERT_HANDLERS[0]
@@ -2166,7 +2166,7 @@ def add_routes(app, url, sources, mode):
                     "acknowledged_at = now(), handled_by = %s where id = %s "
                     "and data_source = any(%s)", [by, aid, sources()])
             elif op == "close":
-                if status == "closed":
+                if status == contract.AlertStatus.CLOSED:
                     return mission_error(400, "bad_request", "This alert is already closed.")
                 note = body.get("note")
                 if note is not None and not isinstance(note, str):
@@ -2224,8 +2224,8 @@ def add_routes(app, url, sources, mode):
         if not isinstance(body, dict) or not isinstance(body.get("op"), str):
             return mission_error(400, "bad_request", "Send JSON with an op.")
         op = body["op"]
-        targets = {"watch": "watching", "checked_in": "checked_in", "dismiss": "dismissed",
-                   "reopen": "open"}
+        targets = {"watch": "watching", "checked_in": "checked_in", "dismiss": contract.FlagStatus.DISMISSED,
+                   "reopen": contract.AlertStatus.OPEN}
         if op not in targets:
             return mission_error(400, "bad_request", "Unknown op.")
         note = body.get("note")

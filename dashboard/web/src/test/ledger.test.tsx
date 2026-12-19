@@ -10,9 +10,9 @@ import residents from "./fixtures/residents.json";
 import story from "./fixtures/story.json";
 import { mockApi, renderApp } from "./helpers";
 
-const FLAG = "fa4e0000-0000-0000-0000-00000000f101";
-const ALPHA = "fa4e0000-0000-0000-0000-00000000a001";
-const ALBERT = "fa4e0000-0000-0000-0000-00000000b018";
+const FLAG = "fa4e0001-0000-0000-0000-00000000f101";
+const ALPHA = "fa4e0001-0000-0000-0000-00000000a001";
+const ALBERT = "fa4e0001-0000-0000-0000-00000000b018";
 
 afterEach(() => {
   vi.unstubAllGlobals();

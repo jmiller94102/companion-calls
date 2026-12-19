@@ -104,8 +104,10 @@ OLLAMA_SEED = 1234
 REPORT_TITLE = "Feedback on the Fireworks Nexus Buildathon"
 REPORT_MODEL_LABEL = f"ollama/{OLLAMA_MODEL}"
 REPORT_WEEK = (dt.date(2026, 11, 30), dt.date(2026, 12, 6))
-PULSE_REPORT_ID_PREFIX = "fa4e0000-0000-0000-0000-d01"
-PULSE_REPORT_ID_LIKE = "fa4e0000-0000-0000-0000-d01%"
+# Built from contract.FAKE_ID_PREFIX: no fake id literal in feature code
+# (scripts/check.sh --validate refuses "fa4e0001" in dashboard/).
+PULSE_REPORT_ID_PREFIX = f"{contract.FAKE_ID_PREFIX}0000-0000-0000-0000-d01"
+PULSE_REPORT_ID_LIKE = PULSE_REPORT_ID_PREFIX + "%"
 # Plain-word checks on a model summary: a report never uses diagnosis language.
 DIAGNOSIS_WORDS = ("diagnos", "dementia", "alzheimer", "depress", "decline", "cognitive "
                    "impairment", "disorder", "symptom", "disease")
@@ -180,7 +182,7 @@ def _levels(session, elapsed):
 
 def _first_name(session):
     """The called resident's first name for the script, or a neutral word when absent."""
-    name = str((session.get("resident") or {}).get("name") or "").strip()
+    name = str((session.get(contract.Speaker.RESIDENT) or {}).get("name") or "").strip()
     return name.split()[0] if name else "there"
 
 
@@ -363,7 +365,7 @@ def _mission_row(conn, resident_id):
         [resident_id, contract.DataSource.FAKE]).fetchall()
     if not rows:
         return None
-    active = [r for r in rows if str(r["status"]).lower() != "done"]
+    active = [r for r in rows if str(r["status"]).lower() != contract.SimRunStatus.DONE]
     if active:
         return active[0]
     fireworks = [r for r in rows if r["title"] == REPORT_TITLE]

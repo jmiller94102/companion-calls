@@ -35,7 +35,7 @@ describe("Story landing", () => {
     // Story card with both residents and a link to the flag evidence.
     expect(screen.getByRole("heading", { name: /Sixty days of calls/ })).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: /See how it was caught/i });
-    expect(links.some((a) => a.getAttribute("href") === "/flags/fa4e0000-0000-0000-0000-00000000f101")).toBe(true);
+    expect(links.some((a) => a.getAttribute("href") === "/flags/fa4e0001-0000-0000-0000-00000000f101")).toBe(true);
 
     // Collapsed below the fold: content is not rendered until opened.
     expect(screen.getByText("Family updates")).toBeInTheDocument();

@@ -10,9 +10,9 @@
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
     "tests/voice/fixtures/a6_context_alpha_c101.json": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json \u00b7 A6 context fixture pins the new companion prompt (JM's brain speaking guidelines, 1141 chars)",
       "milestone": "A6",
-      "sha256": "2e3839633bff1c96ec6eadbd0248675f76a8d7f55f751452811d2c91776e9ed1"
+      "sha256": "14c0ebc1f3b2fa9b03634fa1cf77e154477f8b2c33510ceeb3279f47e7e6e0a5"
     },
     "tests/voice/fixtures/a6_moves.json": {
       "milestone": "A6",
@@ -95,9 +95,9 @@
       "sha256": "cfd02a6f44c0d3759d7e84b9102f1d6608e7a46958ac91fd6c2983aa78e27458"
     },
     "tests/voice/test_a10_settings.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_00_connections.py tests/voice/test_a10_settings.py \u00b7 offline checks must not depend on the developer's .env (the new voice settings leaked in at import)",
       "milestone": "A10",
-      "sha256": "c86d60802a9f21e027f82aa189d0ce4e8447690abf18c6f65918e50e249a1833"
+      "sha256": "ebac8d581e1708ef10dd3f0049dafb8a798a773712467d255ec0b4f7ce8d1e96"
     },
     "tests/voice/test_a10_style.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",

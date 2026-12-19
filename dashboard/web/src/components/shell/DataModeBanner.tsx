@@ -13,7 +13,7 @@ export function DataModeBanner() {
   const Icon = mode === "fake" ? FlaskConical : mode === "live" ? Radio : ShieldAlert;
   const sentence =
     mode === "fake"
-      ? "Test Resident fixtures — not real people."
+      ? "Sample Resident fixtures — not real people."
       : mode === "sim"
         ? "AI personas talking to AI — not real people."
         : mode === "live"
