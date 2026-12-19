@@ -7,9 +7,17 @@ export PATH := $(CURDIR)/.venv/bin:$(PATH)
 # the venv's pytest. A scratch copy without a .venv uses the one on PATH.
 PYTEST := $(firstword $(wildcard $(CURDIR)/.venv/bin/pytest) pytest)
 
-.PHONY: verify audit audit-main prove-red verify-contract verify-voice verify-sim verify-dash verify-board verify-slow verify-live verify-phase0
+.PHONY: verify verify-gate audit audit-main prove-red verify-contract verify-voice verify-sim verify-dash verify-board verify-slow verify-live verify-phase0
+# Tier 2: the full suite (DECISIONS 2026-12-19). Runs at milestone close (progress.py check,
+# evening merge), the final handoff and nightly — not on every commit.
 verify: audit audit-main
 	$(PYTEST) tests -q --ignore=tests/journeys -m "not slow and not live"
+
+# Tier 1: the change-scoped gate (scripts/hook-gate.sh) — base gate plus the area tests for
+# the paths changed against main (--auto: merge, else staged, else main..worktree, else
+# HEAD~1); shared/risky files run the full suite. Same gate the commit and merge hooks run.
+verify-gate:
+	bash scripts/hook-gate.sh --auto
 
 # Phase 0 gate (plan 11.0.1), on main before the tracks start. No marker filter, so it also
 # runs 00's live connection checks and the slow harness check of 03.

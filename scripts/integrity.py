@@ -28,6 +28,7 @@ GUARDED = ["tests/**", "fixtures/**", "sim/thresholds.yaml", "docs/rubrics/**",
            "scoring/judge_rubric.md", "dashboard/web/src/test/**",
            "docs/MILESTONES.md", "pytest.ini", "conftest.py", "Makefile",
            "scripts/integrity.py", "scripts/progress.py", "scripts/check_run.py",
+           "scripts/hook-gate.sh", "scripts/verify_gate.py", "scripts/install-hooks.sh",
            ".claude/hooks/**"]
 # Check commands may not contain anything that hides a failure or narrows the run.
 BAD_CHECK = [r"\|\|", r";\s*(true|exit\s+0|:)\b", r"\s-k\s", r"--deselect", r"--lf\b",

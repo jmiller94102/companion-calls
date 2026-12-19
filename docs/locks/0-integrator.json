@@ -1,9 +1,9 @@
 {
   "files": {
     "Makefile": {
-      "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile \u00b7 prove-red runs independent mutants in parallel",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile scripts/integrity.py \u00b7 change-scoped verify gate: Tier 1 on every commit and merge, Tier 2 full make verify at milestone close, final handoff and nightly",
       "milestone": "00",
-      "sha256": "a98951297de3ba755a7b7c4ece8c2a4d2c20193c2eacff028cc9b3e5dc6bfdfe"
+      "sha256": "6fea8586bd9c1107b5299d24ba32cfc272f6b4343d1b2e0a509925a463cf1c94"
     },
     "docs/MILESTONES.md": {
       "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE docs/MILESTONES.md \u00b7 C11 check also runs tests/dash/test_live_call_proxy.py (spawn safety must be in the locked check)",
@@ -101,9 +101,9 @@
       "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
     },
     "scripts/integrity.py": {
-      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 guard the Quiet Ledger vitest tests and the CHECK-RESULT runner so the audit can catch a weakened web check",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile scripts/integrity.py \u00b7 change-scoped verify gate: Tier 1 on every commit and merge, Tier 2 full make verify at milestone close, final handoff and nightly",
       "milestone": "00",
-      "sha256": "d7884e1e3de8fdcbbf139ba0f9bd3745277788bf7045121b726d8a82b71a18ff"
+      "sha256": "7b62786b0528c35c87bdf84cb8a746d206110dd39e4bf7d74e64750e31f26e85"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
@@ -115,8 +115,9 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "tests/board/test_03_promises.py": {
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/board/test_03_promises.py \u00b7 the board test pinned the old commit rule wording (\"Commit only when make verify passes\") that the change-scoped gate replaces",
       "milestone": "00",
-      "sha256": "468f1874d56920f0d5ce34fecc6a60006be4c99eb55126346b063a3b5a7ad345"
+      "sha256": "14b7bda445fc0d644d53fcb77199ff2473e9f270ccb9af654377c3105bde1b26"
     },
     "tests/board/test_board.py": {
       "milestone": "00",
@@ -273,9 +274,9 @@
       "sha256": "ecd7ebca3589561ff86ba9352abafb86683b02b26b69dedf35c2607dcf8d5dad"
     },
     "tests/infra/test_03_harness.py": {
-      "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_03_harness.py \u00b7 03: no .env copy; reviewer tools, lessons template and feature lint checked",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_03_harness.py \u00b7 the pre-merge hook test commits its branches with --no-verify because Tier 1 now refuses a failing root test at commit time too",
       "milestone": "02",
-      "sha256": "b0a52cf113893b421b750e9f210b8b8d22062de36dfdec9a7d003f7066f89e7c"
+      "sha256": "f05b44f7533e259e2c46de3804b41c8f785bc8922a5394b962cf3d1006ea18e3"
     },
     "tests/infra/test_board_server_gaps.py": {
       "milestone": "05",

@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # scripts/premerge.sh
 # Fast gate a track runs on its branch BEFORE asking 0-integrator to merge it into main.
-# The pre-merge hook runs the full make verify on main (~14 min); the failures that kill it
-# are almost always main-only fast checks: the lock audit, the sentinel and sentinel-gaps
-# rules, unlock/relock, contract and data-mode checks. This runs those in about a minute.
+# The merge hook runs Tier 1 on main (scripts/hook-gate.sh: the base gate plus the area tests
+# for the merged paths, or the full make verify when a shared/risky file changed); the
+# failures that kill it are almost always main-only fast checks: the lock audit, the sentinel
+# and sentinel-gaps rules, unlock/relock, contract and data-mode checks. This runs those in
+# about a minute.
 #
 # It does NOT replace your area check (make verify-voice | verify-sim | verify-dash |
-# verify-contract) or main's full hook verify. Run it after `git merge main` on your branch.
+# verify-contract) or main's Tier 1 hook gate. Run it after `git merge main` on your branch.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$PWD/.venv/bin:$PATH"  # same as the Makefile: checks run with the venv's python3
