@@ -294,9 +294,9 @@ Mutant: Remove the reduced-motion fallback in the motion kit (`dashboard/web/src
 
 ### C11 · Demo call loop — Call again, call toast, transcript, cohort update, mission report
 
-Check: `pytest tests/dash/test_demo_call_api.py`
+Check: `pytest tests/dash/test_demo_call_api.py tests/dash/test_live_call_proxy.py`
 
-Pass rule: `pytest tests/dash/test_demo_call_api.py`: a simulated call for a cohort resident completes idempotently; the cohort writer moves him from missed to completed (today.completed 76→77, not_reached_count 10→9, his missed_streak exception removed, attention pill not_reached → doing_fine, doing_fine 83→84, weeks updated) and leaves alerts/drifting unchanged; his mission moves to done with last pct 100; a `report` pulse item is inserted whose quote is a verbatim resident turn; report generation uses local Ollama and falls back to plain code on failure (never Groq); live mode writes no fake rows; the simulated greeting uses the called resident's first name; the transcript page `/calls/:callId` renders the full transcript and report
+Pass rule: `pytest tests/dash/test_demo_call_api.py tests/dash/test_live_call_proxy.py`: a simulated call for a cohort resident completes idempotently; the cohort writer moves him from missed to completed (today.completed 76→77, not_reached_count 10→9, his missed_streak exception removed, attention pill not_reached → doing_fine, doing_fine 83→84, weeks updated) and leaves alerts/drifting unchanged; his mission moves to done with last pct 100; a `report` pulse item is inserted whose quote is a verbatim resident turn; report generation uses local Ollama and falls back to plain code on failure (never Groq); live mode writes no fake rows; the simulated greeting uses the called resident's first name; the transcript page `/calls/:callId` renders the full transcript and report
 
 Mutant: Skip deleting the resident's `missed_streak` exception row on completion (`dashboard/demo_session.py`)
 
