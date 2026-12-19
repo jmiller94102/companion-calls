@@ -6,12 +6,26 @@ when you need the how or why.
 ## Merging (0-integrator only)
 - In ~/python-projects/voice-companion/companion, every evening and optionally at lunch.
 - Order: contract and decisions log first, then B, then A, then C.
-- make verify must pass before and after each merge. Stop at the first failure.
-- Merge with git merge --no-ff: the pre-merge-commit hook runs scripts/hook-gate.sh (about 2
-  minutes: both audits, tests/infra, tests/contract, root tests). Full make verify runs at
-  milestones (progress.py check 04 and before locking) and on the track's branch before it
-  asks for a merge (scripts/premerge.sh then its area verify).
-- Afterwards every track merges main (the orchestrator loop does it): git merge main --no-ff --no-edit && make verify
+- The verify gate is change-scoped (DECISIONS 2026-12-19). Tier 1 runs on every commit and
+  every merge: scripts/hook-gate.sh runs the base gate (both audits, sentinel/key rules,
+  tests/infra, tests/contract, root tests), then scripts/verify_gate.py runs the area tests
+  for the changed paths (make verify-voice | verify-sim | verify-dash | verify-contract |
+  verify-board, plus the dashboard/web vitest suite when dashboard/web changed). Shared or
+  risky files (db/contract.py, db/schema.sql, db/seed/**, any conftest.py, pytest.ini,
+  Makefile, requirements*, scripts/integrity.py, scripts/check_run.py, scripts/progress.py,
+  scripts/secrets_scan.py, scripts/hook-gate.sh, scripts/verify_gate.py,
+  scripts/install-hooks.sh, scripts/seed*.py, .claude/**, docs/rubrics/**, fixtures/**) or a
+  path that maps to no area run the full suite (make verify); docs-only changes run the base
+  gate alone. `make verify-gate` runs the same Tier 1 gate by hand (--auto: merge, else
+  staged, else the branch against main, else HEAD~1). Show a gate run on the board with
+  progress.py now --job verify-gate "..." / now --done verify-gate.
+- Tier 2: full make verify runs at milestone close (progress.py check 04, evening merge,
+  before locking a milestone), the final handoff and nightly. Stop at the first failure.
+- Merge with git merge --no-ff: the pre-merge-commit hook runs scripts/hook-gate.sh --merge
+  (Tier 1 for the merged paths). Full make verify before and after a merge that touches
+  shared/risky files or when Tier 1 says full.
+- Afterwards every track merges main (the orchestrator loop does it): git merge main --no-ff --no-edit
+  (its pre-merge hook runs Tier 1 for the merged paths).
 
 ## Work milestone by milestone
 - Phase 0 (infrastructure, plan 11.0.1) is green before any feature milestone starts:
@@ -29,8 +43,10 @@ when you need the how or why.
 - Commit small and often, never once per phase. Each finished milestone gets its own commit
   ("A: A2 transcript saved, check, mutant and review pass"), and so does each finished piece of
   work inside one, such as a fix or a new guard.
-- Commit only when make verify passes and the key-leak check (scripts/secrets_scan.py) finds
-  nothing. The pre-commit hook runs it (scripts/install-hooks.sh); never skip it.
+- Commit only when the key-leak check (scripts/secrets_scan.py) finds nothing and Tier 1
+  (scripts/hook-gate.sh, the pre-commit hook) passes; full make verify (Tier 2) runs at
+  milestone close, the final handoff and nightly, and before a commit that touches
+  shared/risky files (Tier 1 runs it for you when it says full). Never skip a hook.
 - Never push.
 - Log any decision with a ripple effect (see Decisions log).
 
@@ -39,7 +55,8 @@ when you need the how or why.
   subagent (fresh context), then trust only what scripts/progress.py recorded.
 - Keep the board's "Working on now" line true: progress.py now "plain words" at each step,
   now --job NAME "what" when a background job starts, now --done NAME when it ends, and
-  now --clear when nothing is running.
+  now --clear when nothing is running. A Tier 1 gate run shows as the job verify-gate
+  (progress.py now --job verify-gate "make verify-gate: <what changed>").
 - progress.py runs the check itself: start <ID> at the start, check <ID> as the formal gate,
   beat "<step>" when you change step. Three failed checks block the milestone: stop and say why.
 - Update docs/progress/<session>.md at the end of every milestone (template in docs/progress/).
@@ -67,7 +84,8 @@ when you need the how or why.
   the next check (skill: capture-lesson). 0-integrator copies lasting rules into docs/LESSONS.md.
 
 ## Commands
-    make verify                                    # fast offline checks; required before any commit or merge
+    make verify-gate                               # Tier 1: change-scoped gate (base gate + area tests for changed paths); same as the commit and merge hooks
+    make verify                                    # Tier 2: full offline suite; milestone close, final handoff, nightly
     make verify-phase0                             # Phase 0 gate (plan 11.0.1); main, before the tracks start
     python scripts/split_speakers.py               # milestone 13: split JM's two-voice recording by speaker
     make verify-contract | verify-voice | verify-sim | verify-dash | verify-board

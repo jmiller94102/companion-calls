@@ -840,3 +840,42 @@ Taking the handoff from the redesign orchestrator (redesign/HANDOFF-to-0-integra
   — A-voice locks them with its next milestone. scripts/check_run.py is guarded but not yet
   locked (the next 0-integrator lock on main locks it). The redesign's fresh-app verify
   skill run (doctor.py, evidence folders) was not run by 0-integrator.
+
+## 2026-12-19 12:00 UTC — change-scoped verify gate (JM's decision, relayed by the orchestrator)
+
+Full make verify (1783 tests, ~17 min) on every commit and merge is too slow. New gate:
+- Tier 1 on every commit (pre-commit hook, --staged) and every merge into main
+  (pre-merge-commit hook, --merge), and by hand with `make verify-gate` (--auto):
+  scripts/hook-gate.sh runs the base gate first (both audits, sentinel/key rules, the rest
+  of tests/infra, tests/contract, root tests), then scripts/verify_gate.py maps the changed
+  paths to make verify-voice | verify-sim | verify-dash | verify-contract | verify-board,
+  plus the dashboard/web vitest suite and build (check_run.py --web-all --build, node_modules
+  symlinked from a sibling worktree when this checkout has none) when dashboard/web changed.
+- Shared/risky files force the full suite: db/contract.py, db/schema.sql, db/seed/**, any
+  conftest.py, pytest.ini, Makefile, requirements*, scripts/integrity.py, scripts/check_run.py,
+  scripts/progress.py, scripts/secrets_scan.py, scripts/hook-gate.sh, scripts/verify_gate.py,
+  scripts/install-hooks.sh, scripts/seed*.py, .claude/**, docs/rubrics/**, fixtures/**. An
+  unmapped code path also forces full; docs-only runs the base gate alone.
+- Tier 2: full make verify at milestone close (progress.py check 04, evening merge), final
+  handoff and nightly. Audits and the secrets scan still run on every commit.
+- Files: scripts/verify_gate.py (new), scripts/hook-gate.sh, scripts/install-hooks.sh
+  (pre-commit = secrets scan --staged then hook-gate --staged; pre-merge = hook-gate --merge),
+  Makefile (verify-gate target; verify unchanged = Tier 2), tests/infra/test_verify_gate.py
+  (12 unit tests of the path map and hook wiring; written first, 12 failed before the code,
+  and removing db/contract.py from the risky list turned it red), scripts/integrity.py
+  GUARDED gains hook-gate.sh, verify_gate.py, install-hooks.sh, CLAUDE.md, docs/WORKFLOW.md,
+  docs/HARNESS.md, scripts/premerge.sh, scripts/merge-queue.sh comments.
+- TEST-CHANGEs on main: Makefile + scripts/integrity.py; tests/infra/test_03_harness.py
+  (the pre-merge hook test commits its branches with --no-verify because Tier 1 now refuses
+  the failing root test at commit time too); tests/board/test_03_promises.py (two pinned
+  sentences of the old commit rule replaced by the Tier 1 wording).
+- Board job: progress.py now --job verify-gate "..." / --done verify-gate.
+- Verified: hook-gate --auto on the dirty tree mapped Makefile to full and ran the full
+  suite (1781 passed, 2 failed: the two board promise strings — fixed); make verify-board 30
+  passed; hook-gate --staged ran on a docs-only commit (base gate 303 passed, plan base
+  gate only); final make verify 1783 passed, 0 failed, exit 0.
+- Not locked: tests/infra/test_verify_gate.py and the gate scripts are guarded on main but
+  not in docs/locks/0-integrator.json — the next 0-integrator lock on main would also sweep
+  A-voice's unlocked voice tests and fixtures/live/a4_call_id.txt (which a live call
+  rewrites), so the gate work did not run progress.py lock. Lock it once A-voice locks its
+  files and the live call id is handled.

@@ -3,7 +3,9 @@
 # Merge branches into main in the order given, unattended, from main's folder (companion).
 # For each branch:
 #   1. scripts/wait-quiet.sh — wait for other sessions' runs.
-#   2. git merge --no-ff --no-edit — the pre-merge hook runs the full make verify.
+#   2. git merge --no-ff --no-edit — the pre-merge hook runs the Tier 1 gate
+#      (scripts/hook-gate.sh: base gate plus the area tests for the merged paths; the full
+#      make verify when a shared/risky file changed).
 #      On failure: git merge --abort and stop; earlier merges stay, the failed branch is reported.
 #   3. If docs/locks/0-integrator.json has unlocked entries, run integrity.py relock and commit
 #      the lock file at once (committed main's lock must never be left stale).
@@ -38,7 +40,7 @@ for branch in "$@"; do
       echo "merge-queue: [$branch] FAILED: never got quiet; stopping" >&2
       exit 1
     fi
-    echo "merge-queue: [$branch] merging --no-ff (hook runs make verify)"
+    echo "merge-queue: [$branch] merging --no-ff (hook runs the Tier 1 gate)"
     out=$(mktemp)
     if git merge --no-ff --no-edit "$branch" 2>&1 | tee "$out"; then
       rm -f "$out"
@@ -53,7 +55,7 @@ for branch in "$@"; do
       echo "merge-queue: [$branch] hook failed only on shared-DB race checks; retrying once after abort" >&2
       continue
     fi
-    echo "merge-queue: [$branch] FAILED hook verify; aborted, stopping" >&2
+    echo "merge-queue: [$branch] FAILED hook gate; aborted, stopping" >&2
     exit 1
   done
   echo "merge-queue: [$branch] merged at $(git rev-parse --short HEAD)"

@@ -156,10 +156,10 @@ def flat(path):
 
 @pytest.mark.parametrize("path,words", [
     ("CLAUDE.md", "Commit small and often, never once per phase."),
-    ("CLAUDE.md", "Commit only when make verify passes and the key-leak check"),
+    ("CLAUDE.md", "The audit and the scan run on every commit, always."),
     ("CLAUDE.md", "- Never push."),
     ("CLAUDE.md", "Read at start and after every merge of main."),
-    ("docs/HARNESS.md", "Commit only when `make verify` passes and `scripts/secrets_scan.py`"),
+    ("docs/HARNESS.md", "Commit only when `scripts/secrets_scan.py` finds nothing and Tier 1 passes."),
     ("docs/ORCHESTRATOR.md", "read docs/DECISIONS.md")])
 def test_the_written_rule(path, words):
     assert words in flat(path)

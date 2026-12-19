@@ -78,7 +78,9 @@ def test_pre_merge_hook_refuses_a_merge_with_a_failing_test(tmp_path):
         (repo / f"tests/test_zz_{branch}.py").write_text(
             f"def test_{branch}():\n    value = 1\n    {body}\n")
         git("add", "-A")
-        git("commit", "-qm", branch)
+        # Tier 1 now runs the root tests in the pre-commit hook too, so the failing "bad"
+        # branch could not be committed normally; this test is about the MERGE hook.
+        git("commit", "-qm", branch, "--no-verify")
     git("checkout", "-q", "main")
     git("commit", "-q", "--allow-empty", "-m", "main moves on")
     # A merge that passes goes through, so the refusal below is about the failing test.

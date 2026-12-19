@@ -125,8 +125,11 @@ Add `logs/` to `.gitignore` if it isn't there already; the plan's Day 1 step alr
 
 - Commit small and often, never once per phase: each finished milestone, and each finished piece
   of work inside one (a fix, a new guard), gets its own commit.
-- Commit only when `make verify` passes and `scripts/secrets_scan.py` finds nothing. The
-  pre-commit and commit-msg hooks from `scripts/install-hooks.sh` run the scan; never skip them.
+- Commit only when `scripts/secrets_scan.py` finds nothing and Tier 1 passes. The pre-commit
+  hook from `scripts/install-hooks.sh` runs the scan (`--staged`) and then `scripts/hook-gate.sh
+  --staged` (base gate plus the area tests for the changed paths; shared/risky files run the
+  full `make verify`); the commit-msg hook scans the message; never skip them. Tier 2 (full
+  `make verify`) runs at milestone close, the final handoff and nightly (DECISIONS 2026-12-19).
 - Never push.
 
 ## Keys

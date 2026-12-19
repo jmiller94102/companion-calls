@@ -49,18 +49,24 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
 
 ## Commits
 - Commit small and often, never once per phase. One per finished milestone, one per fix or guard.
-- Commit only when make verify passes and the key-leak check (scripts/secrets_scan.py) finds
-  nothing. Tracks run the full make verify once per finished milestone and commit on their
-  area check (make verify-voice | verify-sim | verify-dash | verify-contract) plus the audit;
-  main commits only when full make verify passes. The pre-commit hook runs the scan; never
-  skip a hook.
-- The pre-merge hook runs scripts/hook-gate.sh (about 2 minutes: both audits, tests/infra,
-  tests/contract, the root tests). Full make verify runs at milestones: progress.py check 04
-  (evening merge), before locking a milestone, and in the track's own verify before it asks
-  for a merge. Re-run scripts/install-hooks.sh after changing the hook.
+- The verify gate is change-scoped (DECISIONS 2026-12-19). Tier 1 runs on every commit
+  (pre-commit hook) and every merge into main (pre-merge hook), and by hand with
+  make verify-gate: scripts/hook-gate.sh runs the base gate (both audits, the sentinel/key
+  rules and the rest of tests/infra, tests/contract, the root tests), then
+  scripts/verify_gate.py runs the area tests for the changed paths (make verify-voice |
+  verify-sim | verify-dash | verify-contract | verify-board, plus the dashboard/web vitest
+  suite when dashboard/web changed). Shared or risky files (db/contract.py, db/schema.sql,
+  tests/conftest.py, Makefile, scripts/integrity.py, .claude/ ...) or a path that maps to no
+  area run the full suite (make verify). Docs-only changes run the base gate alone. The
+  pre-commit hook runs scripts/secrets_scan.py first; never skip a hook. The audit and the
+  scan run on every commit, always.
+- Tier 2, full make verify: at milestone close (progress.py check 04, evening merge, before
+  locking a milestone), the final handoff, and nightly. Run it before merging a branch that
+  touches shared/risky files or when Tier 1 says full.
+- Re-run scripts/install-hooks.sh after changing the hooks.
 - Before asking 0-integrator to merge your branch, run scripts/premerge.sh on it (after
   git merge main): a ~1 minute gate with the audit, sentinel, contract and data-mode checks
-  that otherwise fail the 14 minute hook verify on main.
+  that otherwise fail the merge hook on main.
 - Before make verify, git merge main or scripts/seed.py --reset, run scripts/wait-quiet.sh:
   it waits for other sessions' runs. A `pgrep -f` wait loop matches its own command line and
   never exits.
@@ -140,8 +146,9 @@ scripts/doctor.py, evidence folders named). A green build alone is not verified.
 - Every server listens on 127.0.0.1 only. The board server keeps refusing dotfiles.
 
 ## Commands (all of them: docs/WORKFLOW.md "Commands")
-    make verify                        # required before any commit or merge
-    make verify-voice | verify-sim | verify-dash | verify-contract
+    make verify-gate                   # Tier 1: the change-scoped gate (same as the commit and merge hooks)
+    make verify                        # Tier 2: the full suite (milestone close, final handoff, nightly)
+    make verify-voice | verify-sim | verify-dash | verify-contract | verify-board
     python scripts/seed.py --reset --shift-to-today   # fake week into your FAKE_DB
     python3 scripts/progress.py next|start|beat|now|lock|check|review|block|decision|show
     python3 scripts/integrity.py audit|mutate <ID>|pack <ID>
