@@ -1,0 +1,418 @@
+/*
+ * Quiet Ledger restyle layer for the older pages (Everyone, Residents, Analytics, Sim & dev,
+ * Story, flag evidence, alerts-legacy) and the guided demo overlay.
+ *
+ * Same tokens as theme.variantD.css: neutral canvas, borderless shading (surface cards with
+ * radius 16 + shadow-card, wash / sunken wells, *-soft status tints), Bricolage display +
+ * Inter + tabular numerals, signal sage-teal for data and progress, vermilion only on
+ * attention items. No hex literals here — only the tokens from theme.css.
+ */
+
+/* ---------- Page shell extras ---------- */
+
+.vd-ledger {
+  padding-bottom: 48px;
+}
+
+/* One hero scale on every page: the same size, weight, line-height and tracking as Today's
+   "Good morning" (.vd-greeting), so every page title reads as one family. */
+.vd-qpage-title--hero {
+  font-size: 37px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 640px) {
+  .vd-qpage-title--hero {
+    font-size: 32px;
+  }
+}
+
+.vd-qpage-sub a {
+  color: var(--color-ink);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vd-qpage-sub a:hover {
+  color: var(--color-signal-strong);
+}
+
+/* ---------- Section heading block (eyebrow · Bricolage title · one-line lede) ---------- */
+
+.vd-lsec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+  scroll-margin-top: 112px;
+}
+
+.vd-lsec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.vd-lsec-titles {
+  max-width: 76ch;
+  min-width: 0;
+}
+
+.vd-lsec-title {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.vd-lsec-lede {
+  margin-top: 6px;
+  max-width: 78ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-ink2);
+}
+
+.vd-lsec-aside {
+  flex-shrink: 0;
+}
+
+/* ---------- Layout helpers ---------- */
+
+.vd-lgrid {
+  display: grid;
+  gap: 16px;
+}
+
+.vd-lband {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 32px;
+  border-radius: var(--vd-radius-well, 12px);
+  background: var(--color-wash);
+  padding: 12px 20px;
+  font-size: 13.5px;
+  color: var(--color-ink2);
+}
+
+.vd-lband b {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vd-lwell {
+  border-radius: var(--vd-radius-well, 12px);
+  background: var(--color-wash);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.vd-lwell--sunken {
+  background: var(--color-sunken);
+}
+
+/* Warm sand tint for "worth celebrating" moments (chart-3 in the ledger palette). */
+.vd-lwell--sand {
+  background: color-mix(in srgb, var(--color-chart-3) 26%, var(--color-surface));
+}
+
+.vd-ltile {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--vd-radius-well, 12px);
+  background: var(--color-wash);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+a.vd-ltile,
+button.vd-ltile {
+  text-align: left;
+  transition:
+    background-color var(--dur-micro, 120ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--dur-micro, 120ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+a.vd-ltile:hover,
+button.vd-ltile:hover {
+  background: var(--color-sunken);
+}
+
+a.vd-ltile:active,
+button.vd-ltile:active {
+  transform: scale(0.99);
+}
+
+.vd-lnote {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.vd-lfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.vd-lfoot a {
+  color: var(--color-ink);
+  text-underline-offset: 4px;
+}
+
+.vd-lfoot a:hover {
+  text-decoration: underline;
+}
+
+.vd-ldivider {
+  height: 1px;
+  background: var(--color-line);
+  border: 0;
+  margin: 20px 0;
+}
+
+/* ---------- Controls: segmented toggle, filter pills, search input ---------- */
+
+.vd-lseg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-wash);
+}
+
+.vd-lseg-btn {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink2);
+  transition:
+    background-color var(--dur-micro, 120ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--dur-micro, 120ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.vd-lseg-btn:hover {
+  color: var(--color-ink);
+}
+
+.vd-lseg-btn[aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(22, 33, 31, 0.08));
+}
+
+.vd-lpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--color-wash);
+  color: var(--color-ink2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-micro, 120ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--dur-micro, 120ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.vd-lpill:hover {
+  background: var(--color-sunken);
+  color: var(--color-ink);
+}
+
+.vd-lpill[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.vd-linput {
+  height: 40px;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--color-wash);
+  padding: 0 12px 0 36px;
+  font-size: 14px;
+  color: var(--color-ink);
+  transition: background-color var(--dur-micro, 120ms) var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.vd-linput::placeholder {
+  color: var(--color-muted);
+}
+
+.vd-linput:focus {
+  background: var(--color-surface);
+  outline: 2px solid var(--color-signal);
+  outline-offset: -1px;
+}
+
+/* Fade edge for a scrolling directory well (matches the Quiet Ledger scroll wells). */
+.vd-lscroll {
+  max-height: 440px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+.vd-lscroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.vd-lscroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.vd-lscroll-fade {
+  position: relative;
+}
+
+.vd-lscroll-fade::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 28px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--color-surface));
+  border-radius: 0 0 var(--radius-card, 16px) var(--radius-card, 16px);
+}
+
+/* ---------- Story card split panes (shading instead of a divider border) ---------- */
+
+.vd-lpane-attn {
+  background: var(--color-urgent-soft);
+}
+
+.vd-lpane-plain {
+  background: var(--color-surface);
+}
+
+.vd-lpane-foot {
+  background: var(--color-wash);
+  border-radius: 0 0 var(--radius-card, 16px) var(--radius-card, 16px);
+}
+
+/* ---------- Guided demo overlay (Quiet Ledger tokens, same behaviour) ---------- */
+
+.vd-demo {
+  pointer-events: auto;
+  margin: 0 auto;
+  max-width: 640px;
+  border-radius: 20px;
+  background: var(--color-surface);
+  padding: 20px 24px;
+  box-shadow:
+    0 1px 2px rgba(22, 33, 31, 0.06),
+    0 18px 48px rgba(22, 33, 31, 0.2);
+}
+
+.vd-demo-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-signal-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.vd-demo-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px -6px 0 0;
+  border-radius: 10px;
+  color: var(--color-muted);
+  transition: background-color 120ms var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.vd-demo-close:hover {
+  background: var(--color-wash);
+  color: var(--color-ink);
+}
+
+.vd-demo-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.vd-demo-seg {
+  height: 4px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--color-sunken);
+  transition: background-color 200ms var(--ease-ui, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.vd-demo-seg.is-done {
+  background: var(--color-signal);
+}
+
+.vd-demo-seg.is-current {
+  background: var(--color-signal-strong);
+}
+
+.vd-demo-title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.vd-demo-body {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-ink2);
+}
+
+@media (max-width: 640px) {
+  .vd-demo {
+    padding: 16px 18px;
+  }
+  .vd-demo-title {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-ltile,
+  .vd-lseg-btn,
+  .vd-lpill,
+  .vd-linput,
+  .vd-demo-close,
+  .vd-demo-seg {
+    transition: none;
+  }
+  a.vd-ltile:active,
+  button.vd-ltile:active {
+    transform: none;
+  }
+}
