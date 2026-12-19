@@ -101,9 +101,9 @@
       "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
     },
     "scripts/integrity.py": {
-      "changed_by_decision": "2026-12-18 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 add scoring/judge_rubric.md to GUARDED so the B5 rubric is a locked file",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 guard the Quiet Ledger vitest tests and the CHECK-RESULT runner so the audit can catch a weakened web check",
       "milestone": "00",
-      "sha256": "e8d024b4107d70ad84a80cb2b032326c2b0ca3cfd63edc9c9ca948a4da48624e"
+      "sha256": "d7884e1e3de8fdcbbf139ba0f9bd3745277788bf7045121b726d8a82b71a18ff"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
