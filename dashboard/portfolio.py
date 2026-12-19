@@ -401,9 +401,11 @@ def _read(conn, sources):
                          "order by resident_id, week_index", [sources]).fetchall()
     # Closed alerts are gone from the live picture: they leave the exceptions list, the
     # attention pills and the alerts panel (an acknowledged alert still counts).
-    exceptions = conn.execute("select * from cohort_exceptions where data_source = any(%s) "
-                              "and coalesce(status, 'open') <> 'closed' order by id",
-                              [sources]).fetchall()
+    exceptions = conn.execute(
+        "select * from cohort_exceptions where data_source = any(%s) "
+        f"and coalesce(status, '{contract.AlertStatus.OPEN}') "
+        f"<> '{contract.AlertStatus.CLOSED}' order by id",
+        [sources]).fetchall()
     celebrations = conn.execute("select * from cohort_celebrations where data_source = any(%s)",
                                 [sources]).fetchall()
     return residents, weeks, exceptions, celebrations
@@ -577,7 +579,7 @@ def _closed_kinds(conn, sources):
         return {}
     rows_ = conn.execute(
         "select resident_id, kind from cohort_exceptions where data_source = any(%s) "
-        "and status = 'closed'", [sources]).fetchall()
+        f"and status = '{contract.AlertStatus.CLOSED}'", [sources]).fetchall()
     out = {}
     for e in rows_:
         out.setdefault(str(e["resident_id"]), set()).add(e["kind"])
@@ -839,7 +841,8 @@ def _materialise_derived_alert(conn, sources, alert_id):
     conn.execute(
         "insert into cohort_exceptions (id, resident_id, kind, severity, reason, next_step, "
         "tell, detail, raised_at, data_source, status) values (%s, %s, %s, %s, %s, %s, %s, "
-        "%s, %s, %s, 'open')",
+        "%s, %s, %s, "
+        f"'{contract.AlertStatus.OPEN}')",
         [new_id, rid, item["kind"], item["severity"], item["reason"], item["next_step"],
          item["tell"], json.dumps(item["detail"]), item["raised_at"],
          str(contract.DataSource.FAKE)])
@@ -1896,8 +1899,9 @@ def add_routes(app, url, sources, mode):
                 return not_found()
             ids = [m["id"] for m in group]
             if op == "mark_done":
-                conn.execute("update cohort_missions set status = 'done' where id = any(%s)",
-                             [ids])
+                conn.execute(
+                    "update cohort_missions set status = "
+                    f"'{contract.SimRunStatus.DONE}' where id = any(%s)", [ids])
             elif op == "reopen":
                 conn.execute("update cohort_missions set status = 'active' where id = any(%s)",
                              [ids])
@@ -2162,7 +2166,8 @@ def add_routes(app, url, sources, mode):
                                          "Choose who is handling it: "
                                          + ", ".join(ALERT_HANDLERS) + ".")
                 conn.execute(
-                    "update cohort_exceptions set status = 'acknowledged', "
+                    "update cohort_exceptions set status = "
+                    f"'{contract.AlertStatus.ACKNOWLEDGED}', "
                     "acknowledged_at = now(), handled_by = %s where id = %s "
                     "and data_source = any(%s)", [by, aid, sources()])
             elif op == "close":
@@ -2183,12 +2188,14 @@ def add_routes(app, url, sources, mode):
                                          + ", ".join(ALERT_HANDLERS) + ".")
                 by = by or row.get("handled_by") or ALERT_HANDLERS[0]
                 conn.execute(
-                    "update cohort_exceptions set status = 'closed', closed_at = now(), "
+                    "update cohort_exceptions set status = "
+                    f"'{contract.AlertStatus.CLOSED}', closed_at = now(), "
                     "outcome_note = %s, handled_by = %s where id = %s "
                     "and data_source = any(%s)", [note, by, aid, sources()])
             elif op == "reopen":
                 conn.execute(
-                    "update cohort_exceptions set status = 'open', acknowledged_at = null, "
+                    "update cohort_exceptions set status = "
+                    f"'{contract.AlertStatus.OPEN}', acknowledged_at = null, "
                     "closed_at = null, outcome_note = null, handled_by = null where id = %s "
                     "and data_source = any(%s)", [aid, sources()])
             else:
