@@ -1,6 +1,7 @@
 """Hearing and speaking providers behind two settings (JM 2026-12-17).
 
-    STT_PROVIDER   deepgram (default: nova-3-general, filler words on, today's exact settings)
+    STT_PROVIDER   deepgram (default: nova-3 multilingual, language=multi with an English and
+                   Korean hint, filler words on)
                    elevenlabs (Scribe realtime; model ELEVENLABS_STT_MODEL, default scribe_v2_realtime)
     TTS_PROVIDER   kokoro (default: the voice in voice/companion.yaml)
                    elevenlabs (Flash; model ELEVENLABS_TTS_MODEL, default eleven_flash_v2_5;
@@ -44,6 +45,15 @@ ELEVENLABS_TTS_RATE = 24000
 ELEVENLABS_BREAK_S = 0.4  # a [pause]: one breath
 ELEVENLABS_LONG_BREAK_S = 0.9  # a [long pause]: after something heavy
 ELEVENLABS_LONGEST_BREAK_S = 3.0  # ElevenLabs' own limit per break tag
+# Deepgram Nova-3 multilingual (JM 2026-12-18): she may speak Korean or mix English and Korean.
+# Deepgram wants model "nova-3" (not nova-3-general) with language "multi"; the hint only
+# biases language detection and is ignored by Deepgram unless both of those are set.
+DEEPGRAM_MODEL = "nova-3"
+DEEPGRAM_LANGUAGE = "multi"
+DEEPGRAM_LANGUAGE_HINT = ("en", "ko")
+# Kokoro's voice (af_heart, en-us) cannot speak Korean: say a short English line instead of
+# sending Hangul to synthesis. ElevenLabs Flash speaks Korean, so it is never touched.
+KOKORO_NO_KOREAN = "I'm sorry, I can't speak Korean out loud yet."
 
 
 class _SettingError(ValueError):
@@ -93,10 +103,20 @@ def break_times():
             _break_seconds("ELEVENLABS_LONG_BREAK_S", ELEVENLABS_LONG_BREAK_S))
 
 
+def _has_hangul(text):
+    """Any Hangul syllable or jamo: Korean text Kokoro's English voice cannot say."""
+    return any("\uac00" <= ch <= "\ud7af" or "\u1100" <= ch <= "\u11ff"
+               or "\u3130" <= ch <= "\u318f" for ch in text)
+
+
 def prepare_speech(text):
     """The speech-prep step: the reply as the voice should get it, markers turned into the
-    voice's own pause for TTS_PROVIDER. Text without markers comes back unchanged."""
+    voice's own pause for TTS_PROVIDER. Text without markers comes back unchanged.
+    When the voice is Kokoro (by setting or by failover from ElevenLabs) and the text has
+    Hangul, a short English line is spoken instead; the transcript keeps the reply."""
     name = tts_provider()
+    if (name == "kokoro" or _fallback["tts"]) and _has_hangul(text):
+        return KOKORO_NO_KOREAN
     if name == "elevenlabs":
         pause, long_pause = break_times()
         return style_mod.with_breaks(text, pause, long_pause)
@@ -145,7 +165,8 @@ def _log_failover(kind, primary, fallback, error):
 def _deepgram_stt(default_cls, settings_cls, key_name, sample_rate):
     return default_cls(api_key=os.environ.get(key_name, "").strip(),
                        sample_rate=sample_rate,
-                       settings=settings_cls(model="nova-3-general"))
+                       settings=settings_cls(model=DEEPGRAM_MODEL, language=DEEPGRAM_LANGUAGE,
+                                             language_hint=list(DEEPGRAM_LANGUAGE_HINT)))
 
 
 def _kokoro_tts(default_cls, voice):
