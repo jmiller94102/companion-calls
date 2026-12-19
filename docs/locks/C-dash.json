@@ -1,5 +1,25 @@
 {
   "files": {
+    "tests/dash/mutants/C10.sh": {
+      "milestone": "C10",
+      "sha256": "16d30d634c9b8497272437f173532765ac1137d8cece563abe010711f78dfc13"
+    },
+    "tests/dash/mutants/C11.sh": {
+      "milestone": "C10",
+      "sha256": "440683e66f1df66297b3497f5f9a693f2d20c16549b353bc2e1092f26672a064"
+    },
+    "tests/dash/mutants/C12.sh": {
+      "milestone": "C10",
+      "sha256": "a1fc61e13b6e1d2adb9e54ce2618f4f03e8eca422d6ce5be862083ded5adc8a4"
+    },
+    "tests/dash/mutants/C13.sh": {
+      "milestone": "C10",
+      "sha256": "8e23a0e57e04e385dc2cc0e758fdbc30ee84806b482b8513735c8848e01bb5f2"
+    },
+    "tests/dash/mutants/C14.sh": {
+      "milestone": "C10",
+      "sha256": "79a72c5e3a0a6475d431ccad05350fe1323dc6b25b763542f4f48a7bfe2d9d5e"
+    },
     "tests/dash/mutants/C2.sh": {
       "milestone": "C2",
       "sha256": "5a3590552c83de251539e19b8fd63caa313a0391a55041ddf710f42322f8437b"
@@ -44,6 +64,18 @@
     "tests/dash/mutants/C8.sh": {
       "milestone": "C8",
       "sha256": "5af12a7651524991302c045f279d579b8c2d64e5103c511c5dbf9f370271d1dd"
+    },
+    "tests/dash/mutants/C9.sh": {
+      "milestone": "C10",
+      "sha256": "5358fc7c372102346fe6206eb32a7d763214efd51c3de46364be8d2ec55c7567"
+    },
+    "tests/dash/test_alerts_drifting_api.py": {
+      "milestone": "C10",
+      "sha256": "83938cb4fe1b892c7ec65b892e543dd17dee051e404ad772e2c158a23f489685"
+    },
+    "tests/dash/test_attention_api.py": {
+      "milestone": "C10",
+      "sha256": "c1903f37dfa686b52587a1e0e34b7d48c5e2babbf5938b7653cbad50647a0a67"
     },
     "tests/dash/test_c2_banner.py": {
       "milestone": "C3",
@@ -90,6 +122,50 @@
       "milestone": "C8",
       "sha256": "5b5a240bfa1473b819497dbc7c25a3f926f53643b383cbbcee606bbfbd4e4851"
     },
+    "tests/dash/test_demo_call_api.py": {
+      "milestone": "C10",
+      "sha256": "9ba24e832407e6e51a27b699e69a3f8397c15a55fcc8ef8706eaec9173339cf8"
+    },
+    "tests/dash/test_history_seed.py": {
+      "milestone": "C10",
+      "sha256": "282aab8edc103763764ec7d24230d87061770e9bd98a152ab50d5d3818297864"
+    },
+    "tests/dash/test_live_call_proxy.py": {
+      "milestone": "C10",
+      "sha256": "e7a0d634e1937c4a78318b747c44e89b894d36c2a13eab6eaa4537e5e7ce5c9c"
+    },
+    "tests/dash/test_live_today_api.py": {
+      "milestone": "C10",
+      "sha256": "5a91666f8d75181557eaa3f3bbd6aadececbc504dc6c261dbcf273aba4098cc6"
+    },
+    "tests/dash/test_missions_api.py": {
+      "milestone": "C10",
+      "sha256": "6447711a676fb2c5057d2b0d45ca0c2e3e7c96874fe5c2ab37595ea72e184dc3"
+    },
+    "tests/dash/test_panels_api.py": {
+      "milestone": "C10",
+      "sha256": "8718a29d4e2ba63de130eac854b2d929b69e01c2f57bcb236a0c11073eb2d53b"
+    },
+    "tests/dash/test_portfolio_api.py": {
+      "milestone": "C10",
+      "sha256": "0b0e48a99fa055d4119a8aea0a92f13c333a1cbd3bb0a5c60a2823366a094c4b"
+    },
+    "tests/dash/test_pulse_family_api.py": {
+      "milestone": "C10",
+      "sha256": "3642560c39df0891bc1f60f385e8ccd53079e2c336dc8a92fd0043f4ab5b09ab"
+    },
+    "tests/dash/test_today_api.py": {
+      "milestone": "C10",
+      "sha256": "880b5e4b7e99b9ff9978280b4d81da6d449296433ec3531a42fe2c21c45df54a"
+    },
+    "tests/dash/test_v2_api.py": {
+      "milestone": "C10",
+      "sha256": "826cb0f72117a20822d249925bbf6b3e8dd61832959f9548c0cce7d04418455b"
+    },
+    "tests/dash/test_value_api.py": {
+      "milestone": "C10",
+      "sha256": "d8b8ca0acb9e4c9dc94a33c41cd7fd3e0d0ea78da9a6bfbacb804cdd76f0da7c"
+    },
     "tests/dash/verify_c4.py": {
       "changed_by_decision": "2026-12-16 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_c4_family.py tests/dash/mutants/C4_sweep.py tests/dash/verify_c4.py \u00b7 C4's privacy fix lands: fold in the review cases and fix the stale guard scripts",
       "milestone": "C4",
@@ -101,6 +177,27 @@
     }
   },
   "milestones": {
+    "C10": {
+      "check": "python3 scripts/check_run.py --web-all --build",
+      "head": "0ada9cf1eea5644e0c2a07bd27edab1ac325843a",
+      "min_passed": 1,
+      "mutant": "tests/dash/mutants/C10.sh",
+      "red_first": "skipped: Quiet Ledger redesign built before 0-integrator locked it; the mutant is the proof the check can fail"
+    },
+    "C12": {
+      "check": "python3 scripts/check_run.py --web src/test/journey-wiring.test.tsx",
+      "head": "0ada9cf1eea5644e0c2a07bd27edab1ac325843a",
+      "min_passed": 1,
+      "mutant": "tests/dash/mutants/C12.sh",
+      "red_first": "skipped: Journey wiring built before 0-integrator locked it; the mutant is the proof"
+    },
+    "C14": {
+      "check": "python3 scripts/check_run.py --web src/test/call-toast.test.tsx src/test/real-call-overlay.test.tsx",
+      "head": "0ada9cf1eea5644e0c2a07bd27edab1ac325843a",
+      "min_passed": 1,
+      "mutant": "tests/dash/mutants/C14.sh",
+      "red_first": "skipped: Call surfaces built before 0-integrator locked it; the mutant is the proof"
+    },
     "C2": {
       "check": "pytest tests/dash/test_c2_pages.py",
       "head": "db5405119ba6adaca1031a15d70374fa2a45dbe9",
