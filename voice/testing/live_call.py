@@ -269,13 +269,16 @@ class _Mic:
         return chunk
 
 
-def make_app(context=None, session_factory=None, postcall=True, tap=None):
+def make_app(context=None, session_factory=None, postcall=True, tap=None, on_finished=None):
     """The page and its socket. `session_factory` (a callable returning a voice.session
     CallSession) is given only for a live call with a resident and call row: with it, every
     finished turn and director move is saved as it happens, the call's row is closed when the
     call ends, and the post-call job (scoring/postcall.py) runs. Without it nothing is saved.
     `tap` (voice/testing/tts_tap.py Tap) is set only when VOICE_CONSISTENCY_LOG is on:
-    it records each sentence's text and audio for scripts/voice_consistency.py."""
+    it records each sentence's text and audio for scripts/voice_consistency.py.
+    `on_finished` (a callable) is called once the call's socket has ended and the call is
+    closed and saved (post-call job included): main uses it to shut this single-call server
+    down, so a finished call never leaves a child process running and blocking the next one."""
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     ctx = context if context is not None else empty_context()
 
@@ -365,8 +368,12 @@ def make_app(context=None, session_factory=None, postcall=True, tap=None):
             if saved:
                 print(f"live_call: voice consistency saved {saved[0]} "
                       f"({len(tap.sentences)} sentences)", flush=True)
-        if session is not None:
-            await _finish_call(session, log, ended_by_user, postcall)
+        try:
+            if session is not None:
+                await _finish_call(session, log, ended_by_user, postcall)
+        finally:
+            if on_finished is not None:
+                on_finished()
 
     return app
 
@@ -433,9 +440,20 @@ def main(argv=None):
         print(f"live_call: voice consistency tap on -> {tap.directory}", flush=True)
     import uvicorn
     print(f"live_call: open http://127.0.0.1:{args.port}/ in this Mac's browser", flush=True)
-    uvicorn.run(make_app(context, session_factory=session_factory, postcall=not args.no_postcall,
-                         tap=tap),
-                host="127.0.0.1", port=args.port, log_level="warning")
+    # One call per child: once the call's socket has ended and the call is closed and saved,
+    # shut the server down. A finished call must not leave this process running, or the
+    # launcher keeps seeing "a live call is already running" and refuses the next call.
+    server = None
+
+    def on_finished():
+        if server is not None:
+            server.should_exit = True
+
+    app = make_app(context, session_factory=session_factory, postcall=not args.no_postcall,
+                   tap=tap, on_finished=on_finished)
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=args.port,
+                                           log_level="warning"))
+    server.run()
 
 
 if __name__ == "__main__":
