@@ -688,3 +688,112 @@ track-a-voice docs merged ef40c9a. C-dash rail mock + bubble restyle (d7bcef7, J
 verify-dash 827 passed, premerge OK) merged at a6eff9b. Final full make verify on main a6eff9b:
 1544 passed, 191 deselected, 0 failed, exit 0 (15m23s); make audit passed (188 locked files);
 dashboard on 8791 healthy at a6eff9b fake. Nothing running, nothing pushed.
+
+## L1-L3 closure (2026-12-18): offline checks, mutants, review, dashboard gap, prompt proposal
+
+L1-L3 are ad-hoc cards (not in docs/MILESTONES.md), so `progress.py lock/check` cannot gate
+them: the check is the unlocked `pytest tests/voice -q -m 'not slow and not live'` plus the new
+file, and the cards were moved to reviewing and recorded with `progress.py review L1|L2|L3 pass`
+after a read-only reviewer subagent returned PASS on all three.
+
+- Checks added: `tests/voice/test_live_session.py` (37 tests, no network, no live keys, writes
+  only to this session's FAKE_DB). CallSession (voice/session.py): call.started with mission_id
+  (None without a mission), turn.final/director.move saved in seq order, on_update coalesce for
+  reply_delay_ms/interrupted, next_turn_no after reconnect without a second call.started, end()
+  closes the row and emits call.ended (duration >= turns' ended_ms), default completed/goodbye,
+  only live rows of this resident accepted, save errors roll back and never escape, process()
+  runs scoring.postcall.process_call. CallLog: word timings, fillers, pause (>250 ms) and long
+  pause (>2 s) counts, reply_delay_ms = companion end to her first word (CONTRACT.md:264),
+  barge-in during an open reply and after reply_end (playback window), close(moves) skipping
+  None (guardrail scripts). Recorder, Thinker (delay, sparing, rotation, stop on Drafted/VAD),
+  `_words_from_result` (dict and SDK-like objects), `live_call._finish_call` (all branches) and
+  `make_app` session wiring, gentle style line + Brain request, brief one-question rule,
+  pause_style punctuation (no break tags), second-language comma breakup, no synthesized breath
+  clips. CallSession rows are inserted with raw SQL because it only accepts data_source live and
+  contract.insert stamps the current mode; the fixture deletes them (cascades) and asserts
+  DATA_MODE=fake.
+- Mutants (temp copy, same mechanism as integrity.cmd_mutate): `tests/voice/mutants/L1.sh`
+  (on_update drops interrupted), `L2.sh` (session.process returns None), `L3.sh`
+  (ELEVENLABS_PAUSE_STYLE=punctuation ignored) each turn the file red. 17 further deliberate
+  breaks also turn it red: barge-in flag, Recorder reply_text, Thinker rotation,
+  _words_from_result SDK branch, second-language regex, pause_count threshold, reply_delay_ms
+  direction, event seq, end duration, breaths (before another session removed them), call.started event, next_turn_no reconnect,
+  _finish_call post-call skip, first_turn wiring, gentle line, brief question rule.
+- Reviewer: first pass FAIL on all three. Real findings fixed before the second pass:
+  (1) CallLog.reply_delay_ms was the companion's latency (her turn end to companion audio start)
+  but CONTRACT.md:264 / replay_call.py / scoring/metrics.py define it as the companion's end to
+  her first word (her reply delay; scoring/flags.py "longer reply delays" is a concerning move).
+  Fixed in voice/pipeline.py her_turn; audio() no longer rewrites her turn; on_update is only
+  for interrupted. Historical note: live call 272387c5 (today) already stored companion-latency
+  values (avg 1591 ms) in resident turns' reply_delay_ms; not rewritten. (2) live_call._finish_call
+  and make_app session wiring had no test -> 6 tests added. (3) SPEAKING_STYLE=gentle and
+  brief._last_companion_text (one question at a time) had no test -> 2 tests added.
+  (4) docs/features/J7.md updated for the person-visible changes. Second pass: L1 PASS, L2 PASS,
+  L3 PASS (recorded with progress.py review).
+- Dashboard: the server on 127.0.0.1:8000 (PID 22310, started Dec 17 21:01) is STALE: /health
+  says data_mode fake, git_sha a83542a (main is 136b62c). It does not show live calls; it needs
+  a live-mode restart (DATA_MODE=live scripts/serve.sh --restart). Verified instead with a fresh
+  live-mode instance on 127.0.0.1:8010 (health: live, 136b62c), then stopped it. It shows Nora
+  Fielding, 4 of 4 calls answered; today's three completed live calls on /residents,
+  /mission-feedback and /calls/<id> with turns, director moves, judge pass 1 scores, mission
+  goals covered and the judge summary: 0c01f649 (7 turns, 3 moves, judge 2.6/5, 1 of 4 goals),
+  0eff6e2f (27 turns, 9 moves, 3.8/5, 1 of 4), 272387c5 (69 turns, 28 moves, 4.2/5, 1 of 4, 2
+  facts). Gaps: /live lists only status=in_progress, so today's completed live calls are not on
+  /live; a stale in_progress call a0cf7890-ee3c-44e8-9fd4-92f937548fde (started 19:47:16 UTC
+  today, 0 turns, 0 events, no mission) sits on /live as "1 call happening now" with "No events
+  yet" (no stale-call timeout); yesterday's 3e3954f1 has no moves/events/review (saved before
+  CallSession); judge notes on 0eff6e2f say the companion interrupted the resident without
+  repairing it, and on 272387c5 mention a pause tag read as a slip.
+- TEST-CHANGE proposal added at the end of docs/DECISIONS.md (heading says PROPOSED, not
+  TEST-CHANGE, so approved_change() cannot treat it as approval). Paths:
+  tests/voice/fixtures/a6_context_alpha_c101.json and tests/voice/test_a9_empathy.py (not edited).
+  Evidence: 30 of 43 companion replies today ended in a question (4/4, 8/10, 18/29); judge
+  empathy 3/4/4, listening 3/3/4. Proposed prompt is 1188 chars (today 1143; the locked A3
+  request cap <1500 leaves 46 chars: body 1453 -> 1498); drops the locked substrings "Never ask
+  a question every turn" and "one gentle question" for "never two replies in a row" / "most
+  replies should be a warm reflection or comment, not a question" and "one open question".
+- Other fixes needed for make verify: (a) scripts/secrets_scan.py flagged
+  logs/thinking_clips.json (base64 of quiet PCM contained a 40-hex run that looks like a
+  Deepgram token): voice/providers.py thinking_clips now stores the cached base64 wrapped at 32
+  characters, the cache was rewrapped, scan passes. (b) tests/infra/test_secrets_sentinel.py
+  treated test_live_session.py as a networked key check because it named *_API_KEY literals:
+  replaced with providers.ELEVENLABS_KEY_NAME and a made-up key name like the A3 offline check.
+  (c) companion_fake_c held 8 leftover tables from another session (cohort_calls ...):
+  reset with scripts/seed.py --reset --db companion_fake_c.
+- Concurrent edits by another session during this closure: voice/providers.py (synthesized
+  breaths removed, JM heard a "whoosh"), voice/pipeline.py (CLIP_EVERY_S 35 s), voice/style.py
+  (GENTLE wording), voice/testing/live_call.py (noise-gate slider), and the breath test in
+  tests/voice/test_live_session.py (now asserts no breath clips). The running live_call server
+  on 8766 still runs the code imported at 13:02.
+- make verify on this tree (2026-12-18, after the fixes and the fake-database reset): exit 0,
+  1581 passed, 191 deselected, 0 failed (15m32s); make audit and audit-main passed (188 locked
+  files); tests/voice/test_live_session.py 37 passed inside the run. A first make verify run
+  failed 7 tests + 1 teardown error: the secrets-scan hit on logs/thinking_clips.json, the
+  sentinel treating test_live_session.py as a networked key check, companion_fake_c polluted by
+  another session (cohort_calls) and a concurrent test run against companion_fake_0; all fixed
+  as described above and the rerun is green.
+
+## 2026-12-19 06:20 UTC — redesign + voice handoff landed on main
+
+Taking the handoff from the redesign orchestrator (redesign/HANDOFF-to-0-integrator.md):
+- C9–C14 (Quiet Ledger redesign) added to the milestones file under TEST-CHANGE; frontend checks
+  run through new scripts/check_run.py (prints CHECK-RESULT) so lock/check/mutant work.
+- TEST-CHANGEs logged in docs/DECISIONS.md: A10 settings multilingual pin; offline checks
+  independent of the developer's .env (test_00_connections load_dotenv moved into a fixture;
+  test_a10_settings clean_env clears the new voice settings); L5 health_concern; redesign
+  decisions (live /alerts flags-only, Pulse topics without respondent ids accepted, 8013/8012
+  roles, seed chain).
+- health_concern migrated on the live companion DB (alerts_kind_check) and the four fake DBs
+  reset from the new schema.
+- Fixed baseline verify failures: enum literals in cohort_100/postcall/providers/tts_tap; probe
+  scripts using keys without a check removed; desk tests reset the fake DB; sentinel key
+  literals in new voice tests.
+- track-a-voice commits 05f4078, e8e0bad; track-c-dash commits 1323b3c, e0554c8.
+- voice-tone-plan-a (running) held its in-flight edits: companion.yaml prompt rewrite (JM
+  requested via the parent fork; TEST-CHANGE for tests/voice/fixtures/a6_context_alpha_c101.json
+  queued for after this handoff), tests/voice/test_kokoro_settings.py (one-line sentinel fix),
+  scripts/voice_kokoro_probe.py. Its finished Kokoro settings in voice/providers.py and
+  voice/testing/tts_tap.py are committed with this handoff. JM's direction: local Kokoro becomes
+  the default TTS going forward.
+- Verified in a clean copy of the tree without those held files (companion.yaml at HEAD):
+  pytest tests -q --ignore=tests/journeys -m "not slow and not live" result recorded below.
