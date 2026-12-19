@@ -27,7 +27,7 @@ from fastapi.testclient import TestClient
 from dashboard import demo_session, portfolio
 from db import contract
 from tests.contract.docspec import ROOT
-from tests.contract.seeded import rows, seeded_url
+from tests.contract.seeded import rows, seed_cli, seeded_url
 
 WANDA_ALERT = "fa4e0000-0000-0000-0000-e03b00000000"     # clinician_flag, urgent, paged 09:22
 AUDREY_ALERT = "fa4e0000-0000-0000-0000-e03700000000"    # clinician_flag, urgent, paged 09:26
@@ -79,7 +79,9 @@ def fresh():
     assert cohort().returncode == 0
     demo_session._SESSIONS.clear()
     yield
-    assert cohort().returncode == 0
+    # Leave the fake database as the plain seeded week: the cohort_* overlay tables are not
+    # in db/schema.sql, and tests/contract/test_fake_dbs.py requires the exact schema tables.
+    assert seed_cli("--reset").returncode == 0
     demo_session._SESSIONS.clear()
 
 
