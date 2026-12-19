@@ -98,8 +98,16 @@ _COMPANION = companion_config.load()
 VOICE = _COMPANION["voice"]
 PROMPT = _COMPANION["prompt"]
 SAMPLE_RATE = 16000
-PAUSE_S = 0.3  # silence before the turn model is asked whether she has finished
+PAUSE_S = 0.7  # silence before the turn model is asked whether she has finished.
+# JM 2026-12-19: at 0.3 a 0.5 s pause (normal thinking time) asked the turn model, which
+# after ~30 s of speaking called a pause "complete" and the companion cut in; 0.7 lets a
+# short pause pass without asking. PAUSE_S in the environment overrides it.
 LONGEST_PAUSE_S = 0.9  # silence that ends her turn whatever the model says
+
+
+def pause_seconds():
+    """How long a silence must last before the turn model is asked (PAUSE_S setting)."""
+    return _setting_seconds("PAUSE_S", PAUSE_S)
 ANSWERED_S = 1.5  # quiet after a finished reply before respond() returns
 # Groq's free tier allows 10 brain requests in any 60 s, and one turn can take several.
 MOST_PER_MINUTE = 9  # never more are sent in WINDOW_S: every try and dropped draft counts
@@ -905,7 +913,7 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_contex
     turn = LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=longest))
     context = LLMContext()
     heard_by, spoken_by = LLMContextAggregatorPair(context, user_params=LLMUserAggregatorParams(
-        vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=PAUSE_S)),
+        vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=pause_seconds())),
         user_turn_strategies=UserTurnStrategies(
             stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=turn)])))
     ears, mouth = Ears(log), Mouth(speaker, on_interrupt)
