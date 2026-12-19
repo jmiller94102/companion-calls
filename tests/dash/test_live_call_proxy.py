@@ -146,7 +146,8 @@ def test_launcher_root_prefers_main_checkout_and_its_venv(monkeypatch):
     if (main / "voice/testing/live_call.py").is_file():
         assert demo_call._call_root() == main.resolve()
         assert demo_call._python(demo_call._call_root()).endswith(".venv/bin/python")
-        assert demo_call._call_root() != ROOT.resolve()
+        if ROOT.resolve() != main.resolve():  # in a track worktree, not on main itself
+            assert demo_call._call_root() != ROOT.resolve()
     monkeypatch.setenv(demo_call.ROOT_ENV, str(ROOT))
     assert demo_call._call_root() == ROOT.resolve()
 

@@ -288,8 +288,9 @@
       "sha256": "282aab8edc103763764ec7d24230d87061770e9bd98a152ab50d5d3818297864"
     },
     "tests/dash/test_live_call_proxy.py": {
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_portfolio_api.py tests/dash/test_live_call_proxy.py \u00b7 two track tests assumed the companion-dash worktree and hardcoded companion_fake_c; they fail on main",
       "milestone": "C10",
-      "sha256": "e7a0d634e1937c4a78318b747c44e89b894d36c2a13eab6eaa4537e5e7ce5c9c"
+      "sha256": "1de80351ac2ce896241a75f796cff262660a4189d8896afdf300e53bef8653f7"
     },
     "tests/dash/test_live_today_api.py": {
       "milestone": "C10",
@@ -305,8 +306,9 @@
       "sha256": "8718a29d4e2ba63de130eac854b2d929b69e01c2f57bcb236a0c11073eb2d53b"
     },
     "tests/dash/test_portfolio_api.py": {
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_portfolio_api.py tests/dash/test_live_call_proxy.py \u00b7 two track tests assumed the companion-dash worktree and hardcoded companion_fake_c; they fail on main",
       "milestone": "C10",
-      "sha256": "0b0e48a99fa055d4119a8aea0a92f13c333a1cbd3bb0a5c60a2823366a094c4b"
+      "sha256": "7639d754fdfbde7f444fd30b8b09271caf481cc2b7aee03c3dda5a830172939d"
     },
     "tests/dash/test_pulse_family_api.py": {
       "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/dash/test_missions_api.py tests/dash/test_pulse_family_api.py tests/dash/test_alerts_drifting_api.py \u00b7 the live/sim mode tests need the cohort overlay seeded before they run",

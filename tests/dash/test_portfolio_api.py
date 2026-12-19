@@ -15,6 +15,7 @@ Every test that changes the database reseeds it afterwards."""
 import datetime as dt
 import filecmp
 import json
+import os
 import subprocess
 import sys
 import uuid
@@ -128,7 +129,7 @@ def test_portfolio_without_cohort_is_an_honest_empty_structure(fresh, client):
     assert r.status_code == 200
     body = r.json()
     assert body["data_mode"] == "fake" and body["data_source"] == "fake"
-    assert body["sources"] == ["fake"] and body["db"] == "companion_fake_c"
+    assert body["sources"] == ["fake"] and body["db"] == os.environ["FAKE_DB"]
     assert body["cohort"]["present"] is False
     assert body["summary"] is None and body["reason"] == "no cohort data in this data mode"
     assert body["exceptions"] == [] and body["celebrate"] == [] and body["directory"] == []
