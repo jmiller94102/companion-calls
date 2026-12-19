@@ -886,3 +886,19 @@ Full make verify (1783 tests, ~17 min) on every commit and merge is too slow. Ne
   A-voice's unlocked voice tests and fixtures/live/a4_call_id.txt (which a live call
   rewrites), so the gate work did not run progress.py lock. Lock it once A-voice locks its
   files and the live call id is handled.
+
+## 2026-12-19 — Tier 1 web narrowed; alerts-desk flake fix (JM via orchestrator)
+- Web narrowing (DECISIONS 2026-12-19): scripts/verify_gate.py gains WEB_PAGE_TESTS (page
+  file -> the vitest files that render it) and web_tests_for(); plan(changed, mode) now
+  returns web = none | related | full. A dashboard/web page in the map or a changed
+  src/test/*.test.tsx runs only its mapped vitest files plus tsc and build
+  (check_run.py --web <files> --build); shared web files (lib/, theme, App, main, shared
+  components, helpers/setup, fixtures, config, an unmapped page) and merge mode keep
+  verify-dash + the whole vitest suite (--web-all --build). vitest related was tested and
+  rejected: it always picked 20 of 22 test files because tests render AppRoutes.
+- Self-test: tests/infra/test_verify_gate.py now 18 tests (local page -> mapped tests and
+  no verify-dash; changed test -> itself; shared web files -> full + verify-dash; unmapped
+  page -> full; merge -> full; dry-run CLI and hook wiring kept). All 18 pass.
+- Flake fix: TEST-CHANGE alerts-desk.test.tsx — the reopen test's findByTestId("vd-ab-closed")
+  and the cancel-confirm waitFor get { timeout: 5000 }.
+- Docs: CLAUDE.md and docs/WORKFLOW.md describe the narrowed web rule.

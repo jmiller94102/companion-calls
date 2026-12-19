@@ -2,11 +2,14 @@
 
 Tier 1 runs on every commit and every merge (scripts/hook-gate.sh): both audits, the root
 tests, tests/infra and tests/contract, then scripts/verify_gate.py maps the changed paths to
-make verify-voice | verify-sim | verify-dash | verify-contract | verify-board (plus the
-dashboard/web vitest suite when dashboard/web changed). Shared or risky files force the full
-suite (make verify); a code path that maps to nothing forces it too (safe default); docs-only
-changes run the base gate alone. Tier 2 (full make verify) stays at milestone close, the
-final handoff and nightly.
+make verify-voice | verify-sim | verify-dash | verify-contract | verify-board and to the
+dashboard/web vitest files. Shared or risky files force the full suite (make verify); a code
+path that maps to nothing forces it too (safe default); docs-only changes run the base gate
+alone. dashboard/web is narrowed (JM 2026-12-19): a page under src/pages/ or a vitest file
+under src/test/ runs only the vitest files mapped to it (WEB_PAGE_TESTS) plus the build, and
+not verify-dash; any other web file (lib/, components/, App.tsx, theme, configs, test
+helpers, fixtures) or any web change on a merge runs verify-dash and the whole vitest suite.
+Tier 2 (full make verify) stays at milestone close, the final handoff and nightly.
 """
 import importlib.util
 import subprocess
@@ -22,13 +25,13 @@ def gate():
     return module
 
 
-def plan(paths):
-    return gate().plan(paths)
+def plan(paths, mode=None):
+    return gate().plan(paths, mode)
 
 
 def test_a_voice_change_runs_verify_voice():
     p = plan(["voice/providers.py", "tests/voice/test_a10_settings.py"])
-    assert p["targets"] == ["verify-voice"] and not p["full"] and not p["web"]
+    assert p["targets"] == ["verify-voice"] and not p["full"] and p["web"] == "none"
 
 
 def test_a_sim_change_runs_verify_sim():
@@ -37,11 +40,58 @@ def test_a_sim_change_runs_verify_sim():
     assert plan(["tests/scoring/test_x.py"])["targets"] == ["verify-sim"]
 
 
-def test_a_dashboard_change_runs_verify_dash_and_web_only_when_web_changed():
+def test_a_dashboard_python_change_runs_verify_dash_and_no_web():
     p = plan(["dashboard/portfolio.py", "tests/dash/test_v2_api.py"])
-    assert p["targets"] == ["verify-dash"] and not p["web"]
-    p = plan(["dashboard/web/src/App.tsx"])
-    assert p["targets"] == ["verify-dash"] and p["web"]
+    assert p["targets"] == ["verify-dash"] and p["web"] == "none"
+
+
+def test_a_local_web_page_runs_only_its_mapped_vitest_files_and_no_verify_dash():
+    p = plan(["dashboard/web/src/pages/StoryPage.tsx"])
+    assert p["targets"] == [] and not p["full"]
+    assert p["web"] == "related" and p["web_files"] == ["src/test/story.test.tsx"]
+    p = plan(["dashboard/web/src/pages/QuietPages.tsx"])
+    assert p["targets"] == [] and p["web"] == "related"
+    assert "src/test/alerts-desk.test.tsx" in p["web_files"]
+    assert "src/test/family-desk.test.tsx" in p["web_files"]
+
+
+def test_a_changed_vitest_file_runs_itself_and_no_verify_dash():
+    p = plan(["dashboard/web/src/test/alerts-desk.test.tsx"])
+    assert p["targets"] == [] and p["web"] == "related"
+    assert p["web_files"] == ["src/test/alerts-desk.test.tsx"]
+
+
+def test_a_local_web_page_with_a_dashboard_python_change_keeps_both():
+    p = plan(["dashboard/portfolio.py", "dashboard/web/src/pages/StoryPage.tsx"])
+    assert p["targets"] == ["verify-dash"] and p["web"] == "related"
+    assert p["web_files"] == ["src/test/story.test.tsx"]
+
+
+def test_shared_web_files_run_verify_dash_and_the_whole_vitest_suite():
+    for path in ["dashboard/web/src/lib/types.ts", "dashboard/web/src/lib/theme.ts",
+                 "dashboard/web/src/App.tsx", "dashboard/web/src/main.tsx",
+                 "dashboard/web/src/theme.css", "dashboard/web/src/components/shell/DataModeBanner.tsx",
+                 "dashboard/web/src/components/variants/d/CallToast.tsx",
+                 "dashboard/web/src/components/motion/Motion.tsx",
+                 "dashboard/web/src/test/helpers.tsx", "dashboard/web/src/test/setup.ts",
+                 "dashboard/web/src/test/fixtures/story.json", "dashboard/web/package.json",
+                 "dashboard/web/vite.config.ts", "dashboard/web/index.html"]:
+        p = plan([path])
+        assert p["web"] == "full" and p["targets"] == ["verify-dash"], path
+
+
+def test_an_unmapped_web_page_is_treated_as_shared():
+    p = plan(["dashboard/web/src/pages/SimDevPage.tsx"])
+    assert p["web"] == "full" and p["targets"] == ["verify-dash"]
+
+
+def test_a_web_change_on_a_merge_runs_the_full_web_suite_and_verify_dash():
+    p = plan(["dashboard/web/src/pages/StoryPage.tsx"], mode="merge")
+    assert p["web"] == "full" and p["targets"] == ["verify-dash"]
+    p = plan(["dashboard/web/src/test/story.test.tsx"], mode="merge")
+    assert p["web"] == "full" and p["targets"] == ["verify-dash"]
+    p = plan(["voice/brief.py"], mode="merge")
+    assert p["web"] == "none" and p["targets"] == ["verify-voice"]
 
 
 def test_a_board_change_runs_verify_board():
@@ -56,7 +106,7 @@ def test_a_contract_change_runs_verify_contract():
 
 def test_several_areas_run_together():
     p = plan(["voice/brief.py", "board/index.html", "dashboard/web/src/App.tsx"])
-    assert p["targets"] == ["verify-voice", "verify-dash", "verify-board"] and p["web"]
+    assert p["targets"] == ["verify-voice", "verify-dash", "verify-board"] and p["web"] == "full"
 
 
 def test_shared_and_risky_files_force_the_full_suite():
@@ -78,7 +128,7 @@ def test_an_unmapped_code_path_forces_the_full_suite():
 
 def test_docs_only_changes_run_the_base_gate_alone():
     p = plan(["docs/features/J1.md", "CLAUDE.md", "docs/progress/A-voice.md", "docs/locks/C-dash.json"])
-    assert p["targets"] == [] and not p["full"] and not p["web"]
+    assert p["targets"] == [] and not p["full"] and p["web"] == "none"
 
 
 def test_base_gate_tests_need_no_extra_target():
@@ -88,11 +138,15 @@ def test_base_gate_tests_need_no_extra_target():
 
 def test_dry_run_prints_the_plan():
     r = subprocess.run([sys.executable, "scripts/verify_gate.py", "--paths",
-                        "dashboard/web/src/App.tsx", "voice/brief.py", "--dry-run"],
+                        "dashboard/web/src/pages/StoryPage.tsx", "voice/brief.py", "--dry-run"],
                        cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     out = r.stdout
-    assert "verify-voice" in out and "verify-dash" in out and "vitest" in out, out
+    assert "verify-voice" in out and "src/test/story.test.tsx" in out and "build" in out, out
+    assert "verify-dash" not in out, out
+    r = subprocess.run([sys.executable, "scripts/verify_gate.py", "--paths",
+                        "dashboard/web/src/App.tsx", "--dry-run"], cwd=ROOT, capture_output=True, text=True)
+    assert r.returncode == 0 and "verify-dash" in r.stdout and "--web-all" in r.stdout, r.stdout + r.stderr
     r = subprocess.run([sys.executable, "scripts/verify_gate.py", "--paths", "Makefile", "--dry-run"],
                        cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0 and "make verify" in r.stdout and "full" in r.stdout, r.stdout + r.stderr
