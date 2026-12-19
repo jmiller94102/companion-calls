@@ -184,3 +184,9 @@ Symptom: FAIL: (1) no docs/features/J*.md covers the demo call loop or /app/call
 Root cause: the redesign was built by forks against the redesign brief, not the kit: the feature map was never updated, a behaviour changed from a logged decision without a new entry, and the spawn-safety tests existed but were named by no locked Check line.
 Rule: before a redesign milestone is locked, check it against DECISIONS and docs/features: every changed behaviour has a decision entry, every person-visible page has a J*.md update, and every safety test is in the milestone's locked check.
 Enforced by: DECISIONS entries (free-port fallback; J1/J2 feature map), C11 Check line now names tests/dash/test_live_call_proxy.py (TEST-CHANGE on main, relocked), C11 re-locked and re-reviewed.
+
+## 2026-12-19T07:30:00Z · C-dash · C11 · review failed
+Symptom: FAIL: docs/features/J1.md:10 misdescribes where Call again sits (Today and live Alerts pages, not resident pages; account page has Start demo call) and the real call surface (centered RealCallOverlay, docked only when vd-call-dock is 1; CallToast is the simulated surface)
+Root cause: the J1.md update was written from memory of the redesign brief instead of reading the components: "Call again" is rendered on TodayVariantDPage/MorningCheckinD and QuietPages (live Alerts), not on resident pages, and CallSurface opens the centered RealCallOverlay for a live call (docked only when the vd-call-dock pref is "1") and the CallToast only for a simulated call.
+Rule: a feature-map sentence about where a control sits or what a surface does is copied from the component that renders it, never from memory; read the file and name it.
+Enforced by: reviewer check 7 on docs/features/J1.md; J1.md rewritten from CallSurface.tsx, RealCallOverlay.tsx, TodayVariantDPage.tsx, MorningCheckinD.tsx and QuietPages.tsx.
