@@ -442,7 +442,7 @@ def test_demo_call_on_a_fireworks_resident_answers_the_earliest_active_mission(
 
 # ---------- 5. live / sim modes ----------
 
-def test_live_and_sim_modes_refuse_writes_and_return_no_board():
+def test_live_and_sim_modes_refuse_writes_and_return_no_board(fresh):
     url = contract.db_url(os.environ["FAKE_DB"])
     app = FastAPI()
     portfolio.add_routes(app, url, lambda: [str(contract.DataSource.LIVE)],
