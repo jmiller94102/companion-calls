@@ -102,7 +102,8 @@ def test_defaults_are_todays_deepgram_and_kokoro(monkeypatch):
     assert providers.stt_provider() == "deepgram" and providers.tts_provider() == "kokoro"
     stt = providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
     assert isinstance(stt, FakeDeepgram)
-    assert stt.kwargs["settings"].kwargs == {"model": "nova-3-general"}
+    assert stt.kwargs["settings"].kwargs == {
+        "model": "nova-3", "language": "multi", "language_hint": ["en", "ko"]}
     assert stt.kwargs["sample_rate"] == 16000
     tts = providers.make_tts(default_cls=FakeKokoro, voice="af_heart")
     assert isinstance(tts, FakeKokoro)
@@ -456,7 +457,8 @@ def test_a_failing_elevenlabs_stt_falls_back_to_deepgram_only_with_its_key(monke
     monkeypatch.setattr(providers, "logger", recorder)
     stt = providers.make_stt(default_cls=FakeDeepgram, settings_cls=FakeSettings)
     assert isinstance(stt, FakeDeepgram)
-    assert stt.kwargs["settings"].kwargs == {"model": "nova-3-general"}
+    assert stt.kwargs["settings"].kwargs == {
+        "model": "nova-3", "language": "multi", "language_hint": ["en", "ko"]}
     assert stt.kwargs["api_key"] == "not-a-real-key"
     assert len(recorder.lines) == 1
     assert "elevenlabs" in recorder.lines[0] and "deepgram" in recorder.lines[0]

@@ -28,6 +28,11 @@ MAX_PEOPLE = 3
 HEADER = "What you remember is below."
 HEADER_WITH_INTENTION = ("What you remember and one thing you might gently bring up are "
                          "below. If she does not pick it up, let it go.")
+# JM 2026-12-18: she may speak Korean or mix English and Korean. The instruction sits here, not
+# in voice/companion.yaml, because the locked A6 context fixture pins the prompt text exactly
+# and the locked A3/A10 requests cap the prompt alone at 1500 characters.
+REPLY_IN_HER_LANGUAGE = ("Reply in the language she uses with you: if she speaks Korean, reply "
+                         "in Korean; if she mixes Korean and English, match her mix.")
 
 
 def _plain(value):
@@ -85,7 +90,7 @@ def brief(context, turns=(), move=None) -> str:
     name = _plain(resident.get("preferred_name") or resident.get("first_name")) or "her"
     memory = context.get("memory") or {}
     text = _intention(context, turns, move)
-    lines = [HEADER_WITH_INTENTION if text else HEADER]
+    lines = [HEADER_WITH_INTENTION if text else HEADER, REPLY_IN_HER_LANGUAGE]
     facts = _facts(memory)
     if facts:
         lines.append(f"About {name}: " + "; ".join(facts) + ".")
@@ -101,7 +106,7 @@ def brief(context, turns=(), move=None) -> str:
     if len(out) <= MAX_CHARS:
         return out
     # Drop lines from the end (intention, then recent, then people) until it fits; the header
-    # and her name stay.
+    # and the language line stay.
     while len(lines) > 2 and len("\n".join(lines)) > MAX_CHARS:
         lines.pop()
     out = "\n".join(lines)
