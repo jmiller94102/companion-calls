@@ -172,3 +172,15 @@ Symptom: differs from the locked command
 Root cause: C-dash.json still held the draft check strings from the redesign brief; progress.py lock recorded the new check_run.py command from docs/MILESTONES.md, but the state file was never re-inited, so check compared the stale state check with the locked one.
 Rule: after main changes a milestone's Check line (or before the first lock after merging main), run progress.py init to refresh the state file from docs/MILESTONES.md, then lock and check.
 Enforced by: progress.py init keeps columns and recorded verdicts; the mismatch check in cmd_check stops a stale state file before any code runs.
+
+## 2026-12-19T07:19:37Z · C-dash · C13 · check failed
+Symptom: exit 1; FAILED tests/dash/test_alerts_drifting_api.py::test_live_and_sim_modes_return_no_board_and_refuse_writes
+Root cause: the three live/sim-mode tests (missions, pulse/family, alerts/drifting) read the fake cohort overlay after their "nothing changed" checks without seeding it; they passed only because an earlier test in the same file left the overlay behind. Once the fresh fixture's teardown reset the fake DB (to satisfy tests/contract/test_fake_dbs.py), the overlay was gone and _pulse_board/_mission_board/_alerts_board returned None.
+Rule: a test that reads the overlay must seed it itself (the fresh fixture: seed_cohort before, reset after), never rely on a sibling test's leftover rows.
+Enforced by: the three tests take fresh; TEST-CHANGE heading on main (0-integrator) and relocked in docs/locks/C-dash.json; C13 check runs them in one process in file order.
+
+## 2026-12-19T07:24:34Z · C-dash · C11 · review failed
+Symptom: FAIL: (1) no docs/features/J*.md covers the demo call loop or /app/calls/:callId; (2) demo_call.py picks a free port when 8766 is taken, DECISIONS said refuses; (3) spawn-safety tests in test_live_call_proxy.py are run by no locked check
+Root cause: the redesign was built by forks against the redesign brief, not the kit: the feature map was never updated, a behaviour changed from a logged decision without a new entry, and the spawn-safety tests existed but were named by no locked Check line.
+Rule: before a redesign milestone is locked, check it against DECISIONS and docs/features: every changed behaviour has a decision entry, every person-visible page has a J*.md update, and every safety test is in the milestone's locked check.
+Enforced by: DECISIONS entries (free-port fallback; J1/J2 feature map), C11 Check line now names tests/dash/test_live_call_proxy.py (TEST-CHANGE on main, relocked), C11 re-locked and re-reviewed.

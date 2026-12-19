@@ -400,7 +400,7 @@ def test_portfolio_blocks_keep_their_shape(fresh, client):
 
 # ---------- 4. live / sim modes ----------
 
-def test_live_and_sim_modes_return_no_board_and_refuse_writes():
+def test_live_and_sim_modes_return_no_board_and_refuse_writes(fresh):
     url = contract.db_url(os.environ["FAKE_DB"])
     for data_mode in (contract.DataSource.LIVE, contract.DataSource.SIM):
         app = FastAPI()
