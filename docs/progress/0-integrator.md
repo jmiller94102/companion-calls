@@ -873,7 +873,14 @@ Full make verify (1783 tests, ~17 min) on every commit and merge is too slow. Ne
 - Verified: hook-gate --auto on the dirty tree mapped Makefile to full and ran the full
   suite (1781 passed, 2 failed: the two board promise strings — fixed); make verify-board 30
   passed; hook-gate --staged ran on a docs-only commit (base gate 303 passed, plan base
-  gate only); final make verify 1783 passed, 0 failed, exit 0.
+  gate only); final make verify 1783 passed, 0 failed, exit 0. The commit of the gate change
+  itself (d885622) ran the new pre-commit hook end to end: secrets scan, base gate, then
+  verify_gate mapped the staged Makefile/scripts to full and ran make verify (1783 passed).
+- Known flake: the dashboard/web vitest step on main (run through the gate's symlinked
+  node_modules) hit tests/dash-equivalent alerts-desk.test.tsx "reopens a closed alert"
+  (waitFor default 1 s timeout under parallel workers): 259 passed, 1 failed; it passes in
+  companion-dash and on rerun. Not caused by the gate; a TEST-CHANGE to raise that waitFor
+  timeout would be the clean fix.
 - Not locked: tests/infra/test_verify_gate.py and the gate scripts are guarded on main but
   not in docs/locks/0-integrator.json — the next 0-integrator lock on main would also sweep
   A-voice's unlocked voice tests and fixtures/live/a4_call_id.txt (which a live call
