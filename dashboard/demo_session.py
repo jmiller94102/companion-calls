@@ -687,6 +687,29 @@ def _live_payload(session, elapsed):
     return out
 
 
+def _busy_live_child(conn):
+    """True when a live_call child is running and its call is still open (scheduled or in
+    progress). A running child whose call row has already ended is a finished call whose page
+    is still up (for example while the post-call job finishes): it is stopped here so the next
+    call can start, and False is returned. When the row cannot be read, the child counts as
+    busy (409), never as free."""
+    word = demo_call.status()
+    if not word["running"]:
+        return False
+    call_id = word.get("call_id")
+    row = None
+    if call_id:
+        try:
+            row = live_call_proxy.call_row(conn, call_id)
+        except Exception:
+            row = None
+    if row is None or str(row["status"]) in (str(contract.CallStatus.SCHEDULED),
+                                             str(contract.CallStatus.IN_PROGRESS)):
+        return True
+    demo_call.stop()
+    return False
+
+
 def _start_mapped_live(mode, url, sources, resident, mission, live_resident_id,
                        fake_resident_id):
     """Fake mode for a cohort resident with a live twin: start the real call for the live
@@ -696,16 +719,19 @@ def _start_mapped_live(mode, url, sources, resident, mission, live_resident_id,
     ok, why = demo_call.launcher_available()
     if not ok:
         return 0, {"reason": f"live call launcher unavailable ({why}); simulated fallback"}
-    if demo_call.status()["running"]:
-        return 409, dict(base_err, error="call_in_progress",
-                         detail="A live call is already running on this server.")
     live_url = live_call_proxy.live_db_url(url, mode)
     try:
         with contract.connect(live_url) as lconn:
+            if _busy_live_child(lconn):
+                return 409, dict(base_err, error="call_in_progress",
+                                 detail="A live call is already running on this server.")
             live_res = live_call_proxy.live_resident(lconn, live_resident_id)
             call = (live_call_proxy.today_scheduled_call(lconn, live_resident_id)
                     if live_res is not None else None)
     except Exception:
+        if demo_call.status()["running"]:
+            return 409, dict(base_err, error="call_in_progress",
+                             detail="A live call is already running on this server.")
         return 0, {"reason": "the live database could not be read; simulated fallback"}
     if live_res is None:
         return 0, {"reason": "no live resident row for the mapped resident; simulated fallback"}
@@ -816,7 +842,7 @@ def start_call(conn, sources, mode, url, resident_id):
                 "name": " ".join(filter(None, [resident_row["first_name"],
                                                resident_row["last_name"]])),
                 "room": None, "floor": None, "floor_label": None}
-    if demo_call.status()["running"]:
+    if _busy_live_child(conn):
         return 409, dict(base_err, error="call_in_progress",
                          detail="A live call is already running on this server.")
     reason = None
