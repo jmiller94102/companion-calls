@@ -54,8 +54,10 @@ CONTRACT.md wins over every other doc. Read by section, never a long doc whole.
   make verify-gate: scripts/hook-gate.sh runs the base gate (both audits, the sentinel/key
   rules and the rest of tests/infra, tests/contract, the root tests), then
   scripts/verify_gate.py runs the area tests for the changed paths (make verify-voice |
-  verify-sim | verify-dash | verify-contract | verify-board, plus the dashboard/web vitest
-  suite when dashboard/web changed). Shared or risky files (db/contract.py, db/schema.sql,
+  verify-sim | verify-dash | verify-contract | verify-board; dashboard/web pages and test
+  files run only their mapped vitest files plus tsc and the build, while shared web files
+  (lib/, theme, App, shared components, config) and merges run verify-dash and the whole
+  vitest suite). Shared or risky files (db/contract.py, db/schema.sql,
   tests/conftest.py, Makefile, scripts/integrity.py, .claude/ ...) or a path that maps to no
   area run the full suite (make verify). Docs-only changes run the base gate alone. The
   pre-commit hook runs scripts/secrets_scan.py first; never skip a hook. The audit and the

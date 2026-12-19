@@ -25,9 +25,15 @@ What runs (the plan):
     scripts/verify_gate.py, scripts/install-hooks.sh, .claude/**, docs/rubrics/**, fixtures/**
   - a code path that maps to no area also forces the full suite (safe default)
   - area map: voice/ tests/voice/ -> verify-voice; sim/ scoring/ tests/sim/ tests/scoring/ ->
-    verify-sim; dashboard/ tests/dash/ -> verify-dash (+ the dashboard/web vitest suite and
-    build when dashboard/web/ changed); db/ tests/contract/ CONTRACT.md -> verify-contract;
-    board/ tests/board/ scripts/board_server.py scripts/board.sh -> verify-board
+    verify-sim; dashboard/ tests/dash/ -> verify-dash; db/ tests/contract/ CONTRACT.md ->
+    verify-contract; board/ tests/board/ scripts/board_server.py scripts/board.sh ->
+    verify-board
+  - dashboard/web is narrowed (JM 2026-12-19): a change to a page under src/pages/ or to a
+    vitest file under src/test/ runs only the vitest files mapped to it (WEB_PAGE_TESTS) plus
+    the build (tsc -b && vite build), and not verify-dash. Any other web file (lib/,
+    components/, App.tsx, theme/css, configs, test helpers and fixtures) is shared: it runs
+    verify-dash and the whole vitest suite (--web-all --build), as does any web change in a
+    merge. A page with no entry in the table is treated as shared.
   - already in the base gate, no extra target: tests/test_*.py, tests/infra/,
     tests/contract/; not run by make verify at all: tests/journeys/, tests/integration/
   - docs only (docs/**, *.md outside an area, logs/) runs no area tests
@@ -65,6 +71,40 @@ AREAS = [
 ]
 WEB_PREFIX = "dashboard/web/"
 
+# dashboard/web is narrowed (JM 2026-12-19): a change to a page or a test file runs only the
+# vitest files mapped to it plus the build (tsc -b && vite build), and not verify-dash. Any
+# other web file (lib/, components/, App.tsx, main.tsx, theme/css, configs, test helpers and
+# fixtures) is shared: it runs verify-dash and the whole vitest suite, as does any web change
+# in a merge (mode "merge"). A page not in this table is treated as shared (safe default).
+# Keys are relative to dashboard/web/; values are vitest files relative to dashboard/web/.
+WEB_PAGE_TESTS = {
+    "src/pages/TodayPage.tsx": ["src/test/today.test.tsx", "src/test/rhythm.test.tsx",
+                                "src/test/ledger.test.tsx", "src/test/ia.test.tsx"],
+    "src/pages/TodayVariantBPage.tsx": ["src/test/today-variant-b.test.tsx"],
+    "src/pages/TodayVariantCPage.tsx": ["src/test/today-variant-c.test.tsx"],
+    "src/pages/TodayVariantDPage.tsx": ["src/test/today-variant-d.test.tsx",
+                                        "src/test/today-variant-d-panels.test.tsx",
+                                        "src/test/call-toast.test.tsx",
+                                        "src/test/real-call-overlay.test.tsx",
+                                        "src/test/journey-wiring.test.tsx"],
+    "src/pages/QuietPages.tsx": ["src/test/alerts-desk.test.tsx", "src/test/drifting-desk.test.tsx",
+                                 "src/test/missions-desk.test.tsx", "src/test/pulse-desk.test.tsx",
+                                 "src/test/family-desk.test.tsx", "src/test/live-alerts.test.tsx",
+                                 "src/test/call-toast.test.tsx",
+                                 "src/test/journey-wiring.test.tsx"],
+    "src/pages/StoryPage.tsx": ["src/test/story.test.tsx"],
+    "src/pages/ResidentsPage.tsx": ["src/test/residents.test.tsx", "src/test/journey-wiring.test.tsx"],
+    "src/pages/ResidentPage.tsx": ["src/test/residents.test.tsx", "src/test/journey-wiring.test.tsx",
+                                   "src/test/call-toast.test.tsx"],
+    "src/pages/EveryonePage.tsx": ["src/test/everyone.test.tsx", "src/test/journey-wiring.test.tsx"],
+    "src/pages/CohortResidentPage.tsx": ["src/test/everyone.test.tsx",
+                                         "src/test/journey-wiring.test.tsx"],
+    "src/pages/CallTranscriptPage.tsx": ["src/test/call-toast.test.tsx",
+                                         "src/test/real-call-overlay.test.tsx",
+                                         "src/test/journey-wiring.test.tsx"],
+    "src/pages/AlertsPage.tsx": ["src/test/alerts-desk.test.tsx", "src/test/live-alerts.test.tsx"],
+}
+
 # Paths the base gate already runs (tests/test_*.py, tests/infra, tests/contract) or that
 # make verify never runs (journeys, live integration); they add no area target.
 BASE_COVERED = ("tests/infra/", "tests/contract/", "tests/journeys/", "tests/integration/")
@@ -76,10 +116,24 @@ def is_risky(path):
             or os.path.basename(path) == "conftest.py")
 
 
-def plan(changed):
-    """Map changed paths to the Tier 1 plan: {full, reason, targets, web, notes}."""
+def web_tests_for(rel, merge=False):
+    """For a dashboard/web path: ("full", None) when the whole vitest suite must run, else
+    ("related", [test files]) or ("none", None) for a page with no test in the table."""
+    if merge:
+        return "full", None
+    if rel.startswith("src/test/") and rel.endswith(".test.tsx"):
+        return "related", [rel]
+    if rel in WEB_PAGE_TESTS:
+        return "related", list(WEB_PAGE_TESTS[rel])
+    return "full", None
+
+
+def plan(changed, mode=None):
+    """Map changed paths to the Tier 1 plan:
+    {full, reason, targets, web ("none"|"related"|"full"), web_files, notes}."""
     full_reason, notes = None, []
-    areas, web = set(), False
+    areas, web_full, web_tests = set(), False, []
+    merge = mode == "merge"
     for raw in changed:
         path = raw.strip().replace("\\", "/")
         while path.startswith("./"):
@@ -93,11 +147,22 @@ def plan(changed):
                 path.startswith("tests/") and path.count("/") == 1 and path.startswith("tests/test_")):
             notes.append(f"{path}: base gate")
             continue
+        if path.startswith(WEB_PREFIX):
+            kind, files = web_tests_for(path[len(WEB_PREFIX):], merge)
+            if kind == "full":
+                web_full = True
+                areas.add("dash")
+                notes.append(f"{path}: shared web file, full web suite" if not merge
+                             else f"{path}: web change on a merge, full web suite")
+            elif files:
+                web_tests.extend(files)
+                notes.append(f"{path}: web tests " + ", ".join(files))
+            else:
+                notes.append(f"{path}: web page with no mapped test")
+            continue
         hit = next((name for name, prefixes, _ in AREAS if path.startswith(prefixes)), None)
         if hit:
             areas.add(hit)
-            if path.startswith(WEB_PREFIX):
-                web = True
             continue
         if path.startswith(DOC_PREFIXES) or path.endswith(".md"):
             notes.append(f"{path}: docs only")
@@ -107,8 +172,9 @@ def plan(changed):
         targets = ["verify"]
     else:
         targets = [target for name, _, target in AREAS if name in areas]
+    web = "full" if web_full else ("related" if web_tests else "none")
     return {"full": bool(full_reason), "reason": full_reason, "targets": targets,
-            "web": web, "notes": notes}
+            "web": web, "web_files": sorted(set(web_tests)), "notes": notes}
 
 
 def git(*args):
@@ -191,13 +257,15 @@ def main(argv):
     if changed is None:
         print("verify-gate: git could not tell what changed; running the full suite")
         changed, how = ["Makefile"], "fallback"
-    p = plan(changed)
+    p = plan(changed, mode)
     if a.full:
-        p = {"full": True, "reason": "--full asked for it", "targets": ["verify"], "web": True,
-             "notes": p["notes"]}
+        p = {"full": True, "reason": "--full asked for it", "targets": ["verify"], "web": "full",
+             "web_files": [], "notes": p["notes"]}
     steps = [f"make {t}" for t in p["targets"]]
-    if p["web"]:
+    if p["web"] == "full":
         steps.append("vitest (dashboard/web: --web-all --build)")
+    elif p["web"] == "related":
+        steps.append("vitest (" + " ".join(p["web_files"]) + ") + build")
     print(f"verify-gate: mode={how} changed={len(changed)}")
     if p["reason"]:
         print(f"verify-gate: full suite: {p['reason']}")
@@ -206,10 +274,11 @@ def main(argv):
         return 0
     for target in p["targets"]:
         run(["make", target], ROOT)
-    if p["web"]:
+    if p["web"] != "none":
         link = ensure_web_modules()
         try:
-            run([sys.executable, "scripts/check_run.py", "--web-all", "--build"], ROOT)
+            web = (["--web-all"] if p["web"] == "full" else ["--web", *p["web_files"]])
+            run([sys.executable, "scripts/check_run.py", *web, "--build"], ROOT)
         finally:
             if link:
                 os.unlink(link)

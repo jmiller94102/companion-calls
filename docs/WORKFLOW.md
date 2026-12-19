@@ -10,7 +10,10 @@ when you need the how or why.
   every merge: scripts/hook-gate.sh runs the base gate (both audits, sentinel/key rules,
   tests/infra, tests/contract, root tests), then scripts/verify_gate.py runs the area tests
   for the changed paths (make verify-voice | verify-sim | verify-dash | verify-contract |
-  verify-board, plus the dashboard/web vitest suite when dashboard/web changed). Shared or
+  verify-board; dashboard/web pages and test files run only the vitest files mapped to them
+  in scripts/verify_gate.py (WEB_PAGE_TESTS) plus tsc and the build, while shared web files
+  (lib/, theme, App, shared components, config, an unmapped page) and merges run verify-dash
+  and the whole vitest suite). Shared or
   risky files (db/contract.py, db/schema.sql, db/seed/**, any conftest.py, pytest.ini,
   Makefile, requirements*, scripts/integrity.py, scripts/check_run.py, scripts/progress.py,
   scripts/secrets_scan.py, scripts/hook-gate.sh, scripts/verify_gate.py,
