@@ -8,13 +8,21 @@ import pytest
 from dotenv import load_dotenv
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-load_dotenv(ROOT / ".env")
 pytestmark = pytest.mark.live
 TIMEOUT = 30
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"  # fixed here: .env must not swap the model being proved
 JUDGE_MODEL = "groq/qwen/qwen3.8-27b"
 OLLAMA = "http://localhost:11434"
 GROQ = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _real_env():
+    """Load the developer's .env only while this file's live connection tests run.
+    (It used to load at module import, which put every .env setting into os.environ for the
+    whole pytest run, so offline checks saw the developer's voice settings; TEST-CHANGE
+    2026-12-19.)"""
+    load_dotenv(ROOT / ".env")
 
 
 def key(name):

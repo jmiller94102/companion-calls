@@ -1,0 +1,130 @@
+[
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "why": "Talked every day this week \u2014 74 minutes of conversation.",
+  "signals": [
+   "7 of 7 calls answered",
+   "74.3 min in conversation",
+   "17 laughs",
+   "6 missions completed",
+   "6 topics she raised herself",
+   "talk share 63%",
+   "check-in: yes"
+  ],
+  "quote": "I danced in the hallway with my walker. Don't tell my son.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "why": "Laughing a lot \u2014 17 laughs across 7 calls.",
+  "signals": [
+   "7 of 7 calls answered",
+   "73.8 min in conversation",
+   "17 laughs",
+   "6 missions completed",
+   "6 topics she raised herself",
+   "talk share 57%",
+   "check-in: yes"
+  ],
+  "quote": "I remembered every word of the song from 1954. Every single word.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "why": "Did most of the talking \u2014 63% of every call.",
+  "signals": [
+   "7 of 7 calls answered",
+   "74.7 min in conversation",
+   "18 laughs",
+   "5 missions completed",
+   "3 topics she raised herself",
+   "talk share 63%",
+   "check-in: yes"
+  ],
+  "quote": "I called my sister and we laughed for forty minutes about nothing.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "why": "Finished 6 missions and raised 9 topics herself.",
+  "signals": [
+   "7 of 7 calls answered",
+   "67.8 min in conversation",
+   "10 laughs",
+   "6 missions completed",
+   "9 topics she raised herself",
+   "talk share 65%",
+   "check-in: yes"
+  ],
+  "quote": "I wrote a poem about the mailman. He's getting a copy.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "why": "Answered 7 of 7 calls and said yes to the check-in.",
+  "signals": [
+   "7 of 7 calls answered",
+   "56.3 min in conversation",
+   "18 laughs",
+   "5 missions completed",
+   "9 topics she raised herself",
+   "talk share 63%",
+   "check-in: yes"
+  ],
+  "quote": "I told my granddaughter I've started a memoir. Chapter one is about the dog.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "why": "Did most of the talking \u2014 65% of every call.",
+  "signals": [
+   "6 of 7 calls answered",
+   "61.6 min in conversation",
+   "16 laughs",
+   "6 missions completed",
+   "6 topics she raised herself",
+   "talk share 65%",
+   "check-in: yes"
+  ],
+  "quote": "The card game was rigged, and I was the one doing the rigging.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "why": "Laughing a lot \u2014 15 laughs across 7 calls.",
+  "signals": [
+   "7 of 7 calls answered",
+   "70.0 min in conversation",
+   "15 laughs",
+   "4 missions completed",
+   "5 topics she raised herself",
+   "talk share 61%",
+   "check-in: yes"
+  ],
+  "quote": "I taught the bingo caller a new trick. He owes me a dollar.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "why": "Answered 7 of 7 calls and said yes to the check-in.",
+  "signals": [
+   "7 of 7 calls answered",
+   "66.1 min in conversation",
+   "16 laughs",
+   "6 missions completed",
+   "4 topics she raised herself",
+   "talk share 58%",
+   "check-in: yes"
+  ],
+  "quote": "The new aide tells the best jokes. I'm keeping her.",
+  "quote_date": "2026-12-06",
+  "data_source": "fake"
+ }
+]

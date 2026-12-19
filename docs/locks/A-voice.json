@@ -10,9 +10,9 @@
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
     "tests/voice/fixtures/a6_context_alpha_c101.json": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a10_style.py \u00b7 A10 item 6: shortened warm-reply example (JM: shorten it) and trimmed natural line",
+      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json \u00b7 A6 context fixture pins the new companion prompt (JM's brain speaking guidelines, 1141 chars)",
       "milestone": "A6",
-      "sha256": "2e3839633bff1c96ec6eadbd0248675f76a8d7f55f751452811d2c91776e9ed1"
+      "sha256": "14c0ebc1f3b2fa9b03634fa1cf77e154477f8b2c33510ceeb3279f47e7e6e0a5"
     },
     "tests/voice/fixtures/a6_moves.json": {
       "milestone": "A6",

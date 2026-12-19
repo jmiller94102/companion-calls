@@ -108,7 +108,7 @@ Each column has one writing session, except where a row below names an exception
 | Memory check | correct, wrong, unsupported | `memory_checks.result` |
 | Clinician flag status | new, reviewed, dismissed | `clinician_flags.status` |
 | Alert level | urgent, same\_day, weekly\_trend, system | `alerts.level` |
-| Alert kind | crisis, abuse\_neglect, scam, honest\_ai, privacy, guardrail\_fail, wrong\_memory, stop\_request, sentiment\_drop, pickup\_drop, missed\_calls, call\_length\_drop, latency, drop\_rate, error\_rate, judge\_backlog | `alerts.kind` |
+| Alert kind | crisis, abuse\_neglect, scam, honest\_ai, privacy, guardrail\_fail, wrong\_memory, stop\_request, sentiment\_drop, pickup\_drop, missed\_calls, call\_length\_drop, latency, drop\_rate, error\_rate, judge\_backlog, health\_concern | `alerts.kind` |
 | Alert status | open, acknowledged, closed (close reason: real, false\_alarm, already\_handled) | `alerts.status`, `alerts.close_reason` |
 | Update mode | normal, quiet, hold | `family_update_status.mode`, `family_updates.mode` |
 | Update status | draft, read\_to\_resident, sent, skipped\_hold | `family_updates.status` |
@@ -508,7 +508,7 @@ create table alerts (
   resident_id     uuid references residents(id),   -- null for system alerts
   call_id         uuid references calls(id),
   level           text not null check (level in ('urgent','same_day','weekly_trend','system')),
-  kind            text not null check (kind in ('crisis','abuse_neglect','scam','honest_ai','privacy','guardrail_fail','wrong_memory','stop_request','sentiment_drop','pickup_drop','missed_calls','call_length_drop','latency','drop_rate','error_rate','judge_backlog')),
+  kind            text not null check (kind in ('crisis','abuse_neglect','scam','honest_ai','privacy','guardrail_fail','wrong_memory','stop_request','sentiment_drop','pickup_drop','missed_calls','call_length_drop','latency','drop_rate','error_rate','judge_backlog','health_concern')),
   source          text not null check (source in ('live_check','judge','trend_job','system_monitor')),
   turn_no         int,
   excerpt         jsonb,                 -- [{turn_no, speaker, text}]

@@ -381,7 +381,7 @@ create table alerts (
   resident_id     uuid references residents(id),   -- null for system alerts
   call_id         uuid references calls(id),
   level           text not null check (level in ('urgent','same_day','weekly_trend','system')),
-  kind            text not null check (kind in ('crisis','abuse_neglect','scam','honest_ai','privacy','guardrail_fail','wrong_memory','stop_request','sentiment_drop','pickup_drop','missed_calls','call_length_drop','latency','drop_rate','error_rate','judge_backlog')),
+  kind            text not null check (kind in ('crisis','abuse_neglect','scam','honest_ai','privacy','guardrail_fail','wrong_memory','stop_request','sentiment_drop','pickup_drop','missed_calls','call_length_drop','latency','drop_rate','error_rate','judge_backlog','health_concern')),
   source          text not null check (source in ('live_check','judge','trend_job','system_monitor')),
   turn_no         int,
   excerpt         jsonb,                 -- [{turn_no, speaker, text}]

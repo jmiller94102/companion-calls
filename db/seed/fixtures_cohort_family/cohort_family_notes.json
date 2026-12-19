@@ -1,0 +1,1002 @@
+[
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00100000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00200000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Beamed while talking about a quilt finally finished after a year.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00300000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Lit up talking about the soup recipe from the old neighbourhood.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00400000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about baking bread on Saturday mornings.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00500000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Beamed while talking about the radio show that comes on at noon.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00600000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Lit up talking about the pumpkin pie at the family table.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00700000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Beamed while talking about the church picnic in the summer.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00800000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a trip to the lake years ago.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00900000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing the roses along the garden path.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00a00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Lit up talking about the roses along the garden path.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00b00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Lit up talking about the choir's rehearsal for the holiday sing.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00c00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Beamed while talking about a song from 1954 sung word for word.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00d00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about the church picnic in the summer.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00e00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about a poem about the mailman.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b00f00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Couldn't wait to share the news that a letter arrived from an old friend.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01000000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Was pleased to report that the tomatoes are finally turning red.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01100000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Was pleased to report that the recipe made the community cookbook.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01200000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a quilt finally finished after a year.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01300000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Lit up talking about a first date with a husband sixty years ago.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01400000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Lit up talking about a grandson's dog learning to sit.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01500000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01600000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a song from 1954 sung word for word.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01700000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing a grandson's dog learning to sit.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01800000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Spent a happy while describing singing along to a favourite song.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01900000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about the crossword in eleven minutes.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01a00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Grinning, mentioned that a granddaughter got engaged.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01b00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about the knitting circle on Thursday.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01c00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01d00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about a photo of a new great-grandchild.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01e00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about the new aide's jokes.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b01f00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Laughed telling the story about the cat that visits the dining room.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02000000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering the bingo caller's new trick.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02100000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a bird feeder outside the window.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02200000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing a quilt finally finished after a year.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02300000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about a story about a first job at the bakery.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02400000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about singing along to a favourite song.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02500000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a dance down the hallway with a walker.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02600000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Laughed telling the story about a bird feeder outside the window.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02700000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02800000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Chuckled remembering the card game on Tuesday afternoon.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02900000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02a00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about a song from 1954 sung word for word.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02b00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing a walk around the garden three times in one morning.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02c00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about the knitting circle on Thursday.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02d00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a walk around the garden three times in one morning.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02e00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Spent a happy while describing the new aide's jokes.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b02f00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Was pleased to report that the choir is singing at the holiday lunch.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03000000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing the choir's rehearsal for the holiday sing.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03100000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Spent a happy while describing a song from 1954 sung word for word.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03200000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about the pumpkin pie at the family table.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03300000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Was pleased to report that the crossword was finished in record time.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03400000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Grinning, mentioned that the tomatoes are finally turning red.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03500000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Beamed while talking about singing along to a favourite song.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03600000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing the radio show that comes on at noon.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03700000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the church picnic in the summer.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03800000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about baking bread on Saturday mornings.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03900000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Grinning, mentioned that the recipe made the community cookbook.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03a00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the crossword in eleven minutes.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03b00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing the pumpkin pie at the family table.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03c00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a grandson's dog learning to sit.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03d00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the roses along the garden path.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03e00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b03f00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering singing along to a favourite song.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04000000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about a dance down the hallway with a walker.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04100000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about singing along to a favourite song.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04200000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing a bird feeder outside the window.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04300000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Grinning, mentioned that the choir is singing at the holiday lunch.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04400000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about a memoir, chapter one.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04500000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing a poem about the mailman.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04600000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the choir's rehearsal for the holiday sing.",
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04700000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Laughed telling the story about a granddaughter's piano recital.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04800000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about the radio show that comes on at noon.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04900000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Spent a happy while describing the lilacs in the courtyard.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04a00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Grinning, mentioned that the garden club has a new bench.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04b00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing the crossword in eleven minutes.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04c00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about the lilacs in the courtyard.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04d00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing a trip to the lake years ago.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04e00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the bingo caller's new trick.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b04f00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the tomato plant on the windowsill.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05000000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05100000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about the card game on Tuesday afternoon.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05200000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about a song from 1954 sung word for word.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05300000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about a trip to the lake years ago.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05400000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing the tomato plant on the windowsill.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05500000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the knitting circle on Thursday.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05600000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about a dance down the hallway with a walker.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05700000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05800000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Lit up talking about the bingo caller's new trick.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05900000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the soup recipe from the old neighbourhood.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05a00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a letter from an old friend in Ohio.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05b00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "quiet",
+  "status": "draft",
+  "note": "Laughed telling the story about a story about a first job at the bakery.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05c00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering a memoir, chapter one.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05d00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Spent a happy while describing a photo of a new great-grandchild.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05e00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": true,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b05f00000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "hold",
+  "status": "held",
+  "note": null,
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06000000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Chuckled remembering the lilacs in the courtyard.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06100000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about the lilacs in the courtyard.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06200000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Couldn't wait to share the news that the choir is singing at the holiday lunch.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06300000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Beamed while talking about the tomato plant on the windowsill.",
+  "featured": false,
+  "data_source": "fake"
+ },
+ {
+  "resident_id": "fa4e0000-0000-0000-0000-b06400000000",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "share_mode": "normal",
+  "status": "sent",
+  "note": "Laughed telling the story about the card game on Tuesday afternoon.",
+  "featured": false,
+  "data_source": "fake"
+ }
+]

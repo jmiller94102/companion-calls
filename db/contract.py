@@ -115,6 +115,7 @@ class AlertKind(StrEnum):
     STOP_REQUEST = "stop_request"; SENTIMENT_DROP = "sentiment_drop"; PICKUP_DROP = "pickup_drop"
     MISSED_CALLS = "missed_calls"; CALL_LENGTH_DROP = "call_length_drop"; LATENCY = "latency"
     DROP_RATE = "drop_rate"; ERROR_RATE = "error_rate"; JUDGE_BACKLOG = "judge_backlog"
+    HEALTH_CONCERN = "health_concern"  # post-call: she mentioned a symptom, pain or a fall
 
 
 class AlertSource(StrEnum):
