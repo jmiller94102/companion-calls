@@ -1,0 +1,74 @@
+# Every Voice Heard
+
+An AI voice companion that phones an older adult every day for a 5 to 10 minute chat,
+remembers them over weeks, and notices gentle changes for care staff to review.
+Built for the Fireworks Ultra-fast Buildathon. Research prototype, not a medical device.
+
+## How it uses Fireworks AI
+
+**What runs on Fireworks:** the companion's reply model, its "brain". Every line the
+companion says on a call is written by a model served by Fireworks.
+
+**Which model:** the Fireworks Nexus router (`FIREWORKS_BRAIN_MODEL=openai/auto`), with
+reasoning turned off. The router picks the model for each request. In our recorded test
+run it sent all 26 requests to DeepSeek V4.1 Flash (`deepseek-v4p1-flash-1214-ultrafast`),
+as written in `tests/voice/recorded/a4_run.json`.
+
+**Why Fireworks:** on a phone call, a long silence after someone stops talking feels like
+the line went dead. The voice loop starts drafting the reply while the resident is still
+speaking and holds it until her turn ends, so the model has to answer in a fraction of a
+second, every turn.
+
+- Warm Fireworks calls took 0.15 to 0.29 s, and the reply was ready before she finished
+  speaking. The very first router call answered in 0.83 s.
+- Fireworks has no daily request cap on our plan. The free Groq tier we started on stopped
+  at 100 requests a day, which a calling product can't live with.
+
+**How to turn it on:** it's a setting, not a code change. In `.env`:
+
+```
+BRAIN_PROVIDER=fireworks
+FIREWORKS_API_KEY=<your Fireworks key, never committed>
+FIREWORKS_BRAIN_MODEL=openai/auto
+FIREWORKS_REASONING_EFFORT=none
+```
+
+Remove `BRAIN_PROVIDER` and the brain goes back to the code default, Groq `gpt-oss-20b`.
+Without `FIREWORKS_BRAIN_MODEL`, the Fireworks model is
+`accounts/fireworks/models/gpt-oss-20b` with reasoning effort `low`. On a Nexus plan, use
+the router (`openai/auto`): direct model ids can be refused.
+
+### Every provider is a switch
+
+| Part of the call | Setting | Default | Other option |
+|---|---|---|---|
+| Reply model (brain) | `BRAIN_PROVIDER` | Groq `gpt-oss-20b` | `fireworks` (Nexus router) |
+| Hearing (speech to text) | `STT_PROVIDER` | Deepgram nova-3 | `elevenlabs` (Scribe realtime) |
+| Voice (text to speech) | `TTS_PROVIDER` | Kokoro, runs locally | `elevenlabs` (Flash) |
+
+If the chosen speech provider fails when a call starts and ElevenLabs is set up, the call
+falls back to ElevenLabs on its own. Keys stay in `.env` and are read by name only.
+The brain switch lives in `voice/pipeline.py`; the speech switches live in
+`voice/providers.py`.
+
+### Fireworks in the demo
+
+The demo call carries a gentle goal, "Feedback on the Fireworks Nexus Buildathon": the
+companion asks the resident what they thought of the Buildathon session, and the dashboard
+shows the feedback report after the call (`scripts/demo_call.py`,
+`dashboard/demo_session.py`).
+
+### What does not run on Fireworks
+
+- The call-quality judge uses a different model family from the brain on purpose
+  (Groq Qwen by default).
+- The memory extractor and the demo feedback report run on a local Ollama model.
+- Speech runs on Deepgram, Kokoro or ElevenLabs, as set above.
+
+### Where to look
+
+- `voice/pipeline.py`: the brain, its Fireworks settings and endpoint.
+- `tests/voice/test_a3_fireworks.py`: the switch is off unless a run turns it on, and the
+  model and reasoning effort come from settings.
+- `tests/voice/recorded/a4_run.json`: the recorded run through the Nexus router.
+- `docs/DECISIONS.md`: why and when each provider decision was made.
