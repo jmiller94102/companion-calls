@@ -1,9 +1,37 @@
 # Every Voice Heard
 
+*So no one in your community is alone.*
+
 An AI voice companion that phones an older adult every day for a 5 to 10 minute chat,
 remembers them over weeks, and notices gentle changes for care staff to review.
 Built for the Fireworks Ultra-fast Buildathon, with Fireworks and Fireworks Nexus.
 Research prototype, not a medical device.
+
+## The problem
+
+Imagine a 100-resident senior living community. Short-staffed caregivers want to check on
+every resident, every day, but can't. Meanwhile lonely residents decline unseen.
+
+## The solution
+
+A warm AI voice checks in on every resident daily, easing loneliness and showing staff who
+needs a person today.
+
+- **For residents:** a daily call with a companion that remembers them, waits through
+  pauses, reflects their feelings back and gives no advice. It also hears and answers in
+  Korean.
+- **For staff:** a dashboard for the executive director or wellness director. "Who needs
+  us today" lists the residents to check on first, with each call's summary, transcript
+  and any health concern in the resident's own words. A person decides what happens next.
+- **Missions:** staff can give the companion a gentle follow-up goal for a resident's next
+  calls.
+- **Safety:** crisis, abuse or scam talk gets a fixed, never improvised, script and an alert
+  for staff.
+- **For the community, which pays:** the dashboard makes the case in NOI terms, with staff
+  hours saved and residents kept (both marked as estimates) and engagement measured from
+  call records.
+- **Planned:** a warm weekly note to family, with the resident choosing what is shared. It
+  is designed but not switched on yet.
 
 ## Built with Fireworks Nexus
 
