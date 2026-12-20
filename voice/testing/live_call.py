@@ -4,7 +4,7 @@
 
 Serves a small page on 127.0.0.1: the browser captures the microphone, downsamples it to
 16 kHz mono 16-bit PCM and streams it over a WebSocket; voice/pipeline.py respond() listens
-with Deepgram, thinks with the brain (Groq by default, Fireworks when BRAIN_PROVIDER=fireworks)
+with Deepgram, thinks with the brain (Fireworks by default, Groq when BRAIN_PROVIDER=groq)
 and answers with Kokoro; the audio comes back over the same socket and plays in the browser.
 The call keeps listening for many turns until you press Stop or close the tab.
 

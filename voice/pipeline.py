@@ -64,15 +64,19 @@ from voice import style as style_mod
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
-# BRAIN_PROVIDER=fireworks (in .env or a run's environment) moves the reply model to Fireworks.
-# Groq stays the default; the Fireworks model name and reasoning effort come from settings so
-# the model can be switched back without a code edit (JM 2026-12-17):
+GROQ_KEY_NAME = "GROQ_API_KEY"
+# BRAIN_PROVIDER picks the reply model's provider: fireworks (the default, JM 2026-12-20) or
+# groq (the fallback, BRAIN_PROVIDER=groq in .env or a run's environment). The Fireworks model
+# name and reasoning effort come from settings so the model can be switched without a code
+# edit (JM 2026-12-17):
 #   FIREWORKS_BRAIN_MODEL   e.g. "openai/auto" (the Nexus router, routes to DeepSeek V4.1 Flash)
 #   FIREWORKS_REASONING_EFFORT  default "low" (the A4 recording used "none" on the router)
-# Unset, the defaults below are today's behavior. The Pace below is Groq's free limits only.
+# The Pace below is Groq's free limits only.
 FIREWORKS_MODEL = "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
 FIREWORKS_URL = "https://api.fireworks.ai/inference/v1"  # fixed, like BRAIN_URL
 FIREWORKS_KEY_NAME = "FIREWORKS_API_KEY"
+BRAIN_PROVIDERS = {"fireworks": FIREWORKS_KEY_NAME, "groq": GROQ_KEY_NAME}
+DEFAULT_BRAIN_PROVIDER = "fireworks"
 
 
 def _setting(name, default):
@@ -93,6 +97,26 @@ def _setting_seconds(name, default):
     if not math.isfinite(value) or value <= 0:
         raise ValueError(f"{name} must be a positive number of seconds")
     return value
+
+
+def brain_provider():
+    """BRAIN_PROVIDER, lower case: fireworks (the default) or groq. Anything else is refused."""
+    name = _setting("BRAIN_PROVIDER", DEFAULT_BRAIN_PROVIDER).lower()
+    if name not in BRAIN_PROVIDERS:
+        raise ValueError("BRAIN_PROVIDER must be fireworks or groq")
+    return name
+
+
+def pick_brain_key_name(passed=None):
+    """The name of the brain's key for this run. A BRAIN_PROVIDER that is set picks it, as
+    before; with the setting unset, a name the caller passed is kept (offline replays pass a
+    fake one), and otherwise the default provider's key is used."""
+    if passed is not None and not os.environ.get("BRAIN_PROVIDER", "").strip():
+        return passed
+    name = brain_provider()
+    if name == "groq" and passed is not None:
+        return passed
+    return BRAIN_PROVIDERS[name]
 # The voice and prompt come from voice/companion.yaml (docs/architecture-future.md F2).
 _COMPANION = companion_config.load()
 VOICE = _COMPANION["voice"]
@@ -930,9 +954,11 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_contex
 
 
 async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
-                  brain_key_name="GROQ_API_KEY", on_flag=None, companion_context=None,
+                  brain_key_name=None, on_flag=None, companion_context=None,
                   stop=None, log=None, opening=None, on_interrupt=None):
     """Listens until she has had her answer. Takes the keys' names, never their values.
+    `brain_key_name` None means the key of BRAIN_PROVIDER (Fireworks by default; see
+    pick_brain_key_name()).
     `on_flag` is awaited when the live guardrails fire, to save the alert and event.
     `companion_context` is a load_context dict: with it the brain sends the prompt plus her
     memory brief and at most one gentle intention (voice/brief.py); without it, the prompt alone.
@@ -945,8 +971,7 @@ async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
     `on_interrupt` is called (no arguments) when she starts speaking while the companion's
     voice is still playing, so the speaker can drop what it has queued."""
     _quiet_logs()
-    if os.environ.get("BRAIN_PROVIDER") == "fireworks":
-        brain_key_name = FIREWORKS_KEY_NAME
+    brain_key_name = pick_brain_key_name(brain_key_name)
     await _warm_up()  # both before listening, so neither is a silence after her words
     await _pace.wait()
     clips = None

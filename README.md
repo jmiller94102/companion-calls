@@ -24,16 +24,16 @@ second, every turn.
 - Fireworks has no daily request cap on our plan. The free Groq tier we started on stopped
   at 100 requests a day, which a calling product can't live with.
 
-**How to turn it on:** it's a setting, not a code change. In `.env`:
+**How to set it up:** Fireworks is the default reply model, and every choice is a setting,
+not a code change. In `.env`:
 
 ```
-BRAIN_PROVIDER=fireworks
 FIREWORKS_API_KEY=<your Fireworks key, never committed>
 FIREWORKS_BRAIN_MODEL=openai/auto
 FIREWORKS_REASONING_EFFORT=none
 ```
 
-Remove `BRAIN_PROVIDER` and the brain goes back to the code default, Groq `gpt-oss-20b`.
+Set `BRAIN_PROVIDER=groq` (with a Groq key) to switch the brain back to Groq `gpt-oss-20b`.
 Without `FIREWORKS_BRAIN_MODEL`, the Fireworks model is
 `accounts/fireworks/models/gpt-oss-20b` with reasoning effort `low`. On a Nexus plan, use
 the router (`openai/auto`): direct model ids can be refused.
@@ -42,7 +42,7 @@ the router (`openai/auto`): direct model ids can be refused.
 
 | Part of the call | Setting | Default | Other option |
 |---|---|---|---|
-| Reply model (brain) | `BRAIN_PROVIDER` | Groq `gpt-oss-20b` | `fireworks` (Nexus router) |
+| Reply model (brain) | `BRAIN_PROVIDER` | `fireworks` (model set by `FIREWORKS_BRAIN_MODEL`) | `groq` (`gpt-oss-20b`) |
 | Hearing (speech to text) | `STT_PROVIDER` | Deepgram nova-3 | `elevenlabs` (Scribe realtime) |
 | Voice (text to speech) | `TTS_PROVIDER` | Kokoro, runs locally | `elevenlabs` (Flash) |
 
@@ -68,7 +68,7 @@ shows the feedback report after the call (`scripts/demo_call.py`,
 ### Where to look
 
 - `voice/pipeline.py`: the brain, its Fireworks settings and endpoint.
-- `tests/voice/test_a3_fireworks.py`: the switch is off unless a run turns it on, and the
-  model and reasoning effort come from settings.
+- `tests/voice/test_a3_fireworks.py`: the brain switch, and the model and reasoning effort
+  come from settings.
 - `tests/voice/recorded/a4_run.json`: the recorded run through the Nexus router.
 - `docs/DECISIONS.md`: why and when each provider decision was made.

@@ -247,11 +247,12 @@ def replay_ears(recording):
 
 def record(conn, resident_id, path=RECORDING, limit=None):
     """The one live run. Plays the clips with the real services and writes the recording."""
-    provider = os.environ.get("BRAIN_PROVIDER") or "groq"
+    try:
+        provider = pipeline.brain_provider()  # fireworks unless BRAIN_PROVIDER=groq
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
     if limit is None and provider == "groq":
         limit = RECORD_LIMIT
-    if provider not in ("groq", "fireworks"):
-        raise SystemExit("BRAIN_PROVIDER must be unset or fireworks for the recording")
     # fireworks: the Nexus router (model `auto`), reasoning off, for this run only (DECISIONS
     # 2026-12-16). pipeline.py is not changed; the models the router picks are written down.
     routed, real_completion = set(), pipeline.litellm.acompletion
