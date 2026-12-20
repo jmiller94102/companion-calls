@@ -2,7 +2,15 @@
 
 An AI voice companion that phones an older adult every day for a 5 to 10 minute chat,
 remembers them over weeks, and notices gentle changes for care staff to review.
-Built for the Fireworks Ultra-fast Buildathon. Research prototype, not a medical device.
+Built for the Fireworks Ultra-fast Buildathon, with Fireworks and Fireworks Nexus.
+Research prototype, not a medical device.
+
+## Built with Fireworks Nexus
+
+Fireworks is more than the runtime here: Fireworks Nexus also helped us create Every Voice
+Heard. While building it, we used Fireworks open models through the Nexus router (model
+`auto`) to help write and test the project. The same router writes the companion's replies
+on calls when the Fireworks switch below is on.
 
 ## How it uses Fireworks AI
 
