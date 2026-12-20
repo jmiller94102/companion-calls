@@ -40,6 +40,28 @@ Heard. While building it, we used Fireworks open models through the Nexus router
 `auto`) to help write and test the project. The same router writes the companion's replies
 on calls when the Fireworks switch below is on.
 
+## How a call flows
+
+```mermaid
+flowchart LR
+    R(["Resident on the phone"]) -->|"her words"| STT["Speech to text<br/>Deepgram nova-3 or ElevenLabs Scribe<br/>(STT_PROVIDER)"]
+    STT --> SAFE{"Safety check<br/>in plain code"}
+    SAFE -->|"ordinary talk"| DIR["Her memory brief<br/>and one gentle intention"]
+    DIR --> BRAIN["Reply model on Fireworks<br/>Nexus router, DeepSeek V4.1 Flash in tests<br/>(BRAIN_PROVIDER, Groq as the other option)"]
+    SAFE -->|"crisis, abuse or scam talk"| SCRIPT["Fixed safety script<br/>and alert for staff"]
+    BRAIN --> TTS["Voice<br/>Kokoro or ElevenLabs<br/>(TTS_PROVIDER)"]
+    SCRIPT --> TTS
+    TTS -->|"spoken reply"| R
+    BRAIN -.->|"after the call"| POST["Post-call review<br/>memories, health concerns, judge"]
+    SCRIPT -.-> DB
+    POST --> DB[("Postgres")]
+    DB --> DASH["Staff dashboard<br/>Who needs us today, alerts, NOI"]
+```
+
+The reply model drafts while she is still talking, so the answer is ready when her turn
+ends. After the call, memories come from a local Ollama model and the judge runs on Groq
+Qwen, a different model family from the brain.
+
 ## How it uses Fireworks AI
 
 **What runs on Fireworks:** the companion's reply model, its "brain". Every line the
