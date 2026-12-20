@@ -92,6 +92,7 @@ FIREWORKS_REASONING_EFFORT=none
 ```
 
 Remove `BRAIN_PROVIDER` and the brain goes back to the code default, Groq `gpt-oss-20b`.
+That covers the reply model only; [Setup for a full call](#setup-for-a-full-call) lists the rest.
 Without `FIREWORKS_BRAIN_MODEL`, the Fireworks model is
 `accounts/fireworks/models/gpt-oss-20b` with reasoning effort `low`. On a Nexus plan, use
 the router (`openai/auto`): direct model ids can be refused.
@@ -130,3 +131,20 @@ shows the feedback report after the call (`scripts/demo_call.py`,
   model and reasoning effort come from settings.
 - `tests/voice/recorded/a4_run.json`: the recorded run through the Nexus router.
 - `docs/DECISIONS.md`: why and when each provider decision was made.
+
+## Setup for a full call
+
+Everything a call needs, end to end. Keys go in `.env` only, never in git.
+
+| Part | What to set | Needed when |
+|---|---|---|
+| Reply model | `BRAIN_PROVIDER=fireworks`, `FIREWORKS_API_KEY`, `FIREWORKS_BRAIN_MODEL=openai/auto`, `FIREWORKS_REASONING_EFFORT=none` | Always (or `GROQ_API_KEY` alone for the Groq brain) |
+| Hearing (speech to text) | `DEEPGRAM_API_KEY` | Always, with the default Deepgram |
+| Post-call judge | `GROQ_API_KEY` | Always: the review after each call runs on Groq Qwen |
+| ElevenLabs voice or hearing | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, plus `TTS_PROVIDER` or `STT_PROVIDER=elevenlabs` | Only when ElevenLabs is switched on. The dashboard's start-a-call button also checks for the key |
+| Database | `DATABASE_URL` (Postgres 17 with pgvector), `DATA_MODE=live` | Always; the demo uses live mode |
+| Memories | A local Ollama with `llama3.1:8b` and `nomic-embed-text` (`OLLAMA_URL` if not the default) | Always; no key |
+| Health concern alerts | `HEALTH_ALERTS=on` | To raise same-day health alerts after a call |
+
+The voice defaults to Kokoro, which runs locally and needs no key. No phone service is
+needed: the call runs in the browser on this computer.
