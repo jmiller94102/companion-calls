@@ -83,9 +83,9 @@
       "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
     },
     "scripts/integrity.py": {
-      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 the lint allows the one approved fixture-absent skip; the audit against main accepts a lock entry dropped for a file deleted from the tree under its approved heading",
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py tests/infra/test_integrity_lock_files.py \u00b7 add `integrity.py lock-files <path>...` and lock the three new test files on main",
       "milestone": "00",
-      "sha256": "3c0008e52ef934c913630e6ae9f5bbf04c0213f7f4b2e5395d41588f2ef406d7"
+      "sha256": "86e263b395c9066269b679ee9f093aabcbce4f684940a862487f4d93cb4f7749"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
@@ -116,6 +116,10 @@
     "tests/board/test_board_server.py": {
       "milestone": "00",
       "sha256": "3ff431e8d79d1794dcc4a4b586894d827f7ea9173d48fd8cbe4de825711b53be"
+    },
+    "tests/board/test_board_tonight.py": {
+      "milestone": "main",
+      "sha256": "f99443bce9590a309d553b83de0364aa764125250a28da5d64bea18bea0e1a09"
     },
     "tests/board/test_progress.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/board/test_progress.py \u00b7 mutant uses GNU sed -i, which macOS rejects; use perl -pi (same edit)",
@@ -265,6 +269,10 @@
       "milestone": "05",
       "sha256": "8522195d248ed82e68ca5a160d0d77369e834b861b3df4ae46b6a8868e20661f"
     },
+    "tests/infra/test_integrity_lock_files.py": {
+      "milestone": "main",
+      "sha256": "9c84dc1a55f52c695dae3307efee2ccc6cdb64aedac9ecbbae8a6601a6f9da1a"
+    },
     "tests/infra/test_integrity_relock.py": {
       "milestone": "05",
       "sha256": "281082a39775dde5fcb8c268b8f502e6a89eef1c9fa04be0c47fd585741b8acf"
@@ -388,6 +396,10 @@
       "milestone": "05",
       "sha256": "f38a309e0b07da087e50e8b99292eaa5490fa47d4f43b3e628ebbdc016fb2ca7"
     },
+    "tests/voice/fixtures/tag_brain_replies.json": {
+      "milestone": "main",
+      "sha256": "99aa261241af037c574a7b904931f657d471d55635eece0ef452f7c96fe2ccbb"
+    },
     "tests/voice/test_a2_replay_outcomes.py": {
       "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "05",
@@ -400,6 +412,10 @@
     "tests/voice/test_a3_pace.py": {
       "milestone": "04",
       "sha256": "51081284fb67800bbc28c4789183d68ea6d711efd289f28f1f47922d1336c6be"
+    },
+    "tests/voice/test_x_tag_translator.py": {
+      "milestone": "main",
+      "sha256": "66ed3c2d693b7db3e031e6c6a0d01fb37835ead8faabede83612d50baa8b3b16"
     }
   },
   "milestones": {

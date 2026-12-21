@@ -2,6 +2,7 @@
 """Test integrity: lock checks once written, prove they can fail, catch tampering.
 
   integrity.py lock A2 [--allow-green "why"]   # lint, red-first run, hash tests + mutant
+  integrity.py lock-files <path>...             # lock only these guarded files (no check run)
   integrity.py verify                           # locked files unchanged? exit 1 if not
   integrity.py mutate A2                        # break the code in a temp copy; check must go red
   integrity.py unlock <path>                    # needs a fresh, unused TEST-CHANGE entry on main
@@ -427,6 +428,30 @@ def cmd_unlock(args):
     print(f"{path} unlocked by: {heading}. The next lock re-locks it.")
 
 
+def cmd_lock_files(args):
+    """Lock only the named guarded files into this session's lock (no check run, no milestone
+    record). For files that arrived on main already tested elsewhere (DECISIONS 2026-12-21):
+    a normal lock would sweep every guarded-but-unlocked file into the lock, including files
+    that must stay unlocked (fixtures/live/a4_call_id.txt) or belong to other sessions."""
+    if not args:
+        sys.exit("lock-files needs at least one guarded path")
+    guarded = set(guarded_files())
+    merged, own = load_locks(), load_own()
+    added = []
+    for raw in args:
+        p = os.path.normpath(raw)
+        if p not in guarded:
+            sys.exit(f"{p} is not a guarded file (see GUARDED in scripts/integrity.py)")
+        if p in merged and not merged[p].get("unlocked"):
+            sys.exit(f"{p} is already locked by {merged[p].get('owner', 'this session')}")
+        if p in merged and merged[p].get("owner") != session():
+            sys.exit(f"{p} is unlocked in {merged[p].get('owner')}'s lock; that session relocks it")
+        own["files"][p] = {"sha256": sha(p), "milestone": "main"}
+        added.append(p)
+    save_own(own)
+    print(f"locked {len(added)} file(s) in {lock_path()}: " + ", ".join(added))
+
+
 def cmd_relock(args):
     """Re-lock every file this session unlocked to its current sha; edits nothing, runs nothing.
     An unlocked entry whose file is gone was deleted under its approved heading: drop it."""
@@ -583,7 +608,7 @@ def main():
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == "verify":
         sys.exit(1 if verify() else 0)
-    fn = globals().get("cmd_" + cmd)
+    fn = globals().get("cmd_" + cmd.replace("-", "_"))  # lock-files -> cmd_lock_files
     if not fn:
         sys.exit(__doc__)
     fn(args)
