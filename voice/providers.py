@@ -42,10 +42,12 @@ import re
 import httpx
 
 from loguru import logger
+from pipecat.frames.frames import ErrorFrame, Frame
 from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
 from pipecat.services.cartesia.tts import CartesiaTTSService, GenerationConfig
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
 from pipecat.services.inworld.tts import InworldTTSService
+from pipecat.services.tts_service import TTSService
 
 from voice import deepgram
 from voice import style as style_mod
@@ -61,6 +63,14 @@ CARTESIA_TTS_MODEL = "sonic-3.6"
 CARTESIA_SPEED_MIN = 0.6
 CARTESIA_SPEED_MAX = 1.5
 HOSTED_TTS = ("inworld", "cartesia")  # new TTS_PROVIDER values; the voice name is never in code
+# Local voice server (staged plan, "Local voice bench"): TTS_PROVIDER=orpheus | marvis | chatterbox
+# speaks through a server on this Mac (local-voice-bench, outside the repo, 127.0.0.1 only). The
+# server serves one model and refuses another; the voice name is a setting, never in code.
+LOCAL_TTS = ("orpheus", "marvis", "chatterbox")
+LOCAL_VOICE_URL_DEFAULT = "http://127.0.0.1:8770"  # 8766 is the live-call page
+LOCAL_VOICE_SAMPLE_RATE = 24000  # what the local voice server streams (raw PCM s16le mono)
+LOCAL_VOICE_HEALTH_TIMEOUT_S = 0.5
+LOCAL_VOICE_READ_TIMEOUT_S = 60.0  # a long line can take a while to finish streaming
 ELEVENLABS_STT_MODEL = "scribe_v2_realtime"
 ELEVENLABS_TTS_MODEL = "eleven_flash_v2_5"
 ELEVENLABS_TTS_RATE = 24000
@@ -564,6 +574,111 @@ def _elevenlabs_tts(sample_rate, switches=None):
     return _attach_speech_prep(service, switches=switches, voice_provider="elevenlabs")
 
 
+def local_voice_url():
+    """LOCAL_VOICE_URL: where the local voice server listens (default 127.0.0.1:8770; 8766
+    is the live-call page). Only a
+    loopback address is accepted; a bad value names the setting, never the value."""
+    url = _setting("LOCAL_VOICE_URL", LOCAL_VOICE_URL_DEFAULT).rstrip("/")
+    if not re.match(r"^http://(127\.0\.0\.1|localhost)(:\d+)?$", url):
+        raise _SettingError("LOCAL_VOICE_URL must be a loopback http://127.0.0.1 address")
+    return url
+
+
+def _local_voice_settings_cls():
+    from dataclasses import dataclass
+
+    from pipecat.services.settings import TTSSettings
+
+    @dataclass
+    class LocalVoiceTTSSettings(TTSSettings):
+        """Settings for LocalVoiceTTSService: model (which local model) and voice."""
+        pass
+
+    return LocalVoiceTTSSettings
+
+
+class LocalVoiceTTSService(TTSService):
+    """Pipecat TTS service for the local voice server: POST /speak, raw PCM streamed back as
+    each frame is decoded, so the first sound plays while the rest is still being generated.
+    The model and voice ride on the request (the server refuses a model it does not serve)."""
+
+    Settings = _local_voice_settings_cls()
+    _settings: Settings
+
+    def __init__(self, *, base_url, settings=None, http_client=None, **kwargs):
+        default_settings = self.Settings(model=None, voice=None, language=None)
+        if settings is not None:
+            default_settings.apply_update(settings)
+        super().__init__(push_start_frame=True, push_stop_frames=True,
+                         settings=default_settings, **kwargs)
+        self._base_url = base_url.rstrip("/")
+        self._http_client = http_client  # tests inject an httpx.AsyncClient with a fake transport
+
+    def can_generate_metrics(self) -> bool:
+        return True
+
+    async def run_tts(self, text, context_id):
+        client = self._http_client or httpx.AsyncClient(
+            timeout=httpx.Timeout(connect=2.0, read=LOCAL_VOICE_READ_TIMEOUT_S, write=5.0,
+                                  pool=5.0))
+        try:
+            async with client.stream(
+                    "POST", f"{self._base_url}/speak",
+                    json={"text": text, "voice": self._settings.voice,
+                          "model": self._settings.model}) as response:
+                if response.status_code != 200:
+                    body = await response.aread()
+                    detail = body.decode("utf-8", "replace")[:200]
+                    yield ErrorFrame(error=f"local voice server error (status "
+                                           f"{response.status_code}): {detail}")
+                    return
+                await self.start_tts_usage_metrics(text)
+
+                async def chunks():
+                    async for chunk in response.aiter_raw():
+                        if chunk:
+                            yield chunk
+
+                async for frame in self._stream_audio_frames_from_iterator(
+                        chunks(), in_sample_rate=LOCAL_VOICE_SAMPLE_RATE,
+                        context_id=context_id):
+                    await self.stop_ttfb_metrics()
+                    yield frame
+        except Exception as error:
+            logger.error(f"{self} local voice server failed: {type(error).__name__}")
+            yield ErrorFrame(error=f"local voice server failed ({type(error).__name__})")
+        finally:
+            if self._http_client is None:
+                await client.aclose()
+            await self.stop_ttfb_metrics()
+
+
+def _local_voice_tts(model, sample_rate, switches=None):
+    """The local voice server service for TTS_PROVIDER=orpheus|marvis|chatterbox. The voice is
+    LOCAL_VOICE from .env (never in code); a missing setting is refused naming it. `switches`
+    is this call's traffic-dial switch plan (None = the TTS_BREATHS_ENABLED / TTS_TAGS_ENABLED
+    settings)."""
+    voice = _setting("LOCAL_VOICE")
+    if not voice:
+        raise _SettingError("LOCAL_VOICE is not set in .env")
+    from pipecat.services.settings import TTSSettings
+    service = LocalVoiceTTSService(
+        base_url=local_voice_url(), sample_rate=sample_rate,
+        settings=TTSSettings(model=model, voice=voice))
+    if switches is None:
+        return _attach_speech_prep(service)
+    return _attach_speech_prep(service, switches=switches, voice_provider=model)
+
+
+async def local_voice_health(url, model):
+    """GET /health on the local voice server: True when it answers ok and serves `model`."""
+    async with httpx.AsyncClient(timeout=LOCAL_VOICE_HEALTH_TIMEOUT_S) as client:
+        response = await client.get(f"{url}/health")
+        response.raise_for_status()
+        data = response.json()
+    return data.get("status") == "ok" and data.get("model") == model
+
+
 def _inworld_tts(sample_rate, switches=None):
     voice = _setting("INWORLD_VOICE")  # the voice name is set in .env, never in code
     if not voice:
@@ -720,6 +835,13 @@ def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE, provider=No
                 switches=switches)
             _served(on_served, "voice", "elevenlabs")
             return service
+        if name in LOCAL_TTS and _fallback["tts"]:
+            # No usable local voice server this process: this call's voice is Kokoro.
+            service = slots.voice("kokoro").build(
+                sample_rate=sample_rate, default_cls=default_cls, voice=voice,
+                switches=switches)
+            _served(on_served, "voice", "kokoro")
+            return service
         service = slot.build(sample_rate=sample_rate, default_cls=default_cls, voice=voice,
                              switches=switches)
         _served(on_served, "voice", name)
@@ -727,7 +849,7 @@ def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE, provider=No
     except Exception as error:
         if isinstance(error, _SettingError):
             raise
-        if name == "elevenlabs" or name in HOSTED_TTS or _fallback["tts"]:
+        if name == "elevenlabs" or name in HOSTED_TTS or name in LOCAL_TTS or _fallback["tts"]:
             service = slots.voice("kokoro").build(
                 sample_rate=sample_rate, default_cls=default_cls, voice=voice,
                 switches=switches)
@@ -750,8 +872,21 @@ def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE, provider=No
 async def warm_up(default_cls, voice):
     """Kokoro's first words come over half a second late: say some to nobody before listening.
     ElevenLabs needs no warm-up (returns at once). If Kokoro fails to warm up and the
-    ElevenLabs settings are present, this call's voice is ElevenLabs and one line is logged."""
-    if tts_provider() != "kokoro":
+    ElevenLabs settings are present, this call's voice is ElevenLabs and one line is logged.
+    A local voice (TTS_PROVIDER=orpheus|marvis|chatterbox) warms itself at server start; here
+    its /health is checked, and a server that is down or serves another model falls back to
+    Kokoro with one line logged (a bad LOCAL_VOICE_URL is refused, never a failover)."""
+    name = tts_provider()
+    if name in LOCAL_TTS:
+        url = local_voice_url()  # a bad setting is refused here
+        try:
+            if not await local_voice_health(url, name):
+                raise RuntimeError("local voice server serves another model")
+        except Exception as error:
+            _log_failover("TTS", name, "kokoro", error)
+            _fallback["tts"] = True
+        return
+    if name != "kokoro":
         return
     try:
         voice_id = kokoro_voice(voice)

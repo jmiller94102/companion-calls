@@ -290,6 +290,11 @@ def table_for(voice, model=""):
     table with every tag dropped, so an unsupported tag never reaches that voice."""
     name = (voice or "").strip().lower()
     if name not in VOICE_TABLES:
+        from voice import providers  # lazy: providers imports this module's siblings
+        if name in providers.LOCAL_TTS:
+            # A local voice with no documented tag table: every tag is dropped, so no tag
+            # reaches it (orpheus has its own table above).
+            return _no_tags_table(name, model)
         raise ValueError(f"unknown voice {name!r}: no tag table")
     if name == "elevenlabs":
         return _elevenlabs_table(model or "eleven_flash_v2_5")

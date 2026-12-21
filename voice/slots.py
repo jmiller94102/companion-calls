@@ -12,7 +12,8 @@ today's behaviour unchanged when every setting is unset:
 
     STT_PROVIDER    deepgram (default) | elevenlabs
     BRAIN_PROVIDER  groq (default) | fireworks
-    TTS_PROVIDER    kokoro (default) | elevenlabs | inworld | cartesia
+    TTS_PROVIDER    kokoro (default) | elevenlabs | inworld | cartesia |
+                    orpheus | marvis | chatterbox (the local voice server, 127.0.0.1)
 
 A provider is one entry in the registry below; a new voice (e.g. a local voice server) is
 one more entry. The Pipecat service builders and the call-start failover stay in
@@ -164,10 +165,27 @@ class CartesiaVoice:
         return style_mod.strip_markers(text)
 
 
+class LocalVoice:
+    """A local voice server voice (bench: local-voice-bench, outside the repo). One slot per
+    model name: the server serves one model and refuses a request for another. The voice name
+    is LOCAL_VOICE from .env; the server URL is LOCAL_VOICE_URL."""
+
+    def __init__(self, name):
+        self.name = name
+
+    def build(self, *, sample_rate=24000, default_cls=None, voice="", switches=None):
+        return providers._local_voice_tts(self.name, sample_rate, switches=switches)
+
+    def prepare(self, text):
+        return style_mod.strip_markers(text)
+
+
 LISTENING = {"deepgram": DeepgramListening(), "elevenlabs": ElevenLabsListening()}
 BRAINS = {"groq": GroqBrain(), "fireworks": FireworksBrain()}
 VOICES = {"kokoro": KokoroVoice(), "elevenlabs": ElevenLabsVoice(),
-          "inworld": InworldVoice(), "cartesia": CartesiaVoice()}
+          "inworld": InworldVoice(), "cartesia": CartesiaVoice(),
+          "orpheus": LocalVoice("orpheus"), "marvis": LocalVoice("marvis"),
+          "chatterbox": LocalVoice("chatterbox")}
 
 
 def listening(name=None):
@@ -191,5 +209,6 @@ def voice(name=None):
     name = (name or _setting("TTS_PROVIDER", "kokoro")).lower()
     if name not in VOICES:
         raise ValueError(
-            f"unknown TTS_PROVIDER {name!r}: use kokoro, elevenlabs, inworld or cartesia")
+            f"unknown TTS_PROVIDER {name!r}: use kokoro, elevenlabs, inworld, cartesia, "
+            "orpheus, marvis or chatterbox")
     return VOICES[name]

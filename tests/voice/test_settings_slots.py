@@ -139,7 +139,8 @@ def test_every_provider_implements_its_slot_interface():
     assert all(isinstance(slot, slots.VoiceSlot) for slot in slots.VOICES.values())
     assert set(slots.LISTENING) == {"deepgram", "elevenlabs"}
     assert set(slots.BRAINS) == {"groq", "fireworks"}
-    assert set(slots.VOICES) == {"kokoro", "elevenlabs", "inworld", "cartesia"}
+    assert set(slots.VOICES) == {"kokoro", "elevenlabs", "inworld", "cartesia",
+                                 "orpheus", "marvis", "chatterbox"}
 
 
 def test_listening_slot_swaps_by_setting(monkeypatch):
