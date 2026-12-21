@@ -134,8 +134,24 @@ class CallSession:
         self._event("call.ended", {"status": str(status), "end_reason": str(end_reason),
                                    "duration_s": duration})
         self.conn.commit()
+        self.providers(log)
         self.score(log, status, end_reason, duration)
         return duration
+
+    def providers(self, log):
+        """Print who served what on this call and, on a live call, append the provider log
+        line (voice/traffic.py) to logs/traffic/providers.jsonl. A provider log error never
+        fails the call end."""
+        try:
+            from voice import traffic
+            plan = getattr(log, "traffic", None) if log is not None else None
+            if plan is None:
+                return
+            entry = plan.entry(self.call_id)
+            print(traffic.format_line(entry), flush=True)
+            traffic.record_live(entry)
+        except Exception as error:
+            print(f"session: provider log not written: {type(error).__name__}", flush=True)
 
     def score(self, log, status, end_reason, duration):
         """Print this call's score line (voice/scorecard.py) and, on a live call, append it to

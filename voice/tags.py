@@ -303,11 +303,12 @@ def table_for(voice, model=""):
     return TABLES[key]
 
 
-def active_table():
-    """The table for the voice a call is sending to (TTS_PROVIDER and its model setting).
-    A Kokoro call that failed over to ElevenLabs translates for ElevenLabs."""
+def active_table(voice=None):
+    """The table for the voice a call is sending to (TTS_PROVIDER and its model setting), or
+    for `voice` when given (the traffic dial's pick for this call). A Kokoro call that failed
+    over to ElevenLabs translates for ElevenLabs."""
     from voice import providers  # lazy: voice/providers.py imports this module
-    name = providers.tts_provider()
+    name = (voice or providers.tts_provider()).lower()
     if providers._fallback["tts"] and name == "kokoro":
         name = "elevenlabs"
     model = ""
@@ -382,13 +383,16 @@ def translate(text, table=None):
 
 # ---------- The brain's prompt block ----------
 
-def prompt_block(table=None, cap=None):
+def prompt_block(table=None, cap=None, enabled=None):
     """The tag block for the brain's system prompt, or "" when it must not be sent.
 
     Sent only when TTS_TAGS_ENABLED is on AND the active voice's table has sounds. Names
     only the neutral tags that voice supports (never a provider's syntax), the cap per
-    reply, and when to use each. With the switch off the prompt is exactly as it is today."""
-    if not tags_enabled():
+    reply, and when to use each. With the switch off the prompt is exactly as it is today.
+    `enabled` (a bool) is the traffic dial's per-call tags switch; None reads the setting."""
+    if enabled is None:
+        enabled = tags_enabled()
+    if not enabled:
         return ""
     table = table or active_table()
     if not table.has_sounds:
