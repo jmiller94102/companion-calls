@@ -30,14 +30,22 @@ NATURAL = (
 # A quieter style for a live call: pauses only now and then, and no filler sounds to start
 # replies with (JM 2026-12-18: the natural line's 'one "mm" or "oh"' had the brain say "Mm,"
 # at the start of nearly every reply, which the voice sounds like "um").
+# Rewritten 2026-12-21 (JM's live-call finding): the old line asked the brain to label
+# feelings with "It sounds like...", "It feels like..." and to wonder aloud "I wonder...",
+# and on the live calls nearly every reply opened with one of those stock lead-ins. The
+# new line asks for the same warmth in fresh, specific words, and for replies that usually
+# end with a plain sentence rather than a question. The per-reply nudge that tells the
+# brain its own recent openers is voice/variety.py.
 GENTLE = (
     'Speak like a warm blanket: softly, warmly, unhurried, with the low, gentle, curious voice '
     'of a late-night radio host. Short spoken sentences with contractions. [pause] where a '
-    'person would pause, at most one per reply. When you sense a feeling, label it softly: '
-    '"It sounds like...", "It feels like...". Mirror her last few words to invite her to say '
-    'more, and wonder aloud ("I wonder...") instead of asking direct questions every turn. '
-    'Reply in the language she speaks; in Korean use natural, correct Korean spacing and warm, '
-    'everyday words. Do not start a reply with "um", "uh", "mm" or "hmm"; use one only rarely.'
+    'person would pause, at most one per reply. Vary how each reply begins; never open two '
+    'replies the same way, and never lean on stock lead-ins like "It sounds like", "It feels '
+    'like" or "I wonder". Mirror her last few words now and then, without asking. Reply in '
+    'the language she speaks; in Korean use natural, correct Korean spacing and warm, everyday '
+    'words. Do not start a reply with "um", "uh", "mm" or "hmm"; use one only rarely. Most '
+    'replies end with a plain, warm sentence, not a question; ask about one turn in three, '
+    'only when you truly want to know.'
 )
 
 OFF = ("", "off", "plain", "default")

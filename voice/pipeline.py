@@ -65,6 +65,7 @@ from voice import slots
 from voice import style as style_mod
 from voice import tags as tags_mod
 from voice import traffic as traffic_mod
+from voice import variety as variety_mod
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
@@ -655,6 +656,12 @@ class Brain(FrameProcessor):
         line = style_mod.style_line()  # SPEAKING_STYLE=natural adds one short line; off = ""
         if line:
             system = PROMPT + "\n\n" + line
+            if line == style_mod.GENTLE and variety_mod.enabled():
+                # gentle only (JM 2026-12-21): one plain-code variety line per reply, so the
+                # brain knows how its own recent replies began and whether the last one asked
+                extra = variety_mod.nudge(messages)
+                if extra:
+                    system = system + "\n\n" + extra
         plan = self._traffic
         if plan is not None:
             # the call's own tags switch and voice (traffic dial): no prompt block when off
@@ -1019,6 +1026,7 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_contex
                              on_served=plan.log.served, on_fallback=on_fallback)
     longest = _setting_seconds("LONGEST_PAUSE_S", LONGEST_PAUSE_S)
     style_mod.style_line()  # refuse an unknown SPEAKING_STYLE at startup, not mid-call
+    variety_mod.enabled()  # and an unknown BRAIN_VARIETY the same way
     turn = sure_turn(LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=longest)),
                      turn_model_sure_p())
     context = LLMContext()
