@@ -916,3 +916,15 @@ mid-run (known race); it passed alone and in the retry.
 Known, not fixed (not asked): companion-fresh-main/.env has an empty CARTESIA_VOICE_ID and no
 CARTESIA_SPEED, so Cartesia would refuse to start from main.
 Waiting on: branches breath-rules and call-scorecard (do not archive this session).
+
+## State 2026-12-21 late morning (local main, nothing pushed)
+Main at cecb0b5. Merged breath-rules 1bc733a --no-ff (e77c1ef; pre-merge hook verify-voice 336
+passed, 16 approved skips, 4 deselected) and call-scorecard 29aa5f2 --no-ff (a78018e; 365 passed,
+16 skipped, 4 deselected). No locked file touched, no key named. Locked tests/voice/
+test_x_breath_rules.py, tests/voice/fixtures/breath_sample_replies.json, tests/voice/
+test_x_scorecard.py, tests/voice/test_x_word_error.py with integrity.py lock-files (f3b4e2c).
+DECISIONS entries: merges + lock, breath rules (settings table, per-chunk cap nuance, protected
+spans, translate-with-breaths), call scorecard (score line definitions, wer commands, listening
+sheet in untracked bench) (cecb0b5). Open for JM: whether talk_overs / cut_off_turns labels are
+the intended way round (see DECISIONS entry); listening sheet ratings and breath listening check
+not done; task 4 of both epics waits on the traffic dial.
