@@ -421,6 +421,14 @@
       "milestone": "04",
       "sha256": "51081284fb67800bbc28c4789183d68ea6d711efd289f28f1f47922d1336c6be"
     },
+    "tests/voice/test_x_brain_variety.py": {
+      "milestone": "main",
+      "sha256": "0320434ff03018afe37c4ae8afc55a036347988402aa53b1a4bb933ae586924f"
+    },
+    "tests/voice/test_x_breath_apostrophes.py": {
+      "milestone": "main",
+      "sha256": "4f878b8fb867776d37c2156ef67d5f85bb96bf1e8ddee6d97fa1071aa75557f0"
+    },
     "tests/voice/test_x_breath_rules.py": {
       "milestone": "main",
       "sha256": "ef9bd2028b951952894bd02bab3b38eb89bc079b664adc14ac58e09cd5a6dbf1"
@@ -440,6 +448,10 @@
     "tests/voice/test_x_scorecard.py": {
       "milestone": "main",
       "sha256": "d7973e76463f95b67c46579d04a984c8ab765246e42622be9e5e0578da44ed4f"
+    },
+    "tests/voice/test_x_scorecard_providers.py": {
+      "milestone": "main",
+      "sha256": "21e5953bae1ff4f7a193759f075a3a8d5830e1b2d2a5ccf6f17bf2264aedc731"
     },
     "tests/voice/test_x_tag_translator.py": {
       "milestone": "main",
