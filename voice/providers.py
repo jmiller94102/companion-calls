@@ -41,11 +41,23 @@ import httpx
 
 from loguru import logger
 from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
+from pipecat.services.cartesia.tts import CartesiaTTSService, GenerationConfig
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
+from pipecat.services.inworld.tts import InworldTTSService
 
 from voice import style as style_mod
 
 ELEVENLABS_KEY_NAME = "ELEVENLABS_API_KEY"
+INWORLD_KEY_NAME = "INWORLD_API_KEY"  # the voice test (docs: expressive voice test); names only
+CARTESIA_KEY_NAME = "CARTESIA_API_KEY"
+INWORLD_TTS_MODEL = "inworld-tts-2"
+INWORLD_DELIVERY_MODE = "BALANCED"
+CARTESIA_TTS_MODEL = "sonic-3.6"
+# Cartesia Sonic 3 speaking speed (generation_config.speed): 0.6 to 1.5, default 1.0.
+# Cartesia's docs say to slow speech with a clear step (0.7 rather than 0.9).
+CARTESIA_SPEED_MIN = 0.6
+CARTESIA_SPEED_MAX = 1.5
+HOSTED_TTS = ("inworld", "cartesia")  # new TTS_PROVIDER values; the voice name is never in code
 ELEVENLABS_STT_MODEL = "scribe_v2_realtime"
 ELEVENLABS_TTS_MODEL = "eleven_flash_v2_5"
 ELEVENLABS_TTS_RATE = 24000
@@ -317,6 +329,16 @@ def kokoro_speed():
     return speed
 
 
+def cartesia_speed():
+    """CARTESIA_SPEED from .env (0.6 to 1.5, Cartesia Sonic 3's range), or None for Cartesia's
+    own 1.0. Unset stays out of the settings, so the default settings stay as today's."""
+    speed = _number("CARTESIA_SPEED")
+    if speed is not None and not CARTESIA_SPEED_MIN <= speed <= CARTESIA_SPEED_MAX:
+        raise _SettingError(f"CARTESIA_SPEED must be between {CARTESIA_SPEED_MIN:g}"
+                            f" and {CARTESIA_SPEED_MAX:g}")
+    return speed
+
+
 def _kokoro_tts(default_cls, voice):
     settings = {"voice": kokoro_voice(voice)}
     speed = kokoro_speed()
@@ -507,6 +529,32 @@ def _elevenlabs_tts(sample_rate):
     return _attach_speech_prep(service)
 
 
+def _inworld_tts(sample_rate):
+    voice = _setting("INWORLD_VOICE")  # the voice name is set in .env, never in code
+    if not voice:
+        raise _SettingError("INWORLD_VOICE is not set in .env")
+    service = InworldTTSService(
+        api_key=_key(INWORLD_KEY_NAME), sample_rate=sample_rate,
+        settings=InworldTTSService.Settings(
+            model=_setting("INWORLD_MODEL", INWORLD_TTS_MODEL), voice=voice,
+            delivery_mode=_setting("INWORLD_DELIVERY_MODE", INWORLD_DELIVERY_MODE)))
+    return _attach_speech_prep(service)
+
+
+def _cartesia_tts(sample_rate):
+    voice_id = _setting("CARTESIA_VOICE_ID")
+    if not voice_id:
+        raise _SettingError("CARTESIA_VOICE_ID is not set in .env")
+    options = {"model": _setting("CARTESIA_MODEL", CARTESIA_TTS_MODEL), "voice": voice_id}
+    speed = cartesia_speed()
+    if speed is not None:
+        options["generation_config"] = GenerationConfig(speed=speed)
+    service = CartesiaTTSService(
+        api_key=_key(CARTESIA_KEY_NAME), sample_rate=sample_rate,
+        settings=CartesiaTTSService.Settings(**options))
+    return _attach_speech_prep(service)
+
+
 # Set when the configured voice failed to warm up for this process: the call uses ElevenLabs.
 _fallback = {"stt": False, "tts": False}
 
@@ -549,18 +597,22 @@ def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE):
     ElevenLabs when its settings are present, ElevenLabs -> kokoro (local, always there).
     One log line names the providers; otherwise the error is raised."""
     name = tts_provider()
-    if name not in ("kokoro", "elevenlabs"):
-        raise ValueError(f"unknown TTS_PROVIDER {name!r}: use kokoro or elevenlabs")
+    if name not in ("kokoro", "elevenlabs") + HOSTED_TTS:
+        raise ValueError(f"unknown TTS_PROVIDER {name!r}: use kokoro, elevenlabs, inworld or cartesia")
     try:
         if name == "kokoro" and not _fallback["tts"]:
             return _kokoro_tts(default_cls, voice)
+        if name == "inworld":
+            return _inworld_tts(sample_rate)
+        if name == "cartesia":
+            return _cartesia_tts(sample_rate)
         return _elevenlabs_tts(sample_rate)
     except Exception as error:
         if isinstance(error, _SettingError):
             raise
-        if name == "elevenlabs" or _fallback["tts"]:
+        if name == "elevenlabs" or name in HOSTED_TTS or _fallback["tts"]:
             service = _kokoro_tts(default_cls, voice)
-            _log_failover("TTS", "elevenlabs", "kokoro", error)
+            _log_failover("TTS", name if name != "kokoro" else "elevenlabs", "kokoro", error)
             return service
         if not _elevenlabs_ready(tts=True):
             raise
