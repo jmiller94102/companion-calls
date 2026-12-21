@@ -10,9 +10,9 @@
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
     "tests/voice/fixtures/a6_context_alpha_c101.json": {
-      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json \u00b7 brain prompt: questions are rare (about one turn in three, only when you truly want to know); refresh the frozen A6 prompt fixture",
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a9_empathy.py \u00b7 brain-tune: prompt first-sentence rule becomes \"The first sentence reacts in fresh words; never repeat her words.\" and the gentle line \"React to what she said in your own words; never echo hers.\"",
       "milestone": "A6",
-      "sha256": "193579d8d90c2d87bb98bfa7f2c5addec9a1dba691cd8fb22f78d6ea59504097"
+      "sha256": "8c14f021d96541a135173d8f427689fb11162afd66565c1acb098e09bb80d482"
     },
     "tests/voice/fixtures/a6_moves.json": {
       "milestone": "A6",
@@ -171,9 +171,9 @@
       "sha256": "1a62af3b87fad5c4b5ece77e3fd04a0d2eb9222270f9d2b4ffaf4cc8fd1f434a"
     },
     "tests/voice/test_a9_empathy.py": {
-      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json tests/voice/test_a9_empathy.py \u00b7 brain-tune: prompt first-sentence rule becomes \"The first sentence reacts in fresh words; never repeat her words.\" and the gentle line \"React to what she said in your own words; never echo hers.\"",
       "milestone": "A9",
-      "sha256": "6f22674b4efd37df1e887932580eb6b78129ca3a881b382bc0e38a89574c0c40"
+      "sha256": "b996faee22183a0f9623eb3d190c39936bb2cba961bfae4a6abddca9e58db6b2"
     },
     "tests/voice/test_a9_guardrail_alignment.py": {
       "milestone": "A10",

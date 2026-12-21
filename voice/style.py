@@ -36,12 +36,17 @@ NATURAL = (
 # new line asks for the same warmth in fresh, specific words, and for replies that usually
 # end with a plain sentence rather than a question. The per-reply nudge that tells the
 # brain its own recent openers is voice/variety.py.
+# JM 2026-12-21 (live-call feedback, second pass): the line's "Mirror her last few words now and
+# then" also taught the parroting; on the Fireworks brain 12 of 20 replies repeated 3+ words of
+# her turn with it, and 0 of 20 once it and the prompt's first-sentence rule were rewritten
+# (bench/brain-tune, variants A-D). The prompt sentence itself lives in voice/companion.yaml and
+# needs a TEST-CHANGE on main (A6 context fixture, A9 prompt check).
 GENTLE = (
     'Speak like a warm blanket: softly, warmly, unhurried, with the low, gentle, curious voice '
     'of a late-night radio host. Short spoken sentences with contractions. [pause] where a '
     'person would pause, at most one per reply. Vary how each reply begins; never open two '
     'replies the same way, and never lean on stock lead-ins like "It sounds like", "It feels '
-    'like" or "I wonder". Mirror her last few words now and then, without asking. Reply in '
+    'like" or "I wonder". React to what she said in your own words; never echo hers. Reply in '
     'the language she speaks; in Korean use natural, correct Korean spacing and warm, everyday '
     'words. Do not start a reply with "um", "uh", "mm" or "hmm"; use one only rarely. Most '
     'replies end with a plain, warm sentence, not a question; ask about one turn in three, '
