@@ -433,6 +433,10 @@
       "milestone": "main",
       "sha256": "8cf6da66d34ee7c9c4ba84ef2cc49336117314e4ea27b21772bf57e98e3b0f9f"
     },
+    "tests/voice/test_x_record_lines_out_dir.py": {
+      "milestone": "main",
+      "sha256": "8d7ee204daebae9df604fb59f77ae7d667e931f7a276576dea480d454b2a15f5"
+    },
     "tests/voice/test_x_scorecard.py": {
       "milestone": "main",
       "sha256": "d7973e76463f95b67c46579d04a984c8ab765246e42622be9e5e0578da44ed4f"
