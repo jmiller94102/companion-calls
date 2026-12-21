@@ -121,6 +121,10 @@
       "milestone": "main",
       "sha256": "f99443bce9590a309d553b83de0364aa764125250a28da5d64bea18bea0e1a09"
     },
+    "tests/board/test_board_tonight_context.py": {
+      "milestone": "main",
+      "sha256": "3f303b8580cb9fba100ee84ed623dbf1c16d23f3e0ed428a270ed22ad255b397"
+    },
     "tests/board/test_progress.py": {
       "changed_by_decision": "2026-12-13 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/board/test_progress.py \u00b7 mutant uses GNU sed -i, which macOS rejects; use perl -pi (same edit)",
       "milestone": "01",
