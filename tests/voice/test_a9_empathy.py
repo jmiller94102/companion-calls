@@ -1,7 +1,7 @@
 """A9 (draft check): the empathy and good-sample tuning, all offline, no database.
 
 Covers the refinements from the diagnosis (docs/progress/A-voice.md "Good-sample analysis"):
-  - voice/companion.yaml prompt: reflect her words first, one question only if it fits, no
+  - voice/companion.yaml prompt: react in fresh words first, one question only if it fits, no
     question after a sad or tender turn, let a decline go, at most one intention, warm closing;
     product rules kept; pipeline.PROMPT is the configured prompt (A6 still green).
   - voice/director.py: at most one steer per call; a decline is FOLLOW_UP and no goal; the 46
@@ -73,7 +73,7 @@ def test_the_prompt_reflects_her_first_and_does_not_force_a_question_every_turn(
     config = yaml.safe_load(COMPANION_YAML.read_text())
     prompt = config["prompt"]
     assert "Follow her lead" in prompt
-    assert "reflects what she just said" in prompt and "in her own words" in prompt
+    assert "reacts in fresh words" in prompt and "never repeat her words" in prompt
     assert "only if it fits" in prompt and "one gentle question" in prompt
     assert "sad or tender, reflect only: no question" in prompt
     assert "Never ask a question every turn" in prompt
