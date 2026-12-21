@@ -56,7 +56,7 @@ class VoiceSlot(Protocol):
     name: str
 
     def build(self, *, sample_rate: int = 24000, default_cls: Any = None,
-              voice: str = "") -> Any: ...
+              voice: str = "", switches: Any = None) -> Any: ...
 
     def prepare(self, text: str) -> str: ...
 
@@ -122,8 +122,9 @@ class FireworksBrain:
 class KokoroVoice:
     name = "kokoro"
 
-    def build(self, *, sample_rate=24000, default_cls=None, voice=""):
-        return providers._kokoro_tts(default_cls, voice)
+    def build(self, *, sample_rate=24000, default_cls=None, voice="", switches=None):
+        return (providers._kokoro_tts(default_cls, voice) if switches is None
+                else providers._kokoro_tts(default_cls, voice, switches=switches))
 
     def prepare(self, text):
         return style_mod.clean(text)
@@ -132,8 +133,9 @@ class KokoroVoice:
 class ElevenLabsVoice:
     name = "elevenlabs"
 
-    def build(self, *, sample_rate=24000, default_cls=None, voice=""):
-        return providers._elevenlabs_tts(sample_rate)
+    def build(self, *, sample_rate=24000, default_cls=None, voice="", switches=None):
+        return (providers._elevenlabs_tts(sample_rate) if switches is None
+                else providers._elevenlabs_tts(sample_rate, switches=switches))
 
     def prepare(self, text):
         pause, long_pause = providers.break_times()
@@ -143,8 +145,9 @@ class ElevenLabsVoice:
 class InworldVoice:
     name = "inworld"
 
-    def build(self, *, sample_rate=24000, default_cls=None, voice=""):
-        return providers._inworld_tts(sample_rate)
+    def build(self, *, sample_rate=24000, default_cls=None, voice="", switches=None):
+        return (providers._inworld_tts(sample_rate) if switches is None
+                else providers._inworld_tts(sample_rate, switches=switches))
 
     def prepare(self, text):
         return style_mod.strip_markers(text)
@@ -153,8 +156,9 @@ class InworldVoice:
 class CartesiaVoice:
     name = "cartesia"
 
-    def build(self, *, sample_rate=24000, default_cls=None, voice=""):
-        return providers._cartesia_tts(sample_rate)
+    def build(self, *, sample_rate=24000, default_cls=None, voice="", switches=None):
+        return (providers._cartesia_tts(sample_rate) if switches is None
+                else providers._cartesia_tts(sample_rate, switches=switches))
 
     def prepare(self, text):
         return style_mod.strip_markers(text)

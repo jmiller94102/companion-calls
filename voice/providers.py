@@ -133,12 +133,13 @@ def _has_hangul(text):
                or "\u3130" <= ch <= "\u318f" for ch in text)
 
 
-def prepare_speech(text):
+def prepare_speech(text, voice_provider=None):
     """The speech-prep step: the reply as the voice should get it, markers turned into the
-    voice's own pause for TTS_PROVIDER. Text without markers comes back unchanged.
+    voice's own pause for TTS_PROVIDER (or the call's voice provider when the traffic dial
+    picked one). Text without markers comes back unchanged.
     When the voice is Kokoro (by setting or by failover from ElevenLabs) and the text has
     Hangul, a short English line is spoken instead; the transcript keeps the reply."""
-    name = tts_provider()
+    name = (voice_provider or tts_provider()).lower()
     if (name == "kokoro" or _fallback["tts"]) and _has_hangul(text):
         return KOKORO_NO_KOREAN
     from voice import slots  # lazy: voice/slots.py imports this module
@@ -246,7 +247,7 @@ def _broken_up_for_second_language(text):
     return " ".join(out)
 
 
-async def _speech_transform(text, text_type):
+async def _speech_transform(text, text_type, switches=None, voice_provider=None):
     """Pipecat text transform: runs just before synthesis, after the reply is aggregated.
     Pipecat aggregates the reply into sentences before this runs, so a [pause] right after a
     full stop opens the next chunk as a break tag. ElevenLabs Flash reads a tag that opens a
@@ -257,28 +258,49 @@ async def _speech_transform(text, text_type):
     active voice (and unsupported ones dropped) first, just before sending; off = unchanged.
     With TTS_BREATHS_ENABLED on, the breath rules place neutral breath marks first
     (voice/breaths.py, settings-driven) and they are translated for the active voice the same
-    way, so a voice with no breath tag drops them; both switches off = unchanged."""
+    way, so a voice with no breath tag drops them; both switches off = unchanged.
+
+    The traffic dial's per-call switches and voice: when `switches` is given (a dict with
+    "breaths" and "tags" booleans, the call's resolved plan) those two values decide instead
+    of the TTS_BREATHS_ENABLED / TTS_TAGS_ENABLED settings; `voice_provider` is the provider
+    serving this call (dial pick or fallback) instead of TTS_PROVIDER. Both None = today."""
     from voice import breaths as breaths_mod  # lazy: voice/breaths.py imports this module
     from voice import tags as tags_mod  # lazy: voice/tags.py imports this module
-    if breaths_mod.breaths_enabled():
-        text = tags_mod.translate(breaths_mod.place(text))
-    elif tags_mod.tags_enabled():
-        text = tags_mod.translate(text)
-    if tts_provider() == "elevenlabs" and pause_style() == "punctuation":
+    voice = (voice_provider or tts_provider()).lower()
+    if _fallback["tts"] and voice == "kokoro":
+        voice = "elevenlabs"  # Kokoro failed to warm up this process: ElevenLabs is speaking
+    table = tags_mod.active_table(voice)
+    if switches is None:
+        breaths_on, tags_on = breaths_mod.breaths_enabled(), tags_mod.tags_enabled()
+    else:
+        breaths_on, tags_on = bool(switches.get("breaths")), bool(switches.get("tags"))
+    if breaths_on:
+        rules = dataclasses.replace(breaths_mod.rules_from_env(), enabled=True)
+        text = tags_mod.translate(breaths_mod.place(text, table=table, rules=rules), table=table)
+    elif tags_on:
+        text = tags_mod.translate(text, table=table)
+    if voice == "elevenlabs" and pause_style() == "punctuation":
         out = style_mod.clean(text)
     else:
-        out = prepare_speech(text)
-        if tts_provider() == "elevenlabs":
+        out = prepare_speech(text, voice_provider=voice)
+        if voice == "elevenlabs":
             out = _LEADING_BREAK.sub("", out)
     return _broken_up_for_second_language(out)
 
 
-def _attach_speech_prep(service):
+def _attach_speech_prep(service, switches=None, voice_provider=None):
     """Register the speech-prep step on a Pipecat TTS service, when it takes text transforms
-    (test doubles without add_text_transformer are returned as they are)."""
+    (test doubles without add_text_transformer are returned as they are). `switches` and
+    `voice_provider` bind the step to one call's traffic plan (see _speech_transform)."""
     add = getattr(service, "add_text_transformer", None)
     if callable(add):
-        add(_speech_transform)
+        if switches is None and voice_provider is None:
+            add(_speech_transform)
+        else:
+            async def transform(text, text_type):
+                return await _speech_transform(text, text_type, switches=switches,
+                                               voice_provider=voice_provider)
+            add(transform)
     return service
 
 
@@ -351,12 +373,13 @@ def cartesia_speed():
     return speed
 
 
-def _kokoro_tts(default_cls, voice):
+def _kokoro_tts(default_cls, voice, switches=None):
     settings = {"voice": kokoro_voice(voice)}
     speed = kokoro_speed()
     if speed is not None:
         settings["speed"] = speed
-    return _attach_speech_prep(default_cls(settings=default_cls.Settings(**settings)))
+    return _attach_speech_prep(default_cls(settings=default_cls.Settings(**settings)),
+                               switches=switches, voice_provider="kokoro")
 
 
 def _elevenlabs_stt(sample_rate):
@@ -524,7 +547,7 @@ def _stitched_elevenlabs(base):
     return _StitchedElevenLabsTTS
 
 
-def _elevenlabs_tts(sample_rate):
+def _elevenlabs_tts(sample_rate, switches=None):
     voice_id = _setting("ELEVENLABS_VOICE_ID")
     if not voice_id:
         raise _SettingError("ELEVENLABS_VOICE_ID is not set in .env")
@@ -538,10 +561,10 @@ def _elevenlabs_tts(sample_rate):
             speed=_number("ELEVENLABS_SPEED"), stability=_number("ELEVENLABS_STABILITY"),
             similarity_boost=_number("ELEVENLABS_SIMILARITY"),
             style=_number("ELEVENLABS_STYLE")))
-    return _attach_speech_prep(service)
+    return _attach_speech_prep(service, switches=switches, voice_provider="elevenlabs")
 
 
-def _inworld_tts(sample_rate):
+def _inworld_tts(sample_rate, switches=None):
     voice = _setting("INWORLD_VOICE")  # the voice name is set in .env, never in code
     if not voice:
         raise _SettingError("INWORLD_VOICE is not set in .env")
@@ -550,10 +573,10 @@ def _inworld_tts(sample_rate):
         settings=InworldTTSService.Settings(
             model=_setting("INWORLD_MODEL", INWORLD_TTS_MODEL), voice=voice,
             delivery_mode=_setting("INWORLD_DELIVERY_MODE", INWORLD_DELIVERY_MODE)))
-    return _attach_speech_prep(service)
+    return _attach_speech_prep(service, switches=switches, voice_provider="inworld")
 
 
-def _cartesia_tts(sample_rate):
+def _cartesia_tts(sample_rate, switches=None):
     voice_id = _setting("CARTESIA_VOICE_ID")
     if not voice_id:
         raise _SettingError("CARTESIA_VOICE_ID is not set in .env")
@@ -564,30 +587,60 @@ def _cartesia_tts(sample_rate):
     service = CartesiaTTSService(
         api_key=_key(CARTESIA_KEY_NAME), sample_rate=sample_rate,
         settings=CartesiaTTSService.Settings(**options))
-    return _attach_speech_prep(service)
+    return _attach_speech_prep(service, switches=switches, voice_provider="cartesia")
 
 
 # Set when the configured voice failed to warm up for this process: the call uses ElevenLabs.
 _fallback = {"stt": False, "tts": False}
 
 
+def _served(on_served, piece, name):
+    if callable(on_served):
+        on_served(piece, name)
+
+
 def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_rate=16000,
-             filler_words=None):
-    """The speech-to-text service for STT_PROVIDER. `default_cls` and `settings_cls` are the
-    pipeline's Deepgram class and its Settings, passed in so its monkeypatches still apply.
-    `filler_words` is this call's connection setting ("true"/"false"); None reads
-    DEEPGRAM_FILLER_WORDS now (today's default: on).
-    An unknown provider name is refused (never treated as a failover). If the configured
-    provider fails to build, the call falls back to the other one when its settings are
-    present: deepgram -> ElevenLabs, ElevenLabs -> deepgram only if the Deepgram key is set.
-    One log line names the providers; otherwise the error is raised."""
+             filler_words=None, provider=None, chain=None, on_served=None, on_fallback=None):
+    """The speech-to-text service for STT_PROVIDER (or `provider`, the traffic dial's pick for
+    this call). `default_cls` and `settings_cls` are the pipeline's Deepgram class and its
+    Settings, passed in so its monkeypatches still apply. `filler_words` is this call's
+    connection setting ("true"/"false"); None reads DEEPGRAM_FILLER_WORDS now (today's
+    default: on).
+    An unknown provider name is refused (never treated as a failover). With a fallback `chain`
+    (two or more names: the traffic dial's listening chain) the names are tried in order at
+    call start and `on_fallback(piece, from, to, error)` is called for each failure. Without
+    a chain, if the configured provider fails to build, the call falls back to the other one
+    when its settings are present: deepgram -> ElevenLabs, ElevenLabs -> deepgram only if the
+    Deepgram key is set. One log line names the providers; otherwise the error is raised.
+    `on_served(piece, name)` is called with the provider that actually served."""
     from voice import slots  # lazy: voice/slots.py imports this module
-    name = stt_provider()
+    name = (provider or stt_provider()).lower()
+    names = [n.strip().lower() for n in (chain or []) if n and n.strip()]
+    if names and names[0] != name:
+        names = [name] + [n for n in names if n != name]
+    if len(names) > 1:
+        for i, candidate in enumerate(names):
+            slot = slots.listening(candidate)  # unknown provider name refused here
+            try:
+                service = slot.build(sample_rate=sample_rate, default_cls=default_cls,
+                                     settings_cls=settings_cls, key_name=key_name,
+                                     filler_words=filler_words)
+            except Exception as error:
+                if isinstance(error, _SettingError) or i == len(names) - 1:
+                    raise
+                _log_failover("STT", candidate, names[i + 1], error)
+                if callable(on_fallback):
+                    on_fallback("listening", candidate, names[i + 1], error)
+                continue
+            _served(on_served, "listening", candidate)
+            return service
     slot = slots.listening(name)  # unknown provider name refused here, never a failover
     try:
-        return slot.build(sample_rate=sample_rate, default_cls=default_cls,
-                          settings_cls=settings_cls, key_name=key_name,
-                          filler_words=filler_words)
+        service = slot.build(sample_rate=sample_rate, default_cls=default_cls,
+                             settings_cls=settings_cls, key_name=key_name,
+                             filler_words=filler_words)
+        _served(on_served, "listening", name)
+        return service
     except Exception as error:
         if isinstance(error, _SettingError):
             raise
@@ -598,43 +651,99 @@ def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_r
                 sample_rate=sample_rate, default_cls=default_cls, settings_cls=settings_cls,
                 key_name=key_name, filler_words=filler_words)
             _log_failover("STT", "elevenlabs", "deepgram", error)
+            if callable(on_fallback):
+                on_fallback("listening", "elevenlabs", "deepgram", error)
+            _served(on_served, "listening", "deepgram")
             return service
         if not _elevenlabs_ready(tts=False):
             raise
         service = slots.listening("elevenlabs").build(sample_rate=sample_rate)
         _log_failover("STT", name, "elevenlabs", error)
+        if callable(on_fallback):
+            on_fallback("listening", name, "elevenlabs", error)
+        _served(on_served, "listening", "elevenlabs")
         return service
 
 
-def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE):
-    """The text-to-speech service for TTS_PROVIDER. `default_cls` is the pipeline's Kokoro
-    class and `voice` the Kokoro voice id from voice/companion.yaml. An unknown provider name
-    is refused (never treated as a failover). If the configured voice failed to warm up or
-    fails to build, the call falls back to the other one when it is available: kokoro ->
-    ElevenLabs when its settings are present, ElevenLabs -> kokoro (local, always there).
-    One log line names the providers; otherwise the error is raised."""
+def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE, provider=None, chain=None,
+             switches=None, log=None, wait_s=None, on_served=None, on_fallback=None):
+    """The text-to-speech service for TTS_PROVIDER (or `provider`, the traffic dial's pick for
+    this call). `default_cls` is the pipeline's Kokoro class and `voice` the Kokoro voice id
+    from voice/companion.yaml. `switches` is this call's resolved switch plan (breaths, tags)
+    bound to the speech step (None = the TTS_BREATHS_ENABLED / TTS_TAGS_ENABLED settings).
+    An unknown provider name is refused (never treated as a failover). With a fallback `chain`
+    (two or more names: the traffic dial's voice chain, e.g. cartesia -> inworld) every
+    provider in the chain is built and kept warm, and the call speaks through a FailoverVoice
+    (voice/traffic.py) that moves to the next provider mid-call when the serving one stops;
+    `log` is the call's ProviderLog and `wait_s` the no-sound time before a fallback.
+    Without a chain, if the configured voice failed to warm up or fails to build, the call
+    falls back to the other one when it is available: kokoro -> ElevenLabs when its settings
+    are present, ElevenLabs -> kokoro (local, always there). One log line names the
+    providers; otherwise the error is raised. `on_served(piece, name)` is called with the
+    provider that actually served."""
     from voice import slots  # lazy: voice/slots.py imports this module
-    name = tts_provider()
+    name = (provider or tts_provider()).lower()
+    names = [n.strip().lower() for n in (chain or []) if n and n.strip()]
+    if names and names[0] != name:
+        names = [name] + [n for n in names if n != name]
+    if len(names) > 1:
+        built, built_names, errors = [], [], []
+        for i, candidate in enumerate(names):
+            slot = slots.voice(candidate)  # unknown provider name refused here
+            try:
+                service = slot.build(sample_rate=sample_rate, default_cls=default_cls,
+                                     voice=voice, switches=switches)
+            except Exception as error:
+                if isinstance(error, _SettingError):
+                    raise
+                errors.append(error)
+                if not built_names and i + 1 < len(names):
+                    _log_failover("TTS", candidate, names[i + 1], error)
+                    if callable(on_fallback):
+                        on_fallback("voice", candidate, names[i + 1], error)
+                continue
+            built.append(service)
+            built_names.append(candidate)
+        if not built:
+            raise errors[-1]
+        _served(on_served, "voice", built_names[0])
+        if len(built) == 1:
+            return built[0]
+        from voice import traffic  # lazy: voice/traffic.py imports nothing from here
+        return traffic.FailoverVoice(built, built_names, log=log, wait_s=wait_s)
     slot = slots.voice(name)  # unknown provider name refused here, never a failover
     try:
         if name == "kokoro" and _fallback["tts"]:
             # Kokoro failed to warm up this process: this call's voice is ElevenLabs.
-            return slots.voice("elevenlabs").build(
-                sample_rate=sample_rate, default_cls=default_cls, voice=voice)
-        return slot.build(sample_rate=sample_rate, default_cls=default_cls, voice=voice)
+            service = slots.voice("elevenlabs").build(
+                sample_rate=sample_rate, default_cls=default_cls, voice=voice,
+                switches=switches)
+            _served(on_served, "voice", "elevenlabs")
+            return service
+        service = slot.build(sample_rate=sample_rate, default_cls=default_cls, voice=voice,
+                             switches=switches)
+        _served(on_served, "voice", name)
+        return service
     except Exception as error:
         if isinstance(error, _SettingError):
             raise
         if name == "elevenlabs" or name in HOSTED_TTS or _fallback["tts"]:
             service = slots.voice("kokoro").build(
-                sample_rate=sample_rate, default_cls=default_cls, voice=voice)
+                sample_rate=sample_rate, default_cls=default_cls, voice=voice,
+                switches=switches)
             _log_failover("TTS", name if name != "kokoro" else "elevenlabs", "kokoro", error)
+            if callable(on_fallback):
+                on_fallback("voice", name if name != "kokoro" else "elevenlabs", "kokoro", error)
+            _served(on_served, "voice", "kokoro")
             return service
         if not _elevenlabs_ready(tts=True):
             raise
         service = slots.voice("elevenlabs").build(
-            sample_rate=sample_rate, default_cls=default_cls, voice=voice)
+            sample_rate=sample_rate, default_cls=default_cls, voice=voice, switches=switches)
         _log_failover("TTS", name, "elevenlabs", error)
+        if callable(on_fallback):
+            on_fallback("voice", name, "elevenlabs", error)
+        _served(on_served, "voice", "elevenlabs")
         return service
 
 

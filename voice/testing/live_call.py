@@ -269,7 +269,8 @@ class _Mic:
         return chunk
 
 
-def make_app(context=None, session_factory=None, postcall=True, tap=None, on_finished=None):
+def make_app(context=None, session_factory=None, postcall=True, tap=None, on_finished=None,
+             resident_id=None, traffic=None):
     """The page and its socket. `session_factory` (a callable returning a voice.session
     CallSession) is given only for a live call with a resident and call row: with it, every
     finished turn and director move is saved as it happens, the call's row is closed when the
@@ -347,7 +348,7 @@ def make_app(context=None, session_factory=None, postcall=True, tap=None, on_fin
             reply = await pipeline.respond(
                 microphone, speaker, companion_context=ctx, stop=stop, log=log,
                 on_flag=session.on_flag if session is not None else None, opening=OPENING,
-                on_interrupt=interrupt)
+                on_interrupt=interrupt, resident_id=resident_id, traffic=traffic)
         except pipeline.BrainFailed as failed:
             reply = failed.reply
         except Exception as error:  # never send a key to the page: scrubbed message only
@@ -450,7 +451,7 @@ def main(argv=None):
             server.should_exit = True
 
     app = make_app(context, session_factory=session_factory, postcall=not args.no_postcall,
-                   tap=tap, on_finished=on_finished)
+                   tap=tap, on_finished=on_finished, resident_id=args.resident)
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=args.port,
                                            log_level="warning"))
     server.run()

@@ -64,6 +64,7 @@ from voice import providers
 from voice import slots
 from voice import style as style_mod
 from voice import tags as tags_mod
+from voice import traffic as traffic_mod
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
@@ -78,6 +79,10 @@ BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send t
 FIREWORKS_MODEL = "fireworks_ai/accounts/fireworks/models/gpt-oss-20b"
 FIREWORKS_URL = "https://api.fireworks.ai/inference/v1"  # fixed, like BRAIN_URL
 FIREWORKS_KEY_NAME = "FIREWORKS_API_KEY"
+GROQ_KEY_NAME = "GROQ_API_KEY"
+# The key name each brain provider reads (names only, never values): the traffic dial's brain
+# fallback chain and a dial pick use these; the primary keeps the key name respond() was given.
+BRAIN_KEY_NAMES = {"groq": GROQ_KEY_NAME, "fireworks": FIREWORKS_KEY_NAME}
 
 
 def _setting(name, default):
@@ -253,10 +258,12 @@ class CallLog:
     on_update(row) is called when a saved turn changes after it was written (interrupted).
     Times are whole milliseconds from the call's start."""
 
-    def __init__(self, on_turn=None, on_move=None, start=None, first_turn=1, on_update=None):
+    def __init__(self, on_turn=None, on_move=None, start=None, first_turn=1, on_update=None,
+                 traffic=None):
         self.start = time.monotonic() if start is None else start
         self.turns = []
         self.moves = []
+        self.traffic = traffic  # the call's traffic.CallPlan (who served what), or None
         self.on_turn = on_turn
         self.on_move = on_move
         self.on_update = on_update  # callable(row) when a saved turn is marked interrupted
@@ -461,10 +468,11 @@ class Brain(FrameProcessor):
     is awaited with (finding, turn_no, quote, script) so the caller can save the alert."""
 
     def __init__(self, context, key_name="GROQ_API_KEY", on_flag=None, companion_context=None,
-                 log=None):
+                 log=None, traffic=None):
         super().__init__()
         self._context = context
         self._key_name = key_name
+        self._traffic = traffic  # the call's traffic.CallPlan: brain chain and tags switch
         self._on_flag = on_flag
         self._companion_context = companion_context  # load_context dict, or None (no brief)
         self._log = log  # CallLog for a saved call, or None
@@ -647,7 +655,14 @@ class Brain(FrameProcessor):
         line = style_mod.style_line()  # SPEAKING_STYLE=natural adds one short line; off = ""
         if line:
             system = PROMPT + "\n\n" + line
-        tag_block = tags_mod.prompt_block()  # "" unless TTS_TAGS_ENABLED is on and the voice has sounds
+        plan = self._traffic
+        if plan is not None:
+            # the call's own tags switch and voice (traffic dial): no prompt block when off
+            tag_block = tags_mod.prompt_block(
+                table=tags_mod.active_table(plan.providers["voice"]),
+                enabled=plan.switches["tags"])
+        else:  # "" unless TTS_TAGS_ENABLED is on and the voice has sounds
+            tag_block = tags_mod.prompt_block()
         if tag_block:
             system = system + "\n\n" + tag_block
         if self._companion_context is not None:
@@ -664,10 +679,42 @@ class Brain(FrameProcessor):
                       + "\n\n" + brief_mod.REPLY_IN_HER_LANGUAGE)
         asked = await OpenAILLMAdapter().get_llm_invocation_params(
             LLMContext(messages), system_instruction=system, convert_developer_to_user=False)
-        if self._key_name != FIREWORKS_KEY_NAME:
-            await _pace.take()  # Groq's free limits only
-        slot = slots.brain("fireworks" if self._key_name == FIREWORKS_KEY_NAME else "groq")
-        return await slot.complete(asked["messages"], key_name=self._key_name)
+        if plan is None:  # no traffic plan (unit tests, the recorded replay): today's path
+            if self._key_name != FIREWORKS_KEY_NAME:
+                await _pace.take()  # Groq's free limits only
+            slot = slots.brain("fireworks" if self._key_name == FIREWORKS_KEY_NAME else "groq")
+            return await slot.complete(asked["messages"], key_name=self._key_name)
+        return await self._complete_with(asked["messages"], plan)
+
+    def _brain_key(self, provider, plan):
+        """The key name for `provider` on this call: the key name respond() was given when it
+        belongs to that provider (keeps test key names working), else the provider's own."""
+        implied = "fireworks" if self._key_name == FIREWORKS_KEY_NAME else "groq"
+        return self._key_name if provider == implied else BRAIN_KEY_NAMES[provider]
+
+    async def _complete_with(self, messages, plan):
+        """The brain chain (traffic dial): the call's brain provider first, then each fallback
+        in order. A provider that fails or is too slow moves to the next within the same
+        reply deadline; every move is logged in the provider log. Numbers and choices are
+        plain code: no model picks a provider."""
+        chain = plan.chain("brain")
+        for i, provider in enumerate(chain):
+            key_name = self._brain_key(provider, plan)
+            if provider == "groq":
+                await _pace.take()  # Groq's free limits only
+            try:
+                text = await slots.brain(provider).complete(messages, key_name=key_name)
+            except Exception as error:
+                if i == len(chain) - 1:
+                    raise
+                nxt = chain[i + 1]
+                logger.warning(f"brain provider {provider} failed; falling back to {nxt} "
+                               f"({type(error).__name__})")
+                plan.log.fallback("brain", provider, nxt, type(error).__name__)
+                continue
+            plan.log.served("brain", provider)
+            return text
+        raise AssertionError("unreachable: the chain always has a provider")
 
 
 class Gate(FrameProcessor):
@@ -953,10 +1000,23 @@ def flag_writer(conn, call_id, resident_id):
 
 
 def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_context=None,
-           log=None, clips=None, on_interrupt=None):
-    """The processors in order, and the three that remember what happened."""
+           log=None, clips=None, on_interrupt=None, traffic=None, resident_id=None):
+    """The processors in order, and the three that remember what happened.
+    `traffic` is the call's traffic.CallPlan or a test-override dict (voice/traffic.py);
+    None builds the plan from the settings for `resident_id`. With every traffic setting
+    unset the plan is today's provider per piece, no fallback, today's switch values."""
+    plan = (traffic if isinstance(traffic, traffic_mod.CallPlan)
+            else traffic_mod.plan_for(resident_id, overrides=traffic))
+
+    def on_fallback(piece, frm, to, error):
+        plan.log.fallback(piece, frm, to, type(error).__name__)
+
     stt = providers.make_stt(default_cls=Deepgram, settings_cls=DeepgramSTTService.Settings,
-                             key_name=stt_key_name, sample_rate=SAMPLE_RATE)
+                             key_name=stt_key_name, sample_rate=SAMPLE_RATE,
+                             filler_words="true" if plan.switches["filler_words"] else "false",
+                             provider=plan.providers["listening"],
+                             chain=plan.chains["listening"],
+                             on_served=plan.log.served, on_fallback=on_fallback)
     longest = _setting_seconds("LONGEST_PAUSE_S", LONGEST_PAUSE_S)
     style_mod.style_line()  # refuse an unknown SPEAKING_STYLE at startup, not mid-call
     turn = sure_turn(LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=longest)),
@@ -967,8 +1027,13 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_contex
         user_turn_strategies=UserTurnStrategies(
             stop=[TurnAnalyzerUserTurnStopStrategy(turn_analyzer=turn)])))
     ears, mouth = Ears(log), Mouth(speaker, on_interrupt)
-    voice = providers.make_tts(default_cls=KokoroTTSService, voice=VOICE)
-    brain = Brain(context, brain_key_name, on_flag, companion_context=companion_context, log=log)
+    voice = providers.make_tts(default_cls=KokoroTTSService, voice=VOICE,
+                               provider=plan.providers["voice"], chain=plan.chains["voice"],
+                               switches=plan.switches, log=plan.log,
+                               wait_s=plan.wait_ms / 1000, on_served=plan.log.served,
+                               on_fallback=on_fallback)
+    brain = Brain(context, brain_key_name, on_flag, companion_context=companion_context, log=log,
+                  traffic=plan)
     chain = [stt, ears, heard_by, brain, voice, Gate()]
     if clips:
         chain.append(Thinker(clips))
@@ -981,7 +1046,8 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_contex
 
 async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
                   brain_key_name="GROQ_API_KEY", on_flag=None, companion_context=None,
-                  stop=None, log=None, opening=None, on_interrupt=None):
+                  stop=None, log=None, opening=None, on_interrupt=None, resident_id=None,
+                  traffic=None):
     """Listens until she has had her answer. Takes the keys' names, never their values.
     `on_flag` is awaited when the live guardrails fire, to save the alert and event.
     `companion_context` is a load_context dict: with it the brain sends the prompt plus her
@@ -993,7 +1059,11 @@ async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
     `opening` is a line the companion says first, before she has spoken (a phone call starts
     with the caller greeting); it is spoken as an assistant turn with no director move.
     `on_interrupt` is called (no arguments) when she starts speaking while the companion's
-    voice is still playing, so the speaker can drop what it has queued."""
+    voice is still playing, so the speaker can drop what it has queued.
+    `resident_id` picks this resident's sticky traffic-dial assignment (voice/traffic.py);
+    `traffic` is a traffic.CallPlan or a test-override dict such as {"voice": "inworld",
+    "breaths": True}. With every TRAFFIC_* setting unset the plan is today's provider per
+    piece, no fallback and today's switch values. The plan is attached to `log.traffic`."""
     _quiet_logs()
     if os.environ.get("BRAIN_PROVIDER") == "fireworks":
         brain_key_name = FIREWORKS_KEY_NAME
@@ -1006,7 +1076,11 @@ async def respond(microphone, speaker, stt_key_name="DEEPGRAM_API_KEY",
         except Exception as error:
             logger.warning(f"thinking sounds off: {_scrubbed(f'{type(error).__name__}: {error}')}")
     pipeline, ears, brain, mouth = _build(speaker, stt_key_name, brain_key_name, on_flag,
-                                          companion_context, log, clips, on_interrupt)
+                                          companion_context, log, clips, on_interrupt,
+                                          traffic, resident_id)
+    plan = brain._traffic
+    if log is not None:
+        log.traffic = plan  # the call's provider log, for the score line and the provider log
     worker = PipelineWorker(pipeline, enable_rtvi=False,
                             params=PipelineParams(audio_in_sample_rate=SAMPLE_RATE))
     started, errors = asyncio.Event(), []
