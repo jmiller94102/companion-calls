@@ -697,7 +697,7 @@ def test_two_calls_at_once_with_different_switches_each_get_their_own(monkeypatc
                                     transform_b(reply, "sentence"))
 
     out_a, out_b = asyncio.run(both())
-    assert "[breathe]" in out_a and "[breathe]" not in out_b  # breaths on for A only
+    assert "[takes a breath in]" in out_a and "[takes a breath in]" not in out_b  # breaths on for A only
     assert "[sigh]" in out_b  # tags on for B: the brain's neutral tag is translated
     # (with breaths on the breath step translates the chunk's tags too, the documented rule)
     assert "[sigh]" in out_a
@@ -725,7 +725,7 @@ def test_a_breaths_switch_alone_never_turns_tags_on_and_off_changes_nothing(monk
     transform_on = [fn for kind, fn in on._text_transforms if kind == "*"][0]
     transform_off = [fn for kind, fn in off._text_transforms if kind == "*"][0]
     out_on = asyncio.run(transform_on(reply, "sentence"))
-    assert "[breathe]" in out_on
+    assert "[takes a breath in]" in out_on
     assert asyncio.run(transform_off(reply, "sentence")) == reply  # both off: unchanged
 
 

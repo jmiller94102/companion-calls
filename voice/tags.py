@@ -66,6 +66,11 @@ CHECKED = "2026-12-20"
 # sparingly. The docs were still checked on 2026-12-20 (Cell.checked).
 INWORLD_HEARD = ("confirmed by ear 2026-12-21: JM's scan of 44 clips heard the sound, "
                  "never read aloud; stretches the sentence — use sparingly")
+# The Inworld breath cell (breath markup 06, 2026-12-21): the docs' [breathe] measured as a
+# fading exhale and JM heard it as a sigh; the free-form "[takes a breath in]" (probe clip 06)
+# was voiced as a short breath in and JM kept it by ear (bench/breath-placement-v3/scores.md).
+INWORLD_BREATH_IN = ("JM's ear 2026-12-21: clip 06 heard as breathing in (0.90 s / 0.82 s voiced "
+                     "in the probe); free-form, not a documented tag")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -120,10 +125,11 @@ _INWORLD = TagTable(
     key="inworld-tts-2", voice="inworld", model="inworld-tts-2",
     docs=(_INWORLD_MARKUPS, _INWORLD_PAUSES),
     cells={
-        "breath": Cell("[breathe]", f"{_INWORLD_MARKUPS} — [breathe] is in the recognized "
-                       "non-verbal list and among the six most reliable tags", INWORLD_HEARD),
-        "deep breath": _dropped(f"{_INWORLD_MARKUPS} — no deep-breath tag; [breathe] is the "
-                                "only breath sound"),
+        "breath": Cell("[takes a breath in]", f"{_INWORLD_MARKUPS} — free-form instruction, not "
+                       "a documented tag; JM picked it by ear (breath markup 06, 2026-12-21) as "
+                       "a short breath in", INWORLD_BREATH_IN),
+        "deep breath": _dropped(f"{_INWORLD_MARKUPS} — no deep-breath tag; [takes a breath in] "
+                                "is the only breath sound"),
         "sigh": Cell("[sigh]", f"{_INWORLD_MARKUPS} — recognized non-verbal, one of the six "
                      "most reliable", INWORLD_HEARD),
         "chuckle": Cell("[chuckle]", f"{_INWORLD_MARKUPS} — in the recognized non-verbal list "
