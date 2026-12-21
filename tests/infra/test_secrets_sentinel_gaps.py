@@ -22,7 +22,7 @@ VALUE_WORDS = {"secret", "secrets", "token", "password", "passwd", "credential",
 # Key names that run under the sentinel in a scenario below rather than in a test_*.py check
 # the locked sentinel picks up.
 EXERCISED_HERE = {"FIREWORKS_API_KEY", "ELEVENLABS_API_KEY", "INWORLD_API_KEY",
-                  "CARTESIA_API_KEY"}
+                  "CARTESIA_API_KEY", "TWILIO_AUTH_TOKEN"}
 
 
 def key_like_params(source):
@@ -196,6 +196,41 @@ def test_the_hosted_tts_branches_run_under_the_sentinel_and_never_print_their_ke
                       "inworld_failover": "FakeKokoro", "cartesia_failover": "FakeKokoro"}
     leaked = [n for n, value in sentinels.items() if value in out]
     assert leaked == [], f"the hosted TTS branches printed the value of {leaked}"
+
+
+def test_the_twilio_phone_bridge_runs_under_the_sentinel_and_never_prints_its_token():
+    if not (ROOT / "voice/testing/phone_call.py").exists():
+        return  # the Twilio phone bridge arrives with branch phone-bridge; then this runs
+    sentinel = "SENTINEL-phone-token-not-real-echo"
+    script = (
+        "import asyncio, sys\n"
+        "sys.path.insert(0, '.')\n"
+        "import tests.infra.secrets_plugin  # noqa: forced network failure, keys echoed\n"
+        "import httpx\n"
+        "from voice.testing import phone_call\n"
+        "async def main():\n"
+        "    env = {'TWILIO_ACCOUNT_SID': 'AC' + '0' * 32,\n"
+        "           'TWILIO_AUTH_TOKEN': 'SENTINEL-phone-token-not-real-echo',\n"
+        "           'TWILIO_FROM_NUMBER': '+15550100001', 'TWILIO_TO_NUMBER': '+15550100002',\n"
+        "           'TWILIO_PUBLIC_URL': 'https://demo-tunnel.example.test'}\n"
+        "    def handler(request):\n"
+        "        return httpx.Response(401, text='bad credentials for ' + env['TWILIO_AUTH_TOKEN'])\n"
+        "    try:\n"
+        "        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:\n"
+        "            await phone_call.place_call(client=c, environ=env)\n"
+        "    except phone_call.CallFailed as e:\n"
+        "        print('REFUSED', e)\n"
+        "    try:\n"
+        "        await phone_call.place_call(environ={'TWILIO_ACCOUNT_SID': 'AC'})\n"
+        "    except phone_call.MissingSettings as e:\n"
+        "        print('MISSING', e)\n"
+        "asyncio.run(main())\n"
+    )
+    r = subprocess.run([sys.executable, "-c", script], cwd=ROOT, capture_output=True, text=True,
+                       timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0 and "REFUSED" in out and "MISSING" in out
+    assert sentinel not in out and "***" in out
 
 
 def test_compound_key_parameter_names_are_caught():

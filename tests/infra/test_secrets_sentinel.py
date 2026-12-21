@@ -16,13 +16,15 @@ COVERED = {"scripts/split_speakers.py": "tests/golden/test_13_deepgram.py",
            "voice/stt.py": "tests/voice/test_a1_golden_transcript.py",
            "voice/testing/replay_call.py": "tests/voice/test_a2_replay_key.py",
            "voice/providers.py": "tests/voice/test_a10_settings.py",
-           "voice/pipeline.py": "tests/voice/test_a3_latency.py"}
+           "voice/pipeline.py": "tests/voice/test_a3_latency.py",
+           "voice/testing/phone_call.py": "tests/voice/test_x_phone_call.py"}
 # Checks that name a key but call a fake model and never touch the network, so the forced
 # network failure cannot fail them. They use a made-up value and print nothing real. Each
 # one is listed by hand, and the product file it covers must still have a networked check.
 FAKE_MODEL_CHECKS = {"tests/voice/test_a3_fireworks.py", "tests/voice/test_a9_empathy.py",
                      "tests/voice/test_a10_settings.py",
-                     "tests/voice/test_x_hosted_tts_slots.py"}
+                     "tests/voice/test_x_hosted_tts_slots.py",
+                     "tests/voice/test_x_phone_call.py"}
 # A check whose live test needs a golden fixture that is not in this checkout (purged fixtures,
 # DECISIONS 2026-12-20): while the named fixture file is missing the check skips its live test
 # with this reason and the sentinel accepts that one skip instead of a forced network failure.
