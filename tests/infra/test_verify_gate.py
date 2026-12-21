@@ -111,7 +111,7 @@ def test_several_areas_run_together():
 
 def test_shared_and_risky_files_force_the_full_suite():
     for path in ["db/contract.py", "db/schema.sql", "db/seed/build_seed.py",
-                 "tests/conftest.py", "Makefile", "pytest.ini", "requirements.lock",
+                 "tests/journeys/conftest.py", "Makefile", "pytest.ini", "requirements.lock",
                  "scripts/check_run.py", "scripts/hook-gate.sh",
                  "scripts/install-hooks.sh", "scripts/progress.py",
                  "scripts/secrets_scan.py", ".claude/skills/verify/SKILL.md",
@@ -122,13 +122,17 @@ def test_shared_and_risky_files_force_the_full_suite():
 
 
 def test_integrity_and_verify_gate_scripts_run_the_base_gate_not_the_full_suite():
-    # JM 2026-12-20: the base gate already runs the tests that cover these two scripts.
-    for path in ["scripts/integrity.py", "scripts/verify_gate.py"]:
+    # JM 2026-12-20: the base gate already runs the tests that cover these scripts, and the
+    # root tests, tests/infra and tests/contract import tests/conftest.py.
+    for path in ["scripts/integrity.py", "scripts/verify_gate.py", "tests/conftest.py",
+                 "conftest.py"]:
         p = plan([path])
         assert not p["full"] and p["targets"] == [] and p["web"] == "none", path
         assert any(path in note and "base gate" in note for note in p["notes"]), p["notes"]
     # another changed area in the same commit still runs its area tests
     p = plan(["scripts/integrity.py", "tests/voice/test_a3_latency.py"])
+    assert not p["full"] and p["targets"] == ["verify-voice"]
+    p = plan(["tests/conftest.py", "tests/voice/test_a3_latency.py"])
     assert not p["full"] and p["targets"] == ["verify-voice"]
 
 
