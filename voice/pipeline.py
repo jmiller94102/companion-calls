@@ -62,6 +62,7 @@ from voice import guardrails
 from voice import providers
 from voice import slots
 from voice import style as style_mod
+from voice import tags as tags_mod
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
@@ -605,6 +606,9 @@ class Brain(FrameProcessor):
         line = style_mod.style_line()  # SPEAKING_STYLE=natural adds one short line; off = ""
         if line:
             system = PROMPT + "\n\n" + line
+        tag_block = tags_mod.prompt_block()  # "" unless TTS_TAGS_ENABLED is on and the voice has sounds
+        if tag_block:
+            system = system + "\n\n" + tag_block
         if self._companion_context is not None:
             # The good-sample brain: her memory and at most one gentle intention, chosen by
             # plain code (voice/director.py, voice/missions.py, voice/brief.py). Without a
