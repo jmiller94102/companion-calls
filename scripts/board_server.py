@@ -4,9 +4,14 @@
 BOARD_ROOT is the folder that holds the worktrees; BOARD_PORT defaults to 8765."""
 import functools
 import http.server
+import json
 import os
 import re
 import urllib.parse
+
+# Tonight's local sprint (companion-fresh / companion-fresh-main), built live per request by
+# board_tonight.collect() from git state, progress JSON and bench timings. Not a file on disk.
+TONIGHT = "/companion/board/tonight.json"
 
 ALLOWED = re.compile(
     r"/companion/board/(index\.html)?"
@@ -16,11 +21,19 @@ ALLOWED = re.compile(
 
 
 class BoardOnly(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Progress files are rewritten every few seconds; never let a browser or proxy keep
+        # an old copy and show a stale board.
+        self.send_header("Cache-Control", "no-store, must-revalidate")
+        super().end_headers()
+
     def send_head(self):
         path = urllib.parse.unquote(self.path.split("?", 1)[0].split("#", 1)[0])
         if any(part.startswith(".") for part in path.split("/")):
             self.send_error(403, "Refused")
             return None
+        if path == TONIGHT:
+            return self._tonight(self.command == "HEAD")
         if not ALLOWED.fullmatch(path):
             self.send_error(404, "Not served")
             return None
@@ -34,6 +47,20 @@ class BoardOnly(http.server.SimpleHTTPRequestHandler):
             return None
         self.path = "/" + relative  # serve exactly the allowed file, never a directory
         return super().send_head()
+
+    def _tonight(self, head_only):
+        try:
+            import board_tonight
+            body = json.dumps(board_tonight.collect(self.directory)).encode("utf-8")
+        except Exception as exc:  # a half-written repo file must not take the board down
+            body = json.dumps({"error": "tonight status unavailable", "detail": str(exc)[:200]}).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if not head_only:
+            self.wfile.write(body)
+        return None
 
     def list_directory(self, path):
         self.send_error(403, "Refused")

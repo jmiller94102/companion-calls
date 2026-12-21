@@ -1,0 +1,46 @@
+{
+  "sprint": "Dec 20, 2026 — local-only expressive voice sprint in companion-fresh (branch voice-test-baseline, base 40b3378). Nothing pushed.",
+  "line9_candidates": "side-session-notes/line9-candidates.md",
+  "plan_file": "Every Voice Heard staged development plan.md",
+  "plan_on_board": [
+    "Baseline and safety net",
+    "Tag language and translation tables",
+    "Settings and plug-in slots",
+    "Expressive voice test (Inworld vs Cartesia)"
+  ],
+  "picks": [
+    {"provider": "Inworld", "voice": "Serena", "script_name": "Serena", "confirmed": true, "why": "soft, nurturing, gentle; calm and warm — confirmed by JM 2026-12-20"},
+    {"provider": "Cartesia", "voice": "Rory - Maternal Vibe", "script_name": "Rory", "confirmed": true, "why": "calm, nurturing, warm and reassuring — confirmed by JM 2026-12-20"},
+    {"provider": "Fireworks brain", "voice": "deepseek-v4p1-flash-1214", "script_name": "deepseek-v4p1-flash-1214", "confirmed": true, "why": "JM's pick 2026-12-20 from bench/fireworks/brain_check.json: matches the current brain on speed and is a touch shorter"}
+  ],
+  "lane_notes": {
+    "inworld": "line 9 (candidate A) re-recorded: plain + directed",
+    "cartesia": "line 9 (candidate A) re-recorded: plain; speed (generation_config.speed) being wired by the cartesia-speed session"
+  },
+  "extra_backlog": [
+    {"id": "tag-translator", "title": "Tag translator + brain told about tags", "where": "plan · Tag language and translation tables",
+     "headline": "Not started · waits on the voice slot interface",
+     "waiting_on": "Settings and plug-in slots (voice slot interface)",
+     "details": ["Turns the neutral tag list into each voice's native markup and tells the brain which tags it may use."]}
+  ],
+  "waiting_on_jm": [
+    {"title": "Fireworks reply scoring", "from": "Fireworks lane",
+     "closed": true,
+     "closed_text": "Skipped by JM — brain model chosen from machine measurements; no human scores",
+     "closed_at": "2026-12-21T04:31:00Z",
+     "text": "JM chose 'Skip — the pick is made' on 2026-12-20: the brain model (deepseek-v4p1-flash-1214) was chosen from the machine measurements in bench/fireworks/NOTES.md and brain_check.json; the blind 1–5 sheet (bench/fireworks/blind/rating-sheet.md) is not needed."},
+    {"title": "Inworld tag-check listening", "from": "Inworld tag check",
+     "text": "Blind-listen to the 44 tag-check clips against their plain counterparts (Clip 01–44, naturalness 1–5 and whether the tag was read aloud) in companion-fresh/bench/inworld/tagcheck/rating-sheet.md; answer-key.md maps clips to tags. Report by filling rating-sheet.md, or save the lines 'Clip 01: 4, no, breathe' to companion-fresh/bench/inworld/tagcheck/scores.md — the card moves to Done when that file exists.",
+     "note": "JM: remind me later (asked 20:45)",
+     "done_when_file": "companion-fresh/bench/inworld/tagcheck/scores.md",
+     "done_text": "Tag-check scores received: companion-fresh/bench/inworld/tagcheck/scores.md"}
+  ],
+  "notes": [
+    "JM confirmed the voice picks on 2026-12-20: Inworld Serena, Cartesia Rory - Maternal Vibe; Fireworks brain pick: deepseek-v4p1-flash-1214. Clips listening is done.",
+    "JM picked line 9 candidate A (neighbour's tomatoes); it is re-recorded on Inworld (plain + directed) and Cartesia (plain).",
+    "Parallel workstreams started 20:0x PT: tag-tables, inworld-tagcheck, cartesia-speed, settings-slots; status read from their files each refresh.",
+    "Backlog cards come from the 'Epics and dependencies' table of the staged development plan, minus the epics already on the board.",
+    "The orchestrator session coordinates tonight's sprint and is not developing.",
+    "Earlier buildathon cards (companion, companion-voice, companion-sim, companion-dash, Dec 17–19) are archived behind the toggle."
+  ]
+}

@@ -5,37 +5,76 @@
 <title>Companion calls: build board</title>
 <style>
   body { font: 14px system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
-  header { padding: 10px 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-  #mode { padding: 6px 12px; border-radius: 6px; font-weight: 700; color: #fff; }
+  header { padding: 10px 16px 6px; }
+  .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .top h1 { font-size: 17px; margin: 0; }
+  #mode { padding: 4px 10px; border-radius: 6px; font-weight: 700; color: #fff; font-size: 12px; }
   .fake { background: #c62828; } .sim { background: #b26a00; } .live { background: #2e7d32; }
   .mixed, .unset { background: #555; }
-  #sessions { display: flex; gap: 8px; flex-wrap: wrap; }
+  #archive-toggle { margin-left: auto; font-size: 12px; color: #555; cursor: pointer; }
+  #archive-toggle[hidden] { display: none; }
+  #tonight-head { margin-top: 6px; font-size: 13px; }
+  #tonight-head .picks { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .pick { background: #fff; border-radius: 6px; padding: 2px 8px; border-left: 4px solid #455a64; font-size: 12px; }
+  .legend { color: #666; font-size: 12px; margin-top: 4px; }
+  #sessions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
   .sess { padding: 4px 8px; border-radius: 6px; background: #fff; border-left: 6px solid; }
-  #now { margin: 6px 0; font-size: 15px; }
+  #now { margin: 6px 0 2px; font-size: 14px; }
   .sess.stuck { outline: 2px solid #c62828; }
-  main { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 16px; }
+  main { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 8px 16px 0; }
   .col { background: #ebebe8; border-radius: 8px; padding: 8px; min-height: 120px; }
-  .col h2 { font-size: 13px; text-transform: uppercase; margin: 0 0 8px; }
+  .col h2 { font-size: 12px; text-transform: uppercase; margin: 0 0 8px; letter-spacing: .02em; }
   .card { background: #fff; border-radius: 6px; padding: 8px; margin-bottom: 8px; border-left: 6px solid; }
   .card.stuck { background: #fdecea; }
   .card small { color: #666; display: block; }
   .flag { color: #c62828; font-weight: 700; }
+  .stale { opacity: .55; filter: grayscale(1); }
+  .stale-tag { color: #8a5a00; font-weight: 700; }
+  /* tonight cards: title, one-line state, waiting on, updated; stats live in details/Recordings */
+  .card.t-card { padding: 9px 10px; }
+  .c-title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .c-title b { font-size: 13.5px; }
+  .t-badge { display: inline-block; padding: 1px 6px; border-radius: 9px; font-size: 10px; font-weight: 700; color: #fff; }
+  .t-badge.in_progress { background: #b26a00; } .t-badge.blocked { background: #c62828; }
+  .t-badge.done { background: #2e7d32; } .t-badge.backlog { background: #78909c; }
+  .t-badge.reviewing { background: #1565c0; } .t-badge.verifying { background: #1565c0; }
+  .tag-wait { font-size: 10px; font-weight: 700; color: #c62828; border: 1px solid #c62828; border-radius: 9px; padding: 0 5px; }
+  .c-line { margin-top: 3px; }
+  .c-wait { margin-top: 3px; color: #8a1c1c; font-size: 12.5px; }
+  .c-meta { margin-top: 4px; color: #777; font-size: 11.5px; }
+  .card details { margin-top: 5px; font-size: 12px; }
+  .card details summary { cursor: pointer; color: #555; }
+  .card details .d { margin-top: 4px; color: #444; }
+  .card.archived { opacity: .8; }
+  .card.closed .c-line { text-decoration: line-through; color: #555; }
+  .card.closed .c-title b { color: #555; }
   section { padding: 12px 16px; }
   pre { white-space: pre-wrap; background: #fff; padding: 8px; border-radius: 6px; }
+  #recordings[hidden] { display: none; }
+  #recordings details { background: #fff; border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; }
+  #recordings table { border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  #recordings td, #recordings th { text-align: left; padding: 2px 12px 2px 0; border-bottom: 1px solid #eee; }
 </style>
 </head>
 <body>
 <header>
-  <div id="mode" class="unset" data-testid="mode-banner">DATA MODE: loading</div>
+  <div class="top">
+    <h1>Companion calls: build board</h1>
+    <div id="mode" class="unset" data-testid="mode-banner">DATA MODE: loading</div>
+    <small id="updated"></small>
+    <label id="archive-toggle" hidden><input type="checkbox" id="show-archive"> Show earlier buildathon (Dec 17–19, archived)</label>
+  </div>
+  <div id="tonight-head" hidden></div>
   <div id="now" data-testid="now"></div>
   <div id="sessions"></div>
-  <small id="updated"></small>
 </header>
 <main id="board"></main>
+<section id="recordings" hidden><h2>Recordings — how long each clip takes</h2><div id="recordings-body"></div></section>
 <section><h2>Decisions</h2><div id="pending"></div><pre id="decisions">loading</pre></section>
 <script>
-// Serve the folder that holds all four worktrees:
+// Serve the folder that holds all worktrees:
 //   python3 -m http.server 8765 --bind 127.0.0.1 -d ~/python-projects/voice-companion
+// (the real server is scripts/board_server.py, which also serves /companion/board/tonight.json)
 // then open http://127.0.0.1:8765/companion/board/
 const SESSIONS = [
   { name: "0-integrator", folder: "companion",       color: "#455a64" },
@@ -44,8 +83,14 @@ const SESSIONS = [
   { name: "C-dash",       folder: "companion-dash",  color: "#00838f" },
 ];
 const COLUMNS = ["backlog", "in_progress", "verifying", "reviewing", "done", "blocked"];
-const TITLES = { backlog: "Backlog", in_progress: "In progress", verifying: "Verifying", reviewing: "Reviewing", done: "Done", blocked: "Blocked" };
+const TITLES = { backlog: "Backlog", in_progress: "In progress", verifying: "Verifying", reviewing: "Reviewing", done: "Done", blocked: "Blocked / waiting on JM" };
 const STALE_MIN = 15, MAX_ATTEMPTS = 3, REFRESH_MS = 10000;
+// A "Working on now" line or job is only shown as current while the session's heartbeat is
+// fresh; a pending decision older than 48 h is greyed and tagged stale. Never show a stale
+// line as if it were current.
+const STALE_NOW_MIN = 30, STALE_DECISION_H = 48;
+
+let showArchive = false;  // user toggle for the Dec 17–19 buildathon cards
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const minsAgo = t => t ? Math.round((Date.now() - Date.parse(t)) / 60000) : Infinity;
@@ -59,14 +104,47 @@ const reviewText = r => r === "accepted" ? "accepted by JM, not reviewed" : `rev
 
 const since = t => `since ${new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}, ${minsAgo(t)} min`;
 
+// "just now", "12 min", "3 h", "2 d"
+function age(t) {
+  const m = minsAgo(t);
+  if (!isFinite(m)) return "unknown age";
+  if (m < 1) return "just now";
+  if (m < 60) return `${m} min`;
+  if (m < 48 * 60) return `${Math.round(m / 60)} h`;
+  return `${Math.round(m / (24 * 60))} d`;
+}
+
+const heartbeatStale = st => minsAgo(st && st.heartbeat_at) > STALE_NOW_MIN;
+const staleTag = st => `<small class="stale-tag">stale: ${isFinite(minsAgo(st && st.heartbeat_at)) ? `heartbeat ${minsAgo(st.heartbeat_at)} min ago` : "no heartbeat"}</small>`;
+
 function workingNow(states) {
   const lines = [];
   for (const { s, st } of states) {
-    if (st && st.now) lines.push(`<div><b>Working on now:</b> ${esc(st.now.text)} <small>(${s.name}, ${since(st.now.since)})</small></div>`);
-    for (const job of Object.values((st && st.jobs) || {}))
-      lines.push(`<div><b>Running in the background:</b> ${esc(job.text)} <small>(${s.name}, ${since(job.since)})</small></div>`);
+    if (!st) continue;
+    const stale = heartbeatStale(st);
+    const cls = stale ? ' class="stale" data-stale="1"' : "";
+    if (st.now) lines.push(`<div${cls}><b>Working on now:</b> ${esc(st.now.text)} <small>(${s.name}, ${since(st.now.since)})</small> ${stale ? staleTag(st) : ""}</div>`);
+    for (const job of Object.values(st.jobs || {}))
+      lines.push(`<div${cls}><b>Running in the background:</b> ${esc(job.text)} <small>(${s.name}, ${since(job.since)})</small> ${stale ? staleTag(st) : ""}</div>`);
   }
   return lines.join("") || "<div><b>Working on now:</b> nothing is running</div>";
+}
+
+function tonightNow(d) {
+  const lines = [];
+  for (const s of d.sessions || []) {
+    if (s.now) lines.push(`<div><b>Working on now:</b> ${esc(s.now.text)} <small>(${esc(s.name)}, ${since(s.now.since)})</small></div>`);
+    for (const job of Object.values(s.jobs || {}))
+      lines.push(`<div><b>Running in the background:</b> ${esc(job.text)} <small>(${esc(s.name)}, ${since(job.since)})</small></div>`);
+  }
+  return lines.join("") || "<div><b>Working on now:</b> nothing is running right now — each card below says what it is waiting on</div>";
+}
+
+function pendingLine(name, d) {
+  const h = minsAgo(d.at) / 60;
+  const stale = h > STALE_DECISION_H;
+  return `<li class="${stale ? "stale" : ""}"${stale ? ' data-stale="1"' : ""}><b>${name}</b> (waiting for 0-integrator): ${esc(d.text)} ` +
+    `<small>queued ${age(d.at)} ago${stale ? ' — <span class="stale-tag">stale</span>' : ""}</small></li>`;
 }
 
 function stuckReason(state, m) {
@@ -77,22 +155,66 @@ function stuckReason(state, m) {
   return "";
 }
 
+function badge(state) {
+  const label = { in_progress: "IN PROGRESS", blocked: "BLOCKED", done: "DONE", backlog: "BACKLOG", reviewing: "REVIEWING", verifying: "VERIFYING" }[state] || String(state || "").toUpperCase();
+  return `<span class="t-badge ${esc(state)}">${esc(label)}</span>`;
+}
+
+function tonightCard(l) {
+  const details = (l.details || []).filter(Boolean);
+  const kind = l.kind === "waiting_on_jm" ? '<span class="tag-wait">WAITING ON JM</span>' : "";
+  return `<div class="card t-card ${l.closed ? "closed" : ""}" data-testid="tonight-card-${esc(l.id)}" style="border-color:${esc(l.color)}">
+    <div class="c-title"><b>${esc(l.title)}</b>${badge(l.state)}${kind}</div>
+    <div class="c-line">${esc(l.headline || "")}</div>
+    ${l.waiting_on ? `<div class="c-wait">Waiting on: ${esc(l.waiting_on)}</div>` : ""}
+    <div class="c-meta">${esc(l.where || "")}${l.meta ? " · " + esc(l.meta) : ""}${l.updated_at ? " · updated " + age(l.updated_at) + " ago" : (l.meta || l.state === "backlog" ? "" : " · no file yet")}</div>
+    ${details.length ? `<details><summary>details</summary>${details.map(d => `<div class="d">${esc(d)}</div>`).join("")}</details>` : ""}
+  </div>`;
+}
+
+function renderRecordings(d) {
+  const body = document.getElementById("recordings-body");
+  const sec = document.getElementById("recordings");
+  const recs = (d && d.recordings) || [];
+  if (!recs.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  body.innerHTML = recs.map(r => `<details data-testid="recordings-${esc(r.id)}"><summary><b>${esc(r.title)}</b> — timings for ${(r.variants || []).length} kinds of clip</summary>
+    <table><tr><th>kind of clip</th><th>lines</th><th>clips</th><th>typical wait</th><th>typical length</th><th>errors</th></tr>
+    ${(r.variants || []).map(v => `<tr><td>${esc(v.name)}</td><td>${v.lines}${r.lines_total ? ` / ${r.lines_total}` : ""}</td><td>${v.clips}</td><td>${v.median_request_sec ?? "–"} s</td><td>${v.median_audio_sec ?? "–"} s</td><td>${v.failed}</td></tr>`).join("")}
+    </table></details>`).join("");
+}
+
+function renderHead(d) {
+  const head = document.getElementById("tonight-head");
+  if (!d) { head.hidden = true; return; }
+  head.hidden = false;
+  const picks = (d.picks || []).map(p => `<span class="pick" data-testid="pick-${esc(p.provider)}"><b>${esc(p.provider)}</b>: ${esc(p.voice)}${p.in_script ? ` <small>· ${esc(p.source)}</small>` : ""}</span>`).join("");
+  head.innerHTML = `<div>${esc(d.sprint)}</div>
+    <div class="picks"><b>Picks:</b> ${picks || "none"}</div>
+    <div class="legend">Each card is one workstream: <b>state badge</b> · one-line status · what it is waiting on · updated time. Recording timings are in the Recordings section below. Old Dec 17–19 buildathon cards are behind the archive toggle at the top right.</div>`;
+}
+
 async function render() {
   const states = await Promise.all(SESSIONS.map(s =>
     getJSON(`/${s.folder}/docs/progress/${s.name}.json`).then(st => ({ s, st }))));
+  const tonight = await getJSON("/companion/board/tonight.json");
+  const live = !!(tonight && !tonight.error);
+  const archive = live ? showArchive : true;  // no tonight.json (plain static server): show old cards
   const cols = Object.fromEntries(COLUMNS.map(c => [c, []]));
+  const tcols = Object.fromEntries(COLUMNS.map(c => [c, []]));
   const chips = [], modes = new Set(), pending = [];
 
   for (const { s, st } of states) {
+    if (st) modes.add(st.data_mode || "unset");
+    if (!archive) continue;
     if (!st) { chips.push(`<span class="sess" style="border-color:${s.color}">${s.name}: no status yet</span>`); continue; }
-    modes.add(st.data_mode || "unset");
     let stuck = false;
     for (const m of st.milestones || []) {
       const why = stuckReason(st, m);
       if (why && m.id === st.current) stuck = true;
       const col = COLUMNS.includes(m.column) ? m.column : "backlog";
       const lc = m.last_check;
-      cols[col].push(`<div class="card ${why ? "stuck" : ""}" data-testid="card-${esc(m.id)}" style="border-color:${s.color}">
+      cols[col].push(`<div class="card archived ${why ? "stuck" : ""}" data-testid="card-${esc(m.id)}" style="border-color:${s.color}">
         <b>${esc(m.id)}</b> ${esc(m.title)}<small>${s.name}</small>
         ${m.id === st.current && col !== "done" ? `<small>${esc(st.activity)}</small>` : ""}
         ${lc ? `<small>check ${esc(lc.result)} (attempt ${m.attempts}), ${minsAgo(lc.at)} min ago</small>` : ""}
@@ -101,10 +223,24 @@ async function render() {
         ${m.blocker ? `<small class="flag">${esc(m.blocker)}</small>` : ""}
         ${why ? `<small class="flag" data-testid="stuck">STUCK: ${esc(why)}</small>` : ""}</div>`);
     }
-    chips.push(`<span class="sess ${stuck ? "stuck" : ""}" style="border-color:${s.color}">
-      <b>${s.name}</b> ${esc(st.current || "idle")}: ${esc(st.activity || "")}
-      <small>heartbeat ${minsAgo(st.heartbeat_at)} min ago, mode ${esc(st.data_mode)}</small></span>`);
-    for (const d of st.pending_decisions || []) pending.push(`<li><b>${s.name}</b> (waiting for 0-integrator): ${esc(d.text)}</li>`);
+    // current: null is just the session name and its activity (no "idle:" prefix); "idle" only
+    // when there is no activity either. A stale heartbeat is marked, never shown as current.
+    const staleChip = heartbeatStale(st);
+    const head = st.current ? `${esc(st.current)}: ${esc(st.activity || "")}`
+      : (st.activity ? esc(st.activity) : "idle");
+    chips.push(`<span class="sess ${stuck ? "stuck" : ""} ${staleChip ? "stale" : ""}" data-testid="sess-${esc(s.name)}" style="border-color:${s.color}">
+      <b>${s.name}</b> ${head}
+      <small>heartbeat ${minsAgo(st.heartbeat_at)} min ago, mode ${esc(st.data_mode)}</small>
+      ${staleChip ? staleTag(st) : ""}</span>`);
+    for (const d of st.pending_decisions || []) pending.push(pendingLine(s.name, d));
+  }
+
+  // Tonight's workstreams: one card each, placed by its real state.
+  if (live) {
+    for (const l of tonight.lanes || []) {
+      const col = COLUMNS.includes(l.state) ? l.state : "in_progress";
+      tcols[col].push(tonightCard(l));
+    }
   }
 
   const mode = modes.size === 1 ? [...modes][0] : (modes.size ? "mixed" : "unset");
@@ -113,10 +249,20 @@ async function render() {
   banner.className = ["fake", "sim", "live"].includes(mode) ? mode : "mixed";
   banner.textContent = label;
 
-  document.getElementById("now").innerHTML = workingNow(states);
-  document.getElementById("sessions").innerHTML = chips.join("");
-  document.getElementById("board").innerHTML = COLUMNS.map(c =>
-    `<div class="col" data-testid="col-${c}"><h2>${TITLES[c]} (${cols[c].length})</h2>${cols[c].join("")}</div>`).join("");
+  const toggle = document.getElementById("archive-toggle");
+  toggle.hidden = !live;
+  const box = document.getElementById("show-archive");
+  box.checked = showArchive;
+  box.onchange = () => { showArchive = box.checked; render(); };
+
+  renderHead(live ? tonight : null);
+  renderRecordings(live ? tonight : null);
+  document.getElementById("now").innerHTML = live ? tonightNow(tonight) : workingNow(states);
+  document.getElementById("sessions").innerHTML = archive ? chips.join("") : "";
+  document.getElementById("board").innerHTML = COLUMNS.map(c => {
+    const all = tcols[c].length + cols[c].length;
+    return `<div class="col" data-testid="col-${c}"><h2>${TITLES[c]} (${all})</h2>${tcols[c].join("")}${cols[c].join("")}</div>`;
+  }).join("");
   document.getElementById("pending").innerHTML = pending.length ? `<ul>${pending.join("")}</ul>` : "";
 
   try {
