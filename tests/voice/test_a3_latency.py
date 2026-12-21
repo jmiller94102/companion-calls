@@ -105,8 +105,19 @@ def test_the_p95_is_nearest_rank():
     assert nearest_rank([0.5] * 19 + [9], 95) == 0.5
 
 
+def require_golden(*paths):
+    """Skip with the approved reason while a purged golden fixture is missing (DECISIONS
+    2026-12-20). A skip never counts as a pass for a locked check; STRICT_CHECKS and the
+    secrets sentinel accept only this reason, and only while the named file is absent."""
+    for path in paths:
+        if not path.exists():
+            pytest.skip(f"GOLDEN FIXTURE ABSENT: {path.relative_to(ROOT)} is not in this checkout; "
+                        "this check cannot run without the purged golden fixture")
+
+
 @pytest.mark.live
 def test_first_audio_is_within_budget():
+    require_golden(REPLY)
     from dotenv import load_dotenv
     load_dotenv(ROOT / ".env")
     for name in ("DEEPGRAM_API_KEY", "GROQ_API_KEY"):

@@ -21,7 +21,14 @@ COVERED = {"scripts/split_speakers.py": "tests/golden/test_13_deepgram.py",
 # network failure cannot fail them. They use a made-up value and print nothing real. Each
 # one is listed by hand, and the product file it covers must still have a networked check.
 FAKE_MODEL_CHECKS = {"tests/voice/test_a3_fireworks.py", "tests/voice/test_a9_empathy.py",
-                     "tests/voice/test_a10_settings.py"}
+                     "tests/voice/test_a10_settings.py",
+                     "tests/voice/test_x_hosted_tts_slots.py"}
+# A check whose live test needs a golden fixture that is not in this checkout (purged fixtures,
+# DECISIONS 2026-12-20): while the named fixture file is missing the check skips its live test
+# with this reason and the sentinel accepts that one skip instead of a forced network failure.
+# When the fixture is present the check must fail on the network like every other check.
+FIXTURE_SKIPS = {"tests/voice/test_a3_latency.py": ("fixtures/golden/sample_call.deepgram.json",
+                                                    "GOLDEN FIXTURE ABSENT")}
 
 
 def key_checks():
@@ -42,7 +49,8 @@ def test_every_file_that_uses_a_key_has_a_check():
 @pytest.mark.parametrize("failure", ["drop", "echo"])
 def test_no_check_prints_a_key(failure):
     for check in key_checks():
-        if str(check.relative_to(ROOT)) in FAKE_MODEL_CHECKS:
+        rel = str(check.relative_to(ROOT))
+        if rel in FAKE_MODEL_CHECKS:
             continue
         names = sorted(set(KEY_NAME.findall(check.read_text())))
         sentinels = {n: f"SENTINEL-{i}-not-a-real-key-{failure}" for i, n in enumerate(names)}
@@ -51,6 +59,18 @@ def test_no_check_prints_a_key(failure):
                             "-p", "tests.infra.secrets_plugin"],
                            cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
         out = r.stdout + r.stderr
+        gated = FIXTURE_SKIPS.get(rel)
+        if gated and not (ROOT / gated[0]).exists() and gated[1] in out:
+            # The fixture is really missing from this checkout and the check said so: its live
+            # test skipped, so nothing ran and nothing could reach the network or print a key.
+            # Accept only a clean skip: the summary shows skipped and no failed or error.
+            summary = [l for l in out.splitlines() if re.search(r"\d+ (passed|failed|error)", l)]
+            assert summary and "skipped" in summary[-1] and "failed" not in summary[-1] \
+                and "error" not in summary[-1], \
+                f"{check.name} skipped for a missing fixture but did not run cleanly"
+            leaked = [n for n, value in sentinels.items() if value in out]
+            assert leaked == [], f"{check.name} printed the value of {leaked}"
+            continue
         assert r.returncode == 1 and "forced network failure" in out, \
             f"{check.name} did not fail on the network, so this proves nothing"
         leaked = [n for n, value in sentinels.items() if value in out]

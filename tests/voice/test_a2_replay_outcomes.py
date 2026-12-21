@@ -20,6 +20,7 @@ import pytest
 from db import contract
 from tests.contract.docspec import ROOT
 from tests.contract.seeded import fid, seeded_url
+from tests.voice.test_a3_latency import require_golden
 
 GOLDEN = ROOT / "fixtures/golden"
 AUDIO = GOLDEN / "raw/sample_call.wav"
@@ -92,6 +93,7 @@ def merged(segments):
 
 
 def test_a_saved_reply_with_words_saves_a_completed_call(conn):
+    require_golden(AUDIO, REPLY)
     call_id = replay_call().replay(conn, RESIDENT, reply=REPLY)
 
     call, turns = saved(conn, call_id)
@@ -117,6 +119,7 @@ def test_a_silent_reply_saves_a_missed_call_with_no_turns(conn, tmp_path):
 
 
 def test_a_recorded_speech_to_text_error_saves_an_error_call_with_no_turns(conn, tmp_path):
+    require_golden(AUDIO)
     reply = error_reply(tmp_path)
 
     call_id = replay_call().replay(conn, RESIDENT, wav=AUDIO, speakers=SPEAKERS, reply=reply)
@@ -139,6 +142,7 @@ def test_an_error_reply_raises_stt_error_without_the_key(monkeypatch):
 
 
 def test_the_command_exits_zero_and_names_the_call_on_every_path(conn, tmp_path):
+    require_golden(AUDIO, REPLY)
     wav, speakers, silent = silent_clip(tmp_path)
     error = error_reply(tmp_path)
     env = {k: v for k, v in os.environ.items() if not k.endswith("_API_KEY")}

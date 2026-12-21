@@ -24,6 +24,7 @@ import pytest
 from db import contract
 from tests.contract.docspec import ROOT
 from tests.contract.seeded import fid, seeded_url
+from tests.voice.test_a3_latency import require_golden
 
 GOLDEN = ROOT / "fixtures/golden"
 AUDIO = GOLDEN / "raw/sample_call.wav"
@@ -103,6 +104,7 @@ def merged(segments):
 
 
 def test_the_whole_recording_is_one_call_with_the_split_turns(conn):
+    require_golden(AUDIO, REPLY)
     reply = json.loads(REPLY.read_text())
     expected = merged(json.loads(SPEAKERS.read_text()))
     before, seen = counts(conn), []
@@ -219,6 +221,7 @@ def test_turn_values_are_computed_from_the_words(conn, tmp_path):
 
 
 def test_a_speech_to_text_failure_saves_nothing(conn):
+    require_golden(AUDIO, REPLY)
     module, before = replay_call(), counts(conn)
     broken = httpx.MockTransport(lambda request: httpx.Response(500, text=request.headers["Authorization"]))
     with pytest.raises(importlib.import_module("voice.stt").STTError) as caught:

@@ -233,12 +233,14 @@ def no_a10_env(monkeypatch):
 
 
 def test_a_replay_with_a_working_brain_is_a_sample(brain, monkeypatch):
+    locked.require_golden(locked.REPLY)
     no_a10_env(monkeypatch)
     (latency, result, _, seconds), _ = one_replay(monkeypatch)
     assert result.said.startswith("Oh, how lovely.") and 0 < latency < 10 and seconds > 0.5
 
 
 def test_a_replay_with_a_failing_brain_is_never_a_sample(brain, monkeypatch):
+    locked.require_golden(locked.REPLY)
     no_a10_env(monkeypatch)
     brain.script = [USED_UP]
     outcome, spoken = one_replay(monkeypatch)

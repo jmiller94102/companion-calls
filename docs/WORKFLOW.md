@@ -15,11 +15,13 @@ when you need the how or why.
   (lib/, theme, App, shared components, config, an unmapped page) and merges run verify-dash
   and the whole vitest suite). Shared or
   risky files (db/contract.py, db/schema.sql, db/seed/**, any conftest.py, pytest.ini,
-  Makefile, requirements*, scripts/integrity.py, scripts/check_run.py, scripts/progress.py,
-  scripts/secrets_scan.py, scripts/hook-gate.sh, scripts/verify_gate.py,
+  Makefile, requirements*, scripts/check_run.py, scripts/progress.py,
+  scripts/secrets_scan.py, scripts/hook-gate.sh,
   scripts/install-hooks.sh, scripts/seed*.py, .claude/**, docs/rubrics/**, fixtures/**) or a
-  path that maps to no area run the full suite (make verify); docs-only changes run the base
-  gate alone. `make verify-gate` runs the same Tier 1 gate by hand (--auto: merge, else
+  path that maps to no area run the full suite (make verify); scripts/integrity.py and
+  scripts/verify_gate.py add no area target and run the base gate (which runs the integrity,
+  sentinel and gate tests) plus the area tests for any other changed path (JM 2026-12-20);
+  docs-only changes run the base gate alone. `make verify-gate` runs the same Tier 1 gate by hand (--auto: merge, else
   staged, else the branch against main, else HEAD~1). Show a gate run on the board with
   progress.py now --job verify-gate "..." / now --done verify-gate.
 - Tier 2: full make verify runs at milestone close (progress.py check 04, evening merge,
