@@ -113,6 +113,46 @@ LONGEST_PAUSE_S = 0.9  # silence that ends her turn whatever the model says
 def pause_seconds():
     """How long a silence must last before the turn model is asked (PAUSE_S setting)."""
     return _setting_seconds("PAUSE_S", PAUSE_S)
+TURN_MODEL_SURE_P = 0.5  # how sure (0 to 1) the turn model must be that she has finished
+# before its "complete" ends her turn. 0.5 is Pipecat's own threshold. A 2 s pause mid-sentence
+# is called "complete" less surely than her real ending: on the pause clip 0.28-0.63 at
+# PAUSE_S=0.85, against 0.86-0.99 at the end of her sentence. TURN_MODEL_SURE_P in the
+# environment overrides it; LONGEST_PAUSE_S still ends her turn whatever the model says.
+
+
+def turn_model_sure_p():
+    """How sure the turn model must be to end her turn (TURN_MODEL_SURE_P setting, 0 to 1).
+    A bad value is refused naming the setting only, never echoing what was written."""
+    raw = os.environ.get("TURN_MODEL_SURE_P", "").strip()
+    if not raw:
+        return TURN_MODEL_SURE_P
+    try:
+        value = float(raw)
+    except ValueError:
+        raise ValueError("TURN_MODEL_SURE_P must be a probability above 0 and at most 1") from None
+    if not math.isfinite(value) or value <= 0 or value > 1:
+        raise ValueError("TURN_MODEL_SURE_P must be a probability above 0 and at most 1")
+    return value
+
+
+def sure_turn(analyzer, sure_p):
+    """Make the turn analyzer end her turn only when the model is at least `sure_p` sure.
+
+    Pipecat's LocalSmartTurnAnalyzerV3 calls the turn complete when its probability is above
+    0.5. Only that verdict is gated: the analyzer still buffers her speech and ends her turn
+    after LONGEST_PAUSE_S of silence whatever the model says. At 0.5 or less, or for a stand-in
+    analyzer without the model, the analyzer is returned untouched."""
+    predict = getattr(analyzer, "_predict_endpoint", None)
+    if sure_p <= 0.5 or predict is None:
+        return analyzer
+
+    def sure_predict(audio_array):
+        result = predict(audio_array)
+        result["prediction"] = 1 if result["probability"] >= sure_p else 0
+        return result
+
+    analyzer._predict_endpoint = sure_predict
+    return analyzer
 ANSWERED_S = 1.5  # quiet after a finished reply before respond() returns
 # Groq's free tier allows 10 brain requests in any 60 s, and one turn can take several.
 MOST_PER_MINUTE = 9  # never more are sent in WINDOW_S: every try and dropped draft counts
@@ -919,7 +959,8 @@ def _build(speaker, stt_key_name, brain_key_name, on_flag=None, companion_contex
                              key_name=stt_key_name, sample_rate=SAMPLE_RATE)
     longest = _setting_seconds("LONGEST_PAUSE_S", LONGEST_PAUSE_S)
     style_mod.style_line()  # refuse an unknown SPEAKING_STYLE at startup, not mid-call
-    turn = LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=longest))
+    turn = sure_turn(LocalSmartTurnAnalyzerV3(params=SmartTurnParams(stop_secs=longest)),
+                     turn_model_sure_p())
     context = LLMContext()
     heard_by, spoken_by = LLMContextAggregatorPair(context, user_params=LLMUserAggregatorParams(
         vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=pause_seconds())),
