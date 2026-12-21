@@ -47,6 +47,7 @@ from pipecat.services.cartesia.tts import CartesiaTTSService, GenerationConfig
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
 from pipecat.services.inworld.tts import InworldTTSService
 
+from voice import deepgram
 from voice import style as style_mod
 
 ELEVENLABS_KEY_NAME = "ELEVENLABS_API_KEY"
@@ -69,11 +70,11 @@ ELEVENLABS_LONGEST_BREAK_S = 3.0  # ElevenLabs' own limit per break tag
 # Deepgram Nova-3 multilingual (JM 2026-12-18): she may speak Korean or mix English and Korean.
 # Deepgram wants model "nova-3" (not nova-3-general) with language "multi"; the hint only
 # biases language detection and is ignored by Deepgram unless both of those are set.
-# The defaults are the multilingual settings; DEEPGRAM_MODEL, STT_LANGUAGE and
-# STT_LANGUAGE_HINT still override them from the environment.
-DEEPGRAM_MODEL = "nova-3"
-DEEPGRAM_LANGUAGE = "multi"
-DEEPGRAM_LANGUAGE_HINT = ("en", "ko")
+# Every Deepgram value (model, language, hint, filler words, punctuate, keyterms, privacy)
+# lives in voice/deepgram.py; these names stay here for the code and tests that read them.
+DEEPGRAM_MODEL = deepgram.DEEPGRAM_MODEL
+DEEPGRAM_LANGUAGE = deepgram.DEEPGRAM_LIVE_LANGUAGE
+DEEPGRAM_LANGUAGE_HINT = deepgram.DEEPGRAM_LANGUAGE_HINT
 # Kokoro's voice (af_heart, en-us) cannot speak Korean: say a short English line instead of
 # sending Hangul to synthesis. ElevenLabs Flash speaks Korean, so it is never touched.
 KOKORO_NO_KOREAN = "I'm sorry, I can't speak Korean out loud yet."
@@ -298,22 +299,24 @@ def _log_failover(kind, primary, fallback, error):
                    f"falling back to {fallback} ({type(error).__name__})")
 
 
-def _deepgram_stt(default_cls, settings_cls, key_name, sample_rate):
-    # Language settings (JM 2026-12-18: the companion should hear and speak Korean):
-    # DEEPGRAM_MODEL (default nova-3), STT_LANGUAGE (default multi for code-switching between
-    # languages), STT_LANGUAGE_HINT (comma list, default en,ko; only with language=multi on
-    # nova-3). The multilingual defaults are the A10 settings pin.
-    options = {"model": _setting("DEEPGRAM_MODEL", DEEPGRAM_MODEL)}
-    language = _setting("STT_LANGUAGE", DEEPGRAM_LANGUAGE)
-    if language:
-        options["language"] = language
-    raw_hints = _setting("STT_LANGUAGE_HINT", ",".join(DEEPGRAM_LANGUAGE_HINT))
-    hints = [h.strip() for h in raw_hints.split(",") if h.strip()]
-    if hints:
-        options["language_hint"] = hints
+def _deepgram_stt(default_cls, settings_cls, key_name, sample_rate, filler_words=None):
+    # Every Deepgram value comes from voice/deepgram.py (today's values when unset): the
+    # model, the language settings (STT_LANGUAGE, STT_LANGUAGE_HINT; JM 2026-12-18), the
+    # keyterms (DEEPGRAM_KEYTERMS_COMMUNITY) and the privacy switches (DEEPGRAM_REDACT_USAGE,
+    # DEEPGRAM_OPT_OUT). filler_words rides on the connection itself: the
+    # DEEPGRAM_FILLER_WORDS setting read now (call start), or the per-call value given.
+    try:
+        options = deepgram.live_settings()
+        init = deepgram.live_init()
+        if filler_words is not None:
+            init["filler_words"] = deepgram.flag_value("filler_words", filler_words)
+    except ValueError as error:
+        # A bad Deepgram setting is refused naming the setting, never masked as a failover.
+        raise _SettingError(str(error)) from None
     return default_cls(api_key=os.environ.get(key_name, "").strip(),
                        sample_rate=sample_rate,
-                       settings=settings_cls(**options))
+                       settings=settings_cls(**options),
+                       **init)
 
 
 def kokoro_voice(voice=""):
@@ -562,9 +565,12 @@ def _cartesia_tts(sample_rate):
 _fallback = {"stt": False, "tts": False}
 
 
-def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_rate=16000):
+def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_rate=16000,
+             filler_words=None):
     """The speech-to-text service for STT_PROVIDER. `default_cls` and `settings_cls` are the
     pipeline's Deepgram class and its Settings, passed in so its monkeypatches still apply.
+    `filler_words` is this call's connection setting ("true"/"false"); None reads
+    DEEPGRAM_FILLER_WORDS now (today's default: on).
     An unknown provider name is refused (never treated as a failover). If the configured
     provider fails to build, the call falls back to the other one when its settings are
     present: deepgram -> ElevenLabs, ElevenLabs -> deepgram only if the Deepgram key is set.
@@ -574,7 +580,8 @@ def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_r
     slot = slots.listening(name)  # unknown provider name refused here, never a failover
     try:
         return slot.build(sample_rate=sample_rate, default_cls=default_cls,
-                          settings_cls=settings_cls, key_name=key_name)
+                          settings_cls=settings_cls, key_name=key_name,
+                          filler_words=filler_words)
     except Exception as error:
         if isinstance(error, _SettingError):
             raise
@@ -583,7 +590,7 @@ def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_r
                 raise
             service = slots.listening("deepgram").build(
                 sample_rate=sample_rate, default_cls=default_cls, settings_cls=settings_cls,
-                key_name=key_name)
+                key_name=key_name, filler_words=filler_words)
             _log_failover("STT", "elevenlabs", "deepgram", error)
             return service
         if not _elevenlabs_ready(tts=False):

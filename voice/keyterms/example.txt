@@ -1,0 +1,19 @@
+# Keyterms for one community (name boosting): Deepgram Nova-3's keyterm prompt hears these
+# spelled as written. One term per line; blank lines and lines starting with # are ignored.
+# Pick a community with DEEPGRAM_KEYTERMS_COMMUNITY=<file name without .txt>; unset = off.
+# Deepgram's limits: at most 100 terms, each at most 50 characters.
+#
+# "example" holds made-up names only (the five names of the name-boosting test; no real
+# person's name ever goes in git). A real community gets its own file next to this one,
+# for example voice/keyterms/pilot.txt, kept out of git if it holds real residents' names.
+# Names, places and medicines she says often are the useful terms; everyday words are not.
+#
+# People (made-up)
+Mira Solberg
+Tomas Okafor
+June Halvorsen
+Priya Raghunathan
+Eleanor Quist
+# Places and things (made-up)
+Lakeview Senior Center
+Halcyon Gardens
