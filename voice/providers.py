@@ -253,9 +253,15 @@ async def _speech_transform(text, text_type):
     is already a pause. With ELEVENLABS_PAUSE_STYLE=punctuation the markers become commas and
     periods instead of tags, so no tag can be spoken. A second-language reply is broken up
     word by word with commas. With TTS_TAGS_ENABLED on, neutral tags are translated for the
-    active voice (and unsupported ones dropped) first, just before sending; off = unchanged."""
+    active voice (and unsupported ones dropped) first, just before sending; off = unchanged.
+    With TTS_BREATHS_ENABLED on, the breath rules place neutral breath marks first
+    (voice/breaths.py, settings-driven) and they are translated for the active voice the same
+    way, so a voice with no breath tag drops them; both switches off = unchanged."""
+    from voice import breaths as breaths_mod  # lazy: voice/breaths.py imports this module
     from voice import tags as tags_mod  # lazy: voice/tags.py imports this module
-    if tags_mod.tags_enabled():
+    if breaths_mod.breaths_enabled():
+        text = tags_mod.translate(breaths_mod.place(text))
+    elif tags_mod.tags_enabled():
         text = tags_mod.translate(text)
     if tts_provider() == "elevenlabs" and pause_style() == "punctuation":
         out = style_mod.clean(text)
