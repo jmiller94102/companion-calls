@@ -10,9 +10,9 @@
       "sha256": "88eff2fdcf1bdc6418089bc1bf8a51d82eee5e65b1d8a375a719a844b3454aa4"
     },
     "tests/voice/fixtures/a6_context_alpha_c101.json": {
-      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json \u00b7 A6 context fixture pins the new companion prompt (JM's brain speaking guidelines, 1141 chars)",
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/fixtures/a6_context_alpha_c101.json \u00b7 brain prompt: questions are rare (about one turn in three, only when you truly want to know); refresh the frozen A6 prompt fixture",
       "milestone": "A6",
-      "sha256": "14c0ebc1f3b2fa9b03634fa1cf77e154477f8b2c33510ceeb3279f47e7e6e0a5"
+      "sha256": "193579d8d90c2d87bb98bfa7f2c5addec9a1dba691cd8fb22f78d6ea59504097"
     },
     "tests/voice/fixtures/a6_moves.json": {
       "milestone": "A6",
