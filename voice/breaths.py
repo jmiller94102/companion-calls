@@ -37,6 +37,23 @@ A breath never falls inside a name ("Dr. Patel", "Mary Ann", "St. Mary's"), a nu
 safe boundaries, and the rules never split a token (hyphen, apostrophe, slash, colon, decimal
 or comma stay whole).
 
+Two placement rules come from JM's ear on the first Inworld Kelsey clips (2026-12-21):
+  - never right after a short conjunction ("and", "but", "or", "so"): a breath there split
+    the sentence oddly ("...all summer, and [breath] today she set..."). A breath just
+    BEFORE "and" is still fine and is still a preferred boundary.
+  - never inside a time or day phrase ("before Friday", "on Monday", "in the morning",
+    "next Tuesday"): a breath between "before" and "Friday" sounded awkward. The phrase is a
+    protected span like a name or a number. Named days, months and parts of the day are
+    covered; a bare number time ("at three", "at two o'clock") is NOT yet covered because a
+    locked test on main (tests/voice/test_x_breath_apostrophes.py,
+    test_a_breath_may_still_stand_before_two_oclock) still requires a breath between "at" and
+    "two o'clock" — it needs a TEST-CHANGE on main before this rule can include numbers.
+
+The breath sound itself: Inworld TTS-2's [breathe] (and every breath sound it documents, plus
+free-form [inhale]/[inhales]/[inhales deeply]) measured as a short fading noise — an exhale.
+JM heard it as a sigh; the probe clips are in bench/breath-inhale-probe/ (2026-12-21). The
+markup is unchanged until a real inhale exists to switch to.
+
 Settings errors name the setting only, never a value. This module holds no key and no
 provider syntax.
 """
@@ -103,6 +120,20 @@ _CONJUNCTIONS = frozenset((
     "that", "who", "where"))
 _CONNECTORS = frozenset((
     "of", "the", "and", "de", "la", "le", "van", "von", "del", "da", "di", "bin", "al", "el"))
+# A breath never falls right after one of these short joining words (JM's ear, 2026-12-21).
+_SHORT_CONJUNCTIONS = frozenset(("and", "but", "or", "so"))
+# Time and day phrases are protected spans: a time word (optional article / "next") and the
+# day, month or part of the day it belongs to ("before Friday", "on Monday", "in the morning").
+_TIME_PREPOSITIONS = frozenset((
+    "before", "after", "on", "at", "by", "around", "about", "until", "till", "til", "since",
+    "from", "in", "this", "next", "every", "for", "near", "past", "during"))
+_TIME_LEADS = frozenset(("the", "a", "an", "next", "coming"))
+_TIME_WORDS = frozenset((
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december",
+    "today", "tonight", "tomorrow", "yesterday", "morning", "afternoon", "evening", "night",
+    "noon", "midnight", "weekend", "weekday"))
 _TITLES = frozenset((
     "dr", "mr", "mrs", "ms", "st", "mt", "rev", "prof", "sister", "nurse", "aunt", "uncle",
     "pastor", "father", "brother", "grandma", "grandpa", "miss", "saint"))
@@ -312,7 +343,28 @@ def _protected_spans(tokens, text):
                                or _lower(tokens[end + 1][2]) in _UNITS):
             end += 1
         spans.append((i, end))
+
+    # Time and day phrases ("before Friday", "on Monday", "in the morning", "next Tuesday").
+    spans.extend(_time_spans(tokens))
     return _merge(spans), tag_spans
+
+
+def _time_spans(tokens):
+    """Token-index spans of time and day phrases: a time word, an optional article or "next",
+    then one or more day, month or part-of-day words ("on Monday morning" is one span)."""
+    n = len(tokens)
+    out = []
+    for i in range(n):
+        if _lower(tokens[i][2]) not in _TIME_PREPOSITIONS:
+            continue
+        j = i + 1
+        while j < n and j - i <= 2 and _lower(tokens[j][2]) in _TIME_LEADS:
+            j += 1
+        if j < n and _lower(tokens[j][2]) in _TIME_WORDS:
+            while j + 1 < n and _lower(tokens[j + 1][2]) in _TIME_WORDS:
+                j += 1
+            out.append((i, j))
+    return out
 
 
 def _sentences(tokens, text):
@@ -358,6 +410,7 @@ def place(text, table=None, rules=None):
     if n < 2:
         return text
     spans, tag_spans = _protected_spans(tokens, text)
+    time_starts = {a for a, _ in _time_spans(tokens)}
     tag_tokens = set()
     for a, b in tag_spans:
         tag_tokens.update(range(a, b + 1))
@@ -373,6 +426,8 @@ def place(text, table=None, rules=None):
             return False
         if inside_span(i) or i in tag_tokens or i + 1 in tag_tokens:
             return False
+        if i + 1 in time_starts:
+            return False  # never right before a time or day phrase ("... [breath] on Monday")
         left, right = tokens[i][2], tokens[i + 1][2]
         if not _core(left):
             return False  # nothing to stand between (a lone bracket or quote)
@@ -380,6 +435,8 @@ def place(text, table=None, rules=None):
             return False
         if left[-1] in "-'’/:":
             return False  # a word broken by hand: never split it
+        if _lower(left) in _SHORT_CONJUNCTIONS:
+            return False  # never right after "and", "but", "or", "so"
         return True
 
     def punct(i):
