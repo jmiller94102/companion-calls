@@ -223,7 +223,9 @@ def _is_cap(tok):
 
 
 def _lower(tok):
-    return _core(tok).lower()
+    # curly apostrophes count as straight ones, so "two o’clock" is one protected unit like
+    # "two o'clock" (the companion's text uses ’; a breath split "two [breath] o’clock")
+    return _core(tok).lower().replace("’", "'").replace("‘", "'").replace("ʼ", "'")
 
 
 def _is_numberish(tok):
