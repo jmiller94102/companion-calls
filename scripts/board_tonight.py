@@ -29,6 +29,7 @@ from datetime import datetime, timezone
 OLD = [("companion", "0-integrator"), ("companion-voice", "A-voice"),
        ("companion-sim", "B-sim"), ("companion-dash", "C-dash")]
 PLAN = "Every Voice Heard staged development plan.md"
+STATE_COLORS = {"backlog": "#78909c", "in_progress": "#b26a00", "blocked": "#c62828", "done": "#2e7d32"}
 
 
 def now_iso():
@@ -355,7 +356,7 @@ def backlog_lanes(root, context):
         if len(cells) < 6:
             continue
         name, delivers, size, can_start, waits, unblocks = cells[:6]
-        if name == "Epic" and delivers == "Delivers":
+        if name == "Epic" and (delivers in ("Delivers", "What it delivers") or size == "Size"):
             continue  # only the table header row: a real epic named "Epic ..." stays on the board
         if name in on_board:
             continue
@@ -367,8 +368,10 @@ def backlog_lanes(root, context):
                         waits if waits and waits.lower() not in ("nothing to start; enrolment waits on approved consent forms", "-") else "",
                         details=[f"Delivers: {delivers}", f"Can start: {can_start}", f"Waits on: {waits}", f"Unblocks: {unblocks}"]))
     for extra in context.get("extra_backlog", []):
+        extra_state = extra.get("state") or "backlog"
         out.append(lane(extra.get("id") or ("extra-" + re.sub(r"[^a-z0-9]+", "-", extra["title"].lower())),
-                        extra["title"], "#78909c", "backlog", extra.get("where", "plan"),
+                        extra["title"], STATE_COLORS.get(extra_state, STATE_COLORS["backlog"]),
+                        extra_state, extra.get("where", "plan"),
                         extra.get("headline", "Not started"), extra.get("waiting_on", ""),
                         details=extra.get("details", [])))
     return out
@@ -493,6 +496,12 @@ def collect(root):
     bl = board_lane(root, context)
     if bl:
         lanes.append(bl)
+    # hide_workstreams drops any named id from the final list, wherever its lane came from;
+    # a done_workstreams card with that id is the human-written replacement, so it stays
+    hidden = context.get("hide_workstreams")
+    if isinstance(hidden, list):
+        done_ids = {d.get("id") for d in context.get("done_workstreams") or [] if isinstance(d, dict)}
+        lanes = [ln for ln in lanes if ln["id"] not in hidden or ln["id"] in done_ids]
 
     # Picks named by the recording script's docstring (voices) or by brain_check.json (models),
     # so each pick line is checkable against a file.
