@@ -134,7 +134,26 @@ class CallSession:
         self._event("call.ended", {"status": str(status), "end_reason": str(end_reason),
                                    "duration_s": duration})
         self.conn.commit()
+        self.score(log, status, end_reason, duration)
         return duration
+
+    def score(self, log, status, end_reason, duration):
+        """Print this call's score line (voice/scorecard.py) and, on a live call, append it to
+        the score log (logs/scorecard/calls.jsonl). A score error never fails the call end."""
+        try:
+            from voice import scorecard
+            turns = list(log.turns) if log is not None and getattr(log, "turns", None) else None
+            if turns is None:  # no log in hand: score from the turns already saved
+                turns = [dict(r) for r in self.conn.execute(
+                    "select turn_no, speaker, started_ms, ended_ms, reply_delay_ms, interrupted"
+                    " from turns where call_id = %s order by turn_no", [self.call_id]).fetchall()]
+            line = scorecard.score_call(turns, {
+                "id": self.call_id, "status": status, "end_reason": end_reason,
+                "duration_s": duration})
+            print(scorecard.format_line(line), flush=True)
+            scorecard.record_live(line)  # appends to the score log on a live call only
+        except Exception as error:
+            print(f"session: score line not written: {type(error).__name__}", flush=True)
 
     def process(self):
         """The post-call job (scoring/postcall.py process_call): memories, metrics, judge,
