@@ -252,7 +252,11 @@ async def _speech_transform(text, text_type):
     chunk aloud ("break time 0.4"), so a leading tag is dropped: the gap between two sentences
     is already a pause. With ELEVENLABS_PAUSE_STYLE=punctuation the markers become commas and
     periods instead of tags, so no tag can be spoken. A second-language reply is broken up
-    word by word with commas."""
+    word by word with commas. With TTS_TAGS_ENABLED on, neutral tags are translated for the
+    active voice (and unsupported ones dropped) first, just before sending; off = unchanged."""
+    from voice import tags as tags_mod  # lazy: voice/tags.py imports this module
+    if tags_mod.tags_enabled():
+        text = tags_mod.translate(text)
     if tts_provider() == "elevenlabs" and pause_style() == "punctuation":
         out = style_mod.clean(text)
     else:

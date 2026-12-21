@@ -1,0 +1,245 @@
+{
+  "model": "mistral:latest",
+  "seed": 1234,
+  "seed_rule": "turn i is asked with seed SEED + i, temperature 0",
+  "voice": "inworld",
+  "table": "inworld-tts-2",
+  "allowed": [
+    "breath",
+    "sigh",
+    "chuckle",
+    "laugh",
+    "short pause",
+    "long pause"
+  ],
+  "cap": 2,
+  "off_prompt_is_todays_prompt": true,
+  "prompt_block": "Spoken tags: you may use at most 2 of these in one reply, only where they fit: [breath] a quiet breath, now and then; [sigh] a sigh after something sad or tiring; [chuckle] a small laugh at something lightly funny; [laugh] a full laugh at something funny; [short pause] a short pause where a person would pause; [long pause] a longer pause after something heavy. Use only these bracketed tag names, never any other bracketed word, and most replies need none.",
+  "replies": [
+    {
+      "turn": "Good morning, dear. Is it Tuesday already?",
+      "reply": "Good morning, indeed. It feels like just yesterday, doesn't it? How has your day started so far? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "Good morning, indeed. It feels like just yesterday, doesn't it? How has your day started so far? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "My daughter is coming by on Sunday. She's bringing the grandchildren.",
+      "reply": "I'm looking forward to that, it's always a joy to see them. What fun activities do you have planned? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I'm looking forward to that, it's always a joy to see them. What fun activities do you have planned? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "I didn't sleep well last night. My hip was aching.",
+      "reply": "I'm sorry to hear that, it sounds uncomfortable. Did you try any position that helped ease the pain? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I'm sorry to hear that, it sounds uncomfortable. Did you try any position that helped ease the pain? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "I made a big pot of chicken soup this morning. Want the recipe?",
+      "reply": "You made a big pot of chicken soup this morning, that sounds delicious. Would you like to share the recipe with me? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "You made a big pot of chicken soup this morning, that sounds delicious. Would you like to share the recipe with me? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "My neighbor's cat keeps coming up on my porch. I pretend I don't like it.",
+      "reply": "I see, you don't enjoy the cat visits. Have you thought about inviting it inside for a bit? Maybe it could use some company.",
+      "tags": [],
+      "bracketed": [],
+      "sent_to_voice": "I see, you don't enjoy the cat visits. Have you thought about inviting it inside for a bit? Maybe it could use some company.",
+      "ok": true
+    },
+    {
+      "turn": "I've been thinking about my husband a lot lately.",
+      "reply": "I'm sorry to hear that, it sounds like he's been on your mind. [short pause] Is there something specific you'd like to talk about?",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I'm sorry to hear that, it sounds like he's been on your mind. <break time=\"400ms\" /> Is there something specific you'd like to talk about?",
+      "ok": true
+    },
+    {
+      "turn": "I finally finished that puzzle. Took me three weeks.",
+      "reply": "Great, you finished the puzzle! How did that feel? [short pause] Did you enjoy the challenge? [long pause]",
+      "tags": [
+        "short pause",
+        "long pause"
+      ],
+      "bracketed": [
+        "[short pause]",
+        "[long pause]"
+      ],
+      "sent_to_voice": "Great, you finished the puzzle! How did that feel? <break time=\"400ms\" /> Did you enjoy the challenge? <break time=\"800ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "The pharmacy changed my pill to a different color. Should I be worried?",
+      "reply": "I see, a different color pill. It's normal for some medications to change color, but I'd recommend checking with your doctor or pharmacist to be sure.",
+      "tags": [],
+      "bracketed": [],
+      "sent_to_voice": "I see, a different color pill. It's normal for some medications to change color, but I'd recommend checking with your doctor or pharmacist to be sure.",
+      "ok": true
+    },
+    {
+      "turn": "I walked to the corner store today. First time in a while.",
+      "reply": "I'm glad you went out, it must have been nice. Did you see anyone you know? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I'm glad you went out, it must have been nice. Did you see anyone you know? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "My son forgot to call me on my birthday. I know he's busy.",
+      "reply": "I'm sorry you didn't get a call, it must have been disappointing. How about we talk about something else that you'd like to share today? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I'm sorry you didn't get a call, it must have been disappointing. How about we talk about something else that you'd like to share today? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "It's been raining all week and I'm feeling cooped up.",
+      "reply": "I see, it's been quite rainy this week. Have you found any ways to enjoy the indoor time? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I see, it's been quite rainy this week. Have you found any ways to enjoy the indoor time? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "I went to church and saw all my friends. It was lovely.",
+      "reply": "I'm glad you enjoyed seeing your friends at church, dear. Who was someone you particularly enjoyed catching up with?",
+      "tags": [],
+      "bracketed": [],
+      "sent_to_voice": "I'm glad you enjoyed seeing your friends at church, dear. Who was someone you particularly enjoyed catching up with?",
+      "ok": true
+    },
+    {
+      "turn": "The doctor says my blood pressure is better. I'm relieved.",
+      "reply": "I'm glad to hear that, Mary. How have you been managing it lately?",
+      "tags": [],
+      "bracketed": [],
+      "sent_to_voice": "I'm glad to hear that, Mary. How have you been managing it lately?",
+      "ok": true
+    },
+    {
+      "turn": "I burned the toast this morning and the smoke alarm went off.",
+      "reply": "I'm sorry about the smoke alarm, that must have been startling. [short pause] Did you manage to get it turned off okay?",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I'm sorry about the smoke alarm, that must have been startling. <break time=\"400ms\" /> Did you manage to get it turned off okay?",
+      "ok": true
+    },
+    {
+      "turn": "My granddaughter taught me how to send a picture on my phone.",
+      "reply": "That's great, I'm glad you're learning new things. Have you tried sending a picture to someone yet? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "That's great, I'm glad you're learning new things. Have you tried sending a picture to someone yet? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "I miss my sister. She lives so far away now.",
+      "reply": "I'm sorry to hear that, it must be hard. How often do you get to talk with her? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I'm sorry to hear that, it must be hard. How often do you get to talk with her? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "I'm having a good day today. Nothing special, just peaceful.",
+      "reply": "I'm glad to hear you're having a peaceful day, [breath] is there something in particular that's making it feel that way?",
+      "tags": [
+        "breath"
+      ],
+      "bracketed": [
+        "[breath]"
+      ],
+      "sent_to_voice": "I'm glad to hear you're having a peaceful day, [breathe] is there something in particular that's making it feel that way?",
+      "ok": true
+    },
+    {
+      "turn": "I can't remember where I put my glasses again.",
+      "reply": "I see, you're looking for your glasses. Shall we try to find them together? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "I see, you're looking for your glasses. Shall we try to find them together? <break time=\"400ms\" />",
+      "ok": true
+    },
+    {
+      "turn": "A young man helped me carry my groceries up the stairs. So kind.",
+      "reply": "That was really kind of him, wasn't it? Do you have someone to help you with errands often?",
+      "tags": [],
+      "bracketed": [],
+      "sent_to_voice": "That was really kind of him, wasn't it? Do you have someone to help you with errands often?",
+      "ok": true
+    },
+    {
+      "turn": "Well, I should let you go soon. It was nice talking.",
+      "reply": "It was indeed a pleasure talking with you, too. Shall we catch up again soon? [short pause]",
+      "tags": [
+        "short pause"
+      ],
+      "bracketed": [
+        "[short pause]"
+      ],
+      "sent_to_voice": "It was indeed a pleasure talking with you, too. Shall we catch up again soon? <break time=\"400ms\" />",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "note": "llama3.1:8b ignores the tag block under the companion prompt (20/20 replies with no tags); mistral:latest follows it."
+}
