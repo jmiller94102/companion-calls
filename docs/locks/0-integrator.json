@@ -429,6 +429,10 @@
       "milestone": "main",
       "sha256": "6ad9a0b50aff745f2d17d7ddceb8a1bc2488c13f61fbe3ad7c19bf02a3f10a7f"
     },
+    "tests/voice/test_x_local_voice.py": {
+      "milestone": "main",
+      "sha256": "8cf6da66d34ee7c9c4ba84ef2cc49336117314e4ea27b21772bf57e98e3b0f9f"
+    },
     "tests/voice/test_x_scorecard.py": {
       "milestone": "main",
       "sha256": "d7973e76463f95b67c46579d04a984c8ab765246e42622be9e5e0578da44ed4f"
@@ -436,6 +440,10 @@
     "tests/voice/test_x_tag_translator.py": {
       "milestone": "main",
       "sha256": "66ed3c2d693b7db3e031e6c6a0d01fb37835ead8faabede83612d50baa8b3b16"
+    },
+    "tests/voice/test_x_traffic_dial.py": {
+      "milestone": "main",
+      "sha256": "53196e78c82c0391be3734c76d2fd340af943f143b2fd86a95fa1ea34ecce4eb"
     },
     "tests/voice/test_x_turn_end.py": {
       "milestone": "main",
