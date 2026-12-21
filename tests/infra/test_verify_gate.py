@@ -99,6 +99,16 @@ def test_a_board_change_runs_verify_board():
     assert plan(["tests/board/test_board.py"])["targets"] == ["verify-board"]
 
 
+def test_the_board_scripts_map_to_verify_board():
+    # DECISIONS 2026-12-20: every scripts/board_* script is board work, not an unmapped path.
+    for path in ["scripts/board_server.py", "scripts/board.sh", "scripts/board_tonight.py",
+                 "scripts/board_future.py"]:
+        p = plan([path])
+        assert not p["full"] and p["targets"] == ["verify-board"] and p["web"] == "none", path
+    p = plan(["scripts/board_tonight.py", "board/index.html"], mode="merge")
+    assert not p["full"] and p["targets"] == ["verify-board"], p
+
+
 def test_a_contract_change_runs_verify_contract():
     assert plan(["db/__init__.py"])["targets"] == ["verify-contract"]
     assert plan(["CONTRACT.md"])["targets"] == ["verify-contract"]

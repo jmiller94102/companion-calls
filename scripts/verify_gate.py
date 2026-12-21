@@ -32,8 +32,7 @@ What runs (the plan):
   - a code path that maps to no area also forces the full suite (safe default)
   - area map: voice/ tests/voice/ -> verify-voice; sim/ scoring/ tests/sim/ tests/scoring/ ->
     verify-sim; dashboard/ tests/dash/ -> verify-dash; db/ tests/contract/ CONTRACT.md ->
-    verify-contract; board/ tests/board/ scripts/board_server.py scripts/board.sh ->
-    verify-board
+    verify-contract; board/ tests/board/ scripts/board* -> verify-board
   - dashboard/web is narrowed (JM 2026-12-19): a change to a page under src/pages/ or to a
     vitest file under src/test/ runs only the vitest files mapped to it (WEB_PAGE_TESTS) plus
     the build (tsc -b && vite build), and not verify-dash. Any other web file (lib/,
@@ -80,8 +79,10 @@ AREAS = [
     ("sim", ("sim/", "scoring/", "tests/sim/", "tests/scoring/"), "verify-sim"),
     ("dash", ("dashboard/", "tests/dash/"), "verify-dash"),
     ("contract", ("db/", "tests/contract/", "CONTRACT.md"), "verify-contract"),
-    ("board", ("board/", "tests/board/", "scripts/board_server.py", "scripts/board.sh"),
-     "verify-board"),
+    # scripts/board* covers board_server.py, board.sh and board_tonight.py (and future board
+    # scripts): they belong to the board area and run verify-board, not the full suite
+    # (DECISIONS 2026-12-20).
+    ("board", ("board/", "tests/board/", "scripts/board"), "verify-board"),
 ]
 WEB_PREFIX = "dashboard/web/"
 
