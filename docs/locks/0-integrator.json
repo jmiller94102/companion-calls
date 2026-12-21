@@ -417,6 +417,10 @@
       "milestone": "04",
       "sha256": "51081284fb67800bbc28c4789183d68ea6d711efd289f28f1f47922d1336c6be"
     },
+    "tests/voice/test_x_listening_settings.py": {
+      "milestone": "main",
+      "sha256": "6ad9a0b50aff745f2d17d7ddceb8a1bc2488c13f61fbe3ad7c19bf02a3f10a7f"
+    },
     "tests/voice/test_x_tag_translator.py": {
       "milestone": "main",
       "sha256": "66ed3c2d693b7db3e031e6c6a0d01fb37835ead8faabede83612d50baa8b3b16"
