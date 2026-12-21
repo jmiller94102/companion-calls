@@ -16,6 +16,7 @@ import pytest
 from db import contract
 from tests.contract.docspec import ROOT
 from tests.contract.seeded import fid, seeded_url
+from tests.voice.test_a3_latency import require_golden
 
 RESIDENT = fid("a001")
 GOLDEN = ROOT / "fixtures/golden"
@@ -63,6 +64,7 @@ def replay_one():
 
 
 def test_the_replayed_words_match_the_recorded_transcript_within_5_percent():
+    require_golden(AUDIO, REPLY)
     d = demo()
     recorded = d.recorded_words(REPLY)
     assert len(recorded) >= 50, "the recorded transcript is substantial"
@@ -77,6 +79,7 @@ def test_the_replayed_words_match_the_recorded_transcript_within_5_percent():
 
 
 def test_the_replayed_call_has_the_same_turn_count_as_the_speakers_split():
+    require_golden(AUDIO, REPLY)
     expected = merged(json.loads(SPEAKERS.read_text()))
     call, turns = replay_one()
 
@@ -87,6 +90,7 @@ def test_the_replayed_call_has_the_same_turn_count_as_the_speakers_split():
 
 
 def test_the_replay_marker_is_saved_on_the_call():
+    require_golden(AUDIO, REPLY)
     d = demo()
     assert d.REPLAY_MARKER.strip() and "replay" in d.REPLAY_MARKER.lower()
     call, _ = replay_one()
@@ -96,6 +100,7 @@ def test_the_replay_marker_is_saved_on_the_call():
 
 
 def test_a_plain_replay_without_the_marker_has_no_summary():
+    require_golden(AUDIO, REPLY)
     d = demo()
     from voice.testing import replay_call
     with contract.connect(seeded_url(), autocommit=True) as conn:

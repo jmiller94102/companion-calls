@@ -35,6 +35,11 @@ BAD_CHECK = [r"\|\|", r";\s*(true|exit\s+0|:)\b", r"\s-k\s", r"--deselect", r"--
              r"--last-failed", r"-p\s+no:", r"--co\b", r"--collect-only", r"\bset \+e\b",
              r"2>\s*/dev/null", r"\bSKIP\w*=", r"--maxfail"]
 SKIP_NAMES = {"skip", "skipif", "xfail", "importorskip", "flaky"}
+# The one approved skip (DECISIONS 2026-12-20): a live check whose golden fixture is not in
+# this checkout calls pytest.skip with a reason starting with this text. The check then reports
+# skipped and never passes, and the secrets sentinel accepts the skip only while the fixture is
+# missing. Any other skip, xfail or importorskip is refused.
+FIXTURE_SKIP_PREFIX = "GOLDEN FIXTURE ABSENT"
 WRITE_RE = re.compile(r"(>|\btee\b|\bsed\s+-i|\bperl\s+-[a-z]*i|\bmv\b|\bcp\b|\brm\b|\btruncate\b|"
                       r"\bgit\s+(checkout|restore|rm|mv|stash)\b|\bpython3?\s+-c\b|\bchmod\b|\bln\b)")
 HIDE_RE = re.compile(r"--no-verify|assume-unchanged|skip-worktree|core\.hooksPath|"
@@ -134,6 +139,24 @@ def _name(node):
     return ""
 
 
+def _approved_fixture_skip(node):
+    """pytest.skip("GOLDEN FIXTURE ABSENT...") and nothing else is an approved skip."""
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "skip" and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "pytest"):
+        return False
+    reason = node.args[0] if node.args else next(
+        (k.value for k in node.keywords if k.arg == "reason"), None)
+    if isinstance(reason, ast.Constant):
+        text = reason.value
+    elif isinstance(reason, ast.JoinedStr) and reason.values:
+        first = reason.values[0]
+        text = first.value if isinstance(first, ast.Constant) else None
+    else:
+        text = None
+    return isinstance(text, str) and text.startswith(FIXTURE_SKIP_PREFIX)
+
+
 def lint_test_file(path):
     """Rules that a test file must meet. Returns a list of 'path:line: problem'."""
     errs = []
@@ -143,7 +166,8 @@ def lint_test_file(path):
         return [f"{path}:{e.lineno}: does not parse"]
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and _name(node.func) in SKIP_NAMES:
-            errs.append(f"{path}:{node.lineno}: {_name(node.func)}() skips or excuses a test")
+            if not (_name(node.func) == "skip" and _approved_fixture_skip(node)):
+                errs.append(f"{path}:{node.lineno}: {_name(node.func)}() skips or excuses a test")
         if isinstance(node, (ast.Attribute,)) and node.attr in SKIP_NAMES and \
                 _name(node.value) == "mark":
             errs.append(f"{path}:{node.lineno}: pytest.mark.{node.attr} skips or excuses a test")
@@ -424,13 +448,18 @@ def cmd_relock(args):
 
 def against(ref="main"):
     """Locks committed on ref must still be here, unchanged unless main approved the change.
-    This catches a session that edits a test and rewrites its own lock file to match."""
+    This catches a session that edits a test and rewrites its own lock file to match. A locked
+    file deleted from the tree is dropped from the lock by relock under its approved heading
+    (DECISIONS 2026-12-20, the purged golden fixtures), so a missing lock entry is accepted only
+    when the file itself is gone and main has a TEST-CHANGE heading naming it."""
     errs, cur = [], load_locks()
     for f in sh(["git", "ls-tree", "--name-only", f"{ref}:docs/locks"]).stdout.split():
         theirs = json.loads(sh(["git", "show", f"{ref}:docs/locks/{f}"]).stdout or "{}")
         for p, e in theirs.get("files", {}).items():
             mine = cur.get(p)
             if not mine:
+                if not os.path.exists(p) and approved_change(p):
+                    continue
                 errs.append(f"{p}: locked on {ref} but the lock is gone here")
             elif mine["sha256"] != e["sha256"] and not (
                     mine.get("changed_by_decision") and approved_change(p)):

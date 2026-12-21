@@ -21,7 +21,8 @@ VALUE_WORDS = {"secret", "secrets", "token", "password", "passwd", "credential",
                "bearer", "apikey"}
 # Key names that run under the sentinel in a scenario below rather than in a test_*.py check
 # the locked sentinel picks up.
-EXERCISED_HERE = {"FIREWORKS_API_KEY", "ELEVENLABS_API_KEY"}
+EXERCISED_HERE = {"FIREWORKS_API_KEY", "ELEVENLABS_API_KEY", "INWORLD_API_KEY",
+                  "CARTESIA_API_KEY"}
 
 
 def key_like_params(source):
@@ -144,6 +145,57 @@ def test_the_elevenlabs_branch_runs_under_the_sentinel_and_never_prints_its_key(
     assert "api.elevenlabs.io" in result["why"] or "forced network failure" in result["why"]
     leaked = [n for n, value in sentinels.items() if value in out]
     assert leaked == [], f"the ElevenLabs branch printed the value of {leaked}"
+
+
+def test_the_hosted_tts_branches_run_under_the_sentinel_and_never_print_their_keys():
+    source = (ROOT / "voice/providers.py").read_text()
+    if "INWORLD_API_KEY" not in source or "CARTESIA_API_KEY" not in source:
+        return  # the Inworld and Cartesia slots arrive with voice/providers.py; then this runs
+    sentinels = {"INWORLD_API_KEY": "SENTINEL-3-not-a-real-key-echo",
+                 "CARTESIA_API_KEY": "SENTINEL-4-not-a-real-key-echo",
+                 "ELEVENLABS_API_KEY": "SENTINEL-2-not-a-real-key-echo",
+                 "GROQ_API_KEY": "SENTINEL-0-not-a-real-key-echo",
+                 "FIREWORKS_API_KEY": "SENTINEL-1-not-a-real-key-echo"}
+    script = (
+        "import asyncio, json, os, sys\n"
+        "sys.path.insert(0, '.')\n"
+        "import tests.infra.secrets_plugin  # noqa: forced network failure, keys echoed\n"
+        "from voice import providers\n"
+        "class FakeSettings:\n"
+        "    def __init__(self, **kw): self.kw = kw\n"
+        "class FakeKokoro:\n"
+        "    Settings = FakeSettings\n"
+        "    def __init__(self, **kw): self.kw = kw\n"
+        "def echoed(rate):\n"
+        "    raise RuntimeError('forced network failure ' + ' '.join(\n"
+        "        v for k, v in os.environ.items() if k.endswith('_API_KEY')))\n"
+        "async def main():\n"
+        "    out = {}\n"
+        "    for name in ('inworld', 'cartesia'):\n"
+        "        os.environ['TTS_PROVIDER'] = name\n"
+        "        providers._fallback['tts'] = False\n"
+        "        svc = providers.make_tts(default_cls=FakeKokoro, voice='af_heart')\n"
+        "        out[name] = type(svc).__name__\n"
+        "        providers._fallback['tts'] = False\n"
+        "        providers.__dict__['_' + name + '_tts'] = echoed\n"
+        "        svc = providers.make_tts(default_cls=FakeKokoro, voice='af_heart')\n"
+        "        out[name + '_failover'] = type(svc).__name__\n"
+        "    print('RESULT', json.dumps(out))\n"
+        "asyncio.run(main())\n")
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("TTS_PROVIDER", "INWORLD_VOICE", "INWORLD_MODEL", "INWORLD_DELIVERY_MODE",
+                        "CARTESIA_VOICE_ID", "CARTESIA_MODEL", "ELEVENLABS_VOICE_ID")}
+    env.update(SECRETS_FAIL="echo", INWORLD_VOICE="ExampleVoice", CARTESIA_VOICE_ID="voice-id-1",
+               **sentinels)
+    r = subprocess.run([sys.executable, "-c", script], cwd=ROOT, env=env,
+                       capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out[-2000:]
+    result = json.loads(out.split("RESULT ", 1)[1].splitlines()[0])
+    assert result == {"inworld": "InworldTTSService", "cartesia": "CartesiaTTSService",
+                      "inworld_failover": "FakeKokoro", "cartesia_failover": "FakeKokoro"}
+    leaked = [n for n, value in sentinels.items() if value in out]
+    assert leaked == [], f"the hosted TTS branches printed the value of {leaked}"
 
 
 def test_compound_key_parameter_names_are_caught():

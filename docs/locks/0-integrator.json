@@ -14,10 +14,6 @@
       "milestone": "02",
       "sha256": "2653f1be195462d433db48167f20163e620f2e2cb75ee29cb7ce8d07afc40878"
     },
-    "fixtures/golden/raw/sample_call.wav": {
-      "milestone": "13",
-      "sha256": "399ac070c7450d2ffdf9d2ed1e65c100cba0c9135ea855f3bd8db1fdc65de189"
-    },
     "fixtures/golden/resident/clips.json": {
       "milestone": "13",
       "sha256": "a477d392ca3335c1f6e86b307fab9c4a330458f49330753e5ac13498b14529a9"
@@ -66,23 +62,9 @@
       "milestone": "13",
       "sha256": "6f6063156578ac2872152d50c6808a18747867f63bc96a27c40dab0464226dd8"
     },
-    "fixtures/golden/sample_call.deepgram.json": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.deepgram.json \u00b7 the split uses Deepgram nova-2",
-      "milestone": "13",
-      "sha256": "8bc9e0f1d9c4b8e6307e6b126f612572ea8fb5c579f8c8c50973300739965371"
-    },
-    "fixtures/golden/sample_call.handlabels.csv": {
-      "milestone": "13",
-      "sha256": "e7603af84cbccd85faee2faa1e5130ad58f251772c0115599dcf6719c71c7001"
-    },
     "fixtures/golden/sample_call.speakers.json": {
       "milestone": "13",
       "sha256": "39e7d1cd39785913af95f4d92a40c466bc807b90a8c228afa2ae233acea47563"
-    },
-    "fixtures/golden/sample_call.txt": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE fixtures/golden/sample_call.txt \u00b7 unlocked for JM's corrections",
-      "milestone": "13",
-      "sha256": "8b078e6954da43c2420a59904e9426bcb30f2106123c8523756838bce9395233"
     },
     "fixtures/golden/scripts/fallback.json": {
       "milestone": "00",
@@ -101,9 +83,9 @@
       "sha256": "666d08b17edc322f01ee807bdd4f3ee53fce5da0b16b69284eb7dfa3a1b47e6d"
     },
     "scripts/integrity.py": {
-      "changed_by_decision": "2026-12-19 \u00b7 0-integrator \u00b7 TEST-CHANGE Makefile scripts/integrity.py \u00b7 change-scoped verify gate: Tier 1 on every commit and merge, Tier 2 full make verify at milestone close, final handoff and nightly",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/integrity.py \u00b7 the lint allows the one approved fixture-absent skip; the audit against main accepts a lock entry dropped for a file deleted from the tree under its approved heading",
       "milestone": "00",
-      "sha256": "7b62786b0528c35c87bdf84cb8a746d206110dd39e4bf7d74e64750e31f26e85"
+      "sha256": "3c0008e52ef934c913630e6ae9f5bbf04c0213f7f4b2e5395d41588f2ef406d7"
     },
     "scripts/progress.py": {
       "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE scripts/progress.py \u00b7 an \"accepted by JM, not reviewed\" state; init keeps verdicts",
@@ -141,8 +123,9 @@
       "sha256": "7348a64381b84dd5d2f178a9c8f0f9c2fc5551c8c1cf7198bd3a9c7276190979"
     },
     "tests/conftest.py": {
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "00",
-      "sha256": "a5ad091d5ebc1fe9d1e87e4025baf4ce2850c3c2a15bc77b95ce0206f240a382"
+      "sha256": "8d9edf83514cabb12e88b1911f6026f9b79e489aeb31fcef20eda410214f0eff"
     },
     "tests/contract/__init__.py": {
       "milestone": "01",
@@ -308,14 +291,14 @@
       "sha256": "1d4ef0d963a2f24ac3619cb3f654a30ee4e36f7f2945d77c4519604aabb77c30"
     },
     "tests/infra/test_secrets_sentinel.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_fireworks.py tests/infra/test_secrets_sentinel.py \u00b7 A10 provider and pause settings: one added assertion and sentinel coverage for voice/providers.py",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py tests/infra/test_secrets_sentinel_gaps.py \u00b7 cover the Inworld and Cartesia TTS slots (tests/voice/test_x_hosted_tts_slots.py) and accept the fixture-absent skip of tests/voice/test_a3_latency.py",
       "milestone": "04",
-      "sha256": "11a34356d712a6d3b45fea37324f2343bafc82f26cd3603620797f7164ecc611"
+      "sha256": "e2be88277c5fed457c6a5dd8f0f4852139fcadacbc04e3cc87f83b5e80f90d4f"
     },
     "tests/infra/test_secrets_sentinel_gaps.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel_gaps.py \u00b7 follow-up to the entry above: no pytest.skip (the audit forbids skip)",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py tests/infra/test_secrets_sentinel_gaps.py \u00b7 cover the Inworld and Cartesia TTS slots (tests/voice/test_x_hosted_tts_slots.py) and accept the fixture-absent skip of tests/voice/test_a3_latency.py",
       "milestone": "05",
-      "sha256": "27aec50aa66b4f17405b20c8e6185bbc0718266581911b7225219ccaf61b194d"
+      "sha256": "6902ea530bb01098839abb6739e8af3cd64c2aa0bd7f6d16a3ec490f74a8f1f3"
     },
     "tests/integration/mutants/04.sh": {
       "milestone": "04",
@@ -406,8 +389,9 @@
       "sha256": "f38a309e0b07da087e50e8b99292eaa5490fa47d4f43b3e628ebbdc016fb2ca7"
     },
     "tests/voice/test_a2_replay_outcomes.py": {
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "05",
-      "sha256": "d9c575d1794eb41fdf46954d6368554069ed6b279b6144b22e95ac0f10e3006e"
+      "sha256": "94071f04d31e3350afd1a40f7b4380c60f711ad8cbffda00bb027d4788d2a0a0"
     },
     "tests/voice/test_a3_fireworks.py": {
       "milestone": "04",

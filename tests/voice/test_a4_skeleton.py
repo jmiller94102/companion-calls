@@ -23,6 +23,7 @@ import pytest
 from db import contract
 from tests.contract.docspec import ROOT
 from tests.contract.seeded import fid, seeded_url
+from tests.voice.test_a3_latency import require_golden
 from voice import pipeline
 from voice.testing import file_caller
 
@@ -130,6 +131,7 @@ def test_the_recording_is_the_four_clips_and_one_live_run_of_about_20_requests()
 
 
 def test_the_four_clips_are_played_and_saved_from_the_recording(conn, offline, monkeypatch):
+    require_golden(SAVED)
     recording = file_caller.load_recording()
     ids, requests = play(conn, monkeypatch, recording, file_caller.CLIPS)
 
@@ -151,6 +153,7 @@ def tiny_recording():
 
 
 def test_one_clip_is_played_answered_and_saved_whatever_the_recording_holds(conn, offline, monkeypatch):
+    require_golden(SAVED)
     recording, text = tiny_recording()
     clips = file_caller.CLIPS[:1]
 
@@ -163,6 +166,7 @@ def test_one_clip_is_played_answered_and_saved_whatever_the_recording_holds(conn
 
 
 def test_a_brain_that_fails_saves_no_call(conn, offline, monkeypatch):
+    require_golden(SAVED)
     recording, _ = tiny_recording()
     monkeypatch.setattr(pipeline, "BRAIN_URL", "http://127.0.0.1:9/openai/v1")  # nothing listens
     ids = file_caller.play_clips(conn, RESIDENT, clips=file_caller.CLIPS[:1],

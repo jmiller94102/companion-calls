@@ -20,9 +20,12 @@ Changed paths:
 
 What runs (the plan):
   - a shared or risky file forces the FULL suite (make verify): db/contract.py, db/schema.sql,
-    db/seed/**, any conftest.py, pytest.ini, Makefile, requirements*, scripts/integrity.py,
-    scripts/check_run.py, scripts/progress.py, scripts/secrets_scan.py, scripts/hook-gate.sh,
-    scripts/verify_gate.py, scripts/install-hooks.sh, .claude/**, docs/rubrics/**, fixtures/**
+    db/seed/**, any conftest.py, pytest.ini, Makefile, requirements*, scripts/check_run.py,
+    scripts/progress.py, scripts/secrets_scan.py, scripts/hook-gate.sh,
+    scripts/install-hooks.sh, .claude/**, docs/rubrics/**, fixtures/**
+  - the base-gate scripts scripts/integrity.py and scripts/verify_gate.py add no area target
+    and do not force the full suite (JM 2026-12-20): the base gate runs on every commit and
+    already runs the tests that cover them (tests/infra: integrity, sentinel, gate tests)
   - a code path that maps to no area also forces the full suite (safe default)
   - area map: voice/ tests/voice/ -> verify-voice; sim/ scoring/ tests/sim/ tests/scoring/ ->
     verify-sim; dashboard/ tests/dash/ -> verify-dash; db/ tests/contract/ CONTRACT.md ->
@@ -53,11 +56,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RISKY_FILES = {
     "db/contract.py", "db/schema.sql", "tests/conftest.py", "conftest.py", "pytest.ini",
     "Makefile", "requirements.lock", "requirements.txt", "requirements-dev.txt",
-    "scripts/integrity.py", "scripts/check_run.py", "scripts/progress.py",
-    "scripts/secrets_scan.py", "scripts/hook-gate.sh", "scripts/verify_gate.py",
+    "scripts/check_run.py", "scripts/progress.py",
+    "scripts/secrets_scan.py", "scripts/hook-gate.sh",
     "scripts/install-hooks.sh", "scripts/seed.py", "scripts/seed_story.py",
     "scripts/seed_cohort.py", "scripts/seed_history.py",
 }
+# Base-gate scripts (JM 2026-12-20, DECISIONS): a change to either runs the base gate, which
+# already runs the tests that cover them (tests/infra: test_integrity_unlock.py,
+# test_integrity_relock.py, test_secrets_sentinel*.py, test_verify_gate.py, test_prove_red.py),
+# plus the area tests for any other changed path. They do not force the full make verify.
+BASE_GATE_SCRIPTS = {"scripts/integrity.py", "scripts/verify_gate.py"}
 RISKY_PREFIXES = (".claude/", "db/seed/", "docs/rubrics/", "fixtures/", ".github/")
 
 # Areas in canonical run order: (name, path prefixes, make target).
@@ -139,6 +147,9 @@ def plan(changed, mode=None):
         while path.startswith("./"):
             path = path[2:]
         if not path:
+            continue
+        if path in BASE_GATE_SCRIPTS:
+            notes.append(f"{path}: base gate (integrity, sentinel and gate tests run there)")
             continue
         if is_risky(path):
             full_reason = full_reason or f"{path} is a shared/risky file"

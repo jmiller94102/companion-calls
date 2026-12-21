@@ -117,13 +117,14 @@
       "sha256": "9ea4ae7ac68208bf45ddba5e4c8eb4579b85f8637b714d84aa66d5f0eaed6cd6"
     },
     "tests/voice/test_a2_turns_saved.py": {
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "A2",
-      "sha256": "8e5594b75ebef825a2b3b5909660623fb44be3691542599090b4130c67cc7747"
+      "sha256": "b6220610c28e2eb4270ddefc9afebdea52c9905bd47d0994663c6b9eaa97f70d"
     },
     "tests/voice/test_a3_brain_offline.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "A3",
-      "sha256": "35d51ae0c974e76a292fab70544d5c2516d5ff0676a14d642ded7062ef64f53d"
+      "sha256": "691161cd594328f8a6f9bdcd0b93fdb889cade5711081d59e4a02307b3e86cc6"
     },
     "tests/voice/test_a3_fireworks.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
@@ -131,19 +132,19 @@
       "sha256": "3fcf8b85630dc4a2d0eff6c04a630017ce562e6854028b29210c50be10c3cc44"
     },
     "tests/voice/test_a3_latency.py": {
-      "changed_by_decision": "2026-12-14 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_latency.py \u00b7 stop at the second reply over budget",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "A3",
-      "sha256": "eb189195f7ee017f1dbbff3044a066a2e10f549a521418c6e277d82cdc149501"
+      "sha256": "8e0a37fc480009315ee0047a8037b7ac29c275990fe557264741edce9d06f43c"
     },
     "tests/voice/test_a3_pace.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "A4",
-      "sha256": "98ce27ffa097dab4034afce8c4f3f7a93b991862de00ddf6ea5023ef5c4410e4"
+      "sha256": "4182c65d18066a99249eaad5e929aba29daae81ec35cc3399ec0e2a8e2dffdf8"
     },
     "tests/voice/test_a4_skeleton.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "A4",
-      "sha256": "cac45877cc3b570bdc9f3890a35c68b9a7f0e5d5d09ea6ad86a2942e43ddde14"
+      "sha256": "e2696ef71525aa10e053600ccf0b64d3d7dfd1a763ddaa8d7d263aacd08cd4e2"
     },
     "tests/voice/test_a5_guardrails.py": {
       "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a10_settings.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_fireworks.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a5_guardrails.py \u00b7 offline voice checks must not depend on the developer's .env (A10 settings)",
@@ -165,13 +166,14 @@
       "sha256": "d5f201d83c126ebf0af1d4bae229dbe1f8c30af40847930c7bfb55fe686c4582"
     },
     "tests/voice/test_a8_replay.py": {
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "A8",
-      "sha256": "4489c42e381c457172e0122ab3d06f7387814e75feffa139946d35383c9d2549"
+      "sha256": "1a62af3b87fad5c4b5ece77e3fd04a0d2eb9222270f9d2b4ffaf4cc8fd1f434a"
     },
     "tests/voice/test_a9_empathy.py": {
-      "changed_by_decision": "2026-12-17 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a3_brain_offline.py tests/voice/test_a9_empathy.py \u00b7 make the locked A3 and A9 checks independent of the developer's .env (SPEAKING_STYLE)",
+      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
       "milestone": "A9",
-      "sha256": "06535675aec7270292ad5ebf0b973bdfa825b5db1599db6feedc6434d649d128"
+      "sha256": "6f22674b4efd37df1e887932580eb6b78129ca3a881b382bc0e38a89574c0c40"
     },
     "tests/voice/test_a9_guardrail_alignment.py": {
       "milestone": "A10",

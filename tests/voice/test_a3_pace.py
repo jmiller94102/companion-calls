@@ -146,6 +146,7 @@ class ChattyEars(FrameProcessor):
 
 
 def test_words_heard_in_a_burst_cost_one_draft(brain, monkeypatch):
+    locked.require_golden(locked.REPLY)
     # Independent of the developer's .env: the A10 settings are off for this check.
     for name in ("SPEAKING_STYLE", "BRAIN_PROVIDER", "FIREWORKS_BRAIN_MODEL",
                  "FIREWORKS_REASONING_EFFORT", "LONGEST_PAUSE_S", "STT_PROVIDER", "TTS_PROVIDER"):

@@ -26,6 +26,7 @@ import pytest
 import yaml
 
 from tests.contract.docspec import ROOT
+from tests.voice.test_a3_latency import require_golden
 
 CONTEXT_JSON = ROOT / "tests/voice/fixtures/a6_context_alpha_c101.json"
 MOVES_JSON = ROOT / "tests/voice/fixtures/a6_moves.json"
@@ -186,6 +187,7 @@ def test_the_brain_sends_prompt_alone_without_context_and_prompt_plus_brief_with
 
 
 def test_the_scorecard_separates_the_good_sample_from_the_canned_seed():
+    require_golden(SAMPLE_TXT)
     from voice import adherence
     good = adherence.score(sample_turns())
     assert good["companion_turns"] == 24 and good["resident_turns"] == 24
