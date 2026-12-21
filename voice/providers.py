@@ -41,7 +41,7 @@ import httpx
 
 from loguru import logger
 from pipecat.services.elevenlabs.stt import ElevenLabsRealtimeSTTService
-from pipecat.services.cartesia.tts import CartesiaTTSService
+from pipecat.services.cartesia.tts import CartesiaTTSService, GenerationConfig
 from pipecat.services.elevenlabs.tts import ElevenLabsTTSService
 from pipecat.services.inworld.tts import InworldTTSService
 
@@ -53,6 +53,10 @@ CARTESIA_KEY_NAME = "CARTESIA_API_KEY"
 INWORLD_TTS_MODEL = "inworld-tts-2"
 INWORLD_DELIVERY_MODE = "BALANCED"
 CARTESIA_TTS_MODEL = "sonic-3.6"
+# Cartesia Sonic 3 speaking speed (generation_config.speed): 0.6 to 1.5, default 1.0.
+# Cartesia's docs say to slow speech with a clear step (0.7 rather than 0.9).
+CARTESIA_SPEED_MIN = 0.6
+CARTESIA_SPEED_MAX = 1.5
 HOSTED_TTS = ("inworld", "cartesia")  # new TTS_PROVIDER values; the voice name is never in code
 ELEVENLABS_STT_MODEL = "scribe_v2_realtime"
 ELEVENLABS_TTS_MODEL = "eleven_flash_v2_5"
@@ -325,6 +329,16 @@ def kokoro_speed():
     return speed
 
 
+def cartesia_speed():
+    """CARTESIA_SPEED from .env (0.6 to 1.5, Cartesia Sonic 3's range), or None for Cartesia's
+    own 1.0. Unset stays out of the settings, so the default settings stay as today's."""
+    speed = _number("CARTESIA_SPEED")
+    if speed is not None and not CARTESIA_SPEED_MIN <= speed <= CARTESIA_SPEED_MAX:
+        raise _SettingError(f"CARTESIA_SPEED must be between {CARTESIA_SPEED_MIN:g}"
+                            f" and {CARTESIA_SPEED_MAX:g}")
+    return speed
+
+
 def _kokoro_tts(default_cls, voice):
     settings = {"voice": kokoro_voice(voice)}
     speed = kokoro_speed()
@@ -531,10 +545,13 @@ def _cartesia_tts(sample_rate):
     voice_id = _setting("CARTESIA_VOICE_ID")
     if not voice_id:
         raise _SettingError("CARTESIA_VOICE_ID is not set in .env")
+    options = {"model": _setting("CARTESIA_MODEL", CARTESIA_TTS_MODEL), "voice": voice_id}
+    speed = cartesia_speed()
+    if speed is not None:
+        options["generation_config"] = GenerationConfig(speed=speed)
     service = CartesiaTTSService(
         api_key=_key(CARTESIA_KEY_NAME), sample_rate=sample_rate,
-        settings=CartesiaTTSService.Settings(
-            model=_setting("CARTESIA_MODEL", CARTESIA_TTS_MODEL), voice=voice_id))
+        settings=CartesiaTTSService.Settings(**options))
     return _attach_speech_prep(service)
 
 
