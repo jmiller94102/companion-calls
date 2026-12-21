@@ -6,7 +6,8 @@ as a number with its unit: with the default group size a breath landed inside th
 "two [breath] o’clock". These checks pin, all offline and deterministic (no network, no key):
   - with curly and straight apostrophes the placed text is the same for every group size;
   - "two o’clock" is one protected unit with either apostrophe, so no breath falls inside it;
-  - a breath may still stand right before "two o’clock" (a group boundary, not a split);
+  - "at two o’clock" is a protected number-time phrase (TEST-CHANGE 2026-12-21, number times
+    like named times): no breath inside it or right before it;
   - other curly-apostrophe words ("I’m", "don’t") are not over-protected: the marks are the
     same as with straight apostrophes;
   - the other curly apostrophe forms (‘ and ʼ) count as straight ones too;
@@ -65,10 +66,15 @@ def test_the_default_group_size_is_the_one_that_used_to_split_it():
     assert placed == LINE_7_CURLY
 
 
-def test_a_breath_may_still_stand_before_two_oclock():
-    # 11 words per group: the group boundary falls right after "at", which is allowed.
-    placed = breaths.place(LINE_7_CURLY, INWORLD, rules(words_per_group=11, max_per_reply=6))
-    assert placed.endswith("pills at [breath] two o’clock?")
+def test_no_breath_stands_right_before_or_inside_two_oclock():
+    # TEST-CHANGE 2026-12-21: "at two o’clock" is a number time, protected like "before
+    # Friday". Before this change, 11 words per group put a breath right after "at".
+    for w in range(breaths.MIN_WORDS_PER_GROUP, breaths.MAX_WORDS_PER_GROUP + 1):
+        placed = breaths.place(LINE_7_CURLY, INWORLD, rules(words_per_group=w, max_per_reply=6))
+        assert "at two o’clock?" in placed, (w, placed)
+        assert not re.search(r"\[(?:deep breath|breath)\]\s+at two o’clock", placed), (w, placed)
+    assert breaths.place(LINE_7_CURLY, INWORLD, rules(words_per_group=11, max_per_reply=6)) \
+        == LINE_7_CURLY
 
 
 def test_protected_spans_cover_two_oclock_with_either_apostrophe():

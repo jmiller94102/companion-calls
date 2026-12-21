@@ -303,14 +303,14 @@
       "sha256": "1d4ef0d963a2f24ac3619cb3f654a30ee4e36f7f2945d77c4519604aabb77c30"
     },
     "tests/infra/test_secrets_sentinel.py": {
-      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py tests/infra/test_secrets_sentinel_gaps.py \u00b7 cover the Inworld and Cartesia TTS slots (tests/voice/test_x_hosted_tts_slots.py) and accept the fixture-absent skip of tests/voice/test_a3_latency.py",
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py tests/infra/test_secrets_sentinel_gaps.py \u00b7 cover the Twilio phone bridge (voice/testing/phone_call.py -> tests/voice/test_x_phone_call.py) and exercise TWILIO_AUTH_TOKEN here",
       "milestone": "04",
-      "sha256": "e2be88277c5fed457c6a5dd8f0f4852139fcadacbc04e3cc87f83b5e80f90d4f"
+      "sha256": "534aafbc1354ff27975ee962ba01620723eea004988b7f0d604c4f81966f6624"
     },
     "tests/infra/test_secrets_sentinel_gaps.py": {
-      "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py tests/infra/test_secrets_sentinel_gaps.py \u00b7 cover the Inworld and Cartesia TTS slots (tests/voice/test_x_hosted_tts_slots.py) and accept the fixture-absent skip of tests/voice/test_a3_latency.py",
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/infra/test_secrets_sentinel.py tests/infra/test_secrets_sentinel_gaps.py \u00b7 cover the Twilio phone bridge (voice/testing/phone_call.py -> tests/voice/test_x_phone_call.py) and exercise TWILIO_AUTH_TOKEN here",
       "milestone": "05",
-      "sha256": "6902ea530bb01098839abb6739e8af3cd64c2aa0bd7f6d16a3ec490f74a8f1f3"
+      "sha256": "06d23246fbff5ea680b016368c327aad4652280e94cc66406c67ee3bb685790f"
     },
     "tests/integration/mutants/04.sh": {
       "milestone": "04",
@@ -426,8 +426,13 @@
       "sha256": "0320434ff03018afe37c4ae8afc55a036347988402aa53b1a4bb933ae586924f"
     },
     "tests/voice/test_x_breath_apostrophes.py": {
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_x_breath_apostrophes.py \u00b7 breath rules protect number times (at three, at two o'clock, at 3, at three o'clock) like named times; the locked line-7 test now requires NO breath between \"at\" and \"two o'clock\"",
       "milestone": "main",
-      "sha256": "4f878b8fb867776d37c2156ef67d5f85bb96bf1e8ddee6d97fa1071aa75557f0"
+      "sha256": "be9b9c3862c7e35793fb83f6591535d10cc5cf4f572833a79e981ccb13400e7a"
+    },
+    "tests/voice/test_x_breath_placement_v2.py": {
+      "milestone": "main",
+      "sha256": "c5088452dc75a74e2d6b1b800bebf2beb48c79ba7b1cc6cb3b4baa7212abedea"
     },
     "tests/voice/test_x_breath_rules.py": {
       "milestone": "main",
