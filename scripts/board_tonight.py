@@ -225,7 +225,9 @@ def workstreams(root, context, lines_total):
     # line 9: candidates draft in side-session-notes/, pick pending; done when lines.txt changes
     lines = [l.strip() for l in read_text(os.path.join(fresh, "bench", "lines.txt"), 20000).splitlines() if l.strip()]
     line9 = lines[8] if len(lines) >= 9 else ""
-    placeholder = "about 60 words" in line9 or line9.startswith("A long story line")
+    # A missing or empty lines.txt has no new line 9 either: never read it as done (DECISIONS
+    # 2026-12-21).
+    placeholder = (not line9) or "about 60 words" in line9 or line9.startswith("A long story line")
     cand_rel = context.get("line9_candidates", "side-session-notes/line9-candidates.md")
     cand_path = os.path.join(root, cand_rel)
     cand_text = read_text(cand_path, 20000)
@@ -332,12 +334,14 @@ def backlog_lanes(root, context):
     on_board = set(context.get("plan_on_board", []))
     out = []
     for line in section.splitlines():
-        if not line.startswith("| ") or line.startswith("| ---") or line.startswith("| Epic"):
+        if not line.startswith("| ") or line.startswith("| ---"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) < 6:
             continue
         name, delivers, size, can_start, waits, unblocks = cells[:6]
+        if name == "Epic" and delivers == "Delivers":
+            continue  # only the table header row: a real epic named "Epic ..." stays on the board
         if name in on_board:
             continue
         slug = "plan-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:32]

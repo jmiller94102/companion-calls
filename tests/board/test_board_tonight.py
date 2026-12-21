@@ -389,6 +389,23 @@ def test_line9_in_progress_without_candidates_file(root):
     assert ln["waiting_on"] == "JM: approve the drafted ~60-word line 9"
 
 
+def test_line9_is_not_done_when_lines_txt_is_missing_or_empty(tmp_path):
+    # A missing or empty bench/lines.txt has no new line 9: it must never read as done.
+    r = tmp_path / "worktrees"
+    fresh = make_repo(r / "companion-fresh", fresh_files(), branch="voice-test-baseline")
+    write(r, {"side-session-notes/line9-candidates.md": CANDIDATES_MD})
+    (fresh / "bench/lines.txt").unlink()
+    ln = lanes_by_id(bt.collect(str(r)))["line9"]
+    assert ln["state"] == "blocked" and ln["kind"] == "waiting_on_jm"
+    assert "not edited yet" in ln["headline"]
+    write(fresh, {"bench/lines.txt": "\n\n"})  # empty: still no line 9
+    ln = lanes_by_id(bt.collect(str(r)))["line9"]
+    assert ln["state"] == "blocked" and ln["kind"] == "waiting_on_jm"
+    (r / "side-session-notes/line9-candidates.md").unlink()
+    ln = lanes_by_id(bt.collect(str(r)))["line9"]
+    assert ln["state"] == "in_progress" and ln["kind"] == ""
+
+
 def test_workstream_cards_reflect_their_files(root):
     lanes = lanes_by_id(bt.collect(str(root)))
     tt = lanes["tag-tables"]
@@ -551,6 +568,21 @@ def test_backlog_empty_without_a_plan(root):
     ids = [ln["id"] for ln in bt.collect(str(root))["lanes"]]
     assert "plan-beta-slots" not in ids and "plan-gamma-long" not in ids
     assert "tag-translator" in ids
+
+
+def test_backlog_keeps_an_epic_whose_name_starts_with_epic(root):
+    # Only the table header row is skipped: a real epic named "Epic ..." is a backlog card.
+    plan = PLAN_MD.replace(
+        "| Beta slots | two | medium | now | nothing | y |",
+        "| Beta slots | two | medium | now | nothing | y |\n"
+        "| Epic — caregiver voice notes | four | medium | later | voice slot interface | w |")
+    (root / "plan.md").write_text(plan)
+    lanes = lanes_by_id(bt.collect(str(root)))
+    assert "plan-epic" not in lanes, "the table header row is not a card"
+    epic = lanes["plan-epic-caregiver-voice-notes"]
+    assert epic["state"] == "backlog" and epic["title"] == "Epic — caregiver voice notes"
+    assert epic["headline"] == "Not started · 2–3 days of work · can start: later"
+    assert epic["waiting_on"] == "voice slot interface"
 
 
 # ---------------------------------------------------------------- sessions, old worktrees
