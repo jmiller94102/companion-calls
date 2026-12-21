@@ -304,9 +304,14 @@ def workstreams(root, context, lines_total):
                         else "Adding the speed setting, then re-recording the lines slower",
                         updated_at=mtime(slow_dir) or mtime(os.path.join(fresh, "voice", "providers.py"))))
 
-    # settings-slots: epic in its own worktree companion-settings, branch settings-slots
+    # settings-slots: epic in its own worktree companion-settings, branch settings-slots.
+    # A merged workstream can be hidden by id in tonight-context.json (hide_workstreams).
+    hidden = context.get("hide_workstreams")
+    hidden = hidden if isinstance(hidden, list) else []
     wt = os.path.join(root, "companion-settings")
-    if os.path.isdir(wt):
+    if "settings-slots" in hidden:
+        pass  # merged: shown as a done card from done_workstreams instead
+    elif os.path.isdir(wt):
         br = git(wt, "branch", "--show-current") or "?"
         head = git(wt, "log", "-1", "--format=%h %s")
         ahead = git(wt, "rev-list", "--count", "voice-test-baseline..HEAD") or "0"
@@ -322,6 +327,16 @@ def workstreams(root, context, lines_total):
                         "companion-settings · branch settings-slots",
                         "Session started — its own copy of the code has not been created yet",
                         "The voice lane saving its work first"))
+
+    # merged workstreams: human-written done cards from tonight-context.json (done_workstreams)
+    for done in context.get("done_workstreams") or []:
+        if not isinstance(done, dict) or not done.get("id") or not done.get("title"):
+            continue
+        out.append(lane(done["id"], done["title"], "#2e7d32", "done",
+                        done.get("where", "local main"),
+                        done.get("headline", "Done"),
+                        details=done.get("details") or [],
+                        updated_at=done.get("updated_at")))
     return out
 
 
@@ -384,7 +399,10 @@ def waiting_lanes(root, context):
 
 
 # ---------------------------------------------------------------- this board's own commit
-def board_lane(root):
+def board_lane(root, context=None):
+    hidden = (context or {}).get("hide_workstreams")
+    if isinstance(hidden, list) and "board" in hidden:
+        return None  # merged: shown as a done card from done_workstreams instead
     comp = os.path.join(root, "companion")
     fresh = os.path.join(root, "companion-fresh")
     mine_paths = ("board/index.html", "board/tonight-context.json", "scripts/board_server.py",
@@ -472,7 +490,7 @@ def collect(root):
     lanes.extend(workstreams(root, context, lines_total))
     lanes.extend(waiting_lanes(root, context))
     lanes.extend(backlog_lanes(root, context))
-    bl = board_lane(root)
+    bl = board_lane(root, context)
     if bl:
         lanes.append(bl)
 

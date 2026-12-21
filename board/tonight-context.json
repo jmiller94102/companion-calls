@@ -1,5 +1,5 @@
 {
-  "sprint": "Dec 20, 2026 — local-only expressive voice sprint in companion-fresh (branch voice-test-baseline, base 40b3378). Nothing pushed.",
+  "sprint": "Dec 20–21, 2026 — local-only expressive voice sprint in companion-fresh. Everything below is merged into the local main branch (8022e56); nothing pushed.",
   "line9_candidates": "side-session-notes/line9-candidates.md",
   "plan_file": "Every Voice Heard staged development plan.md",
   "plan_on_board": [
@@ -15,13 +15,20 @@
   ],
   "lane_notes": {
     "inworld": "line 9 (candidate A) re-recorded: plain + directed",
-    "cartesia": "line 9 (candidate A) re-recorded: plain; speed (generation_config.speed) being wired by the cartesia-speed session"
+    "cartesia": "line 9 (candidate A) re-recorded: plain; slow speed 0.7 (CARTESIA_SPEED) wired, tested and merged into local main"
   },
-  "extra_backlog": [
-    {"id": "tag-translator", "title": "Tag translator + brain told about tags", "where": "plan · Tag language and translation tables",
-     "headline": "Not started · waits on the voice slot interface",
-     "waiting_on": "Settings and plug-in slots (voice slot interface)",
-     "details": ["Turns the neutral tag list into each voice's native markup and tells the brain which tags it may use."]}
+  "extra_backlog": [],
+  "hide_workstreams": ["settings-slots", "board"],
+  "done_workstreams": [
+    {"id": "settings-slots", "title": "Settings and plug-in slots epic", "where": "local main",
+     "headline": "Merged into local main (fb25f0c) — voice slot interface (voice/slots.py), verify-voice green",
+     "details": ["Voice slot interface in voice/slots.py", "Settings tests pass (tests/voice/test_settings_slots.py)"]},
+    {"id": "tag-translator", "title": "Tag translator + brain told about tags", "where": "local main",
+     "headline": "Merged into local main (47c095a) — neutral tags turned into each voice's markup; the brain is told about tags only when TTS_TAGS_ENABLED is on (default off); 45 tests"},
+    {"id": "board-tonight-tests", "title": "Board tests (collector)", "where": "local main",
+     "headline": "Merged into local main (e330878) — 37 offline tests for scripts/board_tonight.py"},
+    {"id": "board", "title": "Board: all open work on the kanban", "where": "local main",
+     "headline": "Merged into local main (e330878, fixes 8022e56) — kanban board, plain-language cards, archive toggle, two collector fixes with tests"}
   ],
   "waiting_on_jm": [
     {"title": "Fireworks reply scoring", "from": "Fireworks lane",
@@ -31,14 +38,16 @@
      "text": "JM chose 'Skip — the pick is made' on 2026-12-20: the brain model (deepseek-v4p1-flash-1214) was chosen from the machine measurements in bench/fireworks/NOTES.md and brain_check.json; the blind 1–5 sheet (bench/fireworks/blind/rating-sheet.md) is not needed."},
     {"title": "Inworld tag-check listening", "from": "Inworld tag check",
      "text": "Blind-listen to the 44 tag-check clips against their plain counterparts (Clip 01–44, naturalness 1–5 and whether the tag was read aloud) in companion-fresh/bench/inworld/tagcheck/rating-sheet.md; answer-key.md maps clips to tags. Report by filling rating-sheet.md, or save the lines 'Clip 01: 4, no, breathe' to companion-fresh/bench/inworld/tagcheck/scores.md — the card moves to Done when that file exists.",
-     "note": "JM: remind me later (asked 20:45)",
+     "note": "JM is listening now (2026-12-21 08:52) — files: companion-fresh/bench/inworld/tagcheck/",
      "done_when_file": "companion-fresh/bench/inworld/tagcheck/scores.md",
      "done_text": "Tag-check scores received: companion-fresh/bench/inworld/tagcheck/scores.md"}
   ],
   "notes": [
     "JM confirmed the voice picks on 2026-12-20: Inworld Serena, Cartesia Rory - Maternal Vibe; Fireworks brain pick: deepseek-v4p1-flash-1214. Clips listening is done.",
     "JM picked line 9 candidate A (neighbour's tomatoes); it is re-recorded on Inworld (plain + directed) and Cartesia (plain).",
-    "Parallel workstreams started 20:0x PT: tag-tables, inworld-tagcheck, cartesia-speed, settings-slots; status read from their files each refresh.",
+    "Merged into local main (nothing pushed): voice slots + Cartesia speed 0.7 (f3f902f), settings and plug-in slots (fb25f0c), board redesign (2ed6f6f), tag translator (47c095a), board tests (e330878), two board-collector fixes with tests (8022e56).",
+    "Tag translator: turns the neutral sound tags into each voice's own markup and tells the brain which tags it may use — only when TTS_TAGS_ENABLED is on (default off, so today's behaviour is unchanged).",
+    "Board tests: 37 offline tests for the board's data collector; the three new test files are being locked on main by the merge session.",
     "Backlog cards come from the 'Epics and dependencies' table of the staged development plan, minus the epics already on the board.",
     "The orchestrator session coordinates tonight's sprint and is not developing.",
     "Earlier buildathon cards (companion, companion-voice, companion-sim, companion-dash, Dec 17–19) are archived behind the toggle."
