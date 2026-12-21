@@ -54,7 +54,7 @@ DOCUMENTED_TABLES = ("inworld-tts-2", "sonic-3.6", "elevenlabs-v2", "elevenlabs-
 # The quick view of bench/tag-tables/tag-tables.md, cell for cell (None = dropped).
 QUICK_VIEW = {
     "inworld-tts-2": {
-        "breath": "[breathe]", "deep breath": None, "sigh": "[sigh]", "chuckle": "[chuckle]",
+        "breath": "[takes a breath in]", "deep breath": None, "sigh": "[sigh]", "chuckle": "[chuckle]",
         "laugh": "[laugh]", "short pause": '<break time="400ms" />',
         "long pause": '<break time="800ms" />'},
     "sonic-3.6": {
@@ -196,7 +196,7 @@ def test_text_without_a_neutral_tag_is_byte_identical(key):
 def test_translate_examples_for_the_hosted_voices():
     text = "Oh [sigh], that's heavy [long pause] I'm here [breath] for you."
     assert tags.translate(text, tags.TABLES["inworld-tts-2"]) == (
-        'Oh [sigh], that\'s heavy <break time="800ms" /> I\'m here [breathe] for you.')
+        'Oh [sigh], that\'s heavy <break time="800ms" /> I\'m here [takes a breath in] for you.')
     assert tags.translate(text, tags.TABLES["sonic-3.6"]) == (
         'Oh, that\'s heavy <break time="800ms"/> I\'m here for you.')
     assert tags.translate(text, tags.TABLES["elevenlabs-v2"]) == (
@@ -293,7 +293,7 @@ def test_switch_on_translates_just_before_sending(monkeypatch):
     monkeypatch.setenv("TTS_TAGS_ENABLED", "on")
     text = "Oh [sigh], that's heavy [long pause] I'm here [breath]."
     assert transform(text, monkeypatch, "inworld") == (
-        'Oh [sigh], that\'s heavy <break time="800ms" /> I\'m here [breathe].')
+        'Oh [sigh], that\'s heavy <break time="800ms" /> I\'m here [takes a breath in].')
     assert transform(text, monkeypatch, "cartesia") == (
         "Oh, that's heavy <break time=\"800ms\"/> I'm here.")
     assert transform(text, monkeypatch, "elevenlabs") == (
@@ -369,7 +369,7 @@ def test_prompt_block_names_only_allowed_neutral_tags_and_the_cap(monkeypatch):
     assert "[deep breath]" not in block  # dropped for Inworld
     assert "at most 2" in block
     # Never a provider's syntax.
-    for provider_markup in ("[breathe]", "[laughter]", "[exhales]", "[sighs]", "[laughs]",
+    for provider_markup in ("[breathe]", "[takes a breath in]", "[laughter]", "[exhales]", "[sighs]", "[laughs]",
                             "(inhales)", "<sigh>", "<break", "…"):
         assert provider_markup not in block, provider_markup
     # Cartesia's block offers only the tags Cartesia supports.

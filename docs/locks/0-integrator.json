@@ -405,8 +405,9 @@
       "sha256": "54d26ad41325b5d9c285457b9d0d60856d345c4d9e06bac2f74a6dc77e45fec0"
     },
     "tests/voice/fixtures/tag_brain_replies.json": {
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_x_tag_translator.py tests/voice/test_x_breath_rules.py tests/voice/test_x_breath_placement_v2.py tests/voice/test_x_traffic_dial.py tests/voice/fixtures/tag_brain_replies.json \u00b7 Inworld breath markup [breathe] -> [takes a breath in] (JM's ear, breath markup 06)",
       "milestone": "main",
-      "sha256": "99aa261241af037c574a7b904931f657d471d55635eece0ef452f7c96fe2ccbb"
+      "sha256": "bd8677e4c0b168e11736b47f0f411b68012c463761db50555d8b602f51117c16"
     },
     "tests/voice/test_a2_replay_outcomes.py": {
       "changed_by_decision": "2026-12-20 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_a2_replay_outcomes.py tests/voice/test_a2_turns_saved.py tests/voice/test_a3_brain_offline.py tests/voice/test_a3_latency.py tests/voice/test_a3_pace.py tests/voice/test_a4_skeleton.py tests/voice/test_a8_replay.py tests/voice/test_a9_empathy.py tests/conftest.py \u00b7 the 16 voice checks that need the purged golden fixtures skip with GOLDEN FIXTURE ABSENT; STRICT_CHECKS tolerates only that approved skip",
@@ -431,12 +432,14 @@
       "sha256": "be9b9c3862c7e35793fb83f6591535d10cc5cf4f572833a79e981ccb13400e7a"
     },
     "tests/voice/test_x_breath_placement_v2.py": {
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_x_tag_translator.py tests/voice/test_x_breath_rules.py tests/voice/test_x_breath_placement_v2.py tests/voice/test_x_traffic_dial.py tests/voice/fixtures/tag_brain_replies.json \u00b7 Inworld breath markup [breathe] -> [takes a breath in] (JM's ear, breath markup 06)",
       "milestone": "main",
-      "sha256": "c5088452dc75a74e2d6b1b800bebf2beb48c79ba7b1cc6cb3b4baa7212abedea"
+      "sha256": "94776671e32d943565b2439dad539c47e2db9ad9ea311d3ee32a3151cdf3f2c5"
     },
     "tests/voice/test_x_breath_rules.py": {
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_x_tag_translator.py tests/voice/test_x_breath_rules.py tests/voice/test_x_breath_placement_v2.py tests/voice/test_x_traffic_dial.py tests/voice/fixtures/tag_brain_replies.json \u00b7 Inworld breath markup [breathe] -> [takes a breath in] (JM's ear, breath markup 06)",
       "milestone": "main",
-      "sha256": "ef9bd2028b951952894bd02bab3b38eb89bc079b664adc14ac58e09cd5a6dbf1"
+      "sha256": "eb4c3c4a559d1e68df95e31521ef3584cd02dd1795cdf39f4518641bc4881fdc"
     },
     "tests/voice/test_x_listening_settings.py": {
       "milestone": "main",
@@ -463,12 +466,14 @@
       "sha256": "21e5953bae1ff4f7a193759f075a3a8d5830e1b2d2a5ccf6f17bf2264aedc731"
     },
     "tests/voice/test_x_tag_translator.py": {
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_x_tag_translator.py tests/voice/test_x_breath_rules.py tests/voice/test_x_breath_placement_v2.py tests/voice/test_x_traffic_dial.py tests/voice/fixtures/tag_brain_replies.json \u00b7 Inworld breath markup [breathe] -> [takes a breath in] (JM's ear, breath markup 06)",
       "milestone": "main",
-      "sha256": "66ed3c2d693b7db3e031e6c6a0d01fb37835ead8faabede83612d50baa8b3b16"
+      "sha256": "18d018541cd07db0131a1c2f688bf2603e359da4e30d7bb2f5f80f411a80ac1a"
     },
     "tests/voice/test_x_traffic_dial.py": {
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_x_tag_translator.py tests/voice/test_x_breath_rules.py tests/voice/test_x_breath_placement_v2.py tests/voice/test_x_traffic_dial.py tests/voice/fixtures/tag_brain_replies.json \u00b7 Inworld breath markup [breathe] -> [takes a breath in] (JM's ear, breath markup 06)",
       "milestone": "main",
-      "sha256": "53196e78c82c0391be3734c76d2fd340af943f143b2fd86a95fa1ea34ecce4eb"
+      "sha256": "e003d18659b486135493bf327a93c0d0ce98e41f0f57c08a9f58ee298bcd3921"
     },
     "tests/voice/test_x_turn_end.py": {
       "milestone": "main",

@@ -45,7 +45,7 @@ def plain(text):
     return re.sub(r"\s+", " ", TAG.sub(" ", text)).strip()
 
 
-# ---------------- Inworld (TTS-2 audio markup: [breathe]/[sigh]/[chuckle]/[laugh], [direction]) ----------------
+# ---------------- Inworld (TTS-2 audio markup: [takes a breath in]/[sigh]/[chuckle]/[laugh], [direction]) ----------------
 def inworld_tagged(text, laugh=False):
     if not TAG.search(text):
         return None  # nothing to tag: same as plain

@@ -421,7 +421,7 @@ def test_marks_become_the_voices_own_markup_and_nothing_else():
     text = ("I remember when you were young and you used to walk to the corner store with "
             "your sister, and you would buy a small bag of candy and share it on the way home.")
     inworld = tags.translate(breaths.place(text, table=INWORLD, rules=RULES), table=INWORLD)
-    assert "[breathe]" in inworld and "[breath]" not in inworld
+    assert "[takes a breath in]" in inworld and "[breath]" not in inworld
     v3 = tags.translate(breaths.place(text, table=V3, rules=RULES), table=V3)
     assert "[exhales]" in v3 and "[deep breath]" not in v3 and "[breath]" not in v3
     dia = tags.translate(breaths.place(text, table=tags.TABLES["dia"], rules=RULES),
@@ -438,7 +438,7 @@ def test_breaths_on_places_marks_and_translates_them_just_before_sending(monkeyp
     monkeypatch.setenv("TTS_BREATHS_LONG_SENTENCE", "off")  # 24 words: keep the long-sentence rule out
     assert transform(text, monkeypatch, "inworld") == (
         "You took your pills with breakfast this morning and then you went for a walk, "
-        "[breathe] and you stopped to talk with the neighbor.")
+        "[takes a breath in] and you stopped to talk with the neighbor.")
     assert transform(text, monkeypatch, "elevenlabs", "eleven_v3") == (
         "You took your pills with breakfast this morning and then you went for a walk, "
         "[exhales] and you stopped to talk with the neighbor.")

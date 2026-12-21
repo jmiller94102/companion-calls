@@ -1,8 +1,8 @@
 """Breath rules: place neutral breath marks in a reply by settings-driven rules.
 
 Staged development plan, "Breath rules": "A small module that places neutral breath marks in
-the reply text, and each voice slot translates them: Inworld's [breathe] tag, a short silence
-for voices with no tag, or nothing." This module places the neutral tags from voice/tags.py
+the reply text, and each voice slot translates them: Inworld's [takes a breath in] markup, a
+short silence for voices with no tag, or nothing." This module places the neutral tags from voice/tags.py
 ([breath] and, before a story, [deep breath]); voice/tags.py's translate() turns them into the
 active voice's own markup just before sending, and drops them for a voice with no breath tag.
 
@@ -48,10 +48,11 @@ Two placement rules come from JM's ear on the first Inworld Kelsey clips (2026-1
     "at three o'clock", "around 4 PM") — no breath inside or right before them (JM's second
     ear pass, 2026-12-21; TEST-CHANGE on the locked line-7 test).
 
-The breath sound itself: Inworld TTS-2's [breathe] (and every breath sound it documents, plus
-free-form [inhale]/[inhales]/[inhales deeply]) measured as a short fading noise — an exhale.
-JM heard it as a sigh; the probe clips are in bench/breath-inhale-probe/ (2026-12-21). The
-markup is unchanged until a real inhale exists to switch to.
+The breath sound itself: Inworld TTS-2's documented [breathe] (and every breath sound it
+documents, plus free-form [inhale]/[inhales]/[inhales deeply]) measured as a short fading
+noise — an exhale. JM heard it as a sigh; the probe clips are in bench/breath-inhale-probe/
+(2026-12-21). The Inworld breath markup is now the free-form "[takes a breath in]" (voice/
+tags.py; JM's ear, breath markup 06, 2026-12-21), voiced as a short breath in.
 
 Settings errors name the setting only, never a value. This module holds no key and no
 provider syntax.

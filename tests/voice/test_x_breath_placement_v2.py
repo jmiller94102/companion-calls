@@ -10,7 +10,8 @@ JM heard the first Inworld Kelsey clips (bench/breath-placement/) and asked for:
     (TEST-CHANGE 2026-12-21 on the locked test_x_breath_apostrophes.py line-7 test).
 These checks pin the new rules, offline and deterministic (no network, no key), and that the
 old promises still hold: never inside a name, number or medicine name; the switch is off by
-default; the markup the voice receives is unchanged ([breathe] on Inworld).
+default; the markup the voice receives is the Inworld breath markup ([takes a breath in] since
+breath markup 06, 2026-12-21).
 
 tests/voice/test_x_breath_rules.py stays untouched; test_x_breath_apostrophes.py changed only
 under its TEST-CHANGE heading; this file is unlocked.
@@ -203,8 +204,8 @@ def test_switch_off_and_voiceless_tables_are_unchanged():
         assert breaths.place(LINE_9, tags.TABLES[key], rules()) == LINE_9, key
 
 
-def test_the_markup_sent_to_inworld_is_still_breathe():
+def test_the_markup_sent_to_inworld_is_still_a_breath_in():
     sent = tags.translate(breaths.place(LINE_9, INWORLD, rules()), table=INWORLD)
-    assert sent.count("[breathe]") == 3
+    assert sent.count("[takes a breath in]") == 3
     assert "[breath]" not in sent
     assert not marks_after(sent, "and")
