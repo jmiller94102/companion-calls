@@ -59,6 +59,13 @@ DOCUMENTED = "documented"
 TEST_CALL = "to be confirmed by test call"
 DROPPED = "dropped (no docs)"
 CHECKED = "2026-12-20"
+# Inworld sound tags heard by JM in a blind scan of all 44 clips (bench/inworld/tagcheck,
+# 2026-12-21): each produced its sound and none was read aloud. Pass/fail scan, no per-clip
+# numbers; every tag also lengthens the whole sentence (spoken time median +11%, worst +30%;
+# total median +21%, worst +39%; directed clips up to +67% spoken, 1.7x total), so use them
+# sparingly. The docs were still checked on 2026-12-20 (Cell.checked).
+INWORLD_HEARD = ("confirmed by ear 2026-12-21: JM's scan of 44 clips heard the sound, "
+                 "never read aloud; stretches the sentence — use sparingly")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -114,15 +121,15 @@ _INWORLD = TagTable(
     docs=(_INWORLD_MARKUPS, _INWORLD_PAUSES),
     cells={
         "breath": Cell("[breathe]", f"{_INWORLD_MARKUPS} — [breathe] is in the recognized "
-                       "non-verbal list and among the six most reliable tags", DOCUMENTED),
+                       "non-verbal list and among the six most reliable tags", INWORLD_HEARD),
         "deep breath": _dropped(f"{_INWORLD_MARKUPS} — no deep-breath tag; [breathe] is the "
                                 "only breath sound"),
         "sigh": Cell("[sigh]", f"{_INWORLD_MARKUPS} — recognized non-verbal, one of the six "
-                     "most reliable", DOCUMENTED),
+                     "most reliable", INWORLD_HEARD),
         "chuckle": Cell("[chuckle]", f"{_INWORLD_MARKUPS} — in the recognized non-verbal list "
-                        "(Laughter), not among the six called most reliable", TEST_CALL),
+                        "(Laughter), not among the six called most reliable", INWORLD_HEARD),
         "laugh": Cell("[laugh]", f"{_INWORLD_MARKUPS} — recognized non-verbal, one of the six "
-                      "most reliable", DOCUMENTED),
+                      "most reliable", INWORLD_HEARD),
         "short pause": Cell('<break time="400ms" />', f"{_INWORLD_PAUSES} — SSML break tags; "
                             "the page does not name models → confirm on test call",
                             f"{DOCUMENTED}; page does not name models"),
