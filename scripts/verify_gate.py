@@ -205,6 +205,10 @@ def changed_paths(mode, base=None):
     """The changed paths for a mode; None when git cannot tell (the caller then runs full)."""
     if mode == "merge":
         out = git("diff", "--name-only", "HEAD", "MERGE_HEAD")
+        if out is None:
+            # pre-merge-commit runs before git writes MERGE_HEAD (git 2.39, DECISIONS 2026-12-20):
+            # the merge result is staged against HEAD, so the staged paths are the merged paths.
+            out = git("diff", "--cached", "--name-only")
         return out.split() if out is not None else None
     if mode == "staged":
         out = git("diff", "--cached", "--name-only")

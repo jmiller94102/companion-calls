@@ -141,6 +141,34 @@ def test_an_unmapped_code_path_forces_the_full_suite():
     assert p["full"] and p["targets"] == ["verify"]
 
 
+def test_a_merge_hook_without_merge_head_uses_the_staged_merge_result(monkeypatch):
+    # pre-merge-commit runs before git writes MERGE_HEAD (git 2.39, DECISIONS 2026-12-20): the
+    # merge result is staged against HEAD, so the staged paths are the paths the merge changes.
+    g = gate()
+
+    def fake_git(*args):
+        if args == ("diff", "--name-only", "HEAD", "MERGE_HEAD"):
+            return None
+        if args == ("diff", "--cached", "--name-only"):
+            return "voice/providers.py\ntests/voice/test_settings_slots.py\n"
+        raise AssertionError(args)
+
+    monkeypatch.setattr(g, "git", fake_git)
+    assert g.changed_paths("merge") == ["voice/providers.py", "tests/voice/test_settings_slots.py"]
+
+
+def test_a_merge_with_merge_head_diffs_head_to_merge_head(monkeypatch):
+    g = gate()
+
+    def fake_git(*args):
+        if args == ("diff", "--name-only", "HEAD", "MERGE_HEAD"):
+            return "board/index.html\n"
+        raise AssertionError(args)
+
+    monkeypatch.setattr(g, "git", fake_git)
+    assert g.changed_paths("merge") == ["board/index.html"]
+
+
 def test_docs_only_changes_run_the_base_gate_alone():
     p = plan(["docs/features/J1.md", "CLAUDE.md", "docs/progress/A-voice.md", "docs/locks/C-dash.json"])
     assert p["targets"] == [] and not p["full"] and p["web"] == "none"
