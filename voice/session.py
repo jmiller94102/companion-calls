@@ -163,9 +163,10 @@ class CallSession:
                 turns = [dict(r) for r in self.conn.execute(
                     "select turn_no, speaker, started_ms, ended_ms, reply_delay_ms, interrupted"
                     " from turns where call_id = %s order by turn_no", [self.call_id]).fetchall()]
+            plan = getattr(log, "traffic", None) if log is not None else None
             line = scorecard.score_call(turns, {
                 "id": self.call_id, "status": status, "end_reason": end_reason,
-                "duration_s": duration})
+                "duration_s": duration}, traffic=plan)
             print(scorecard.format_line(line), flush=True)
             scorecard.record_live(line)  # appends to the score log on a live call only
         except Exception as error:
