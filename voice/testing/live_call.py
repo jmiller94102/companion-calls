@@ -11,6 +11,9 @@ The call keeps listening for many turns until you press Stop or close the tab.
 The companion context (voice/precall.py load_context: her memory, mission, events) is read
 from the database when --resident and --call are given, so the brain sends the prompt plus her
 memory brief and at most one gentle intention; without them a small empty context is used.
+A call with no planned mission (no rows, or a call whose mission was never planned) gets one
+gentle default goal, so the brief always has one thing to talk about; it is still offered only
+when it fits and dropped the moment she does not pick it up (voice/brief.py, voice/missions.py).
 Keys are read from the environment by the pipeline; this file names none and prints none.
 The server listens on 127.0.0.1 only. The startup data-mode guard runs first."""
 import argparse
@@ -32,6 +35,29 @@ MAX_CHUNK = RATE // 50  # 20 ms, the pipeline's chunk
 # A phone call starts with the caller saying hello: the companion's opening line, said before
 # she has spoken. The brain writes every reply after it.
 OPENING = "Hi, this is Elise, your AI companion. Is this still a good time for a short chat?"
+
+# The one gentle thing a test call without a planned mission has to talk about. Same mission
+# shape voice/precall.py returns (missions + mission_goals rows); the brief offers the first
+# open goal only when it fits and the director steers to it at most once per call.
+DEFAULT_MISSION_GOAL = "Ask what she did today, or about a memory from her week"
+DEFAULT_MISSION_WHY = "A gentle thing to talk about on a test call"
+
+
+def default_mission():
+    """A one-goal mission for a call that has none planned (the shape load_context returns)."""
+    return {
+        "id": "0b000000-0000-0000-0000-000000000001",
+        "call_id": None, "resident_id": None,
+        "planned_at": None, "planner_model": "default-test-call-v1",
+        "goals": [{
+            "id": "0b000000-0000-0000-0000-000000000002",
+            "kind": str(contract.GoalKind.FOLLOWUP),
+            "text": DEFAULT_MISSION_GOAL, "why": DEFAULT_MISSION_WHY,
+            "added_by": str(contract.GoalAddedBy.PLANNER),
+            "status": str(contract.GoalStatus.OPEN),
+            "covered_turn_no": None, "rolled_from_goal_id": None, "event_id": None,
+        }],
+    }
 
 PAGE = """<!doctype html>
 <meta charset="utf-8"><title>Companion live call</title>
@@ -238,6 +264,14 @@ document.getElementById('stop').onclick = stop;
 </script>"""
 
 
+def with_default_mission(context):
+    """The context with the default mission when it has none planned; a planned mission is
+    never replaced. Returns a new dict; the input is not changed."""
+    if context.get("mission") is None:
+        return {**context, "mission": default_mission()}
+    return context
+
+
 def empty_context(name="there"):
     """A load_context-shaped dict with no memory, for a call without a database row."""
     return {
@@ -245,7 +279,7 @@ def empty_context(name="there"):
         "resident": {"preferred_name": name, "first_name": name},
         "companion": companion_config.load(),
         "memory": {"facts": [], "people": [], "episodes": [], "stories": []},
-        "mission": None, "events": [], "consents": [],
+        "mission": default_mission(), "events": [], "consents": [],
     }
 
 
@@ -428,7 +462,7 @@ def main(argv=None):
     session_factory = None
     if args.resident and args.call:
         from voice import precall
-        context = precall.load_context(args.resident, args.call)
+        context = with_default_mission(precall.load_context(args.resident, args.call))
         if contract.data_mode() == contract.DataSource.LIVE:
             from voice.session import CallSession
             session_factory = lambda: CallSession(args.resident, args.call)  # noqa: E731
