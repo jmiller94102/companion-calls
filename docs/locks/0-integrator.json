@@ -400,6 +400,10 @@
       "milestone": "05",
       "sha256": "f38a309e0b07da087e50e8b99292eaa5490fa47d4f43b3e628ebbdc016fb2ca7"
     },
+    "tests/voice/fixtures/breath_sample_replies.json": {
+      "milestone": "main",
+      "sha256": "54d26ad41325b5d9c285457b9d0d60856d345c4d9e06bac2f74a6dc77e45fec0"
+    },
     "tests/voice/fixtures/tag_brain_replies.json": {
       "milestone": "main",
       "sha256": "99aa261241af037c574a7b904931f657d471d55635eece0ef452f7c96fe2ccbb"
@@ -417,13 +421,25 @@
       "milestone": "04",
       "sha256": "51081284fb67800bbc28c4789183d68ea6d711efd289f28f1f47922d1336c6be"
     },
+    "tests/voice/test_x_breath_rules.py": {
+      "milestone": "main",
+      "sha256": "ef9bd2028b951952894bd02bab3b38eb89bc079b664adc14ac58e09cd5a6dbf1"
+    },
     "tests/voice/test_x_listening_settings.py": {
       "milestone": "main",
       "sha256": "6ad9a0b50aff745f2d17d7ddceb8a1bc2488c13f61fbe3ad7c19bf02a3f10a7f"
     },
+    "tests/voice/test_x_scorecard.py": {
+      "milestone": "main",
+      "sha256": "d7973e76463f95b67c46579d04a984c8ab765246e42622be9e5e0578da44ed4f"
+    },
     "tests/voice/test_x_tag_translator.py": {
       "milestone": "main",
       "sha256": "66ed3c2d693b7db3e031e6c6a0d01fb37835ead8faabede83612d50baa8b3b16"
+    },
+    "tests/voice/test_x_word_error.py": {
+      "milestone": "main",
+      "sha256": "18d39730e8cc14a93cb280b06eaa38cdd6c1645bd8c56b043e149e1fe3b3e4b0"
     }
   },
   "milestones": {
