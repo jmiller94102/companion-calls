@@ -16,7 +16,9 @@ text transform, so only the text sent to synthesis changes; the reply keeps its 
 voice/style.py clean() to turn into the transcript's clean text.
 
 Provider names live only in this module; voice/pipeline.py reads no provider name and calls
-make_stt() / make_tts() / warm_up(). The defaults are today's behavior, so nothing changes
+make_stt() / make_tts() / warm_up(). The plug-in slot interfaces (listening, brain, voice)
+are in voice/slots.py: make_stt() and make_tts() pick the slot by setting there and the slot
+calls the builders here. The defaults are today's behavior, so nothing changes
 unless a setting is flipped. Keys are read from the environment by name here and never printed
 (ELEVENLABS_API_KEY is the only key this file names; the pipeline passes the Deepgram key name
 and class in, so its existing tests and monkeypatches keep working).
@@ -134,12 +136,9 @@ def prepare_speech(text):
     name = tts_provider()
     if (name == "kokoro" or _fallback["tts"]) and _has_hangul(text):
         return KOKORO_NO_KOREAN
-    if name == "elevenlabs":
-        pause, long_pause = break_times()
-        return style_mod.with_breaks(text, pause, long_pause)
-    if name == "kokoro":
-        return style_mod.clean(text)
-    return style_mod.strip_markers(text)
+    from voice import slots  # lazy: voice/slots.py imports this module
+    slot = slots.VOICES.get(name)
+    return slot.prepare(text) if slot is not None else style_mod.strip_markers(text)
 
 
 _LEADING_BREAK = re.compile(r"^(?:\s*<break\s+time=\"[^\"]+\"\s*/>)+\s*", re.IGNORECASE)
@@ -549,25 +548,26 @@ def make_stt(*, default_cls, settings_cls, key_name="DEEPGRAM_API_KEY", sample_r
     provider fails to build, the call falls back to the other one when its settings are
     present: deepgram -> ElevenLabs, ElevenLabs -> deepgram only if the Deepgram key is set.
     One log line names the providers; otherwise the error is raised."""
+    from voice import slots  # lazy: voice/slots.py imports this module
     name = stt_provider()
-    if name not in ("deepgram", "elevenlabs"):
-        raise ValueError(f"unknown STT_PROVIDER {name!r}: use deepgram or elevenlabs")
+    slot = slots.listening(name)  # unknown provider name refused here, never a failover
     try:
-        if name == "deepgram":
-            return _deepgram_stt(default_cls, settings_cls, key_name, sample_rate)
-        return _elevenlabs_stt(sample_rate)
+        return slot.build(sample_rate=sample_rate, default_cls=default_cls,
+                          settings_cls=settings_cls, key_name=key_name)
     except Exception as error:
         if isinstance(error, _SettingError):
             raise
         if name == "elevenlabs":
             if not os.environ.get(key_name, "").strip():
                 raise
-            service = _deepgram_stt(default_cls, settings_cls, key_name, sample_rate)
+            service = slots.listening("deepgram").build(
+                sample_rate=sample_rate, default_cls=default_cls, settings_cls=settings_cls,
+                key_name=key_name)
             _log_failover("STT", "elevenlabs", "deepgram", error)
             return service
         if not _elevenlabs_ready(tts=False):
             raise
-        service = _elevenlabs_stt(sample_rate)
+        service = slots.listening("elevenlabs").build(sample_rate=sample_rate)
         _log_failover("STT", name, "elevenlabs", error)
         return service
 
@@ -579,27 +579,27 @@ def make_tts(*, default_cls, voice, sample_rate=ELEVENLABS_TTS_RATE):
     fails to build, the call falls back to the other one when it is available: kokoro ->
     ElevenLabs when its settings are present, ElevenLabs -> kokoro (local, always there).
     One log line names the providers; otherwise the error is raised."""
+    from voice import slots  # lazy: voice/slots.py imports this module
     name = tts_provider()
-    if name not in ("kokoro", "elevenlabs") + HOSTED_TTS:
-        raise ValueError(f"unknown TTS_PROVIDER {name!r}: use kokoro, elevenlabs, inworld or cartesia")
+    slot = slots.voice(name)  # unknown provider name refused here, never a failover
     try:
-        if name == "kokoro" and not _fallback["tts"]:
-            return _kokoro_tts(default_cls, voice)
-        if name == "inworld":
-            return _inworld_tts(sample_rate)
-        if name == "cartesia":
-            return _cartesia_tts(sample_rate)
-        return _elevenlabs_tts(sample_rate)
+        if name == "kokoro" and _fallback["tts"]:
+            # Kokoro failed to warm up this process: this call's voice is ElevenLabs.
+            return slots.voice("elevenlabs").build(
+                sample_rate=sample_rate, default_cls=default_cls, voice=voice)
+        return slot.build(sample_rate=sample_rate, default_cls=default_cls, voice=voice)
     except Exception as error:
         if isinstance(error, _SettingError):
             raise
         if name == "elevenlabs" or name in HOSTED_TTS or _fallback["tts"]:
-            service = _kokoro_tts(default_cls, voice)
+            service = slots.voice("kokoro").build(
+                sample_rate=sample_rate, default_cls=default_cls, voice=voice)
             _log_failover("TTS", name if name != "kokoro" else "elevenlabs", "kokoro", error)
             return service
         if not _elevenlabs_ready(tts=True):
             raise
-        service = _elevenlabs_tts(sample_rate)
+        service = slots.voice("elevenlabs").build(
+            sample_rate=sample_rate, default_cls=default_cls, voice=voice)
         _log_failover("TTS", name, "elevenlabs", error)
         return service
 

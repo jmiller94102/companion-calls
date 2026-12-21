@@ -60,13 +60,16 @@ from voice import companion as companion_config
 from voice import director as director_mod
 from voice import guardrails
 from voice import providers
+from voice import slots
 from voice import style as style_mod
 
 BRAIN_MODEL = "groq/openai/gpt-oss-20b"
 BRAIN_URL = "https://api.groq.com/openai/v1"  # fixed: a setting must not send the key elsewhere
 # BRAIN_PROVIDER=fireworks (in .env or a run's environment) moves the reply model to Fireworks.
-# Groq stays the default; the Fireworks model name and reasoning effort come from settings so
-# the model can be switched back without a code edit (JM 2026-12-17):
+# Groq stays the default; the model names and reasoning effort come from settings so the model
+# can be switched without a code edit (JM 2026-12-17, staged plan "Settings and plug-in slots"):
+#   GROQ_BRAIN_MODEL        default "groq/openai/gpt-oss-20b" (BRAIN_MODEL below)
+#   GROQ_REASONING_EFFORT   default "low"
 #   FIREWORKS_BRAIN_MODEL   e.g. "openai/auto" (the Nexus router, routes to DeepSeek V4.1 Flash)
 #   FIREWORKS_REASONING_EFFORT  default "low" (the A4 recording used "none" on the router)
 # Unset, the defaults below are today's behavior. The Pace below is Groq's free limits only.
@@ -618,17 +621,8 @@ class Brain(FrameProcessor):
             LLMContext(messages), system_instruction=system, convert_developer_to_user=False)
         if self._key_name != FIREWORKS_KEY_NAME:
             await _pace.take()  # Groq's free limits only
-        if self._key_name == FIREWORKS_KEY_NAME:
-            model, url = _setting("FIREWORKS_BRAIN_MODEL", FIREWORKS_MODEL), FIREWORKS_URL
-            effort = _setting("FIREWORKS_REASONING_EFFORT", "low")
-        else:
-            model, url, effort = BRAIN_MODEL, BRAIN_URL, "low"
-        response = await litellm.acompletion(
-            model=model, api_base=url, api_key=os.environ[self._key_name].strip(),
-            messages=asked["messages"], reasoning_effort=effort,
-            temperature=0.6, max_tokens=400,
-            timeout=BRAIN_DEADLINE_S, max_retries=0)  # _ask decides what is tried again
-        return response.choices[0].message.content or ""
+        slot = slots.brain("fireworks" if self._key_name == FIREWORKS_KEY_NAME else "groq")
+        return await slot.complete(asked["messages"], key_name=self._key_name)
 
 
 class Gate(FrameProcessor):
