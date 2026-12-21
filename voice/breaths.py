@@ -44,10 +44,9 @@ Two placement rules come from JM's ear on the first Inworld Kelsey clips (2026-1
   - never inside a time or day phrase ("before Friday", "on Monday", "in the morning",
     "next Tuesday"): a breath between "before" and "Friday" sounded awkward. The phrase is a
     protected span like a name or a number. Named days, months and parts of the day are
-    covered; a bare number time ("at three", "at two o'clock") is NOT yet covered because a
-    locked test on main (tests/voice/test_x_breath_apostrophes.py,
-    test_a_breath_may_still_stand_before_two_oclock) still requires a breath between "at" and
-    "two o'clock" — it needs a TEST-CHANGE on main before this rule can include numbers.
+    covered, and so are number times after a time word ("at three", "at two o'clock", "at 3",
+    "at three o'clock", "around 4 PM") — no breath inside or right before them (JM's second
+    ear pass, 2026-12-21; TEST-CHANGE on the locked line-7 test).
 
 The breath sound itself: Inworld TTS-2's [breathe] (and every breath sound it documents, plus
 free-form [inhale]/[inhales]/[inhales deeply]) measured as a short fading noise — an exhale.
@@ -134,6 +133,10 @@ _TIME_WORDS = frozenset((
     "october", "november", "december",
     "today", "tonight", "tomorrow", "yesterday", "morning", "afternoon", "evening", "night",
     "noon", "midnight", "weekend", "weekday"))
+# Clock hours as words ("at three", "at two o'clock"): a number time after a time word.
+_CLOCK_HOURS = frozenset((
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "eleven", "twelve"))
 _TITLES = frozenset((
     "dr", "mr", "mrs", "ms", "st", "mt", "rev", "prof", "sister", "nurse", "aunt", "uncle",
     "pastor", "father", "brother", "grandma", "grandpa", "miss", "saint"))
@@ -351,7 +354,9 @@ def _protected_spans(tokens, text):
 
 def _time_spans(tokens):
     """Token-index spans of time and day phrases: a time word, an optional article or "next",
-    then one or more day, month or part-of-day words ("on Monday morning" is one span)."""
+    then one or more day, month or part-of-day words ("on Monday morning" is one span), or a
+    number time after a time word ("at three", "at two o'clock", "at 3", "around 4 PM"; the
+    number rule joins "o'clock", "am" and "pm" to the number, and _merge joins them to this)."""
     n = len(tokens)
     out = []
     for i in range(n):
@@ -363,6 +368,8 @@ def _time_spans(tokens):
         if j < n and _lower(tokens[j][2]) in _TIME_WORDS:
             while j + 1 < n and _lower(tokens[j + 1][2]) in _TIME_WORDS:
                 j += 1
+            out.append((i, j))
+        elif j < n and (_lower(tokens[j][2]) in _CLOCK_HOURS or _is_number(tokens[j][2])):
             out.append((i, j))
     return out
 

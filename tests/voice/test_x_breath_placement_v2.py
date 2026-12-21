@@ -4,13 +4,16 @@ JM heard the first Inworld Kelsey clips (bench/breath-placement/) and asked for:
   - no breath right after a short conjunction ("and", "but", "or", "so"): a breath after
     "and" split the tomato story oddly;
   - no breath right before a time or day phrase ("before Friday", "on Monday",
-    "in the morning"): a breath between "before" and "Friday" sounded awkward.
+    "in the morning"): a breath between "before" and "Friday" sounded awkward;
+  - a number time ("at three", "at two o'clock", "at 3", "at three o'clock", "around 4 PM")
+    is protected the same way as a named time: no breath inside it or right before it
+    (TEST-CHANGE 2026-12-21 on the locked test_x_breath_apostrophes.py line-7 test).
 These checks pin the new rules, offline and deterministic (no network, no key), and that the
 old promises still hold: never inside a name, number or medicine name; the switch is off by
 default; the markup the voice receives is unchanged ([breathe] on Inworld).
 
-The locked tests on main (test_x_breath_rules.py, test_x_breath_apostrophes.py) stay
-untouched; this file is new and unlocked.
+tests/voice/test_x_breath_rules.py stays untouched; test_x_breath_apostrophes.py changed only
+under its TEST-CHANGE heading; this file is unlocked.
 """
 import json
 import pathlib
@@ -117,6 +120,37 @@ def test_no_breath_is_placed_right_before_a_time_or_day_phrase():
         placed = breaths.place(text, INWORLD, small(words_per_group=w))
         assert "on Monday" in placed
         assert not marks_before(placed, "on"), (w, placed)
+
+
+@pytest.mark.parametrize("phrase", [
+    "at three", "at two o\u2019clock", "at 3", "at three o\u2019clock", "around 4 PM",
+    "by six", "before seven", "until five",
+])
+def test_no_breath_is_ever_placed_inside_or_right_before_a_number_time(phrase):
+    text = f"The nurse will come {phrase} and she can bring the papers for you to sign."
+    head = phrase.split()[0]
+    for w in range(breaths.MIN_WORDS_PER_GROUP, breaths.MAX_WORDS_PER_GROUP + 1):
+        placed = breaths.place(text, INWORLD, small(words_per_group=w))
+        assert phrase in placed, (phrase, w, placed)
+        assert not marks_after(placed, head), (phrase, w, placed)
+        assert not marks_before(placed, head), (phrase, w, placed)
+
+
+def test_no_breath_is_placed_right_before_a_number_time():
+    # "She'll be here [breath] at three" is the awkward gap right before the time phrase.
+    text = "She'll be here at three and we can go together."
+    for w in range(breaths.MIN_WORDS_PER_GROUP, breaths.MAX_WORDS_PER_GROUP + 1):
+        placed = breaths.place(text, INWORLD, small(words_per_group=w))
+        assert "at three" in placed, (w, placed)
+        assert not marks_before(placed, "at"), (w, placed)
+
+
+def test_a_plain_at_phrase_is_not_over_protected():
+    # "at the table" is not a time phrase: the sentence still gets breaths.
+    text = "We sat at the table and talked about the old neighbours on the street."
+    placed = breaths.place(text, INWORLD, small())
+    assert "[breath]" in placed
+    assert "at the table" in placed
 
 
 def test_the_protected_sample_no_longer_breathes_after_before_friday():

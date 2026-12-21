@@ -426,8 +426,13 @@
       "sha256": "0320434ff03018afe37c4ae8afc55a036347988402aa53b1a4bb933ae586924f"
     },
     "tests/voice/test_x_breath_apostrophes.py": {
+      "changed_by_decision": "2026-12-21 \u00b7 0-integrator \u00b7 TEST-CHANGE tests/voice/test_x_breath_apostrophes.py \u00b7 breath rules protect number times (at three, at two o'clock, at 3, at three o'clock) like named times; the locked line-7 test now requires NO breath between \"at\" and \"two o'clock\"",
       "milestone": "main",
-      "sha256": "4f878b8fb867776d37c2156ef67d5f85bb96bf1e8ddee6d97fa1071aa75557f0"
+      "sha256": "be9b9c3862c7e35793fb83f6591535d10cc5cf4f572833a79e981ccb13400e7a"
+    },
+    "tests/voice/test_x_breath_placement_v2.py": {
+      "milestone": "main",
+      "sha256": "c5088452dc75a74e2d6b1b800bebf2beb48c79ba7b1cc6cb3b4baa7212abedea"
     },
     "tests/voice/test_x_breath_rules.py": {
       "milestone": "main",
