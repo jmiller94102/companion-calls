@@ -57,6 +57,7 @@ from pipecat.workers.runner import WorkerRunner
 from db import contract
 from voice import brief as brief_mod
 from voice import companion as companion_config
+from voice import deepgram
 from voice import director as director_mod
 from voice import guardrails
 from voice import providers
@@ -666,11 +667,21 @@ class Gate(FrameProcessor):
 
 
 class Deepgram(DeepgramSTTService):
-    """Asks for filler words, which Deepgram drops unless told: the SDK has no argument for it."""
+    """Asks for filler words, which Deepgram drops unless told: the SDK has no argument for it.
+
+    filler_words is a per-connection setting: providers.make_stt passes DEEPGRAM_FILLER_WORDS
+    read at call start (today's default: "true"), or a per-call value, so two calls at once
+    each get their own connection value. Without one, the setting is read when built."""
+
+    def __init__(self, *, filler_words=None, **kwargs):
+        super().__init__(**kwargs)
+        self._filler_words = (deepgram.filler_words() if filler_words is None
+                              else deepgram.flag_value("filler_words", filler_words))
 
     def _build_connect_kwargs(self):
         return {**super()._build_connect_kwargs(),
-                "request_options": {"additional_query_parameters": {"filler_words": "true"}}}
+                "request_options": {"additional_query_parameters": {
+                    "filler_words": self._filler_words}}}
 
 
 def _words_from_result(result):

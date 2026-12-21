@@ -64,9 +64,13 @@ class VoiceSlot(Protocol):
 class DeepgramListening:
     name = "deepgram"
 
-    def build(self, *, sample_rate=16000, default_cls=None, settings_cls=None, key_name=""):
+    def build(self, *, sample_rate=16000, default_cls=None, settings_cls=None, key_name="",
+              filler_words=None):
+        """The live Deepgram service for one call. filler_words is this call's connection
+        setting ("true"/"false"); None reads DEEPGRAM_FILLER_WORDS (today's default: on)."""
         return providers._deepgram_stt(default_cls, settings_cls,
-                                       key_name or stt.DEEPGRAM_KEY_NAME, sample_rate)
+                                       key_name or stt.DEEPGRAM_KEY_NAME, sample_rate,
+                                       filler_words=filler_words)
 
     def listen(self, audio, *, key_name="", transport=None):
         """One WAV's bytes -> a Transcript with word timings (voice/stt.py, batch Deepgram)."""
@@ -77,8 +81,9 @@ class DeepgramListening:
 class ElevenLabsListening:
     name = "elevenlabs"
 
-    def build(self, *, sample_rate=16000, default_cls=None, settings_cls=None, key_name=""):
-        return providers._elevenlabs_stt(sample_rate)
+    def build(self, *, sample_rate=16000, default_cls=None, settings_cls=None, key_name="",
+              filler_words=None):
+        return providers._elevenlabs_stt(sample_rate)  # filler_words is a Deepgram lever
 
 
 async def _complete(model, url, effort, messages, key_name):

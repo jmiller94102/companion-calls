@@ -1,4 +1,8 @@
-"""Speech to text with Deepgram: fillers kept, a start and end time on every word."""
+"""Speech to text with Deepgram: fillers kept, a start and end time on every word.
+
+Every Deepgram value lives in voice/deepgram.py (today's values are the defaults); this
+module is the batch request: one WAV's bytes to Deepgram's REST /v1/listen endpoint.
+"""
 import dataclasses
 import os
 import pathlib
@@ -6,48 +10,30 @@ import pathlib
 import httpx
 
 from db.contract import Word
+from voice import deepgram
 
-URL = "https://api.deepgram.com/v1/listen"  # fixed: a setting must not send the key elsewhere
-# Deepgram drops "um" and "uh" unless filler_words is on.
-# The batch values are today's defaults (the recorded golden replies pin them); the settings
-# DEEPGRAM_MODEL, DEEPGRAM_BATCH_LANGUAGE, DEEPGRAM_FILLER_WORDS and DEEPGRAM_PUNCTUATE
-# override them from the environment, unset = exactly these values.
-PARAMS = {"model": "nova-3", "language": "en", "filler_words": "true", "punctuate": "true"}
+URL = deepgram.URL  # fixed: a setting must not send the key elsewhere
+# Today's batch parameters (unset settings): model, language, filler_words, punctuate.
+# listen_params() reads them from voice/deepgram.py's settings, unset = exactly these.
+PARAMS = {"model": deepgram.DEEPGRAM_MODEL, "language": deepgram.DEEPGRAM_BATCH_LANGUAGE,
+          "filler_words": deepgram.DEEPGRAM_FILLER_WORDS, "punctuate": deepgram.DEEPGRAM_PUNCTUATE}
 DEEPGRAM_KEY_NAME = "DEEPGRAM_API_KEY"
 DEEPGRAM_MODEL = PARAMS["model"]
 DEEPGRAM_LANGUAGE = PARAMS["language"]  # batch default: English (live STT defaults to multi)
 FILLERS = {"um", "uh"}
-TIMEOUT = 30
+TIMEOUT = deepgram.DEEPGRAM_TIMEOUT_S
 
 
 class STTError(RuntimeError):
     """Transcription failed. The message never holds a key."""
 
 
-def _setting(name, default):
-    return os.environ.get(name, "").strip() or default
-
-
-def _flag(name, default):
-    """A true/false Deepgram query value from a setting; a bad value names the setting only."""
-    raw = os.environ.get(name, "").strip().lower()
-    if not raw:
-        return default
-    if raw in ("1", "true", "on"):
-        return "true"
-    if raw in ("0", "false", "off"):
-        return "false"
-    raise ValueError(f"{name} must be true or false")
-
-
 def listen_params():
     """The Deepgram batch request parameters, from settings with today's values as defaults:
     DEEPGRAM_MODEL (nova-3), DEEPGRAM_BATCH_LANGUAGE (en), DEEPGRAM_FILLER_WORDS (true),
-    DEEPGRAM_PUNCTUATE (true)."""
-    return {"model": _setting("DEEPGRAM_MODEL", DEEPGRAM_MODEL),
-            "language": _setting("DEEPGRAM_BATCH_LANGUAGE", DEEPGRAM_LANGUAGE),
-            "filler_words": _flag("DEEPGRAM_FILLER_WORDS", PARAMS["filler_words"]),
-            "punctuate": _flag("DEEPGRAM_PUNCTUATE", PARAMS["punctuate"])}
+    DEEPGRAM_PUNCTUATE (true); plus DEEPGRAM_KEYTERMS_COMMUNITY (keyterm),
+    DEEPGRAM_REDACT_USAGE (redact_usage) and DEEPGRAM_OPT_OUT (mip_opt_out) when on."""
+    return deepgram.batch_params()
 
 
 @dataclasses.dataclass
@@ -93,7 +79,7 @@ def transcribe_bytes(audio, key_name=DEEPGRAM_KEY_NAME, transport=None):
         raise STTError(f"{key_name} is empty")
     failure = None
     try:
-        with httpx.Client(transport=transport, timeout=TIMEOUT) as client:
+        with httpx.Client(transport=transport, timeout=deepgram.timeout_seconds()) as client:
             response = client.post(URL, params=listen_params(), content=audio, headers={
                 "Authorization": f"Token {os.environ[key_name].strip()}", "Content-Type": "audio/wav"})
         response.raise_for_status()
