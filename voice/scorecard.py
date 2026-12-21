@@ -26,8 +26,13 @@ What the numbers mean (all from the turns table / voice/pipeline.py CallLog rows
                       off by the listening timer shows up here too: she keeps talking over
                       the companion's reply.
 
-Task 4 (provider and switch values on each score line) waits on the traffic dial's provider
-log and is not in this line yet.
+Task 4 (provider and switch values on each score line): every new line also carries the
+provider that served each piece (listening, brain, voice) and the switches the call ran with
+(breaths, tags, filler_words), read from the call's traffic plan (pipeline.CallLog.traffic) or,
+for a saved call, from the provider log (logs/traffic/providers.jsonl, via traffic.for_call).
+Fields: providers {piece: name}, switches {name: true|false}, switch_source {name: default |
+dial | override}. Old score lines without these fields still parse, format and report (they
+group under "(unknown)"). report() adds one summary table per provider piece and per switch.
 
 Where a line goes: voice/session.py CallSession.end() prints the line at the end of every
 saved call and, on a live call (DATA_MODE=live), appends it to logs/scorecard/calls.jsonl
@@ -58,6 +63,13 @@ REPLY_P95_TARGET_MS = 1500  # docs/operations.md: p95 under 1,500 ms
 
 HER = str(contract.Speaker.RESIDENT)
 THEM = str(contract.Speaker.COMPANION)
+
+# The conditions a score line carries (voice/traffic.py): who served each piece, and the
+# switches the call ran with. Kept as plain names so old lines without them still report.
+PIECES = ("listening", "brain", "voice")
+SWITCHES = ("breaths", "tags", "filler_words")
+SWITCH_LABELS = {"breaths": "breaths", "tags": "tags", "filler_words": "filler words"}
+UNKNOWN = "(unknown)"
 
 
 def out_dir() -> Path:
@@ -95,10 +107,22 @@ def _ordered(turns):
     return rows
 
 
-def score_call(turns, call=None) -> dict:
-    """The score line for one call: contract-shaped turn rows (in order) and optionally the
-    call row (id, status, end_reason, duration_s). Never raises on missing fields."""
+def _traffic_fields(source) -> dict:
+    """providers / switches / switch_source from a traffic CallPlan, ProviderLog, provider
+    log entry or score line, or {} when there is none (task 4)."""
+    if source is None:
+        return {}
+    from voice import traffic as traffic_mod
+    return traffic_mod.score_fields(source)
+
+
+def score_call(turns, call=None, traffic=None) -> dict:
+    """The score line for one call: contract-shaped turn rows (in order), optionally the call
+    row (id, status, end_reason, duration_s), and optionally the call's traffic plan or
+    provider log entry (who served listening, brain and voice, and the switches it ran with).
+    Never raises on missing fields."""
     rows = _ordered(turns)
+    fields = _traffic_fields(traffic)
     call = dict(call or {})
     her = [t for t in rows if str(t.get("speaker", "")) == HER]
     theirs = [t for t in rows if str(t.get("speaker", "")) == THEM]
@@ -150,6 +174,9 @@ def score_call(turns, call=None) -> dict:
         "reply_latency_ms_max": max(latencies) if latencies else None,
         "talk_overs": talk_overs,
         "cut_off_turns": cut_offs,
+        "providers": dict(fields.get("providers") or {}),
+        "switches": dict(fields.get("switches") or {}),
+        "switch_source": dict(fields.get("switch_source") or {}),
     }
 
 
@@ -180,6 +207,15 @@ def format_line(score: dict) -> str:
     ]
     if ending:
         parts.append(ending)
+    providers = score.get("providers") or {}
+    named = [f"{piece} {providers[piece]}" for piece in PIECES if providers.get(piece)]
+    if named:
+        parts.append("providers " + ", ".join(named))
+    switches = score.get("switches") or {}
+    onoff = [f"{SWITCH_LABELS[name]} {'on' if switches[name] else 'off'}"
+             for name in SWITCHES if name in switches]
+    if onoff:
+        parts.append("switches " + ", ".join(onoff))
     return " | ".join(parts)
 
 
@@ -209,8 +245,10 @@ def read_log(path=None) -> list[dict]:
             if line.strip()]
 
 
-def score_saved_call(conn, call_id) -> dict:
-    """Score one saved call from the database: its calls row and turns."""
+def score_saved_call(conn, call_id, provider_log_path=None) -> dict:
+    """Score one saved call from the database: its calls row, its turns, and the provider log
+    entry for the call (voice/traffic.py for_call: logs/traffic/providers.jsonl, or
+    TRAFFIC_LOG_DIR) when there is one."""
     call = conn.execute(
         "select id, status, end_reason, duration_s from calls where id = %s",
         [str(call_id)]).fetchone()
@@ -219,7 +257,8 @@ def score_saved_call(conn, call_id) -> dict:
     turns = conn.execute(
         "select turn_no, speaker, started_ms, ended_ms, reply_delay_ms, interrupted"
         " from turns where call_id = %s order by turn_no", [str(call_id)]).fetchall()
-    return score_call(turns, call)
+    from voice import traffic as traffic_mod
+    return score_call(turns, call, traffic=traffic_mod.for_call(call_id, provider_log_path))
 
 
 def _saved_calls(conn, data_source=None) -> list[str]:
@@ -233,22 +272,87 @@ def _saved_calls(conn, data_source=None) -> list[str]:
     return [str(r["id"]) for r in conn.execute(sql, params).fetchall()]
 
 
+def _median_of(scores, key):
+    values = [s[key] for s in scores if s.get(key) is not None]
+    return statistics.median(values) if values else None
+
+
+def _group_row(label, scores):
+    """One report row: the group's label and its numbers over the score lines in it."""
+    return (label, len(scores), _median_of(scores, "reply_latency_ms_median"),
+            _median_of(scores, "first_sound_ms"),
+            sum(s.get("talk_overs", 0) for s in scores),
+            sum(s.get("cut_off_turns", 0) for s in scores))
+
+
+def _table(title, rows) -> list[str]:
+    """A plain aligned table: title line, header, then one row per group."""
+    headers = ("", "calls", "reply median", "first sound median", "talk-overs", "cut-off turns")
+    width = max([len(title_label) for title_label in [headers[0]] + [r[0] for r in rows]])
+    cells = []
+    for label, calls, reply, first_sound, talk_overs, cut_offs in rows:
+        cells.append((label.ljust(width), str(calls).rjust(5), _seconds(reply).rjust(12),
+                      _seconds(first_sound).rjust(19), str(talk_overs).rjust(10),
+                      str(cut_offs).rjust(13)))
+    header = (headers[0].ljust(width), headers[1].rjust(5), headers[2].rjust(12),
+              headers[3].rjust(19), headers[4].rjust(10), headers[5].rjust(13))
+    out = [f"{title}:", "  ".join(header).rstrip()]
+    out += ["  ".join(row).rstrip() for row in cells]
+    return out
+
+
+def _provider_tables(scores) -> list[str]:
+    """One table per provider piece: score lines grouped by who served that piece."""
+    out = []
+    for piece in PIECES:
+        groups = {}
+        for score in scores:
+            providers = score.get("providers") or {}
+            name = providers.get(piece) or UNKNOWN
+            groups.setdefault(str(name), []).append(score)
+        rows = [_group_row(label, items) for label, items in groups.items()]
+        rows.sort(key=lambda r: (-r[1], r[0]))
+        out.append("")
+        out += _table(f"by {piece} provider", rows)
+    return out
+
+
+def _switch_tables(scores) -> list[str]:
+    """One table per switch: score lines grouped by the value the call ran with."""
+    out = []
+    for name in SWITCHES:
+        groups = {}
+        for score in scores:
+            switches = score.get("switches") or {}
+            if name not in switches or switches[name] is None:
+                label = UNKNOWN
+            else:
+                label = "on" if switches[name] else "off"
+            groups.setdefault(label, []).append(score)
+        rows = [_group_row(label, items) for label, items in groups.items()]
+        rows.sort(key=lambda r: (-r[1], r[0]))
+        out.append("")
+        out += _table(f"by {SWITCH_LABELS[name]} switch", rows)
+    return out
+
+
 def report(scores) -> str:
-    """A short plain-text summary over score lines: counts and medians."""
+    """A short plain-text summary over score lines: counts and medians overall, then one
+    table per provider piece (listening, brain, voice) and per switch (breaths, tags, filler
+    words) so each condition reads separately. Old lines without the fields group as unknown."""
     scores = list(scores)
     if not scores:
         return "no score lines yet"
-    def med(key):
-        values = [s[key] for s in scores if s.get(key) is not None]
-        return statistics.median(values) if values else None
     lines = [
         f"calls scored: {len(scores)}",
-        f"call length median: {_clock(med('call_length_s'))}",
-        f"first sound median: {_seconds(med('first_sound_ms'))}",
-        f"reply latency median: {_seconds(med('reply_latency_ms_median'))}",
+        f"call length median: {_clock(_median_of(scores, 'call_length_s'))}",
+        f"first sound median: {_seconds(_median_of(scores, 'first_sound_ms'))}",
+        f"reply latency median: {_seconds(_median_of(scores, 'reply_latency_ms_median'))}",
         f"talk-overs total: {sum(s.get('talk_overs', 0) for s in scores)}",
         f"cut-off turns total: {sum(s.get('cut_off_turns', 0) for s in scores)}",
     ]
+    lines += _provider_tables(scores)
+    lines += _switch_tables(scores)
     return "\n".join(lines)
 
 
