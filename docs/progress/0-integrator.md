@@ -902,3 +902,17 @@ Full make verify (1783 tests, ~17 min) on every commit and merge is too slow. Ne
 - Flake fix: TEST-CHANGE alerts-desk.test.tsx — the reopen test's findByTestId("vd-ab-closed")
   and the cancel-confirm waitFor get { timeout: 5000 }.
 - Docs: CLAUDE.md and docs/WORKFLOW.md describe the narrowed web rule.
+
+## State 2026-12-21 mid-morning (integrator restarted; local main, nothing pushed)
+Main at f6646e4. Merged listening-settings-check 084880c --no-ff (1bb2d9e; pre-merge hook base gate +
+verify-voice 298 passed, 16 approved skips, 4 deselected). No locked file touched, no key named.
+Locked the new tests/voice/test_x_listening_settings.py with integrity.py lock-files (786f2de).
+Inworld sound cells in voice/tags.py and companion-fresh/bench/tag-tables/tag-tables.md (untracked,
+not committed) now "confirmed by ear 2026-12-21" from JM's 44-clip scan (328abc0; verify-voice 298
+passed, 16 skipped, 4 deselected). DECISIONS entries: merge + lock, turn timer, Deepgram levers table,
+Inworld tag verdict (f6646e4). One hook attempt failed tests/voice/test_a5_guardrails.py crisis test
+with "terminating connection due to administrator command": another session reset companion_fake_0
+mid-run (known race); it passed alone and in the retry.
+Known, not fixed (not asked): companion-fresh-main/.env has an empty CARTESIA_VOICE_ID and no
+CARTESIA_SPEED, so Cartesia would refuse to start from main.
+Waiting on: branches breath-rules and call-scorecard (do not archive this session).
