@@ -445,6 +445,10 @@
       "milestone": "main",
       "sha256": "7791d7804f6e0a5074015f60dc6dbadcd3a65f465624576b00207e30b8a9fce4"
     },
+    "tests/voice/test_x_groq_tool_retry.py": {
+      "milestone": "main",
+      "sha256": "f27ffe978f9f98342e21e1812cfed59ce066c7bed5d092ebdbfb901bb82b8cbf"
+    },
     "tests/voice/test_x_listening_settings.py": {
       "milestone": "main",
       "sha256": "6ad9a0b50aff745f2d17d7ddceb8a1bc2488c13f61fbe3ad7c19bf02a3f10a7f"
