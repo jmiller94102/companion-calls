@@ -1,55 +1,518 @@
 {
-  "sprint": "Dec 20–21, 2026 — local-only expressive voice sprint in companion-fresh. Everything below is merged into the local main branch (8022e56); nothing pushed.",
-  "line9_candidates": "side-session-notes/line9-candidates.md",
-  "plan_file": "Every Voice Heard staged development plan.md",
-  "plan_on_board": [
-    "Baseline and safety net",
-    "Tag language and translation tables",
-    "Settings and plug-in slots",
-    "Expressive voice test (Inworld vs Cartesia)"
-  ],
-  "picks": [
-    {"provider": "Inworld", "voice": "Serena", "script_name": "Serena", "confirmed": true, "why": "soft, nurturing, gentle; calm and warm — confirmed by JM 2026-12-20"},
-    {"provider": "Cartesia", "voice": "Rory - Maternal Vibe", "script_name": "Rory", "confirmed": true, "why": "calm, nurturing, warm and reassuring — confirmed by JM 2026-12-20"},
-    {"provider": "Fireworks brain", "voice": "deepseek-v4p1-flash-1214", "script_name": "deepseek-v4p1-flash-1214", "confirmed": true, "why": "JM's pick 2026-12-20 from bench/fireworks/brain_check.json: matches the current brain on speed and is a touch shorter"}
-  ],
-  "lane_notes": {
-    "inworld": "line 9 (candidate A) re-recorded: plain + directed",
-    "cartesia": "line 9 (candidate A) re-recorded: plain; slow speed 0.7 (CARTESIA_SPEED) wired, tested and merged into local main"
+ "sprint": "Dec 20–21, 2026 — local-only expressive voice sprint in companion-fresh. Everything below is merged into the local main branch; nothing pushed. Voice pick: Cartesia Rory primary (TTS_PROVIDER=cartesia), fallback Inworld Kelsey.",
+ "line9_candidates": "side-session-notes/line9-candidates.md",
+ "plan_file": "Every Voice Heard staged development plan.md",
+ "plan_on_board": [
+  "Baseline and safety net",
+  "Tag language and translation tables",
+  "Settings and plug-in slots",
+  "Expressive voice test (Inworld vs Cartesia)",
+  "Breath rules",
+  "Listening settings check",
+  "Call scorecard and evaluation kit",
+  "Consent, privacy and data capture",
+  "Partner community",
+  "Traffic dial and per-call switches",
+  "Local voice bench"
+ ],
+ "picks": [
+  {
+   "provider": "Inworld",
+   "voice": "Kelsey",
+   "script_name": "Kelsey",
+   "confirmed": true,
+   "why": "Fallback voice per JM 2026-12-21 (was Serena; JM switched to Kelsey, warm/empathetic/reassuring American); recordings on Kelsey in progress"
   },
-  "extra_backlog": [],
-  "hide_workstreams": ["settings-slots", "board"],
-  "done_workstreams": [
-    {"id": "settings-slots", "title": "Settings and plug-in slots epic", "where": "local main",
-     "headline": "Merged into local main (fb25f0c) — voice slot interface (voice/slots.py), verify-voice green",
-     "details": ["Voice slot interface in voice/slots.py", "Settings tests pass (tests/voice/test_settings_slots.py)"]},
-    {"id": "tag-translator", "title": "Tag translator + brain told about tags", "where": "local main",
-     "headline": "Merged into local main (47c095a) — neutral tags turned into each voice's markup; the brain is told about tags only when TTS_TAGS_ENABLED is on (default off); 45 tests"},
-    {"id": "board-tonight-tests", "title": "Board tests (collector)", "where": "local main",
-     "headline": "Merged into local main (e330878) — 37 offline tests for scripts/board_tonight.py"},
-    {"id": "board", "title": "Board: all open work on the kanban", "where": "local main",
-     "headline": "Merged into local main (e330878, fixes 8022e56) — kanban board, plain-language cards, archive toggle, two collector fixes with tests"}
-  ],
-  "waiting_on_jm": [
-    {"title": "Fireworks reply scoring", "from": "Fireworks lane",
-     "closed": true,
-     "closed_text": "Skipped by JM — brain model chosen from machine measurements; no human scores",
-     "closed_at": "2026-12-21T04:31:00Z",
-     "text": "JM chose 'Skip — the pick is made' on 2026-12-20: the brain model (deepseek-v4p1-flash-1214) was chosen from the machine measurements in bench/fireworks/NOTES.md and brain_check.json; the blind 1–5 sheet (bench/fireworks/blind/rating-sheet.md) is not needed."},
-    {"title": "Inworld tag-check listening", "from": "Inworld tag check",
-     "text": "Blind-listen to the 44 tag-check clips against their plain counterparts (Clip 01–44, naturalness 1–5 and whether the tag was read aloud) in companion-fresh/bench/inworld/tagcheck/rating-sheet.md; answer-key.md maps clips to tags. Report by filling rating-sheet.md, or save the lines 'Clip 01: 4, no, breathe' to companion-fresh/bench/inworld/tagcheck/scores.md — the card moves to Done when that file exists.",
-     "note": "JM is listening now (2026-12-21 08:52) — files: companion-fresh/bench/inworld/tagcheck/",
-     "done_when_file": "companion-fresh/bench/inworld/tagcheck/scores.md",
-     "done_text": "Tag-check scores received: companion-fresh/bench/inworld/tagcheck/scores.md"}
-  ],
-  "notes": [
-    "JM confirmed the voice picks on 2026-12-20: Inworld Serena, Cartesia Rory - Maternal Vibe; Fireworks brain pick: deepseek-v4p1-flash-1214. Clips listening is done.",
-    "JM picked line 9 candidate A (neighbour's tomatoes); it is re-recorded on Inworld (plain + directed) and Cartesia (plain).",
-    "Merged into local main (nothing pushed): voice slots + Cartesia speed 0.7 (f3f902f), settings and plug-in slots (fb25f0c), board redesign (2ed6f6f), tag translator (47c095a), board tests (e330878), two board-collector fixes with tests (8022e56).",
-    "Tag translator: turns the neutral sound tags into each voice's own markup and tells the brain which tags it may use — only when TTS_TAGS_ENABLED is on (default off, so today's behaviour is unchanged).",
-    "Board tests: 37 offline tests for the board's data collector; the three new test files are being locked on main by the merge session.",
-    "Backlog cards come from the 'Epics and dependencies' table of the staged development plan, minus the epics already on the board.",
-    "The orchestrator session coordinates tonight's sprint and is not developing.",
-    "Earlier buildathon cards (companion, companion-voice, companion-sim, companion-dash, Dec 17–19) are archived behind the toggle."
-  ]
+  {
+   "provider": "Cartesia",
+   "voice": "Rory - Maternal Vibe",
+   "script_name": "Rory",
+   "confirmed": true,
+   "why": "JM's voice pick 2026-12-21: Cartesia Rory - Maternal Vibe is the voice; blind sheet: warmth 4.93, naturalness 4.93, pace right 14/14"
+  },
+  {
+   "provider": "Fireworks brain",
+   "voice": "deepseek-v4p1-flash-1214",
+   "script_name": "deepseek-v4p1-flash-1214",
+   "confirmed": true,
+   "why": "JM's pick 2026-12-20 from bench/fireworks/brain_check.json: matches the current brain on speed and is a touch shorter"
+  }
+ ],
+ "lane_notes": {
+  "inworld": "line 9 (candidate A) re-recorded: plain + directed",
+  "cartesia": "line 9 (candidate A) re-recorded: plain; slow speed 0.7 (CARTESIA_SPEED) wired, tested and merged into local main"
+ },
+ "hide_workstreams": [
+  "0-integrator",
+  "board",
+  "consent-db",
+  "encrypted-storage",
+  "settings-slots"
+ ],
+ "done_workstreams": [
+  {
+   "id": "settings-slots",
+   "title": "Settings and plug-in slots epic",
+   "where": "local main",
+   "headline": "Merged into local main (fb25f0c) — voice slot interface (voice/slots.py), verify-voice green",
+   "details": [
+    "Voice slot interface in voice/slots.py",
+    "Settings tests pass (tests/voice/test_settings_slots.py)"
+   ]
+  },
+  {
+   "id": "tag-translator",
+   "title": "Tag translator + brain told about tags",
+   "where": "local main",
+   "headline": "Merged into local main (47c095a) — neutral tags turned into each voice's markup; the brain is told about tags only when TTS_TAGS_ENABLED is on (default off); 45 tests"
+  },
+  {
+   "id": "board-tonight-tests",
+   "title": "Board tests (collector)",
+   "where": "local main",
+   "headline": "Merged into local main (e330878) — 37 offline tests for scripts/board_tonight.py"
+  },
+  {
+   "id": "board",
+   "title": "Board: all open work on the kanban",
+   "where": "local main",
+   "headline": "Merged into local main (e330878, fixes 8022e56) — kanban board, plain-language cards, archive toggle, two collector fixes with tests"
+  },
+  {
+   "id": "breath-rules",
+   "title": "Breath rules",
+   "where": "local main",
+   "headline": "Merged into local main (e77c1ef) — settings-driven breath placement (TTS_BREATHS_*, off by default), 38 tests",
+   "details": [
+    "Settings-driven breath placement (TTS_BREATHS_* settings, off by default); breaths only at group boundaries, never inside a name, number or medicine; 20-reply check in tests."
+   ]
+  },
+  {
+   "id": "listening-settings-check",
+   "title": "Listening settings check",
+   "where": "local main",
+   "headline": "Merged into local main (1bb2d9e) — Deepgram settings, per-call filler words, name lists, privacy switches; live checks: names 10/10 with name list, turn-end speed pass; 2-second pause fix merged (ac450f2)",
+   "details": [
+    "Live Deepgram checks (JM-approved): five test names spelled right 10/10 with keyterms on (0/10 without); turn-end speed within mark; the 2-second-pause cut-off mark failed in every mode — the turn detector ends the turn during the pause, not the listener. A helper session is fixing it now."
+   ]
+  },
+  {
+   "id": "call-scorecard",
+   "title": "Call scorecard and evaluation kit",
+   "where": "local main",
+   "headline": "Merged into local main (a78018e) — per-call score line, word error sampling, 29 tests; blind listening sheet rated by JM (Cartesia top)",
+   "details": [
+    "Per-call score line (first sound, reply latency, talk-overs, cut-off turns, length, turns); word error sampling per provider; blind listening sheet (ElevenLabs, Inworld Serena, Cartesia Rory) with listening.html."
+   ]
+  },
+  {
+   "id": "turn-end-fix",
+   "title": "Turn-end fix (2-second pause)",
+   "where": "local main",
+   "headline": "Merged into local main (ac450f2) — TURN_MODEL_SURE_P gate so a 2-second pause no longer ends her turn; .env: PAUSE_S 0.85, LONGEST_PAUSE_S 1.6, TURN_MODEL_SURE_P 0.75; 1 turn 10/10",
+   "details": [
+    "The turn detector ends a resident's turn during a 2-second pause; goal: one turn 10/10 while turn-end speed stays within the mark."
+   ]
+  },
+  {
+   "id": "inworld-kelsey",
+   "title": "Inworld voice Kelsey — recordings",
+   "where": "companion-fresh/bench/inworld-kelsey/",
+   "headline": "Recorded — 45 clips on Kelsey in companion-fresh/bench/inworld-kelsey/ (plain, tagged, directed, tag takes); tagged/plain median 1.21x; JM's ear check pending",
+   "details": [
+    "JM picked Kelsey for Inworld on 2026-12-21; clips, timings and tagged/plain ratios go to companion-fresh/bench/inworld-kelsey/."
+   ]
+  },
+  {
+   "id": "live-call-launcher",
+   "title": "Live-call launcher page",
+   "where": "live-call-launcher/ (outside the repo)",
+   "headline": "Done — launcher at voice-companion/live-call-launcher/ (double-click Start Live Call Launcher.command); buttons for Inworld Kelsey and Cartesia Rory; tested in fake mode",
+   "details": [
+    "JM asked for an HTML interface instead of terminal commands; the launcher lives outside the repo at voice-companion/live-call-launcher/."
+   ]
+  },
+  {
+   "id": "traffic-dial",
+   "title": "Traffic dial and per-call switches",
+   "where": "local main",
+   "headline": "Merged into local main (41ade24) — weighted sticky routing, provider log, kill switch, fallback chains (Cartesia → Inworld Kelsey when TRAFFIC_VOICE_FALLBACK=inworld), per-call switches; 44 tests; verify-voice 439 passed",
+   "details": [
+    "TRAFFIC_* settings; unset = today's behaviour"
+   ]
+  },
+  {
+   "id": "local-voice-bench",
+   "title": "Local voice bench",
+   "where": "local main",
+   "headline": "Merged into local main (fa5b620) — Orpheus fails on this Mac (2.6x slower than real time); Marvis 250m passes via the local voice server (half real time, first sound 0.18 s); provider slot TTS_PROVIDER=marvis; 24 tests",
+   "details": [
+    "Local voice server default port 8770 (8766 is the live-call page)",
+    "Marvis has no breath or emotion tags",
+    "JM: pick conversational_a vs conversational_b in local-voice-bench/out/listen/"
+   ]
+  },
+  {
+   "id": "live-call-check",
+   "title": "Live-call check (Inworld Kelsey + Cartesia Rory)",
+   "where": "local main",
+   "headline": "Done — JM made both 5-minute live calls on Dec 21: Kelsey's voice is good (brain too rigid); Rory okay but low energy / sleepy",
+   "details": [
+    "Kelsey: Inworld voice confirmed good by ear",
+    "Rory: 'a bit lack of energy — she felt sleepy' (Cartesia speed 0.7 under review)",
+    "Brain rigidity (repeated openers, a question almost every turn) tracked as its own fix"
+   ]
+  },
+  {
+   "id": "brain-variety",
+   "title": "Brain variety fix (brain was too rigid)",
+   "where": "local main",
+   "headline": "Merged into local main (46eb4ca) — gentle style line rewritten, opener variety added, questions at most 1 in 3; 20-reply check: stock lead-ins 13→0, questions 12→8, distinct openers 9→19, repeats 13→2",
+   "details": [
+    "JM live calls: 'It sounds like…'/'I wonder…' repeated and a question almost every turn",
+    "Prompt line 'most turns end with an open question' is being changed to questions rare (JM approved) — integrator-5 working now",
+    "BRAIN_VARIETY=off switch; default on, gentle style only"
+   ]
+  },
+  {
+   "id": "scorecard-task4",
+   "title": "Scorecard task 4: provider + switches on the score line",
+   "where": "local main",
+   "headline": "Merged into local main (020e5df) — each score line names the provider for listening/brain/voice and the breaths/tags/filler-word switches; report splits by provider and switch; 12 new tests",
+   "details": [
+    "Old score lines still report (shown as an (unknown) row)"
+   ]
+  },
+  {
+   "id": "cartesia-085",
+   "title": "Cartesia Rory at speed 0.85 — clips",
+   "where": "companion-fresh/bench/cartesia-085/",
+   "headline": "Recorded — 18 clips at speed 0.85 (0.85 is only ~4% shorter than 0.7); waiting on JM's listen to decide keep 0.85 / go higher / revert 0.7",
+   "details": [
+    "Listen guide: line03 and line09 at 0.85 vs 0.7 (bench/cartesia/audio/slow/)",
+    "Recorder --out-dir option merged (0613b4e), test locked"
+   ]
+  },
+  {
+   "id": "breath-placement-clips",
+   "title": "Breath placement — before/after clips",
+   "where": "companion-fresh/bench/breath-placement/",
+   "headline": "Done — 6 Kelsey clips before/after (line 9 with 3 breaths 1.09x, line 7 with 1 breath, protected sample with 2 breaths); curly-apostrophe bug found and fixed (a0cf671); waiting on JM's listen",
+   "details": [
+    "Listen guide in NOTES.md; awkward spots after 'and' and 'before Friday' flagged"
+   ]
+  },
+  {
+   "id": "paperwork-drafts",
+   "title": "Consent forms + data policy drafts",
+   "where": "side-session-notes/paperwork/",
+   "headline": "Done — 6 drafts (3 consent forms, spoken call opening, data policy, README with 13 lawyer questions); retention filled = 12 months after the resident's last call; nothing sent; waiting on JM's review",
+   "details": [
+    "Still to build in this epic: model-improvement consent choice saved in the database, encrypted storage"
+   ]
+  },
+  {
+   "id": "listen-all",
+   "title": "One listen page for all open clips",
+   "where": "side-session-notes/listen-all/listen.html",
+   "headline": "Done — one page for all three listening jobs (Rory 0.85 vs 0.7, Marvis A vs B, Kelsey breath before/after), 66 clips all found, feedback boxes with copy/download; open it in a browser at http://127.0.0.1:8791/side-session-notes/listen-all/listen.html (the desktop preview pane cannot play local audio)",
+   "details": [
+    "JM listens and saves verdicts to decision.md / pick.md / scores.md, or pastes the copied feedback"
+   ]
+  },
+  {
+   "id": "breath-inhale-fix",
+   "title": "Breath rules v2: no awkward spots (inhale not possible on Inworld)",
+   "where": "local main (985bae2, 7835082)",
+   "headline": "Merged into local main — no breath after and/but/or/so, none before or inside time/day phrases ('before Friday') or number times ('at three', 'at two o'clock'), line 7 gets no breath; 27 + 10 new tests; verify-voice 514 passed/16 skips. Inworld still cannot make an inhale — JM chose clip 06 markup, being changed on branch breath-markup-06",
+   "details": [
+    "Merged 985bae2 (breath-inhale ee8c364); number-times TEST-CHANGE 6266caf + 7835082",
+    "Locked test test_a_breath_may_still_stand_before_two_oclock changed to require NO breath; relocked; new test file locked"
+   ]
+  },
+  {
+   "id": "cartesia-090",
+   "title": "Cartesia Rory at 0.90 — clips, listen page, picks logged",
+   "where": "local main (98f1a9b)",
+   "headline": "Merged into local main (98f1a9b) — DECISIONS logged: Cartesia speed 0.85 → 0.90 (JM: keep 0.9 after section 4); Marvis pick B (man's voice, warm enough for Stage 2 without breath/sigh tags); local voice bench default B; 18 clips at 0.90 in bench/cartesia-090/",
+   "details": [
+    "JM to confirm 0.9 on section 4 of http://127.0.0.1:8791/side-session-notes/listen-all/listen.html",
+    "Marvis B 'could be improved to be less flat' logged for later"
+   ]
+  },
+  {
+   "id": "brain-prompt",
+   "title": "Brain prompt: questions rare (TEST-CHANGE) + bench",
+   "where": "local main (beb5301)",
+   "headline": "Merged on local main — prompt line now says questions are rare, about one turn in three; 20-reply check with the new prompt: stock lead-ins 0/20 (was 13), replies ending in a question 3/20 (was 12), distinct openers 18/20 (was 9), repeated openers 4 (was 13)",
+   "details": [
+    "Commits b325d9c (TEST-CHANGE heading), beb5301 (prompt + A6 fixture refreshed verbatim + relock), e5c55a5 (DECISIONS with bench numbers)",
+    "verify-voice on main 477 passed / 16 approved skips / 4 deselected",
+    "Turn 3 asked a question although the nudge said no question — the nudge is an instruction, not an enforced gate"
+   ]
+  },
+  {
+   "id": "breath-v2-page",
+   "title": "Listen page for breath clips v2 + inhale probes",
+   "where": "side-session-notes/listen-all/breath-v2.html",
+   "headline": "Done — one page for the breath v2 before/after pairs and the 12 inhale-probe clips (16 audio files, 0 missing); JM listened and chose clip 06's markup",
+   "details": [
+    "URL: http://127.0.0.1:8791/side-session-notes/listen-all/breath-v2.html"
+   ]
+  },
+  {
+   "id": "breath-markup-06",
+   "title": "Breath markup v3 clips: '[takes a breath in]' (code change pending)",
+   "where": "bench/breath-placement-v3/ + side-session-notes/listen-all/breath-v3.html",
+   "headline": "Clips + listen page ready — line 9, protected sample, short line, before/after with the new markup. Measured: the voice made voiced breath-like sounds only at some marks (line 9: two sounds, one after 'yourself.', one after a comma with no mark; nothing after 'morning.' or 'today'); protected sample: no separate sound, just a longer pause. Code switch NOT applied — six locked tests pin '[breathe]' → TEST-CHANGE card raised",
+   "details": [
+    "Listen: http://127.0.0.1:8791/side-session-notes/listen-all/breath-v3.html",
+    "Hand-over with exact locked lines: breath-markup-06-test-change-needed.md"
+   ]
+  },
+  {
+   "id": "fireworks-brain-check",
+   "title": "20-reply brain check on the real Fireworks brain",
+   "where": "companion-fresh/bench/brain-variety/after-prompt-fireworks.md",
+   "headline": "Done — real Fireworks deepseek brain with new prompt + variety nudge: stock lead-ins 0/20 (was 13), replies ending in a question 5/20 (was 12; two are 'don't they?' tags, none closer than 3 turns), distinct openers 20/20 (was 9), repeats 0 (was 13). 20 calls, 0 errors, ~19k tokens",
+   "details": [
+    "Beats or matches the local Ollama stand-in (0 / 3 / 18 / 4)",
+    "Real brain is not seeded — one sample; prompt + style + nudge only, no memory brief",
+    "Bench files untracked in companion-fresh/bench/brain-variety/"
+   ]
+  },
+  {
+   "id": "phone-call-bridge",
+   "title": "Twilio phone-call bridge (offline tests)",
+   "where": "local main (36883bf, locks 8b6c9f8, DECISIONS 3ed507b)",
+   "headline": "Merged into local main — voice/testing/phone_call.py: places a call only when asked from this Mac, answers Twilio's audio stream through Pipecat's Twilio converter, speaks the approved AI opening, stops on hang-up, records nothing; 13 offline tests, verify-voice 527 passed; no new package; audit 261 locked files",
+   "details": [
+    "Runner: python -m voice.testing.phone_call [--port 8768] [--call]; steps in voice/testing/PHONE_CALL.md",
+    "Before a real demo call (JM): Twilio account, one US number ~$1.15/mo, five setting names in .env (account id, auth token, from, to, tunnel address), approve a cloudflared tunnel to 8768 for one evening, call his own phone",
+    "No live call made yet — real Twilio wiring and phone-line latency untested"
+   ]
+  },
+  {
+   "id": "breath-markup-switch",
+   "title": "Breath markup switch to '[takes a breath in]' (code)",
+   "where": "local main (4c02864, TEST-CHANGE d2a0a04, DECISIONS caa1428)",
+   "headline": "Done on local main — Inworld breath markup is '[takes a breath in]'; five locked test files updated and relocked under the approved TEST-CHANGE; verify-voice 527 passed/16 skips; branch breath-markup-06 (6349d35) had an identical tree to main — nothing extra to merge",
+   "details": [
+    "JM's verdict: keep on line 9 and short market line; protected sample unchanged (no rule change)",
+    "Protected-sample mark after 'mg' is the 12-word group fallback; skipping it would need its own TEST-CHANGE — not done, per JM"
+   ]
+  },
+  {
+   "id": "twilio-setup",
+   "title": "Prepare tonight's Twilio test call",
+   "where": "live-call-launcher/twilio_preflight.py, start-tunnel.command, side-session-notes/twilio-demo-setup.md",
+   "headline": "Ready on this Mac — cloudflared 2026.12.2 installed; preflight passes 9 of 14 (the 5 missing are the TWILIO_* values JM must paste); one-command tunnel script; plain-language runbook steps 1–7. No call placed, .env not edited",
+   "details": [
+    "JM's part: Twilio account + billing card (trial OK, upgrade removes trial message), buy one US local number (~$1.15/mo), paste TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER, TWILIO_TO_NUMBER, TWILIO_PUBLIC_URL into companion-fresh/.env, run preflight, start tunnel, place one call"
+   ]
+  },
+  {
+   "id": "pc-demo-switch",
+   "title": "PC demo switch: local voice (Marvis B) in the launcher",
+   "where": "live-call-launcher/ (port 8771)",
+   "headline": "Done — launcher has a third button 'PC demo — local voice (Marvis B)': starts the local voice server on 127.0.0.1:8770 if not running, runs the call page with TTS_PROVIDER=marvis, Stop cleans up both; hosted buttons unchanged; 10 offline tests pass; launcher restarted on 8771",
+   "details": [
+    "Local voice runs on this Mac; listening (Deepgram) and brain (Fireworks) still use the internet",
+    "No breath/sigh tags on the local voice; first sound may take a few seconds while the model loads"
+   ]
+  },
+  {
+   "id": "brain-tune-live",
+   "title": "Brain tune: less parroting + a topic for live calls",
+   "where": "local main (8eb35bc, 08e3202, TEST-CHANGE 2a54119, DECISIONS 53d9d92)",
+   "headline": "Merged into local main — two mirroring instructions replaced ('reacts in fresh words; never repeat her words'; 'React to what she said in your own words; never echo hers.'); live calls get a default gentle topic ('Ask what she did today, or about a memory from her week'). Real Fireworks brain, 20 turns: parroting 12/20 → 0/20, questions 7/20 → 2/20, distinct openers 19/20; 5 new tests; verify-voice 535 passed",
+   "details": [
+    "Known remaining issue: replies still run long (mean ~18–22 words vs the 6–14 rule) — logged for later",
+    "Not yet verified on a live call (bench is the real Fireworks brain offline); live checkout fast-forwarded to main"
+   ]
+  },
+  {
+   "id": "phone-call-ui",
+   "title": "Phone-call card in the launcher: type the number to call",
+   "where": "live-call-launcher/ (port 8771)",
+   "headline": "Done — 'Phone call (Twilio) — call a real phone' card: number box (validated, remembered, prefilled from .env), Call this number, live bridge messages incl. first-audio timing, Hang up / Stop, readiness checks; number used for that one call only; 20 offline tests pass; launcher restarted and opened",
+   "details": [
+    "Not yet pressed on a live call — the first real call is JM's press",
+    "Tunnel up (cloudflared → 127.0.0.1:8768); preflight 14/14 PASS"
+   ]
+  },
+  {
+   "id": "groq-brain-fix",
+   "title": "Groq brain tool-call retry fix",
+   "where": "local main (666bfab, lock 80132d5, DECISIONS 72c2b3b)",
+   "headline": "Merged into local main — when Groq refuses a tool call the model made on its own, the Groq brain retries at once with an empty tools list; 7 new tests; real Groq replies 186–462 ms (Fireworks 2.0–2.6 s). Phone retest: Twilio's trial message was heard as speech and Groq answered in Korean (locked prompt line) — needs a prompt TEST-CHANGE + trial-message handling; brain left on Fireworks",
+   "details": [
+    "verify-voice 542 passed / 16 approved skips / 4 deselected; audit 264 locked files",
+    "Tunnel stopped at wrap-up"
+   ]
+  }
+ ],
+ "waiting_on_jm": [
+  {
+   "title": "Fireworks reply scoring",
+   "from": "Fireworks lane",
+   "closed": true,
+   "closed_text": "Skipped by JM — brain model chosen from machine measurements; no human scores",
+   "closed_at": "2026-12-21T04:31:00Z",
+   "text": "JM chose 'Skip — the pick is made' on 2026-12-20: the brain model (deepseek-v4p1-flash-1214) was chosen from the machine measurements in bench/fireworks/NOTES.md and brain_check.json; the blind 1–5 sheet (bench/fireworks/blind/rating-sheet.md) is not needed."
+  },
+  {
+   "title": "Inworld tag-check listening",
+   "from": "Inworld tag check",
+   "text": "Blind-listen to the 44 tag-check clips against their plain counterparts (Clip 01–44, naturalness 1–5 and whether the tag was read aloud) in companion-fresh/bench/inworld/tagcheck/rating-sheet.md; answer-key.md maps clips to tags. Report by filling rating-sheet.md, or save the lines 'Clip 01: 4, no, breathe' to companion-fresh/bench/inworld/tagcheck/scores.md — the card moves to Done when that file exists.",
+   "note": "JM scanned all 44 clips on 2026-12-21: sighs and breaths landed as expected, no tag read aloud; no per-clip numbers. Record: scores.md",
+   "done_when_file": "companion-fresh/bench/inworld/tagcheck/scores.md",
+   "done_text": "JM scanned all 44 clips — sighs and breaths landed as expected, none read aloud; pacing caveat logged (tags slow the whole sentence)"
+  },
+  {
+   "title": "Voice listening sheet (42 clips)",
+   "from": "Call scorecard / Expressive voice test",
+   "text": "Rate 42 blind clips (ElevenLabs today's voice, Inworld Serena, Cartesia Rory at normal speed): warmth 1–5, naturalness 1–5, pace (too slow / right / too fast), and best/worst. Open companion-fresh/bench/listening-sheet/listening.html (or rating-sheet.md); the sheet has a 'copy my ratings' button. Save the ratings to companion-fresh/bench/listening-sheet/scores.md — the card moves to Done when that file exists. Open answer-key.md only after rating.",
+   "note": "JM rated all 42 clips on 2026-12-21 (record: scores.md)",
+   "done_when_file": "companion-fresh/bench/listening-sheet/scores.md",
+   "done_text": "JM rated all 42 clips — Cartesia Rory highest (warmth 4.93, naturalness 4.93, pace right 14/14); ElevenLabs 4.64/4.85; Inworld Serena 4.71/4.36 (8 clips called too romantic, 2 too slow)"
+  },
+  {
+   "title": "Kelsey clips — listen by ear",
+   "from": "Inworld Kelsey recordings",
+   "text": "Listen to Kelsey's clips and tag takes: companion-fresh/bench/inworld-kelsey/ (NOTES.md explains the folders). Compare each tagged clip with its plain partner (audio/plain/line03.wav etc. vs audio/tagged/) and the tag takes in audio/tagcheck/ to confirm [breathe], [sigh], [chuckle], [laugh] land as sounds and are not read aloud; also judge her tone (warm, less romantic than Serena?). Save notes to companion-fresh/bench/inworld-kelsey/scores.md — the card moves to Done when that file exists.",
+   "note": "JM listened 2026-12-21: Kelsey's voice is good; the brain was too rigid (repeated 'It sounds like…'/'I wonder…', a question almost every turn) — brain prompt issue tracked separately",
+   "done_when_file": "companion-fresh/bench/inworld-kelsey/scores.md",
+   "done_text": "Kelsey ear check received: voice good; rigidity is the brain's, not the voice (tracked separately)"
+  },
+  {
+   "title": "Marvis voice pick",
+   "from": "Local voice bench",
+   "text": "Listen to the two local Marvis voice clips (conversational_a vs conversational_b) in local-voice-bench/out/listen/ (LISTEN.md explains) and pick a favourite by ear; note whether a voice without breath/sigh tags is warm enough for Stage 2. Save the pick to local-voice-bench/out/listen/pick.md — the card moves to Done when that file exists.",
+   "note": "JM chose to pick now (13:47)",
+   "done_when_file": "local-voice-bench/out/listen/pick.md",
+   "done_text": "JM picked B (man's voice); warm enough for Stage 2 without breath/sigh tags (pick.md saved)"
+  },
+  {
+   "title": "Cartesia 0.85 listen",
+   "from": "Expressive voice test",
+   "text": "Listen: play companion-fresh/bench/cartesia-085/audio/plain/line03.wav then companion-fresh/bench/cartesia/audio/slow/line03.wav (the tender 'Losing Harold' line), and line09.wav of each (the tomatoes story). Decide: keep 0.85, go higher (toward 1.0), or revert to 0.7. Save the decision to companion-fresh/bench/cartesia-085/decision.md — the card moves to Done when that file exists.",
+   "note": "JM chose to listen now (13:47)",
+   "done_when_file": "companion-fresh/bench/cartesia-085/decision.md",
+   "done_text": "JM listened: go higher to 0.9 — CARTESIA_SPEED now 0.90 (decision.md saved)"
+  },
+  {
+   "title": "Breath placement listen",
+   "from": "Breath rules",
+   "text": "Listen to the before/after clips in companion-fresh/bench/breath-placement/ (NOTES.md has the guide): line 9 with 3 breaths (1.09x longer), line 7 (1 breath — a bug being fixed), protected-span sample with 2 breaths. Say whether the breaths land where you'd expect and whether the two awkward spots ('...and [breath] today...' and 'before Friday') bother you. Save notes to companion-fresh/bench/breath-placement/scores.md — the card moves to Done when that file exists.",
+   "note": "JM chose to listen now (13:47)",
+   "done_when_file": "companion-fresh/bench/breath-placement/scores.md",
+   "done_text": "JM listened: breaths sound like sighs — wants breathing IN; line 7 breath 'sarcastic and rude' (curly-apostrophe fix chosen); 'before Friday' awkward (scores.md saved)"
+  },
+  {
+   "title": "Consent + data policy drafts review",
+   "from": "Consent, privacy and data capture",
+   "text": "Review the six drafts in side-session-notes/paperwork/ (3 consent forms, spoken call opening, data policy, README with 13 lawyer questions). Open items: retention period, turning on the two Deepgram privacy settings for resident calls, a model-improvement consent choice in the database, encrypted storage (not built). Save 'reviewed' to side-session-notes/paperwork/reviewed.md when you've read them — the card moves to Done when that file exists.",
+   "note": "JM chose to read them now (13:47)",
+   "done_when_file": "side-session-notes/paperwork/reviewed.md",
+   "done_text": "Consent + data policy drafts reviewed",
+   "closed": true,
+   "closed_text": "Paused by JM until after the proof-of-concept phase — drafts stay in side-session-notes/paperwork/ for later",
+   "closed_at": "2026-12-21T23:55:00Z"
+  },
+  {
+   "title": "Breath clips v2 listen",
+   "from": "Breath rules",
+   "text": "Open http://127.0.0.1:8791/side-session-notes/listen-all/breath-v2.html — before/after pairs for line 9 and the protected sample with the breaths marked, plus the short inhale-probe clips; answer in the page and use 'Copy all my feedback' (or save it to companion-fresh/bench/breath-placement-v2/scores.md — the card moves to Done when that file exists).",
+   "note": "JM: new — card sent 15:00",
+   "done_when_file": "companion-fresh/bench/breath-placement-v2/scores.md",
+   "done_text": "JM listened: exhale still awkward ('prefer no breathing out'); probe clips 06 [takes a breath in] and 07 [breathe in] best; chose clip 06's markup"
+  },
+  {
+   "title": "Cartesia 0.9 listen (section 4)",
+   "from": "Expressive voice test",
+   "text": "Open http://127.0.0.1:8791/side-session-notes/listen-all/listen.html and scroll to section 4: lines 3 and 9 at 0.9 / 0.85 / 0.7 side by side. Choose Keep 0.9 / Go higher (toward 1.0) / Back to 0.85, and copy the feedback or save it to companion-fresh/bench/cartesia-090/decision.md — the card moves to Done when that file exists.",
+   "note": "JM: new — card sent 15:00",
+   "done_when_file": "companion-fresh/bench/cartesia-090/decision.md",
+   "done_text": "JM listened to section 4: Keep 0.9 (decision.md saved; CARTESIA_SPEED=0.90 already set)"
+  },
+  {
+   "title": "Breath clips v3 listen",
+   "from": "Breath rules",
+   "text": "Open http://127.0.0.1:8791/side-session-notes/listen-all/breath-v3.html — three before/after pairs with the new '[takes a breath in]' markup (line 9, protected sample, short market line). For each: 'Is this breathing in?' Keep / Go back to no breath at all. Copy the feedback (or save to companion-fresh/bench/breath-placement-v3/scores.md) — the card moves to Done when that file exists.",
+   "note": "JM: new — page opened 17:35",
+   "done_when_file": "companion-fresh/bench/breath-placement-v3/scores.md",
+   "done_text": "JM listened: Keep '[takes a breath in]' overall; line 9 and short market line 'this is breathing in'; protected Linda/lisinopril sample: no breath at all (plain pause)"
+  },
+  {
+   "title": "Twilio account + keys",
+   "from": "Phone-call demo",
+   "text": "Follow side-session-notes/twilio-demo-setup.md: (1) sign up at twilio.com/try-twilio, add a billing card; (2) buy one US local number (~$1.15/mo) — that is TWILIO_FROM_NUMBER; (3) paste TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER, TWILIO_TO_NUMBER (your own phone) at the end of companion-fresh/.env (never in chat); (4) run python3 live-call-launcher/twilio_preflight.py; (5) double-click live-call-launcher/start-tunnel.command, paste the TWILIO_PUBLIC_URL line it prints, run preflight again; (6) place one call: cd companion-fresh && .venv/bin/python -m voice.testing.phone_call --call. Then stop the tunnel.",
+   "note": "JM: steps sent 19:35",
+   "meta": "JM",
+   "closed": true,
+   "closed_text": "Done by JM — Twilio account, US number and all five TWILIO_* values in .env; preflight 14/14 PASS; tunnel up; Phone call card in the launcher at http://127.0.0.1:8771/",
+   "closed_at": "2026-12-22T04:12:00Z"
+  }
+ ],
+ "notes": [
+  "JM confirmed the voice picks on 2026-12-20: Inworld Serena, Cartesia Rory - Maternal Vibe; Fireworks brain pick: deepseek-v4p1-flash-1214. Clips listening is done.",
+  "JM picked line 9 candidate A (neighbour's tomatoes); it is re-recorded on Inworld (plain + directed) and Cartesia (plain).",
+  "Merged into local main (nothing pushed): voice slots + Cartesia speed 0.7 (f3f902f), settings and plug-in slots (fb25f0c), board redesign (2ed6f6f), tag translator (47c095a), board tests (e330878), two board-collector fixes with tests (8022e56).",
+  "Tag translator: turns the neutral sound tags into each voice's own markup and tells the brain which tags it may use — only when TTS_TAGS_ENABLED is on (default off, so today's behaviour is unchanged).",
+  "Board tests: 37 offline tests for the board's data collector; the three new test files are being locked on main by the merge session.",
+  "Backlog cards come from the 'Epics and dependencies' table of the staged development plan, minus the epics already on the board.",
+  "The orchestrator session coordinates tonight's sprint and is not developing.",
+  "Earlier buildathon cards (companion, companion-voice, companion-sim, companion-dash, Dec 17–19) are archived behind the toggle.",
+  "Started Dec 21 (JM picked all four): Breath rules, Listening settings check, Call scorecard and evaluation kit, and the live-call check for Inworld and Cartesia — each in its own helper session and copy of the code.",
+  "Inworld tag check done 2026-12-21: JM scanned all 44 clips — tags produced their sounds as expected, none read aloud (pass/fail scan, no per-clip numbers); caveat: tags slow the whole sentence, use sparingly.",
+  "Dec 21: Breath rules and Call scorecard built on their branches and merging into local main; Listening settings check merged (1bb2d9e) with live Deepgram checks run (~4 cents): names pass with the name list, turn-end speed pass, 2-second pause still ends the turn early.",
+  "Turn-end fix started (JM approved): the turn detector ends a turn on a 2-second pause; a helper session is tuning the pause/turn-detector settings and re-testing with the same clip.",
+  "Voice listening sheet done 2026-12-21: JM rated all 42 blind clips. Cartesia Rory highest (warmth 4.93, naturalness 4.93, pace right 14/14); ElevenLabs 4.64/4.85 (2 too fast); Inworld Serena 4.71/4.36 (8 'too romantic' notes, 2 too slow). Recurring theme: less romantic, more curious and casual. Next: JM's two live calls.",
+  "Dec 21: JM switched the Inworld voice from Serena to Kelsey (INWORLD_VOICE=Kelsey set in .env; no code change). The 42-clip listening sheet and the Inworld tag check were on Serena's clips; Kelsey's recordings are being made now (bench/inworld-kelsey/).",
+  "Dec 21: JM logged the voice pick — primary Cartesia Rory - Maternal Vibe, fallback Inworld Kelsey. Live calls not run yet (optional check). The 42-clip sheet was plain clips only: the 'Hmm' in line 10 is in the script; breath/sigh/chuckle tags were stripped from the sheet.",
+  "Dec 21: JM decided to switch the live default voice now — TTS_PROVIDER=cartesia (was kokoro) in .env, primary Cartesia Rory; fallback Inworld Kelsey once the traffic-dial fallback chain exists.",
+  "Dec 21: Inworld Kelsey recorded (45 clips, bench/inworld-kelsey/, tagged/plain median 1.21x — similar to Serena 1.21x, but [sigh]/[breathe] mostly add the sound/pause, spoken part 1.03-1.04x); turn-end fix merged into main (TURN_MODEL_SURE_P + PAUSE_S 0.85 + LONGEST_PAUSE_S 1.6 set in .env); next unblocked epic: Traffic dial and per-call switches (its fallback chain gives Cartesia → Inworld Kelsey).",
+  "Dec 21: JM parked Consent and privacy and Partner community for the end of the whole project — not this sprint (their backlog cards are off the sprint board).",
+  "Dec 21: board refreshed — done items moved to green done cards; Traffic dial and Local voice bench show in progress; the old 0-integrator card hidden; the plan's header row no longer shows as a card.",
+  "Dec 21: traffic dial (41ade24) and local voice bench (fa5b620) merged into local main; tests locked (3837685, 255 locked files); DECISIONS e87261c. Voice fallback Cartesia → Inworld Kelsey is opt-in: add TRAFFIC_VOICE_FALLBACK=inworld to .env. Board collector fixed (6f91efa) — finished items green, active amber.",
+  "Dec 21: JM did both live calls. Inworld Kelsey: voice good, brain too rigid (same phrases, a question nearly every turn). Cartesia Rory: okay but low energy / sleepy (speed 0.7 under review). Brain-variety fix and Cartesia speed cards raised.",
+  "Dec 21: CARTESIA_SPEED raised 0.7 → 0.85 (JM: Rory felt sleepy). Brain-variety and 0.85 re-recording sessions started.",
+  "Dec 21: Cartesia 0.85 clips recorded (bench/cartesia-085/, 18 clips; only ~4% shorter than 0.7); JM to listen and decide. Recorder --out-dir option on branch cartesia-rerecord (5cc068c), merging into main.",
+  "Dec 21: JM approved Scorecard task 4, Breath placement before/after clips, and consent + data policy drafts — three helpers started in parallel.",
+  "Dec 21: brain-variety built (b271dea: stock lead-ins 13→0, questions 12→8, distinct openers 9→19), scorecard task 4 built (cec8b99), breath placement clips ready (bug: curly apostrophe splits 'two o’clock' — fix approved), consent + data policy drafts ready in side-session-notes/paperwork/. Integrator merging brain-variety + scorecard task 4 and fixing the apostrophe bug.",
+  "Dec 21 (JM): Deepgram privacy settings turned on for resident calls (DEEPGRAM_REDACT_USAGE=on, DEEPGRAM_OPT_OUT=on in .env); retention period chosen = 12 months after the resident's last call (filled into the drafts); brain-prompt TEST-CHANGE approved — questions become rare in the prompt itself.",
+  "Dec 21: brain-variety (46eb4ca), scorecard task 4 (020e5df) and the curly-apostrophe fix (a0cf671) are merged on local main and their new tests locked (71f691e). Integrator-5 is changing the locked brain prompt line (questions rare; JM approved) and will re-run the 20-reply check. Board refreshed 13:45: finished workstreams moved to Done; the four open items are waiting on JM.",
+  "Dec 21 13:47: JM answered all four cards — listening to Cartesia 0.85, picking the Marvis voice, listening to the breath clips, and reading the consent drafts. JM also approved starting both consent builds in parallel: model-improvement consent in the database (helper consent-db) and encrypted storage for recordings (helper encrypted-storage). Three lanes now in progress: brain prompt (integrator-5), consent-db, encrypted-storage.",
+  "Dec 21 14:35: JM listened on the listen-all page. Cartesia: go higher to 0.90 (.env updated). Marvis: Pick B, warm enough for Stage 2. Breath placement: wants inhales not sighs; no mid-sentence breath on line 7; 'before Friday' awkward. Two helpers started in parallel: breath-inhale-fix (rules + v2 clips) and cartesia-090 (record 0.90, listen page section 4, DECISIONS entries). Consent + data policy drafts review still waiting on JM.",
+  "Dec 21 15:00: breath-inhale-fix (ee8c364) and cartesia-090 (c5bbcad) reported done on their branches; Inworld cannot make an inhale sound (12 probe clips); placement rules fixed; v2 clips + 0.9 clips ready for JM; two listen cards added. consent-db idle with work staged uncommitted, waiting on merge-time DB migration.",
+  "Dec 21 15:10: JM cards — scope the phone-call demo (helper phone-call-plan started, plan only); protect number times ('at three') too → TEST-CHANGE relayed to integrator-5; archive breath-inhale-fix and cartesia-090 (both archived); JM will listen to breath v2 + probes and Cartesia 0.9 section 4 now.",
+  "Dec 21 15:20: phone-call-plan done — side-session-notes/phone-call-demo-plan.md (Twilio recommended; 15–20 cents per 5-min demo call + $1.15/mo number; one helper file + offline tests; needs tunnel OK and Twilio account). JM said listen page still showed 0.85 — page on disk has section 4; reopened browser at ?v=2#s4 (cache).",
+  "Dec 21 15:30: JM confirmed Cartesia 0.9 — Keep 0.9 (decision.md saved). phone-call-plan archived; phone-call-bridge helper started. encrypted-storage reports branch encrypted-storage e7dbd0e committed, gate green (522 voice tests) — full report requested.",
+  "Dec 21 15:40: encrypted-storage report — branch encrypted-storage e7dbd0e, +45 tests (522 passed/16 skips), key var COMPANION_STORE_KEY, ChaCha20-Poly1305 in plain Python (no cryptography package), consent gate, 12-month purge, delete-on-request + reapply_deletions for backups; wiring into the call pipeline left for the consented-capture step. Board card moved to done. JM asked for any open questions → cards raised: standard crypto library?, start consented-capture wiring?, draft partner community proposal?",
+  "Dec 21 15:45: JM answers — encryption: prototype, keep the plain-Python cipher as built, no library change, don't wire into calls yet; partner community proposal: not now; encrypted-storage helper archived.",
+  "Dec 21 15:55: JM: pause ALL consent, data-policy and encryption development until after the proof-of-concept phase. consent-db helper archived (branch consent-db staged, untouched); encrypted-storage branch left unmerged; integrator told to skip both; consent drafts review card paused. Consent work can resume later if the POC passes.",
+  "Dec 21 16:05: brain-prompt DONE on local main (b325d9c, beb5301, e5c55a5) — prompt 'questions are rare, about one turn in three'; 20-reply check: lead-ins 0/20, questions 3/20, openers 18/20 distinct, repeats 4. Integrator told to continue with breath-inhale + number-times TEST-CHANGE + decisions-pick-090.",
+  "Dec 21 16:45: JM's breath v2 feedback saved (scores.md): exhale awkward, prefers no breathing out; probes 06/07 best. JM chose clip 06 markup [takes a breath in]. breath-v2-page helper archived; breath-markup-06 helper started (local_a63244c4-9359-4677-9c82-c866a6a6b199) to switch the tag, re-record v3 clips, and add a listen page.",
+  "Dec 21 17:00: integrator-5 merged breath-inhale (985bae2) + number-times TEST-CHANGE (6266caf, 7835082) + decisions-pick-090 (98f1a9b); verify-voice 514 passed/16 skips/4 deselected; audit 260 locked files. Reminded integrator-5 to land the approved phone-bridge secrets-sentinel TEST-CHANGE next so phone-call-bridge can commit.",
+  "Dec 21 17:35: breath-markup-06 reported — v3 clips + page ready (breath-v3.html); measured: new markup makes voiced sounds at only some marks; code switch needs TEST-CHANGE (6 locked tests pin [breathe]) → card. phone-call-bridge reported — committed d656e50, 13 tests, gate 527; integrator merging. JM: keep accelerating; Fireworks/Nexus access ends later tonight → card to run the 20-reply brain check on the real Fireworks brain now.",
+  "Dec 21 17:45: JM cards — listening to breath-v3 now; approved breath markup TEST-CHANGE (relayed to integrator-5; merge of branch waits on JM's ear); run 20-reply check on real Fireworks brain now (helper fireworks-brain-check started); archive phone-call-bridge (archived).",
+  "Dec 21 17:55: JM listened to breath-v3: KEEP [takes a breath in] overall (line 9 + short market line); protected sample no breath. scores.md saved; relayed to integrator-5 and breath-markup-06. fireworks-brain-check done: Fireworks deepseek with new prompt — lead-ins 0/20, questions 5/20, distinct openers 20/20, repeats 0; 20 calls ~19k tokens.",
+  "Dec 21 18:05: phone-bridge merged to local main (36883bf). Live checkout companion-fresh fast-forwarded to main (was 73 commits behind on voice-test-baseline) so the live call uses the new brain prompt, variety and 0.9 voice; .env untouched (cartesia, fireworks, 0.90). Live-call launcher started on 127.0.0.1:8771 and opened in browser for JM's call before Fireworks ends. fireworks-brain-check archived.",
+  "Dec 21 18:15: integrator-5 — phone-bridge merge complete (36883bf, lock 8b6c9f8, DECISIONS 3ed507b; verify-voice 527/16/4; audit 261 locked). Reminded: breath-markup TEST-CHANGE still to land, then merge breath-markup-06.",
+  "Dec 21 18:25: JM live call on updated stack — breathing good on both; brain stale/rigid/repeats him, likely no mission/topic. Feedback saved side-session-notes/live-call-feedback.md. Cards: tune brain now on real Fireworks (helper brain-tune-live started, local_278861a9-24c5-40f2-8a85-dcffbe699c08); breath protected-sample rule: no change (breathing good) — relayed to breath-markup-06.",
+  "Dec 21 18:35: breath-markup TEST-CHANGE landed on main (d2a0a04, 4c02864, caa1428; 527 passed). Clarified to both helpers: no protected-sample rule change (JM: breathing good). Waiting on breath-markup-06 commit.",
+  "Dec 21 19:00: breath-markup-06 commit 6349d35 = merge of main, tree identical to main (diff empty) → no merge; markup switch complete on main (4c02864). Board card moved to done. breath-markup-06 session to archive.",
+  "Dec 21 19:15: JM: set up the Twilio test call tonight + add a switch for a local-PC demo (local voice). Helpers started: twilio-setup (install cloudflared, preflight script, tunnel script, runbook side-session-notes/twilio-demo-setup.md; no call) and pc-demo-switch (launcher button 'PC demo — local voice (Marvis B)', TTS_PROVIDER=marvis, starts voice server 8770 if needed).",
+  "Dec 21 19:35: twilio-setup and pc-demo-switch reported done. cloudflared 2026.12.2 installed; preflight 9/14 (5 TWILIO_* missing); runbook side-session-notes/twilio-demo-setup.md. Launcher: old 8770 launcher killed, new launcher on 8771 opened (Marvis B button present). waiting_on_jm card 'Twilio account + keys' added.",
+  "Dec 21 19:55: brain-tune-live done — cause found (two mirroring instructions); real-brain variant E: parroting 12→0/20, questions 2/20; branch brain-tune 1f841e6 (default mission). JM approved TEST-CHANGE (fixture a6_context_alpha_c101.json + test_a9_empathy.py:76); integrator-5 landing it and merging brain-tune. JM asked about Twilio signup asking for a business account → told: personal is fine (use own name / individual).",
+  "Dec 21 20:15: brain-tune merged to local main (08e3202, lock fefc761, DECISIONS 53d9d92; verify-voice 535 passed/16/4; audit 263 locked). Live checkout companion-fresh fast-forwarded to main 53d9d92 (new prompt + default mission live for the phone/browser call). JM has started filling .env: TWILIO_AUTH_TOKEN set; TWILIO_ACCOUNT_SID set but fails the AC/34-char format check; FROM/TO/PUBLIC_URL blank.",
+  "Dec 21 20:45: Twilio preflight all 14 PASS; cloudflared tunnel started (127.0.0.1:8768 → trycloudflare URL written to TWILIO_PUBLIC_URL). JM noticed FROM and TO are the same number and asked for the number-to-call to be entered in the launcher UI → started phone-call-ui helper (local_76b534b2-b550-47dd-8d2a-29c41a37f4a7). Tunnel left running.",
+  "Dec 21 20:55: phone-call-ui done — launcher 8771 has the Phone call (Twilio) card, 20 tests pass; verified served and opened in browser; tunnel still up. Board done card. Archive card for phone-call-ui raised.",
+  "Dec 21 20:12 (after app restart): services still up — board 8765, launcher 8771 (new Phone call card), listen server 8791, cloudflared tunnel to 8768. Twilio waiting card closed (values in place, preflight 14/14). phone-call-ui session still open (archive card was declined).",
+  "Dec 21 20:35 END OF SPRINT: Twilio test call worked; JM reported very long lag and slow-sounding voice. JM chose 'Faster, keep the cut-off fix': CARTESIA_SPEED 0.90→1.0, PAUSE_S 0.85→0.70, TURN_MODEL_SURE_P 0.75→0.70, LONGEST_PAUSE_S stays 1.6 (both .env files). Cloudflared tunnel stopped. Handoffs written: .orchestrator/progress/orchestrator-handoff.md and side-session-notes/end-of-sprint-handoff.md. Nothing pushed; 92 local commits on main.",
+  "Dec 21 21:15: Kelsey phone retest log: brain 2501/2291/2633/2053 ms; first audio 161–166 ms → lag is the brain. Groq brain try failed (BadRequestError: Tool choice is none, but model called a tool); bridge killed, BRAIN_PROVIDER reverted to fireworks. JM chose: fix Groq brain now and retest → helper groq-brain-fix started (local_9695e41a-4062-4875-820c-12a4a10a6a37, worktree companion-groqfix branch groq-brain-fix). Tunnel still up.",
+  "Dec 21 21:35: Groq phone retest — trial message heard as speech, Groq replied Korean; call ended with no turns. BRAIN_PROVIDER reverted to fireworks; tunnel stopped. Board: groq-brain-fix done card. Handoffs updated. Sprint stopped for tonight."
+ ],
+ "extra_backlog": []
 }
