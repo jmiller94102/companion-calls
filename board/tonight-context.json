@@ -350,6 +350,26 @@
     "verify-voice 542 passed / 16 approved skips / 4 deselected; audit 264 locked files",
     "Tunnel stopped at wrap-up"
    ]
+  },
+  {
+   "id": "readme-sprint",
+   "title": "README updated for the voice sprint",
+   "where": "main 5235a70 (91d33eb), pushed to GitHub",
+   "headline": "The GitHub front page now describes the sprint: Cartesia Rory with Inworld Kelsey fallback, Kokoro/ElevenLabs/local voice switches, breathing and pacing, Groq or Fireworks brain, Deepgram listening, the Twilio phone bridge and the scorecard — title, Fireworks Nexus section and call-flow diagram kept; no keys or personal details",
+   "details": [
+    "Helper readme-sprint wrote it on branch docs/readme-sprint (base gate 317 passed, secrets scan clean)",
+    "Integrator merged --no-ff and pushed; live checkout companion-fresh fast-forwarded to 5235a70"
+   ]
+  },
+  {
+   "id": "after-sprint-push",
+   "title": "Sprint pushed to GitHub + workspace tidy",
+   "where": "origin main 5235a70 (github.com/jmiller94102/companion-calls, public)",
+   "headline": "JM closed the sprint: local main (97 sprint commits) pushed to GitHub with the board snapshot and .gitignore (bench/ audio ignored); finished helper folders removed (~4.6 GB freed); voice-companion/README.md and CLAUDE.md now explain every folder and how to run the local Mac demo, a Twilio call, the board and the listen pages",
+   "details": [
+    "Not pushed: claude-skills branch local/orchestrator-lessons-2026-12-20 (8acd5ab) — waiting on JM",
+    "Left in place: companion-consentdb and companion-storage (parked work), companion (runs the board server)"
+   ]
   }
  ],
  "waiting_on_jm": [
@@ -512,7 +532,11 @@
   "Dec 21 20:12 (after app restart): services still up — board 8765, launcher 8771 (new Phone call card), listen server 8791, cloudflared tunnel to 8768. Twilio waiting card closed (values in place, preflight 14/14). phone-call-ui session still open (archive card was declined).",
   "Dec 21 20:35 END OF SPRINT: Twilio test call worked; JM reported very long lag and slow-sounding voice. JM chose 'Faster, keep the cut-off fix': CARTESIA_SPEED 0.90→1.0, PAUSE_S 0.85→0.70, TURN_MODEL_SURE_P 0.75→0.70, LONGEST_PAUSE_S stays 1.6 (both .env files). Cloudflared tunnel stopped. Handoffs written: .orchestrator/progress/orchestrator-handoff.md and side-session-notes/end-of-sprint-handoff.md. Nothing pushed; 92 local commits on main.",
   "Dec 21 21:15: Kelsey phone retest log: brain 2501/2291/2633/2053 ms; first audio 161–166 ms → lag is the brain. Groq brain try failed (BadRequestError: Tool choice is none, but model called a tool); bridge killed, BRAIN_PROVIDER reverted to fireworks. JM chose: fix Groq brain now and retest → helper groq-brain-fix started (local_9695e41a-4062-4875-820c-12a4a10a6a37, worktree companion-groqfix branch groq-brain-fix). Tunnel still up.",
-  "Dec 21 21:35: Groq phone retest — trial message heard as speech, Groq replied Korean; call ended with no turns. BRAIN_PROVIDER reverted to fireworks; tunnel stopped. Board: groq-brain-fix done card. Handoffs updated. Sprint stopped for tonight."
+  "Dec 21 21:35: Groq phone retest — trial message heard as speech, Groq replied Korean; call ended with no turns. BRAIN_PROVIDER reverted to fireworks; tunnel stopped. Board: groq-brain-fix done card. Handoffs updated. Sprint stopped for tonight.",
+  "Dec 21 22:15: JM closed the sprint — committed board snapshot 6d7049f and pushed main to GitHub (public repo companion-calls); .gitignore (bench/, local settings) pushed as a45772b.",
+  "Dec 21 22:30: Workspace tidy — 21 merged helper worktrees removed (2.1 GB; untracked notes saved to companion-fresh/bench/_helper-untracked), then old track clones companion-voice/sim/dash, redesign/ and companion.zip (~2.5 GB). voice-companion/README.md (plain-language folder map + how to run demos) and CLAUDE.md (orientation for Claude sessions) written.",
+  "Dec 21 22:45: README for the sprint merged as 5235a70 and pushed; companion-fresh fast-forwarded to 5235a70. readme-sprint and integrator-readme sessions archived; companion-readme worktree removed.",
+  "Dec 22 00:00: Wrap-up — vision-poc and harness-template updated and pushed earlier tonight by their own sessions; claude-skills lesson branch still local (not pushed)."
  ],
  "extra_backlog": []
 }
