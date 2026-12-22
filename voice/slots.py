@@ -87,16 +87,52 @@ class ElevenLabsListening:
         return providers._elevenlabs_stt(sample_rate)  # filler_words is a Deepgram lever
 
 
-async def _complete(model, url, effort, messages, key_name):
+# Groq's gpt-oss models may reach for one of Groq's built-in tools on their own, even when
+# the request offers none; Groq then refuses the whole reply with HTTP 400 "Tool choice is
+# none, but model called a tool" (seen on JM's 2026-12-21 phone call with the Groq brain).
+# The first request stays exactly as it always was; only after that refusal the Groq brain
+# tries again, at once, with an empty tools list and one line telling the model it has no
+# tools. A refusal that keeps coming back is raised like any other brain error.
+GROQ_TOOL_RETRIES = 2  # extra tries after "Tool choice is none, but model called a tool"
+NO_TOOLS_LINE = ("You have no tools or functions. Never call a tool; "
+                 "reply with plain words only.")
+
+
+def _called_a_tool(error):
+    """Whether Groq refused the reply because the model called a tool it was not offered."""
+    text = str(error).lower()
+    return "tool choice is none" in text and "called a tool" in text
+
+
+def _no_tools_messages(messages):
+    """The same messages with the no-tools line added to the first (system) message. The
+    brain request always starts with its system message; copies only, the input is not
+    changed."""
+    messages = [dict(m) for m in messages]
+    if messages:
+        messages[0]["content"] = f"{messages[0].get('content', '')}\n\n{NO_TOOLS_LINE}"
+    return messages
+
+
+async def _complete(model, url, effort, messages, key_name, retry_tool_calls=False):
     """The one brain request: LiteLLM completion, key read from the environment by name."""
     import litellm
     from voice import pipeline
-    response = await litellm.acompletion(
-        model=model, api_base=url, api_key=os.environ[key_name].strip(),
-        messages=messages, reasoning_effort=effort,
-        temperature=0.6, max_tokens=400,
-        timeout=pipeline.BRAIN_DEADLINE_S, max_retries=0)  # _ask decides what is tried again
-    return response.choices[0].message.content or ""
+    tries = 1 + GROQ_TOOL_RETRIES if retry_tool_calls else 1
+    for attempt in range(tries):
+        asked, extra = (messages, {}) if attempt == 0 else (
+            _no_tools_messages(messages), {"tools": []})
+        try:
+            response = await litellm.acompletion(
+                model=model, api_base=url, api_key=os.environ[key_name].strip(),
+                messages=asked, reasoning_effort=effort,
+                temperature=0.6, max_tokens=400,
+                timeout=pipeline.BRAIN_DEADLINE_S, max_retries=0,  # _ask decides what is tried again
+                **extra)
+            return response.choices[0].message.content or ""
+        except Exception as error:
+            if attempt + 1 >= tries or not _called_a_tool(error):
+                raise
 
 
 class GroqBrain:
@@ -106,7 +142,8 @@ class GroqBrain:
         from voice import pipeline
         return await _complete(
             pipeline._setting("GROQ_BRAIN_MODEL", pipeline.BRAIN_MODEL), pipeline.BRAIN_URL,
-            pipeline._setting("GROQ_REASONING_EFFORT", "low"), messages, key_name)
+            pipeline._setting("GROQ_REASONING_EFFORT", "low"), messages, key_name,
+            retry_tool_calls=True)
 
 
 class FireworksBrain:
